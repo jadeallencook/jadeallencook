@@ -135,10 +135,26 @@ No slot.
 
 ---
 
+### `game-card.astro` (`GameCard`)
+Card for one game on `/games`. Renders an `<li>`, so use it inside a `<ul>`.
+
+| Prop | Type | Description |
+|---|---|---|
+| `name` | `string` | Game name, used for the h2 and the "Play {name}" button |
+| `href` | `string` | The game's own domain |
+| `image` | `ImageMetadata` | 1200x630 share art, copied from the game's repo into `src/assets/games/` |
+
+`<slot />` accepts one or two sentences of plain text.
+
+The whole card is tappable: the button's `::after` covers it. `translate-none` on `:active` is required, because the button's default press animation would make it the containing block and shrink the tap area mid-click. Links open in the same tab on purpose, since players come and go between games. The image `alt` is empty because the h2 names the game.
+
+---
+
 ### Pages overview
 
 - `index.astro` — homepage, content-creation-forward: hero (dual SWE/content-creator identity), YouTube Web Development Series, then a short teaser `Section` (`id="software-engineering-cta"`) pointing to `/software-engineering`.
 - `content-creation-for-startups.astro` — service page for startups hiring Jade for product video work.
+- `games.astro` — landing page for the menu links inside Jade's games. Games come first, with no hero image, so they're reachable right away on a phone; the pitch follows. It's for non-technical people with an idea, so talk to the visitor ("you bring the idea") in plain words, not job titles or tech terms. The goal is "Jade can build my idea." Its main CTA emails the Contact address from `nav-links.ts`. Don't pitch accessibility on this page. Linked from the footer's Pages column, not the nav's Services group. When a game's share art changes, recopy it into `src/assets/games/`.
 - `software-engineering.astro` — the recruiter-facing page: Skills & Tech Stack, Companies I've Worked With, Work Experience, How I Got Started, Why Accessibility Matters To Me, Testimonials, About Me. Meant to be linked directly to recruiters/hiring managers, so its `Header` leads with `primaryCtas.recruiterCall` + `resumeLink` CTAs rather than the content-shoot CTA. The "Skills & Tech Stack" and "Testimonials" sections are hardcoded page content (no new shared component), same pattern as `ExperienceAccordion`'s inline prose — skills are derived only from facts already present in `ExperienceAccordion`'s role write-ups, and testimonial quotes must be real, user-supplied quotes (never fabricated).
 
 ---
@@ -147,7 +163,7 @@ No slot.
 Full-bleed nav bar (`border-b`, spans the viewport) with an inner `max-w-7xl` container shared with `<main>` and `<footer>`. Contains the name (links to `/`), three dropdown groups, and the two primary CTA `ButtonLink`s.
 
 - **`nav-links.ts`** — the single source of truth for:
-  - `navGroups` — the dropdown groups, shared by both the desktop and mobile nav components so the link list is never duplicated. Currently: **Services** (Content Creation for Startups, Software Engineering — mirrors the footer's Pages column, minus "Home" since the name link already covers that), **Contact** (phone, email — mirrors the footer's Contact column), **Connect** (the 9 social links — mirrors the footer's Follow column). Add a new nav item by editing this file; both nav components pick it up automatically.
+  - `navGroups` — the dropdown groups, shared by both the desktop and mobile nav components so the link list is never duplicated. Currently: **Services** (Content Creation for Startups, Software Engineering — mirrors the footer's Pages column, minus "Home" since the name link already covers that and "Games" since it isn't a service), **Contact** (phone, email — mirrors the footer's Contact column), **Connect** (the 9 social links — mirrors the footer's Follow column). Add a new nav item by editing this file; both nav components pick it up automatically.
   - `primaryCtas` — the two audience-specific booking CTAs: `primaryCtas.contentShoot` ("Book a Content Shoot," for small businesses booking a content-creation shoot) and `primaryCtas.recruiterCall` ("Book a Recruiter Call," for tech recruiters/companies hiring). Both are Calendly links, both external. `contentShoot` renders as the default (solid) button variant, `recruiterCall` as `isSecondary` (outline) — used together everywhere a CTA pair appears: nav (desktop + mobile), `Header.astro`'s hero, and the footer's top CTA block.
   - `resumeLink` — the "Download My Resume" Google Doc link, no longer part of the primary CTA pair; it now only appears in the footer's Resources column (see below).
   
@@ -160,7 +176,7 @@ Full-bleed nav bar (`border-b`, spans the viewport) with an inner `max-w-7xl` co
 Full-bleed section with an inner `max-w-7xl` container matching nav/main, in three stacked parts separated by shadcn `Separator`s:
 
 1. **CTA block** — headline ("Good work starts with a conversation."), a subtext paragraph, and the same `primaryCtas.contentShoot` / `primaryCtas.recruiterCall` `ButtonLink`s used in `Header.astro` and the nav. Mirrors a typical marketing-site footer CTA (see the shadcnblocks.com reference this was modeled on).
-2. **Link columns** (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-4`) — **Pages** (Home, Content Creation for Startups, hardcoded), **Resources** (Download My Resume + both `primaryCtas` links, opened in a new tab), **Contact** (phone, email), and **Follow** (the 9 social links) — the latter two pulled from `nav-links.ts`'s `Contact` and `Connect` groups, not duplicated here.
+2. **Link columns** (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-4`) — **Pages** (Home, Content Creation for Startups, Software Engineering, Games, hardcoded), **Resources** (Download My Resume + both `primaryCtas` links, opened in a new tab), **Contact** (phone, email), and **Follow** (the 9 social links) — the latter two pulled from `nav-links.ts`'s `Contact` and `Connect` groups, not duplicated here.
 3. **Bottom bar** — just the copyright line.
 
-`nav-links.ts` (see `navigation.astro` above) is the shared source for Contact, Connect, and the CTA links — editing that file updates the nav dropdowns, the nav/hero/footer CTA buttons, and the footer's Resources column simultaneously. Only `Pages` is footer-specific, since the nav's equivalent ("Services") intentionally excludes "Home." The Resources column exists so the resume and both Calendly links stay reachable somewhere even though they're no longer both featured as top-level primary buttons everywhere (previously "Book a Call" + "Download My Resume" filled that role; now the primary pair is audience-specific and resume moved down to a secondary/reference link).
+`nav-links.ts` (see `navigation.astro` above) is the shared source for Contact, Connect, and the CTA links — editing that file updates the nav dropdowns, the nav/hero/footer CTA buttons, and the footer's Resources column simultaneously. Only `Pages` is footer-specific, since the nav's equivalent ("Services") intentionally excludes "Home" and "Games." The Resources column exists so the resume and both Calendly links stay reachable somewhere even though they're no longer both featured as top-level primary buttons everywhere (previously "Book a Call" + "Download My Resume" filled that role; now the primary pair is audience-specific and resume moved down to a secondary/reference link).

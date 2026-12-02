@@ -14,6 +14,9 @@ const {
   description = 'Software engineer with 15+ years building accessible web experiences and educational content for clients including Apple, Google, and PlayStation.',
   image,
 } = Astro.props;
+
+// Link previews need an absolute image URL.
+const imageUrl = image && new URL(image.src, Astro.site).href;
 ---
 
 <!doctype html>
@@ -30,14 +33,14 @@ const {
     {description && <meta name="description" content={description} />}
     <meta property="og:title" content={`${title} | Jade Allen Cook`} />
     {description && <meta property="og:description" content={description} />}
-    {image && <meta property="og:image" content={image.src} />}
+    {imageUrl && <meta property="og:image" content={imageUrl} />}
     <meta property="og:url" content={Astro.url} />
     <meta property="og:type" content="website" />
     <meta
       name="twitter:card"
       content={image ? 'summary_large_image' : 'summary'}
     />
-    {image && <meta name="twitter:image" content={image.src} />}
+    {imageUrl && <meta name="twitter:image" content={imageUrl} />}
   </head>
   <body class="bg-background text-foreground">
     <Navigation />

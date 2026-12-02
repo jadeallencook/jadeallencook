@@ -1,0 +1,125 @@
+---
+import aceyDeucey from '../assets/games/acey-deucey.jpg';
+import cupTacToe from '../assets/games/cup-tac-toe.png';
+import letsShootDice from '../assets/games/lets-shoot-dice.jpg';
+import thirtyOne from '../assets/games/thirty-one.jpg';
+import ButtonLink from '../components/button-link.astro';
+import GameCard from '../components/game-card.astro';
+import Header from '../components/header.astro';
+import { navGroups } from '../components/nav-links';
+import SectionSpacer from '../components/section-spacer.astro';
+import Section from '../components/section.astro';
+import Layout from '../layouts/default-layout.astro';
+
+const email = navGroups
+  .find((group) => group.label === 'Contact')!
+  .items.find((item) => item.href.startsWith('mailto:'))!;
+
+const steps = [
+  {
+    name: 'You tell me the idea',
+    detail:
+      "A napkin sketch, a voice memo, half a thought. We'll talk it through in plain English and decide what to build first.",
+  },
+  {
+    name: 'I build it',
+    detail:
+      "How it looks, how it works, and everything running behind the scenes. You'll try it on your own phone as it comes together.",
+  },
+  {
+    name: 'We get it to people',
+    detail:
+      "I put it online, help people find it, and show you how they're using it, so you know what to do next.",
+  },
+];
+---
+
+<Layout
+  title="Free Browser Games"
+  description="Free browser games by Jade Allen Cook, made for your phone. Play Acey-Deucey backgammon, the Thirty-One card game, Let's Shoot Dice, and Cup-Tac-Toe."
+  image={letsShootDice}
+>
+  <Header
+    heading="Pick Your Next Game"
+    eyebrow="Ideas I turned into something you can play. Yours could be next."
+  />
+
+  <ul
+    class="mt-8 grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-2"
+  >
+    <GameCard
+      name="Let's Shoot Dice"
+      href="https://www.letsshootdice.com/"
+      image={letsShootDice}
+    >
+      Street dice on an Oakland sidewalk. Start with Lil Dad for a dollar and
+      work your way up to Yona's $100 table.
+    </GameCard>
+    <GameCard
+      name="Acey-Deucey"
+      href="https://www.aceydeuceybackgammon.com/"
+      image={aceyDeucey}
+    >
+      Backgammon where every piece starts off the board. Pull up a chair in
+      Minnow Mike's garage and play for a buck.
+    </GameCard>
+    <GameCard
+      name="Thirty-One"
+      href="https://www.thirtyonecardgame.com/"
+      image={thirtyOne}
+    >
+      Draw, knock, and chase 31 in one suit. Rosie plays it safe, Duke comes
+      right at you, and Jinx is probably bluffing.
+    </GameCard>
+    <GameCard
+      name="Cup-Tac-Toe"
+      href="https://www.cuptactoe.com/"
+      image={cupTacToe}
+    >
+      Tic-tac-toe where bigger cups cover smaller ones. Send a friend a link to
+      play live, or take on the computer.
+    </GameCard>
+  </ul>
+
+  <SectionSpacer />
+
+  <Section
+    id="build"
+    heading="Got an Idea? Let's Build It."
+    eyebrow="You don't need to know how to code, or even where to start."
+  >
+    <p>
+      Every game on this page used to be just an idea. Now each one has its own
+      website, and you can play it right now on your phone. Yours could be an
+      app, a tool for your business, or a game you grew up playing with your
+      family. Tell me about it the way you'd tell a friend.
+    </p>
+    <ol class="grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-3">
+      {
+        steps.map(({ name, detail }, index) => (
+          <li class="rounded-xl border border-border bg-card p-6 shadow-sm">
+            <h3 class="mb-2 text-xl font-semibold tracking-tight">
+              {index + 1}. {name}
+            </h3>
+            <p class="text-muted-foreground">{detail}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <p>
+      I've been building for the web for more than fifteen years, including work
+      at Apple, Google, and PlayStation. You get that experience, and one person
+      to call from the first conversation to launch day.
+    </p>
+    <div>
+      <ButtonLink href={`${email.href}?subject=I%20have%20an%20idea`}>
+        Tell Me Your Idea
+      </ButtonLink>
+      <ButtonLink href="/software-engineering" isSecondary>
+        See My Past Work
+      </ButtonLink>
+    </div>
+  </Section>
+
+  <SectionSpacer />
+</Layout>

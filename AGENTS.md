@@ -35,6 +35,8 @@ src/
   pages/
     index.astro
     content-creation-for-startups.astro
+    games.astro
+    software-engineering.astro
 components.json          → shadcn CLI config
 .claude/
   components.md       → component props and usage
