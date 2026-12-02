@@ -2,6 +2,7 @@
 import aceyDeucey from '../assets/games/acey-deucey.jpg';
 import cupTacToe from '../assets/games/cup-tac-toe.png';
 import letsShootDice from '../assets/games/lets-shoot-dice.jpg';
+import share from '../assets/games/share.jpg';
 import thirtyOne from '../assets/games/thirty-one.jpg';
 import ButtonLink from '../components/button-link.astro';
 import GameCard from '../components/game-card.astro';
@@ -32,13 +33,47 @@ const steps = [
       "I put it online, help people find it, and show you how they're using it, so you know what to do next.",
   },
 ];
+
+const games = [
+  { name: "Let's Shoot Dice", url: 'https://www.letsshootdice.com/' },
+  { name: 'Acey-Deucey', url: 'https://www.aceydeuceybackgammon.com/' },
+  { name: 'Thirty-One', url: 'https://www.thirtyonecardgame.com/' },
+  { name: 'Cup-Tac-Toe', url: 'https://www.cuptactoe.com/' },
+];
+
+// Tells search engines this page is a list of games. Keep in step with the cards below.
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Free games by Jade Allen Cook',
+  url: Astro.url.href,
+  author: { '@type': 'Person', name: 'Jade Allen Cook' },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: games.map(({ name, url }, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: { '@type': 'VideoGame', name, url },
+    })),
+  },
+};
 ---
 
 <Layout
-  title="Free Browser Games"
-  description="Free browser games by Jade Allen Cook, made for your phone. Play Acey-Deucey backgammon, the Thirty-One card game, Let's Shoot Dice, and Cup-Tac-Toe."
-  image={letsShootDice}
+  title="Free Dice, Card & Board Games to Play Online"
+  socialTitle="Pick your next game, or bring me your idea"
+  description="Play free dice, card, and board games in your browser, made by Jade Allen Cook. Have an idea of your own? Let's build it."
+  image={share}
+  imageAlt="Scenes from Let's Shoot Dice, Acey-Deucey, Thirty-One, and Cup-Tac-Toe above the words Pick Your Next Game. Got an idea? Let's build it."
 >
+  <Fragment slot="head">
+    <link rel="canonical" href={Astro.url} />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData)}
+    />
+  </Fragment>
   <Header
     heading="Pick Your Next Game"
     eyebrow="Ideas I turned into something you can play. Yours could be next."

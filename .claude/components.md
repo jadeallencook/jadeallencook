@@ -12,7 +12,7 @@ This project uses [shadcn/ui](https://ui.shadcn.com) on Tailwind CSS v4 + React 
 
 ## Layout shell
 
-`default-layout.astro` wraps every page. It renders `<Navigation />` → `<main><slot /></main>` → `<Footer />`, sets `bg-background`/`text-foreground` from the shadcn theme. Theme tokens themselves live in `src/styles/global.css`, not in the layout. Never put page-specific styles here.
+`default-layout.astro` wraps every page. It renders `<Navigation />` → `<main><slot /></main>` → `<Footer />`, sets `bg-background`/`text-foreground` from the shadcn theme. Theme tokens themselves live in `src/styles/global.css`, not in the layout. Never put page-specific styles here. Optional `socialTitle` (link preview title; Messages drops a trailing site name, so it should make sense alone) and `imageAlt` (link preview alt text); `<slot name="head">` takes page-only tags such as canonical links and JSON-LD.
 
 ## Components
 
@@ -154,7 +154,7 @@ The whole card is tappable: the button's `::after` covers it. `translate-none` o
 
 - `index.astro` — homepage, content-creation-forward: hero (dual SWE/content-creator identity), YouTube Web Development Series, then a short teaser `Section` (`id="software-engineering-cta"`) pointing to `/software-engineering`.
 - `content-creation-for-startups.astro` — service page for startups hiring Jade for product video work.
-- `games.astro` — landing page for the menu links inside Jade's games. Games come first, with no hero image, so they're reachable right away on a phone; the pitch follows. It's for non-technical people with an idea, so talk to the visitor ("you bring the idea") in plain words, not job titles or tech terms. The goal is "Jade can build my idea." Its main CTA emails the Contact address from `nav-links.ts`. Don't pitch accessibility on this page. Linked from the footer's Pages column, not the nav's Services group. When a game's share art changes, recopy it into `src/assets/games/`.
+- `games.astro` — landing page for the menu links inside Jade's games. Games come first, with no hero image, so they're reachable right away on a phone; the pitch follows. It's for non-technical people with an idea, so talk to the visitor ("you bring the idea") in plain words, not job titles or tech terms. The goal is "Jade can build my idea." Its main CTA emails the Contact address from `nav-links.ts`. Don't pitch accessibility on this page. Linked from the footer's Pages column, not the nav's Services group. When a game's share art changes, recopy it into `src/assets/games/` and re-render `share.jpg`, the page's own link preview image (source and command in `og/games.html`). When adding a game, add its card, its entry in the structured data list, and a place in the share image.
 - `software-engineering.astro` — the recruiter-facing page: Skills & Tech Stack, Companies I've Worked With, Work Experience, How I Got Started, Why Accessibility Matters To Me, Testimonials, About Me. Meant to be linked directly to recruiters/hiring managers, so its `Header` leads with `primaryCtas.recruiterCall` + `resumeLink` CTAs rather than the content-shoot CTA. The "Skills & Tech Stack" and "Testimonials" sections are hardcoded page content (no new shared component), same pattern as `ExperienceAccordion`'s inline prose — skills are derived only from facts already present in `ExperienceAccordion`'s role write-ups, and testimonial quotes must be real, user-supplied quotes (never fabricated).
 
 ---

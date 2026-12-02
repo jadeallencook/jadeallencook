@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- Source for src/assets/games/share.jpg (link preview for /games).
+     Re-render from the repo root after changing it or the games' art:
+     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --allow-file-access-from-files --screenshot=og/games.png "file://$PWD/og/games.html" && sips -s format jpeg -s formatOptions 86 og/games.png --out src/assets/games/share.jpg && rm og/games.png -->
+<meta charset="utf-8" />
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #0a0c0e; color: #fff; font-family: system-ui, sans-serif; }
+  .games { position: relative; height: 430px; }
+  .games div { position: absolute; top: 0; height: 430px; background-repeat: no-repeat; }
+  .dice { left: 0; width: 350px; background: url(../src/assets/games/lets-shoot-dice.jpg) -25px 0 / auto 430px; clip-path: polygon(0 0, 100% 0, calc(100% - 50px) 100%, 0 100%); }
+  .acey { left: 308px; width: 285px; background: url(../src/assets/games/acey-deucey.jpg) -312px 0 / auto 430px; clip-path: polygon(50px 0, 100% 0, calc(100% - 50px) 100%, 0 100%); }
+  .cards { left: 551px; width: 385px; background: #14563d; clip-path: polygon(50px 0, 100% 0, calc(100% - 50px) 100%, 0 100%); }
+  .cards::before { content: ''; position: absolute; inset: 0; background: url(../src/assets/games/thirty-one.jpg) -345px 30px / auto 378px no-repeat; mask: linear-gradient(transparent 50px, #000 100px, #000 372px, transparent 386px); }
+  .cups { left: 894px; width: 306px; background: #171f37; clip-path: polygon(50px 0, 100% 0, 100% 100%, 0 100%); }
+  .cups::before { content: ''; position: absolute; inset: 0; background: url(../src/assets/games/cup-tac-toe.png) -352px 32px / auto 365px no-repeat; mask: linear-gradient(transparent 32px, #000 70px, #000 360px, transparent 397px); }
+  .text { height: 200px; padding: 0 56px; display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+  h1 { font-size: 64px; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; }
+  .sub { margin-top: 12px; font-size: 28px; color: #b4bcc4; }
+  .pill { flex: none; padding: 22px 30px; border-radius: 18px; background: #00598a; font-size: 30px; line-height: 1.2; font-weight: 700; text-align: center; }
+</style>
+<div class="games"><div class="dice"></div><div class="acey"></div><div class="cards"></div><div class="cups"></div></div>
+<div class="text">
+  <div><h1>Pick Your Next Game</h1><p class="sub">Free to play, by Jade Allen Cook</p></div>
+  <p class="pill">Got an idea?<br />Let's build it.</p>
+</div>

@@ -37,6 +37,7 @@ src/
     content-creation-for-startups.astro
     games.astro
     software-engineering.astro
+og/games.html            → source for the /games link preview image
 components.json          → shadcn CLI config
 .claude/
   components.md       → component props and usage
