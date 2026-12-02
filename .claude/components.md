@@ -12,7 +12,7 @@ This project uses [shadcn/ui](https://ui.shadcn.com) on Tailwind CSS v4 + React 
 
 ## Layout shell
 
-`default-layout.astro` wraps every page. It renders `<Navigation />` → `<main><slot /></main>` → `<Footer />`, sets `bg-background`/`text-foreground` from the shadcn theme. Theme tokens themselves live in `src/styles/global.css`, not in the layout. Never put page-specific styles here. Optional `socialTitle` (link preview title; Messages drops a trailing site name, so it should make sense alone) and `imageAlt` (link preview alt text); `<slot name="head">` takes page-only tags such as canonical links and JSON-LD.
+`default-layout.astro` wraps every page. It renders `<Navigation />` → `<main><slot /></main>` → `<Footer />`, sets `bg-background`/`text-foreground` from the shadcn theme. Theme tokens themselves live in `src/styles/global.css`, not in the layout. Never put page-specific styles here. Optional `socialTitle` (link preview title; Messages drops a trailing site name, so it should make sense alone) and `imageAlt` (link preview alt text); `<slot name="head">` takes page-only tags such as canonical links and JSON-LD. Umami analytics loads here on every page, limited to the live domains with `data-domains`.
 
 ## Components
 

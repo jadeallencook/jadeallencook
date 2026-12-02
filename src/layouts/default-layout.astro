@@ -50,6 +50,13 @@ const imageUrl = image && new URL(image.src, Astro.site).href;
     />
     {imageUrl && <meta name="twitter:image" content={imageUrl} />}
     {imageAlt && <meta name="twitter:image:alt" content={imageAlt} />}
+    <!-- Analytics (Umami: cookieless). data-domains keeps local dev visits out of the stats. -->
+    <script
+      is:inline
+      defer
+      src="https://cloud.umami.is/script.js"
+      data-website-id="c2c42927-abfe-454d-a0c1-05c2739223c9"
+      data-domains="jadeallencook.com,www.jadeallencook.com"></script>
     <slot name="head" />
   </head>
   <body class="bg-background text-foreground">
