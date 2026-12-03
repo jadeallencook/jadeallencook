@@ -7,9 +7,11 @@ interface Props {
   name: string;
   href: string;
   image: ImageMetadata;
+  /** The button's verb, before the name: "Play Cup-Tac-Toe", "Visit Fedbook". */
+  action?: string;
 }
 
-const { name, href, image } = Astro.props;
+const { name, href, image, action = 'Play' } = Astro.props;
 ---
 
 <li
@@ -28,7 +30,7 @@ const { name, href, image } = Astro.props;
       href={href}
       class="me-0 mt-auto h-11 w-full max-sm:mt-2 active:not-aria-[haspopup]:translate-none after:absolute after:inset-0 after:rounded-xl"
     >
-      Play {name}
+      {`${action} ${name}`}
     </ButtonLink>
   </div>
 </li>

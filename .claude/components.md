@@ -136,13 +136,14 @@ No slot.
 ---
 
 ### `game-card.astro` (`GameCard`)
-Card for one game on `/games`. Renders an `<li>`, so use it inside a `<ul>`.
+Card for one game on `/games`, and one project on `/community`. Renders an `<li>`, so use it inside a `<ul>`.
 
 | Prop | Type | Description |
 |---|---|---|
-| `name` | `string` | Game name, used for the h2 and the "Play {name}" button |
+| `name` | `string` | Game or project name, used for the h2 and the "{action} {name}" button |
+| `action` | `string?` | The button's verb, default `Play`. `/community` uses `Visit`. Joined in a template string: a bare `{action} {name}` in Astro loses the space |
 | `href` | `string` | The game's own domain |
-| `image` | `ImageMetadata` | 1200x630 share art, copied from the game's repo into `src/assets/games/` |
+| `image` | `ImageMetadata` | 1200x630 share art, copied from the game's repo into `src/assets/games/` (or the project's into `src/assets/community/`) |
 
 `<slot />` accepts one or two sentences of plain text.
 
@@ -154,16 +155,16 @@ The whole card is tappable: the button's `::after` covers it. `translate-none` o
 
 - `index.astro` — homepage, content-creation-forward: hero (dual SWE/content-creator identity), YouTube Web Development Series, then a short teaser `Section` (`id="software-engineering-cta"`) pointing to `/software-engineering`.
 - `content-creation-for-startups.astro` — service page for startups hiring Jade for product video work.
-- `games.astro` — landing page for the menu links inside Jade's games. Games come first, with no hero image, so they're reachable right away on a phone; the pitch follows. It's for non-technical people with an idea, so talk to the visitor ("you bring the idea") in plain words, not job titles or tech terms. The goal is "Jade can build my idea." Its main CTA emails the Contact address from `nav-links.ts`. Don't pitch accessibility on this page. Linked from the footer's Pages column, not the nav's Services group. When a game's share art changes, recopy it into `src/assets/games/` and re-render `share.jpg`, the page's own link preview image (source and command in `og/games.html`). When adding a game, add its card, its entry in the structured data list, and a place in the share image.
+- `games.astro` — landing page for the menu links inside Jade's games. Games come first, with no hero image, so they're reachable right away on a phone; the pitch follows. It's for non-technical people with an idea, so talk to the visitor ("you bring the idea") in plain words, not job titles or tech terms. The goal is "Jade can build my idea." Its main CTA emails the Contact address from `nav-links.ts`. Don't pitch accessibility on this page. Linked from the footer's Pages column and the nav's Projects group (with `/community`), not the Services group. When a game's share art changes, recopy it into `src/assets/games/` and re-render `share.jpg`, the page's own link preview image (source and command in `og/games.html`). When adding a game, add its card, its entry in the structured data list, and a place in the share image.
 - `software-engineering.astro` — the recruiter-facing page: Skills & Tech Stack, Companies I've Worked With, Work Experience, How I Got Started, Why Accessibility Matters To Me, Testimonials, About Me. Meant to be linked directly to recruiters/hiring managers, so its `Header` leads with `primaryCtas.recruiterCall` + `resumeLink` CTAs rather than the content-shoot CTA. The "Skills & Tech Stack" and "Testimonials" sections are hardcoded page content (no new shared component), same pattern as `ExperienceAccordion`'s inline prose — skills are derived only from facts already present in `ExperienceAccordion`'s role write-ups, and testimonial quotes must be real, user-supplied quotes (never fabricated).
 
 ---
 
 ### `navigation.astro` + `nav-links.ts` + `desktop-nav-menu.tsx` + `mobile-nav-accordion.tsx`
-Full-bleed nav bar (`border-b`, spans the viewport) with an inner `max-w-7xl` container shared with `<main>` and `<footer>`. Contains the name (links to `/`), three dropdown groups, and the two primary CTA `ButtonLink`s.
+Full-bleed nav bar (`border-b`, spans the viewport) with an inner `max-w-7xl` container shared with `<main>` and `<footer>`. Contains the name (links to `/`), four dropdown groups, and the two primary CTA `ButtonLink`s.
 
 - **`nav-links.ts`** — the single source of truth for:
-  - `navGroups` — the dropdown groups, shared by both the desktop and mobile nav components so the link list is never duplicated. Currently: **Services** (Content Creation for Startups, Software Engineering — mirrors the footer's Pages column, minus "Home" since the name link already covers that and "Games" since it isn't a service), **Contact** (phone, email — mirrors the footer's Contact column), **Connect** (the 9 social links — mirrors the footer's Follow column). Add a new nav item by editing this file; both nav components pick it up automatically.
+  - `navGroups` — the dropdown groups, shared by both the desktop and mobile nav components so the link list is never duplicated. Currently: **Services** (Content Creation for Startups, Software Engineering — mirrors the footer's Pages column, minus "Home" since the name link already covers that), **Projects** (Games, Community — side projects, kept out of Services since they aren't services; added 2026-12-02), **Contact** (phone, email — mirrors the footer's Contact column), **Connect** (the 9 social links — mirrors the footer's Follow column). Add a new nav item by editing this file; both nav components pick it up automatically.
   - `primaryCtas` — the two audience-specific booking CTAs: `primaryCtas.contentShoot` ("Book a Content Shoot," for small businesses booking a content-creation shoot) and `primaryCtas.recruiterCall` ("Book a Recruiter Call," for tech recruiters/companies hiring). Both are Calendly links, both external. `contentShoot` renders as the default (solid) button variant, `recruiterCall` as `isSecondary` (outline) — used together everywhere a CTA pair appears: nav (desktop + mobile), `Header.astro`'s hero, and the footer's top CTA block.
   - `resumeLink` — the "Download My Resume" Google Doc link, no longer part of the primary CTA pair; it now only appears in the footer's Resources column (see below).
   

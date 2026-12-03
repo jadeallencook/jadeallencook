@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- Source for src/assets/community/share.jpg (link preview for /community).
+     Re-render from the repo root after changing it or the projects' images:
+     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --allow-file-access-from-files --screenshot=og/community.png "file://$PWD/og/community.html" && sips -s format jpeg -s formatOptions 86 og/community.png --out src/assets/community/share.jpg && rm og/community.png -->
+<meta charset="utf-8" />
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #0a0a0a; color: #fff; font-family: system-ui, sans-serif; }
+  .projects { display: flex; gap: 16px; padding: 40px 40px 0; }
+  .projects img { width: 368px; height: 193px; border-radius: 14px; border: 1px solid #262626; }
+  .text { height: 397px; padding: 0 56px; display: flex; flex-direction: column; justify-content: center; }
+  h1 { font-size: 78px; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; }
+  .sub { margin-top: 18px; font-size: 32px; line-height: 1.3; color: #b4b4b4; max-width: 1000px; }
+</style>
+<div class="projects">
+  <img src="../src/assets/community/techletariats.jpg" alt="" />
+  <img src="../src/assets/community/communalists.jpg" alt="" />
+  <img src="../src/assets/community/fedbook.jpg" alt="" />
+</div>
+<div class="text">
+  <h1>Tech for the People</h1>
+  <p class="sub">Free, open-source tools for mutual aid and accountability: Techletariats, Communalists and Fedbook</p>
+</div>

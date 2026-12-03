@@ -1,0 +1,112 @@
+---
+import communalists from '../assets/community/communalists.jpg';
+import fedbook from '../assets/community/fedbook.jpg';
+import share from '../assets/community/share.jpg';
+import techletariats from '../assets/community/techletariats.jpg';
+import ButtonLink from '../components/button-link.astro';
+import GameCard from '../components/game-card.astro';
+import Header from '../components/header.astro';
+import SectionSpacer from '../components/section-spacer.astro';
+import Section from '../components/section.astro';
+import Layout from '../layouts/default-layout.astro';
+
+const DISCORD_URL = 'https://discord.gg/QfnRaQhkXs';
+
+const projects = [
+  {
+    name: 'Techletariats',
+    url: 'https://techletariats.com/',
+    type: 'Organization',
+    image: techletariats,
+    description:
+      'A collective of technologists, creators, and neighbors. We teach tech skills, help mutual aid groups for free, and take on paid work to keep it all going.',
+  },
+  {
+    name: 'Communalists',
+    url: 'https://communalists.com/',
+    type: 'WebApplication',
+    image: communalists,
+    description:
+      'Tools for mutual aid networks to organize, share, and take care of each other: requests, a lending library, and calendars, in four languages.',
+  },
+  {
+    name: 'Fedbook',
+    url: 'https://www.fedbook.org/',
+    type: 'WebSite',
+    image: fedbook,
+    description:
+      'An accountability index of police and other government employees. Every profile links to the news, video, and records it comes from.',
+  },
+];
+
+// Tells search engines this page is a list of projects. Built from the list above.
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Community projects by Jade Allen Cook',
+  url: Astro.url.href,
+  author: { '@type': 'Person', name: 'Jade Allen Cook' },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: projects.map(({ name, url, type }, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: { '@type': type, name, url },
+    })),
+  },
+};
+---
+
+<Layout
+  title="Community Tech for Mutual Aid & Accountability"
+  socialTitle="Tech for the People"
+  description="Techletariats, Communalists, and Fedbook: free, open-source tools for mutual aid and accountability that Jade Allen Cook builds with friends."
+  image={share}
+  imageAlt="Previews of Techletariats, Communalists, and Fedbook above the words Tech for the People."
+>
+  <Fragment slot="head">
+    <link rel="canonical" href={Astro.url} />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData)}
+    />
+  </Fragment>
+  <Header
+    heading="Tech for the People"
+    eyebrow="Free, open-source tools for mutual aid and accountability, built with friends."
+  />
+
+  <ul class="mt-8 grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-2">
+    {
+      projects.map(({ name, url, image, description }) => (
+        <GameCard name={name} href={url} image={image} action="Visit">
+          {description}
+        </GameCard>
+      ))
+    }
+  </ul>
+
+  <SectionSpacer />
+
+  <Section
+    id="join"
+    heading="Want to Pitch In?"
+    eyebrow="You don't need to be a developer."
+  >
+    <p>
+      All three are built in the open by volunteers through Techletariats. Some
+      of us write code, some design, and some just know a mutual aid group that
+      could use a hand. If any of this speaks to you, come say hi in the
+      Discord.
+    </p>
+    <div>
+      <ButtonLink href={DISCORD_URL} external>Join the Discord</ButtonLink>
+      <ButtonLink href="https://github.com/techletariats" external isSecondary>
+        See the Code
+      </ButtonLink>
+    </div>
+  </Section>
+
+  <SectionSpacer />
+</Layout>

@@ -39,6 +39,13 @@ export const navGroups: NavGroup[] = [
     ],
   },
   {
+    label: 'Projects',
+    items: [
+      { label: 'Games', href: '/games' },
+      { label: 'Community', href: '/community' },
+    ],
+  },
+  {
     label: 'Contact',
     items: [
       { label: '(510) 255-5233', href: 'tel:+1-510-255-5233' },
