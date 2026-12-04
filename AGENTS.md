@@ -34,6 +34,7 @@ src/
     global.css           → Tailwind + shadcn theme tokens, dark mode
   pages/
     index.astro          → DRAFT consulting-first homepage on branch draft/consulting-homepage
+    time-back.astro      → DRAFT "how it works + what it's worth" page (calculator, demo, plans)
     content-creation-for-startups.astro
     games.astro
     community.astro      → Techletariats, Communalists, Fedbook (same cards as games)

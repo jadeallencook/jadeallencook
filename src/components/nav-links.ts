@@ -28,6 +28,7 @@ export const navGroups: NavGroup[] = [
   {
     label: 'Services',
     items: [
+      { label: 'Get Hours Back: How It Works', href: '/time-back' },
       {
         label: 'Content Creation for Startups',
         href: '/content-creation-for-startups',

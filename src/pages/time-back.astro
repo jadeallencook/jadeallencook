@@ -1,0 +1,268 @@
+---
+// DRAFT /time-back page: how the consulting offer works and what it's worth.
+// Content sources (second-brain/documentation/): decision-log.md 2026-12-03
+// (approved prices), consulting-pricing-research.md (tiers, time-back math),
+// consulting-two-week-setup-scope-template.md (process, guardrails),
+// demo-business-real-estate-plan.md (the fictional demo business).
+// The pilot founding rate is intentionally NOT shown here.
+// Every <Placeholder> must be resolved before this page goes live.
+import ButtonLink from '../components/button-link.astro';
+import Header from '../components/header.astro';
+import { LanternLaneDemo } from '../components/lantern-lane-demo';
+import Placeholder from '../components/placeholder.astro';
+import SectionSpacer from '../components/section-spacer.astro';
+import Section from '../components/section.astro';
+import { TimeBackCalculator } from '../components/time-back-calculator';
+import Layout from '../layouts/default-layout.astro';
+
+const cardClass = 'rounded-xl border border-border bg-card p-6 shadow-sm';
+
+const plans = [
+  {
+    name: 'Starter',
+    setup: '$1,950',
+    monthly: '$350',
+    forWho: 'Solo agents and very small offices.',
+    setupIncludes: [
+      'An assistant loaded with your services, prices, policies and tone',
+      '1 automation of your biggest time-sink',
+      '3 short training videos',
+      'Done in about a week',
+    ],
+    monthlyIncludes: ['Fixes and monitoring, so it keeps working'],
+  },
+  {
+    name: 'Standard',
+    setup: '$4,500',
+    monthly: '$850',
+    forWho: 'Small offices where a few people share the busywork.',
+    setupIncludes: [
+      'An assistant loaded with your services, prices, policies and tone',
+      'Up to 3 automations',
+      '5 to 8 short training videos',
+      'A one-page guide to how your office uses it',
+      'Two-week setup',
+    ],
+    monthlyIncludes: [
+      'Up to about 4 hours a month of tweaks and fixes',
+      'One new small automation each quarter',
+      'A monthly "hours saved" report',
+      'New videos when your tools change',
+    ],
+  },
+  {
+    name: 'Office',
+    setup: '$9,500',
+    monthly: '$1,800',
+    forWho:
+      'Law, accounting and insurance offices, and brokerages, with 5 to 25 people.',
+    setupIncludes: [
+      'A team assistant set up by role',
+      'Up to 5 automations, like intake, document drafts, client follow-up and reporting',
+      'A training video library for the whole team',
+      'A data-handling and confidentiality checklist',
+      '2 live team sessions',
+    ],
+    monthlyIncludes: [
+      'Up to about 10 hours a month of changes and fixes',
+      'A new automation each month',
+      'A quarterly review',
+    ],
+  },
+];
+
+const steps = [
+  {
+    title: 'Free 15-minute call',
+    body: "We find where your hours go, and I tell you which plan fits. If it won't save you time, I'll say so.",
+  },
+  {
+    title: 'Two-week setup',
+    body: 'I learn your business, load an assistant with it, and automate the biggest time-sinks. It takes about 3 to 4 hours of your time across the two weeks.',
+  },
+  {
+    title: 'Training videos',
+    body: 'Short how-to videos, 2 to 5 minutes each with captions, made with your real examples. Your team can rewatch them anytime.',
+  },
+  {
+    title: 'Monthly support',
+    body: 'I keep it running when your tools change, update what the assistant knows, and add improvements as you go.',
+  },
+];
+---
+
+<Layout
+  title="How It Works and What It's Worth"
+  fullTitle="Get Hours Back Every Week: How It Works | Jade Allen Cook, Oakland"
+  description="See what an assistant and a few automations could give back to your Oakland business each week, try a demo, and compare plans."
+  showFooterCta={false}
+  showRecruiterCta={false}
+>
+  <Header
+    heading="Get hours back every week."
+    eyebrow="For local businesses in Oakland and the East Bay"
+  >
+    <p class="max-w-prose text-lg">
+      The new lead that came in at 8:42 pm. The showing that took six texts to
+      book. The listing description you rewrote three times. I set up an
+      assistant and a few automations that draft that work for you, so you
+      approve it in a minute instead of writing it in an hour.
+    </p>
+    <p class="max-w-prose">
+      Below: an estimate of what that's worth to you, a short demo, and the
+      plans with prices.
+    </p>
+    <div>
+      <ButtonLink href="#calculator">Estimate your time back</ButtonLink>
+      <ButtonLink href="#see-it-work" isSecondary>See it work</ButtonLink>
+    </div>
+  </Header>
+
+  <SectionSpacer />
+
+  <Section
+    id="calculator"
+    heading="What's your time worth?"
+    eyebrow="A quick estimate, with the math shown"
+  >
+    <TimeBackCalculator client:visible />
+  </Section>
+
+  <SectionSpacer />
+
+  <Section
+    id="see-it-work"
+    heading="See it work"
+    eyebrow="Four steps from a real estate office's week"
+  >
+    <p class="max-w-prose">
+      Step through what happens when a new lead writes in. Use Next and Back.
+      Each draft waits for a person to approve it.
+    </p>
+    <LanternLaneDemo client:visible />
+  </Section>
+
+  <SectionSpacer />
+
+  <Section id="plans" heading="Plans" eyebrow="A setup fee, then a monthly plan">
+    <ul class="grid list-none grid-cols-1 gap-4 p-0 lg:grid-cols-3">
+      {
+        plans.map((plan) => (
+          <li class:list={[cardClass, 'flex flex-col gap-4']}>
+            <h3 class="text-2xl font-semibold">{plan.name}</h3>
+            <p class="text-lg">
+              <span class="font-semibold">{plan.setup}</span> setup, then{' '}
+              <span class="font-semibold">{plan.monthly}</span> a month
+            </p>
+            <p>
+              <span class="font-semibold">Who it's for:</span> {plan.forWho}
+            </p>
+            <div>
+              <h4 class="font-semibold">The setup includes</h4>
+              <ul class="mt-2 list-disc space-y-1 ps-5">
+                {plan.setupIncludes.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-semibold">Each month includes</h4>
+              <ul class="mt-2 list-disc space-y-1 ps-5">
+                {plan.monthlyIncludes.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <ul class="list-disc space-y-1 ps-5">
+      <li>
+        You get a fixed price after the free call, once we know what you need.
+        No surprises later.
+      </li>
+      <li>
+        The monthly plan has a 3-month minimum. After that you can cancel
+        anytime.
+      </li>
+      <li>
+        Tools like Claude or Zapier are in your name and billed to you directly,
+        usually about $60 to $150 a month for a small office.
+      </li>
+    </ul>
+  </Section>
+
+  <SectionSpacer />
+
+  <Section
+    id="how-it-works"
+    heading="How it works"
+    eyebrow="From a phone call to a calmer week"
+  >
+    <ol class="grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        steps.map((step, i) => (
+          <li class={cardClass}>
+            <h3 class="text-xl font-semibold">{`${i + 1}. ${step.title}`}</h3>
+            <p class="mt-2">{step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <SectionSpacer />
+
+  <Section
+    id="guardrails"
+    heading="You stay in control"
+    eyebrow="The ground rules for every setup"
+  >
+    <ul class="grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-3">
+      <li class={cardClass}>
+        <h3 class="text-xl font-semibold">You approve what goes out</h3>
+        <p class="mt-2">
+          Client-facing messages are saved as drafts. A person on your team
+          reads each one and clicks send. Nothing posts to social media or
+          listing sites on its own.
+        </p>
+      </li>
+      <li class={cardClass}>
+        <h3 class="text-xl font-semibold">Your data stays yours</h3>
+        <p class="mt-2">
+          Every account is in your name, and you own everything I set up.
+          Sensitive details like Social Security numbers, account numbers and
+          case files stay out of AI tools.
+        </p>
+      </li>
+      <li class={cardClass}>
+        <h3 class="text-xl font-semibold">Privacy</h3>
+        <p class="mt-2">
+          <Placeholder>[PRIVACY PROMISE: confirm exact wording]</Placeholder>
+        </p>
+      </li>
+    </ul>
+  </Section>
+
+  <SectionSpacer />
+
+  <Section
+    id="book-a-call"
+    heading="Book a free 15-minute call"
+    eyebrow="Tell me where your week goes"
+  >
+    <p class="max-w-prose">
+      We'll look at what eats your time and whether any of this would actually
+      help. No pitch deck.
+    </p>
+    <p>
+      Book a free 15-minute call: <Placeholder>[CALENDLY LINK: new consulting event type, not /recruit]</Placeholder>
+    </p>
+    <div>
+      <ButtonLink href="/#contact">Or tell me what eats up your week</ButtonLink>
+    </div>
+  </Section>
+
+  <SectionSpacer />
+</Layout>
