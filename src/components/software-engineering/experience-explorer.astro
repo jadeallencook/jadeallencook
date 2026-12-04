@@ -1,0 +1,379 @@
+---
+// /software-engineering "Experience": a résumé you can click through. The left
+// column is a timeline chart (one row per role, a bar on a shared 2009 → now
+// axis, so overlaps and gaps are visible); the right column shows the chosen
+// role. Plain Astro plus a small vanilla script, same pattern as the
+// homepage's how-it-works-steps.astro and /ai-for-dev-teams' idea-to-pr-flow.
+//
+// Accessibility:
+// - WAI-ARIA APG tabs, vertical, automatic activation: roving tabindex,
+//   Up/Down (and Left/Right) wrap, Home/End. The bars are decorative; each
+//   tab's text is the role name and dates.
+// - "Earlier" / "Later" sit above the panel, so they never move under the
+//   pointer when panels change height. They're aria-disabled at the ends
+//   (never disabled), keep focus, and announce the new role through a polite
+//   live region, only after the visitor acts.
+// - Links to #role-<id> anywhere on the page (the skills section's "where I
+//   used it" links) select that role and move focus to its heading.
+// - Without JS every role renders in order as a heading, dates and text;
+//   the chart and buttons stay hidden. The inline script marks the root as
+//   enhanced during parse, so there's no flash.
+// - Motion: only a small slide when a panel changes, under
+//   prefers-reduced-motion: no-preference. No fades from opacity 0.
+import { communalists, roles } from './roles';
+
+const AXIS_START = 2009;
+const AXIS_END = 2026;
+const span = AXIS_END - AXIS_START;
+const pct = (year: number) => `${(((year - AXIS_START) / span) * 100).toFixed(2)}%`;
+const barWidth = (start: number, end: number) =>
+  `${(((Math.min(end, AXIS_END) - start) / span) * 100).toFixed(2)}%`;
+const ticks = [2011, 2015, 2019, 2023];
+
+const check = 'M5 12.5l4.5 4.5L19 7.5';
+const navButton =
+  'inline-flex h-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-border bg-background px-3.5 text-base font-medium transition-colors motion-reduce:transition-none sm:px-4 aria-[disabled=true]:cursor-not-allowed aria-[disabled=true]:text-muted-foreground aria-[disabled=false]:hover:bg-muted';
+---
+
+<div class="xp grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12" data-explorer>
+  <script is:inline>
+    document.currentScript.parentElement.setAttribute('data-enhanced', '');
+  </script>
+
+  <div class="xp-chart flex-col gap-4 self-start lg:col-span-5 lg:[@media(min-height:50rem)]:sticky lg:[@media(min-height:50rem)]:top-6">
+    <div aria-hidden="true" class="grid grid-cols-[minmax(0,10.5rem)_1fr] gap-3 px-3 text-xs text-muted-foreground tabular-nums sm:grid-cols-[minmax(0,12rem)_1fr]">
+      <span>Newest first</span>
+      <span class="relative h-4">
+        {
+          ticks.map((t) => (
+            <span class="absolute -translate-x-1/2" style={`left:${pct(t)}`}>
+              {t}
+            </span>
+          ))
+        }
+      </span>
+    </div>
+
+    <div role="tablist" aria-label="Experience, newest first" aria-orientation="vertical" class="flex flex-col gap-1">
+      {
+        roles.map((r, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`role-tab-${r.id}`}
+            aria-controls={`role-${r.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? '0' : '-1'}
+            data-umami-event="se-timeline-tab"
+            data-umami-event-role={r.id}
+            class="group grid grid-cols-[minmax(0,10.5rem)_1fr] items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 text-start transition-colors hover:bg-muted motion-reduce:transition-none aria-selected:border-(--ui-accent) aria-selected:bg-card aria-selected:shadow-sm aria-selected:ring-1 aria-selected:ring-(--ui-accent) aria-selected:ring-inset sm:grid-cols-[minmax(0,12rem)_1fr]"
+          >
+            <span class="flex min-w-0 flex-col">
+              <span class="truncate font-semibold leading-snug">{r.name}</span>
+              <span class="text-sm text-muted-foreground tabular-nums">{r.dates}</span>
+            </span>
+            <span aria-hidden="true" class="relative block h-2.5 rounded-full bg-muted">
+              {ticks.map((t) => (
+                <span class="absolute inset-y-0 w-px bg-border" style={`left:${pct(t)}`} />
+              ))}
+              <span
+                class:list={[
+                  'absolute inset-y-0 min-w-2 rounded-full bg-muted-foreground/55 group-aria-selected:bg-(--ui-accent) group-hover:bg-muted-foreground/80 group-aria-selected:group-hover:bg-(--ui-accent)',
+                  r.openEnded && 'rounded-e-none [mask-image:linear-gradient(to_right,#000_55%,transparent)]',
+                ]}
+                style={`left:${pct(r.start)};width:${barWidth(r.start, r.end)}`}
+              />
+            </span>
+          </button>
+        ))
+      }
+    </div>
+
+    <a
+      href={communalists.href}
+      data-umami-event="se-timeline-communalists"
+      class="group grid grid-cols-[minmax(0,10.5rem)_1fr] items-center gap-3 rounded-xl border border-dashed border-border px-3 py-2.5 hover:border-muted-foreground sm:grid-cols-[minmax(0,12rem)_1fr]"
+    >
+      <span class="flex min-w-0 flex-col">
+        <span class="text-sm text-muted-foreground">Alongside</span>
+        <span class="font-semibold leading-snug underline underline-offset-4">Communalists</span>
+      </span>
+      <span class="flex flex-col gap-1.5">
+        <span aria-hidden="true" class="relative block h-2.5 rounded-full bg-muted">
+          <span class="absolute inset-y-0 rounded-s-full bg-muted-foreground/55 [mask-image:linear-gradient(to_right,#000_55%,transparent)]" style={`left:${pct(2022)};right:0`} />
+        </span>
+        <span class="text-sm text-muted-foreground">Lead developer, since 2022</span>
+      </span>
+    </a>
+  </div>
+
+  <div class="flex flex-col gap-5 lg:col-span-7">
+    <div class="xp-nav items-center justify-between gap-2 border-b border-border pb-4">
+      <p aria-hidden="true" class="text-sm text-muted-foreground tabular-nums" data-count>1 of {roles.length}</p>
+      <div class="flex gap-2">
+        <button type="button" data-earlier aria-controls={`role-${roles[0].id}`} aria-disabled="false" data-umami-event="se-timeline-earlier" data-umami-event-role={roles[0].id} class={navButton}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d="M12 5v14M19 12l-7 7-7-7" /></svg>
+          Earlier
+        </button>
+        <button type="button" data-later aria-controls={`role-${roles[0].id}`} aria-disabled="true" data-umami-event="se-timeline-later" data-umami-event-role={roles[0].id} class={navButton}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+          Later
+        </button>
+      </div>
+    </div>
+
+    <div class="xp-panels">
+      {
+        roles.map((r, i) => (
+          <article
+            id={`role-${r.id}`}
+            data-panel
+            data-role={r.id}
+            data-active={i === 0 ? '' : undefined}
+            aria-labelledby={`role-heading-${r.id}`}
+            class="xp-panel flex scroll-mt-6 flex-col gap-6"
+          >
+            <div class="flex flex-col gap-2">
+              <h3 id={`role-heading-${r.id}`} tabindex="-1" class="rounded-sm text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+                {r.title}
+              </h3>
+              <p class="order-first text-sm font-semibold text-muted-foreground tabular-nums">{r.dates}</p>
+              <p class="text-lg font-medium">{r.role}</p>
+              <p class="text-muted-foreground">{r.meta}</p>
+            </div>
+
+            <div class:list={['grid grid-cols-1 gap-6', r.stat && 'sm:grid-cols-[1fr_auto] sm:items-start']}>
+              <p class="max-w-prose text-lg">{r.summary}</p>
+              {r.stat && (
+                <p class="flex flex-col gap-1 border-s-4 border-(--ui-accent) ps-4 sm:max-w-44">
+                  <span class="text-4xl font-extrabold tracking-tight tabular-nums">{r.stat.value}</span>
+                  <span class="text-sm text-muted-foreground">{r.stat.label}</span>
+                </p>
+              )}
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <h4 class="text-lg font-semibold">What I did</h4>
+              <ul role="list" class="m-0 flex list-none flex-col gap-2.5 p-0">
+                {r.highlights.map((h) => (
+                  <li class="flex gap-3">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-1 size-4.5 shrink-0 text-(--ui-accent)"><path d={check} /></svg>
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <h4 class="text-sm font-semibold text-muted-foreground">Stack</h4>
+              <ul role="list" class="m-0 flex list-none flex-wrap gap-2 p-0">
+                {r.stack.map((s) => (
+                  <li class="rounded-md bg-muted px-2.5 py-1 text-sm font-medium">{s}</li>
+                ))}
+              </ul>
+            </div>
+
+            {(r.story || r.links) && (
+              <div class="flex flex-col gap-4 border-t border-border pt-5">
+                {r.story && (
+                  <details class="group" data-story={r.id}>
+                    <summary class="flex w-fit cursor-pointer list-none items-center gap-2 rounded-sm font-semibold underline underline-offset-4 [&::-webkit-details-marker]:hidden">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"><path d="M9 6l6 6-6 6" /></svg>
+                      Read the full story
+                    </summary>
+                    <div class="mt-4 flex max-w-prose flex-col gap-4 text-muted-foreground">
+                      {r.story.map((part) => (
+                        <>
+                          {part.heading && <h5 class="mt-2 font-semibold text-foreground">{part.heading}</h5>}
+                          {part.paragraphs.map((p) => <p>{p}</p>)}
+                        </>
+                      ))}
+                    </div>
+                  </details>
+                )}
+                {r.links && (
+                  <ul role="list" class="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0">
+                    {r.links.map((l) => {
+                      const external = l.href.startsWith('http');
+                      return (
+                        <li>
+                          <a
+                            href={l.href}
+                            class="font-medium underline underline-offset-4"
+                            {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                          >
+                            {l.label}
+                            {external && <span class="sr-only"> (opens in a new tab)</span>}
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </div>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </div>
+  <p class="sr-only" aria-live="polite" aria-atomic="true" data-live></p>
+</div>
+
+<style>
+  /* Without JS: every role in order, no chart or buttons. */
+  .xp-chart,
+  .xp-nav {
+    display: none;
+  }
+  .xp-panels {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+  }
+  [data-enhanced] .xp-chart {
+    display: flex;
+  }
+  [data-enhanced] .xp-nav {
+    display: flex;
+  }
+  [data-enhanced] .xp-panel:not([data-active]) {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-enhanced] [data-play] {
+      animation: xp-in 320ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+  }
+  @keyframes xp-in {
+    from {
+      transform: translateY(8px);
+    }
+  }
+</style>
+
+<script>
+  import { track } from '../../lib/analytics';
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll<HTMLElement>('[data-explorer]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+    const earlier = root.querySelector<HTMLButtonElement>('[data-earlier]')!;
+    const later = root.querySelector<HTMLButtonElement>('[data-later]')!;
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const live = root.querySelector<HTMLElement>('[data-live]')!;
+    const last = tabs.length - 1;
+    let index = 0;
+
+    panels.forEach((panel, i) => {
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tabs[i].id);
+      panel.tabIndex = 0;
+    });
+
+    function render(animate: boolean) {
+      tabs.forEach((tab, i) => {
+        const selected = i === index;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+      panels.forEach((panel, i) => {
+        const active = i === index;
+        panel.toggleAttribute('data-active', active);
+        panel.removeAttribute('data-play');
+        if (active && animate) {
+          void panel.offsetWidth;
+          panel.setAttribute('data-play', '');
+        }
+      });
+      const id = panels[index].dataset.role!;
+      for (const button of [earlier, later]) {
+        button.setAttribute('aria-controls', panels[index].id);
+        // Umami reads this on click, before the role changes: the role the
+        // visitor was on.
+        button.dataset.umamiEventRole = id;
+      }
+      // Newest first: "Earlier" moves down the list.
+      earlier.setAttribute('aria-disabled', String(index === last));
+      later.setAttribute('aria-disabled', String(index === 0));
+      count.textContent = `${index + 1} of ${tabs.length}`;
+    }
+
+    function sentence(i: number) {
+      const tab = tabs[i];
+      const name = tab.querySelector('span span')?.textContent?.trim() ?? '';
+      const dates = tab.querySelector('span span + span')?.textContent?.trim() ?? '';
+      return `${name}, ${dates}. ${i + 1} of ${tabs.length}.`;
+    }
+
+    function select(i: number, opts: { focusTab?: boolean; announce?: boolean } = {}) {
+      index = i;
+      live.textContent = '';
+      render(true);
+      if (opts.focusTab) tabs[i].focus();
+      if (opts.announce) live.textContent = sentence(i);
+    }
+
+    // Below lg the panel sits under the chart: bring it into view on a
+    // pointer click (keyboard users stay on the tab and hear its name).
+    const wide = matchMedia('(min-width: 64rem)');
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', (event) => {
+        select(i);
+        if (!wide.matches && event.detail > 0) {
+          panels[i].scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
+        }
+      });
+      tab.addEventListener('keydown', (event) => {
+        const keys: Record<string, number> = {
+          ArrowDown: index === last ? 0 : index + 1,
+          ArrowRight: index === last ? 0 : index + 1,
+          ArrowUp: index === 0 ? last : index - 1,
+          ArrowLeft: index === 0 ? last : index - 1,
+          Home: 0,
+          End: last,
+        };
+        if (!(event.key in keys)) return;
+        event.preventDefault();
+        select(keys[event.key], { focusTab: true });
+      });
+    });
+
+    earlier.addEventListener('click', () => {
+      if (index < last) select(index + 1, { announce: true });
+    });
+    later.addEventListener('click', () => {
+      if (index > 0) select(index - 1, { announce: true });
+    });
+
+    root.querySelectorAll<HTMLDetailsElement>('details[data-story]').forEach((details) => {
+      details.addEventListener('toggle', () => {
+        if (details.open) track('se-timeline-story-open', { role: details.dataset.story! });
+      });
+    });
+
+    // #role-<id> links anywhere on the page open that role.
+    function openFromHash(hash: string, focus: boolean) {
+      const i = panels.findIndex((p) => `#${p.id}` === hash);
+      if (i < 0) return false;
+      select(i);
+      const heading = panels[i].querySelector<HTMLElement>('h3');
+      panels[i].scrollIntoView({ behavior: reduce.matches || !focus ? 'auto' : 'smooth', block: 'start' });
+      if (focus) heading?.focus({ preventScroll: true });
+      return true;
+    }
+    document.addEventListener('click', (event) => {
+      const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#role-"]');
+      if (!link) return;
+      if (openFromHash(link.getAttribute('href')!, true)) {
+        event.preventDefault();
+        history.replaceState(null, '', link.getAttribute('href'));
+      }
+    });
+
+    render(false);
+    if (location.hash.startsWith('#role-')) openFromHash(location.hash, false);
+  });
+</script>

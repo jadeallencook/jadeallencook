@@ -20,6 +20,27 @@ export function canonicalUrl(pathname: string): string {
   return new URL(pathname.replace(/(.)\/$/, '$1'), SITE_URL).href;
 }
 
+/**
+ * BreadcrumbList from Home to the page. `trail` is the page's own crumb (and
+ * any in between), with names that match the visible nav labels.
+ */
+export function breadcrumbList(
+  pageUrl: string,
+  trail: Array<{ name: string; url: string }>
+): SchemaNode {
+  const items = [{ name: 'Home', url: `${SITE_URL}/` }, ...trail];
+  return {
+    '@type': 'BreadcrumbList',
+    '@id': `${pageUrl}#breadcrumb`,
+    itemListElement: items.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
 // The footer's "Follow" links (the Connect nav group).
 const socialLinks = navGroups.find((group) => group.label === 'Connect')!.items;
 
