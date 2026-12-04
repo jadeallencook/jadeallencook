@@ -35,12 +35,19 @@ src/
   content.config.ts      → content collections (blog schema: title, description, pubDate?, updatedDate?, image?, imageAlt?)
   lib/
     utils.ts             → cn() helper (clsx + tailwind-merge)
-    structured-data.ts   → site-level JSON-LD (Person, WebSite), canonicalUrl(), priceNumber(), profilePage()
+    structured-data.ts   → site-level JSON-LD (Person, WebSite), canonicalUrl(), priceNumber(), faqPage(), profilePage()
+    analytics.ts         → track(): guarded umami.track for events a data-umami-event attribute can't express.
+                           Every Umami custom event is listed in documentation/analytics-events.md.
+    time-back-math.ts    → /time-back + homepage teaser math
+    dev-team-time-math.ts → /ai-for-dev-teams "hours your team gets back" math
   styles/
     global.css           → Tailwind + shadcn theme tokens, dark mode
   pages/
     index.astro          → consulting-first homepage (sections built from src/components/home/)
     time-back.astro      → DRAFT "how it works + what it's worth" page (calculator, demo, plans)
+    ai-for-dev-teams.astro → DRAFT second offer: AI agent workflows for software teams (idea-to-PR
+                           diagram, workflow menu, hours-back calculator, pilot). Pending decisions
+                           are constants at the top of the page. Components in src/components/dev-teams/
     content-creation-for-startups.astro
     games.astro          → games first (every game's "See all games" links to
                            https://www.jadeallencook.com/games), then the second offer,
@@ -57,9 +64,7 @@ src/
 public/robots.txt        → allow all + Sitemap line
 og/games.html            → source for the /games link preview image
 og/community.html        → source for the /community link preview image
-og/about.html            → source for src/assets/og/about.jpg (the /about share image)
-documentation/analytics-events.md → every Umami custom event (data-umami-event)
-og/home.html, og/time-back.html, og/ai-assistant-for-real-estate-agents.html → sources for src/assets/og/*.jpg (share images; /blog reuses the article's)
+og/home.html, og/time-back.html, og/ai-assistant-for-real-estate-agents.html, og/ai-for-dev-teams.html, og/about.html → sources for src/assets/og/*.jpg (share images; /blog reuses the article's)
 components.json          → shadcn CLI config
 .claude/
   components.md       → component props and usage

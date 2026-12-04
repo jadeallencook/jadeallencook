@@ -1,0 +1,241 @@
+---
+// "Hours your team gets back" for /ai-for-dev-teams. Plain Astro + a small
+// vanilla script. The math lives in src/lib/dev-team-time-math.ts and runs
+// at build time too, so the default result is in the HTML before JS loads.
+//
+// Accessibility: native range inputs with visible labels and values
+// (aria-valuetext reads the unit). The result is announced politely,
+// debounced, only after the visitor moves a slider. The breakdown bar is
+// decorative; the list under it has the same numbers as text.
+import {
+  CONTEXT_MINUTES_PER_ENGINEER_WEEK,
+  DEFAULT_INPUTS,
+  ONBOARDING_HOURS_PER_HIRE,
+  RELEASE_NOTES_CUT,
+  RELEASE_NOTES_MINUTES,
+  REVIEW_CUT,
+  SLIDERS,
+  engineerWeeksYear,
+  hoursBack,
+  totalHours,
+  yearValue,
+} from '../../lib/dev-team-time-math';
+
+interface Props {
+  /** "$12,000", or null to hide the payback line. Set once on the page. */
+  pilotPrice?: string | null;
+}
+const { pilotPrice = null } = Astro.props;
+const pilotNumber = pilotPrice ? Number(pilotPrice.replace(/[^0-9.]/g, '')) : 0;
+
+const parts = hoursBack(DEFAULT_INPUTS);
+const total = totalHours(parts);
+const round = (n: number) => Math.round(n);
+const payback = (monthlyValue: number) =>
+  monthlyValue > 0 ? Math.max(1, Math.round((pilotNumber / monthlyValue) * 10) / 10) : null;
+const paybackText = (months: number | null) =>
+  months === null || months > 12 ? 'more than a year' : `about ${months} month${months === 1 ? '' : 's'}`;
+const money = (n: number) =>
+  new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
+const fill = (value: number, min: number, max: number) => `${((value - min) / (max - min)) * 100}%`;
+const valueText = (s: (typeof SLIDERS)[number], v: number) => `${s.prefix ?? ''}${v} ${s.unit}`;
+// Segment colors: accent blue first (the biggest share by default), then
+// three hues that keep 3:1 against the card in light and dark.
+const segmentClass: Record<string, string> = {
+  review: 'seg-review',
+  context: 'seg-context',
+  onboarding: 'seg-onboarding',
+  releases: 'seg-releases',
+};
+---
+
+<div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8" data-calc>
+  <form class="flex flex-col gap-5 rounded-3xl border border-border bg-card p-6 sm:p-8 lg:col-span-6" onsubmit="return false">
+    <p class="font-semibold">Your team</p>
+    {
+      SLIDERS.map((s) => {
+        const v = DEFAULT_INPUTS[s.key];
+        return (
+          <div class="flex flex-col gap-1">
+            <div class="flex items-baseline justify-between gap-4">
+              <label for={`calc-${s.key}`} class="font-semibold">
+                {s.label}
+              </label>
+              <output for={`calc-${s.key}`} class="text-lg font-bold tabular-nums" data-out={s.key}>
+                <span data-val>{`${s.prefix ?? ''}${v}`}</span>
+                <span class="text-sm font-normal text-muted-foreground"> {s.unit}</span>
+              </output>
+            </div>
+            <input
+              id={`calc-${s.key}`}
+              type="range"
+              class="range-slider"
+              min={s.min}
+              max={s.max}
+              step={s.step}
+              value={v}
+              aria-describedby={`calc-${s.key}-hint`}
+              aria-valuetext={valueText(s, v)}
+              data-key={s.key}
+              style={`--fill:${fill(v, s.min, s.max)}`}
+            />
+            <p id={`calc-${s.key}-hint`} class="-mt-1 text-sm text-muted-foreground">{s.hint}</p>
+          </div>
+        );
+      })
+    }
+  </form>
+
+  <div class="flex flex-col gap-6 rounded-3xl border border-border bg-background p-6 shadow-sm sm:p-8 lg:col-span-6 lg:[@media(min-height:50rem)]:sticky lg:[@media(min-height:50rem)]:top-6 lg:self-start">
+    <div class="flex flex-col gap-1">
+      <p class="font-semibold text-muted-foreground">Hours back, every month</p>
+      <p class="text-6xl font-extrabold tracking-tight tabular-nums sm:text-7xl" data-total>{round(total)}</p>
+      <p class="text-lg">
+        About <strong class="tabular-nums" data-weeks>{round(engineerWeeksYear(total))}</strong> engineer-weeks a year, worth about <strong class="tabular-nums" data-money>{money(yearValue(total, DEFAULT_INPUTS.hourlyCost))}</strong> a year.
+      </p>
+    </div>
+
+    <div aria-hidden="true" class="flex h-4 w-full gap-0.5 overflow-hidden rounded-full bg-muted" data-bar>
+      {
+        parts.map((p) => (
+          <span class:list={['block h-full transition-[width] duration-300 motion-reduce:transition-none', segmentClass[p.key]]} style={`width:${(p.hours / total) * 100}%`} data-seg={p.key} />
+        ))
+      }
+    </div>
+
+    <ul role="list" class="m-0 flex list-none flex-col gap-0 p-0">
+      {
+        parts.map((p) => (
+          <li class="flex items-center justify-between gap-4 border-b border-border py-2.5 last:border-b-0">
+            <span class="flex items-center gap-3">
+              <span aria-hidden="true" class:list={['size-3 shrink-0 rounded-sm', segmentClass[p.key]]} />
+              {p.label}
+            </span>
+            <span class="font-semibold tabular-nums">
+              <span data-part={p.key}>{round(p.hours)}</span> hrs
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+
+    {
+      pilotPrice && (
+        <p class="rounded-xl bg-muted px-4 py-3" data-payback={pilotNumber}>
+          At this estimate, a <span class="font-semibold">{pilotPrice}</span> pilot pays for itself in{' '}
+          <span class="font-semibold" data-payback-text>{paybackText(payback(total * DEFAULT_INPUTS.hourlyCost))}</span>.
+        </p>
+      )
+    }
+    <details class="group rounded-xl border border-border p-4">
+      <summary class="cursor-pointer font-semibold">The assumptions (on the low side)</summary>
+      <ul class="mt-3 flex list-disc flex-col gap-1.5 ps-5 text-muted-foreground">
+        <li>Review bots cut human review time by {REVIEW_CUT * 100}%, not more.</li>
+        <li>Each engineer spends {CONTEXT_MINUTES_PER_ENGINEER_WEEK} fewer minutes a week re-explaining context and triaging.</li>
+        <li>A new engineer ships a first PR {ONBOARDING_HOURS_PER_HIRE / 8} working days sooner.</li>
+        <li>Release notes take {RELEASE_NOTES_MINUTES} minutes by hand; a draft saves {RELEASE_NOTES_CUT * 100}% of that.</li>
+        <li>A month is 4.33 weeks. These are estimates. A pilot measures your real numbers before and after.</li>
+      </ul>
+    </details>
+    <p class="sr-only" aria-live="polite" aria-atomic="true" data-calc-live></p>
+  </div>
+</div>
+
+<style>
+  .seg-review {
+    background: var(--ui-accent);
+  }
+  .seg-context {
+    background: oklch(0.6 0.13 175);
+  }
+  .seg-onboarding {
+    background: oklch(0.62 0.15 60);
+  }
+  .seg-releases {
+    background: oklch(0.55 0.16 300);
+  }
+  @media (prefers-color-scheme: dark) {
+    .seg-context {
+      background: oklch(0.72 0.13 175);
+    }
+    .seg-onboarding {
+      background: oklch(0.78 0.14 70);
+    }
+    .seg-releases {
+      background: oklch(0.7 0.15 300);
+    }
+  }
+</style>
+
+<script>
+  import {
+    DEFAULT_INPUTS,
+    SLIDERS,
+    engineerWeeksYear,
+    hoursBack,
+    totalHours,
+    yearValue,
+    type TeamInputs,
+  } from '../../lib/dev-team-time-math';
+  import { track } from '../../lib/analytics';
+
+  const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+
+  document.querySelectorAll<HTMLElement>('[data-calc]').forEach((root) => {
+    const inputs = [...root.querySelectorAll<HTMLInputElement>('input[data-key]')];
+    const live = root.querySelector<HTMLElement>('[data-calc-live]')!;
+    const state: TeamInputs = { ...DEFAULT_INPUTS };
+    let timer = 0;
+    let used = false;
+
+    function update(announce: boolean) {
+      const parts = hoursBack(state);
+      const total = totalHours(parts);
+      root.querySelector('[data-total]')!.textContent = String(Math.round(total));
+      root.querySelector('[data-weeks]')!.textContent = String(Math.round(engineerWeeksYear(total)));
+      root.querySelector('[data-money]')!.textContent = money.format(yearValue(total, state.hourlyCost));
+      for (const p of parts) {
+        root.querySelector(`[data-part="${p.key}"]`)!.textContent = String(Math.round(p.hours));
+        const seg = root.querySelector<HTMLElement>(`[data-seg="${p.key}"]`)!;
+        seg.style.width = total > 0 ? `${(p.hours / total) * 100}%` : '0%';
+      }
+      const pay = root.querySelector<HTMLElement>('[data-payback]');
+      if (pay) {
+        const monthly = total * state.hourlyCost;
+        const months = monthly > 0 ? Math.max(1, Math.round((Number(pay.dataset.payback) / monthly) * 10) / 10) : null;
+        pay.querySelector('[data-payback-text]')!.textContent =
+          months === null || months > 12 ? 'more than a year' : `about ${months} month${months === 1 ? '' : 's'}`;
+      }
+      if (announce) {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          live.textContent = `About ${Math.round(total)} hours back a month, worth about ${money.format(yearValue(total, state.hourlyCost))} a year.`;
+        }, 700);
+      }
+    }
+
+    inputs.forEach((input) => {
+      const spec = SLIDERS.find((s) => s.key === input.dataset.key)!;
+      const out = root.querySelector<HTMLElement>(`[data-out="${spec.key}"]`)!;
+      const sync = () => {
+        const v = Number(input.value);
+        state[spec.key] = v;
+        input.style.setProperty('--fill', `${((v - spec.min) / (spec.max - spec.min)) * 100}%`);
+        input.setAttribute('aria-valuetext', `${spec.prefix ?? ''}${v} ${spec.unit}`);
+        out.querySelector('[data-val]')!.textContent = `${spec.prefix ?? ''}${v}`;
+      };
+      // A browser may restore a moved slider on back/forward; pick it up.
+      sync();
+      input.addEventListener('input', () => {
+        // One devteams-calc-first-use per page view, on the first slider moved.
+        if (!used) {
+          used = true;
+          track('devteams-calc-first-use', { slider: spec.key });
+        }
+        sync();
+        update(true);
+      });
+    });
+    update(false);
+  });
+</script>
