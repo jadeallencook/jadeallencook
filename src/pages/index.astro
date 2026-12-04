@@ -10,7 +10,6 @@ import { Image } from 'astro:assets';
 import Eyebrow from '../components/eyebrow.astro';
 import { consultingCall } from '../components/nav-links';
 import { buttonVariants } from '../components/ui/button';
-import YouTubeVideo from '../components/youtube-video.astro';
 import Layout from '../layouts/default-layout.astro';
 
 // Contact form handler (FormSubmit: free, no account). Swap this one constant
@@ -98,14 +97,11 @@ const labelClass = 'font-semibold';
       >
         Get hours back every week.
       </h1>
-      <Eyebrow>Assistants and simple automations for local businesses</Eyebrow>
+      <Eyebrow>Assistants and simple automations for local businesses in Oakland, CA</Eyebrow>
       <p class="max-w-prose text-lg sm:text-xl">
         I set up an assistant and simple automations for your business:
         follow-ups, scheduling, paperwork, the stuff that eats your evenings. You
         get your time back.
-      </p>
-      <p class="text-muted-foreground">
-        Oakland, CA
       </p>
       <div class="flex flex-col gap-3 sm:flex-row">
         <ButtonLink href="#contact" class={`${bigButtonClass} me-0 max-sm:mt-0`}
@@ -237,8 +233,8 @@ const labelClass = 'font-semibold';
       <h2 id="why-me" class={h2Class}>Why me</h2>
       <Eyebrow>Engineer, teacher, and a daily user of what I set up</Eyebrow>
     </div>
-    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
-      <ul class="flex list-none flex-col gap-4 p-0 lg:col-span-6">
+    <div class="flex flex-col gap-8">
+      <ul class="grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-3">
         <li class={cardClass}>
           <h3 class="text-lg font-semibold">Building for the web since 2008</h3>
           <p class="mt-1 text-muted-foreground">
@@ -260,8 +256,7 @@ const labelClass = 'font-semibold';
           </p>
         </li>
       </ul>
-      <div class="flex flex-col gap-6 lg:col-span-6">
-        <YouTubeVideo id="NhYMlbKgQzU" title="Advanced JavaScript" />
+      <div>
         <p class="max-w-prose text-lg">
           <strong>I use this every day.</strong> My own business runs on the same
           kind of assistant I'll set up for you. If you want to look under the
