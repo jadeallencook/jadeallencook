@@ -4,10 +4,11 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from './ui/accordion';
-import { isExternalNavLink, navGroups } from './nav-links';
+import { aboutLink, isExternalNavLink, navGroups } from './nav-links';
 
 export function MobileNavAccordion() {
   return (
+    <>
     <Accordion>
       {navGroups.map((group) => (
         <AccordionItem key={group.label} value={group.label}>
@@ -35,5 +36,13 @@ export function MobileNavAccordion() {
         </AccordionItem>
       ))}
     </Accordion>
+    {/* About is one page, so it's a plain link styled like a group row. */}
+    <a
+      href={aboutLink.href}
+      className="flex items-center border-t border-border py-4 text-sm font-medium text-foreground hover:underline"
+    >
+      {aboutLink.label}
+    </a>
+    </>
   );
 }

@@ -1,0 +1,192 @@
+---
+// /software-engineering YouTube tutorials: one featured video plus a list to
+// pick from. Replaces the React VideoPlayer island (no hydration gap for
+// keyboard users). Thumbnails come from i.ytimg.com (YouTube's own CDN).
+//
+// - Nothing plays until the visitor presses Play. Then the YouTube embed
+//   (youtube-nocookie.com) replaces the thumbnail and starts, because they
+//   asked for it.
+// - The list buttons are toggle buttons (aria-pressed) that choose the
+//   featured video; picking one never starts playback and keeps focus.
+// - Without JS, the featured area is a link to the video on YouTube and the
+//   list items are links too.
+interface Video {
+  id: string;
+  title: string;
+  views: string;
+  releaseYear: number;
+  blurb: string;
+}
+
+interface Props {
+  videos: Video[];
+}
+
+const { videos } = Astro.props;
+const first = videos[0];
+// Featured: 1280×720 WebP. List: 320×180 (16:9, no letterbox bars).
+const featuredThumb = (id: string) => `https://i.ytimg.com/vi_webp/${id}/maxresdefault.webp`;
+const listThumb = (id: string) => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+const watchUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+---
+
+<div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10" data-tutorials>
+  <div class="flex flex-col gap-4 lg:col-span-8">
+    <div class="relative aspect-video overflow-hidden rounded-2xl border border-border bg-neutral-900 shadow-sm" data-stage>
+      <a
+        href={watchUrl(first.id)}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-play
+        data-umami-event="se-video-play"
+        data-umami-event-video={first.id}
+        class="group absolute inset-0"
+      >
+        <img
+          src={featuredThumb(first.id)}
+          alt=""
+          width="1280"
+          height="720"
+          loading="lazy"
+          decoding="async"
+          class="absolute inset-0 size-full object-cover"
+          data-thumb
+        />
+        <span aria-hidden="true" class="absolute inset-0 bg-black/15 transition-colors group-hover:bg-black/5 motion-reduce:transition-none" />
+        <span aria-hidden="true" class="absolute top-1/2 left-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-neutral-900 shadow-lg ring-4 ring-black/10 transition-transform group-hover:scale-105 motion-reduce:transition-none sm:size-20">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="ms-1 size-7 sm:size-8"><path d="M7 5l12 7-12 7z" /></svg>
+        </span>
+        <span class="sr-only">Play video: <span data-stage-sr>{first.title}</span><span data-play-label> (opens YouTube in a new tab)</span></span>
+      </a>
+    </div>
+    <div class="flex flex-col gap-1">
+      <p class="text-xl font-semibold" data-stage-title>{first.title}</p>
+      <p class="text-sm text-muted-foreground tabular-nums" data-stage-meta>{first.views} views · {first.releaseYear}</p>
+    </div>
+    <p class="max-w-prose text-muted-foreground" data-stage-blurb>{first.blurb}</p>
+  </div>
+
+  <div class="flex flex-col gap-3 lg:col-span-4">
+    <h3 class="text-lg font-semibold">Tutorials</h3>
+    <ul role="list" class="m-0 flex list-none flex-col gap-2 p-0">
+      {
+        videos.map((v, i) => (
+          <li>
+            <a
+              href={watchUrl(v.id)}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-pick={i}
+              data-video={v.id}
+              data-title={v.title}
+              data-blurb={v.blurb}
+              data-meta={`${v.views} views · ${v.releaseYear}`}
+              data-umami-event="se-video-select"
+              data-umami-event-video={v.id}
+              aria-current={i === 0 ? 'true' : undefined}
+              class="group flex w-full items-center gap-3 rounded-xl border border-transparent p-2 text-start transition-colors hover:bg-muted aria-[current=true]:border-(--ui-accent) aria-[current=true]:bg-card aria-[current=true]:ring-1 aria-[current=true]:ring-(--ui-accent) aria-[current=true]:ring-inset aria-pressed:border-(--ui-accent) aria-pressed:bg-card aria-pressed:ring-1 aria-pressed:ring-(--ui-accent) aria-pressed:ring-inset motion-reduce:transition-none"
+            >
+              <img src={listThumb(v.id)} alt="" width="320" height="180" loading="lazy" decoding="async" class="aspect-video w-28 shrink-0 rounded-lg object-cover" />
+              <span class="flex min-w-0 flex-col gap-0.5">
+                <span class="font-semibold leading-snug">{v.title}</span>
+                <span class="text-sm text-muted-foreground tabular-nums">
+                  {v.views} views · {v.releaseYear}
+                </span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <a
+      href="https://www.youtube.com/jadeallencook"
+      target="_blank"
+      rel="noopener noreferrer"
+      data-umami-event="se-video-channel"
+      class="mt-1 w-fit font-medium underline underline-offset-4"
+    >
+      See the whole channel<span class="sr-only"> on YouTube (opens in a new tab)</span>
+    </a>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tutorials]').forEach((root) => {
+    const stage = root.querySelector<HTMLElement>('[data-stage]')!;
+    const play = root.querySelector<HTMLAnchorElement>('[data-play]')!;
+    const thumb = root.querySelector<HTMLImageElement>('[data-thumb]')!;
+    const stageTitle = root.querySelector<HTMLElement>('[data-stage-title]')!;
+    const stageBlurb = root.querySelector<HTMLElement>('[data-stage-blurb]')!;
+    const playLabel = root.querySelector<HTMLElement>('[data-play-label]')!;
+    const stageSr = root.querySelector<HTMLElement>('[data-stage-sr]')!;
+    const stageMeta = root.querySelector<HTMLElement>('[data-stage-meta]')!;
+    const picks = [...root.querySelectorAll<HTMLAnchorElement>('[data-pick]')];
+    let current = picks[0].dataset.video!;
+    let currentTitle = picks[0].dataset.title!;
+
+    // Enhance: the play link becomes a button that embeds the video here, and
+    // the list links become toggle buttons that choose the featured video.
+    play.setAttribute('role', 'button');
+    play.removeAttribute('target');
+    playLabel.textContent = '';
+    picks.forEach((pick) => {
+      pick.setAttribute('role', 'button');
+      pick.removeAttribute('target');
+      pick.removeAttribute('aria-current');
+      pick.setAttribute('aria-pressed', String(pick.dataset.video === current));
+    });
+
+    function choose(pick: HTMLAnchorElement) {
+      current = pick.dataset.video!;
+      currentTitle = pick.dataset.title!;
+      picks.forEach((p) => p.setAttribute('aria-pressed', String(p === pick)));
+      // If a video was playing, put the thumbnail back.
+      stage.querySelector('iframe')?.remove();
+      play.hidden = false;
+      play.href = `https://www.youtube.com/watch?v=${current}`;
+      play.dataset.umamiEventVideo = current;
+      thumb.src = `https://i.ytimg.com/vi_webp/${current}/maxresdefault.webp`;
+      stageTitle.textContent = currentTitle;
+      stageSr.textContent = currentTitle;
+      stageMeta.textContent = pick.dataset.meta!;
+      stageBlurb.textContent = pick.dataset.blurb!;
+    }
+
+    picks.forEach((pick) => {
+      pick.addEventListener('click', (event) => {
+        event.preventDefault();
+        choose(pick);
+      });
+      pick.addEventListener('keydown', (event) => {
+        if (event.key === ' ') {
+          event.preventDefault();
+          choose(pick);
+        }
+      });
+    });
+
+    function start() {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${current}?autoplay=1&rel=0`;
+      iframe.title = currentTitle;
+      iframe.allow =
+        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.allowFullscreen = true;
+      iframe.className = 'absolute inset-0 size-full border-0';
+      stage.append(iframe);
+      play.hidden = true;
+      iframe.focus();
+    }
+    play.addEventListener('click', (event) => {
+      event.preventDefault();
+      start();
+    });
+    play.addEventListener('keydown', (event) => {
+      if (event.key === ' ') {
+        event.preventDefault();
+        start();
+      }
+    });
+  });
+</script>

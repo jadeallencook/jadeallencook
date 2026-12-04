@@ -5,8 +5,9 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
 } from './ui/navigation-menu';
-import { isExternalNavLink, navGroups } from './nav-links';
+import { aboutLink, isExternalNavLink, navGroups } from './nav-links';
 
 export function DesktopNavMenu() {
   return (
@@ -43,6 +44,15 @@ export function DesktopNavMenu() {
             </NavigationMenuContent>
           </NavigationMenuItem>
         ))}
+        {/* A plain link, not a dropdown: About is one page. */}
+        <NavigationMenuItem>
+          <NavigationMenuLink
+            href={aboutLink.href}
+            className={navigationMenuTriggerStyle()}
+          >
+            {aboutLink.label}
+          </NavigationMenuLink>
+        </NavigationMenuItem>
       </NavigationMenuList>
     </NavigationMenu>
   );

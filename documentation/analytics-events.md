@@ -13,8 +13,8 @@ Umami only records visits on `jadeallencook.com` and `www.jadeallencook.com` (th
 ## Naming
 
 - Lowercase kebab-case: `<page>-<thing>-<action>`.
-- Page prefix: `devteams-` for `/ai-for-dev-teams`.
-- Property keys are lowercase single words (`step`, `filter`, `slider`, `question`).
+- Page prefix: `devteams-` for `/ai-for-dev-teams`, `se-` for `/software-engineering`, `about-` for `/about`, `home-` for `/`.
+- Property keys are lowercase single words (`step`, `chapter`, `filter`, `slider`, `question`).
 
 ## /ai-for-dev-teams
 
