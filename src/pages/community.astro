@@ -9,6 +9,7 @@ import Header from '../components/header.astro';
 import SectionSpacer from '../components/section-spacer.astro';
 import Section from '../components/section.astro';
 import Layout from '../layouts/default-layout.astro';
+import { canonicalUrl, personId } from '../lib/structured-data';
 
 const DISCORD_URL = 'https://discord.gg/QfnRaQhkXs';
 
@@ -44,8 +45,8 @@ const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: 'Community projects by Jade Allen Cook',
-  url: Astro.url.href,
-  author: { '@type': 'Person', name: 'Jade Allen Cook' },
+  url: canonicalUrl(Astro.url.pathname),
+  author: { '@type': 'Person', '@id': personId, name: 'Jade Allen Cook' },
   mainEntity: {
     '@type': 'ItemList',
     itemListElement: projects.map(({ name, url, type }, index) => ({

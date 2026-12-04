@@ -1,0 +1,91 @@
+---
+// 404: any URL that doesn't exist. Vercel serves the built 404.html with a
+// 404 status. Kept out of search results and out of /sitemap.xml.
+import ButtonLink from '../components/button-link.astro';
+import Eyebrow from '../components/eyebrow.astro';
+import { consultingCall } from '../components/nav-links';
+import Layout from '../layouts/default-layout.astro';
+
+// Where most people meant to go. Descriptions reuse each page's own wording.
+const destinations = [
+  {
+    label: 'Home',
+    href: '/',
+    description:
+      'An assistant and simple automations for your small business, so you get your week back.',
+  },
+  {
+    label: 'How it works and what it costs',
+    href: '/time-back',
+    description:
+      'Try the calculator and a demo, then compare plans with prices.',
+  },
+  {
+    label: 'Games',
+    href: '/games',
+    description: 'Free dice, card and board games to play on your phone.',
+  },
+  {
+    label: 'Blog',
+    href: '/blog',
+    description:
+      'Plain-language articles on AI assistants and simple automations for small businesses.',
+  },
+];
+
+const navCta = { label: 'Free 15-min call', href: consultingCall.href };
+---
+
+<Layout
+  title="Page not found"
+  description="This page doesn't exist. Try the homepage, how it works, the games or the blog."
+  showFooterCta={false}
+  showRecruiterCta={false}
+  navCta={navCta}
+>
+  <meta slot="head" name="robots" content="noindex" />
+
+  <div class="grid grid-cols-1 gap-10 pb-16 lg:grid-cols-12 lg:gap-16 lg:pt-8 lg:pb-24">
+    <header class="flex flex-col gap-6 lg:col-span-5">
+      <h1
+        class="text-balance text-4xl font-extrabold tracking-tight sm:text-5xl"
+      >
+        That page isn't here.
+      </h1>
+      <Eyebrow>404: page not found</Eyebrow>
+      <p class="max-w-prose text-lg">
+        The link may be old, or the address may have a typo. One of these is
+        probably what you were after.
+      </p>
+      <div>
+        <ButtonLink href={consultingCall.href} external class="h-12 px-6 text-base">
+          {consultingCall.label}
+        </ButtonLink>
+      </div>
+    </header>
+
+    <nav aria-labelledby="destinations" class="flex flex-col gap-4 lg:col-span-7">
+      <h2 id="destinations" class="text-2xl font-semibold tracking-tight">
+        Try one of these
+      </h2>
+      <ul role="list" class="grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2">
+        {
+          destinations.map(({ label, href, description }) => (
+            <li class="flex">
+              <a
+                href={href}
+                class="group flex w-full flex-col gap-2 rounded-xl border border-border bg-card p-6 shadow-sm transition-colors hover:border-foreground"
+              >
+                <span class="text-lg font-semibold text-foreground">
+                  <span class="underline underline-offset-4">{label}</span>
+                  <span aria-hidden="true"> →</span>
+                </span>
+                <span class="text-muted-foreground">{description}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</Layout>

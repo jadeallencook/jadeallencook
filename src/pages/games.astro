@@ -27,6 +27,7 @@ import GamesCommitChart from '../components/games-commit-chart.astro';
 import { IdeaToGameWalkthrough } from '../components/idea-to-game-walkthrough';
 import { consultingCall, navGroups } from '../components/nav-links';
 import Layout from '../layouts/default-layout.astro';
+import { canonicalUrl, personId } from '../lib/structured-data';
 
 const email = navGroups
   .find((group) => group.label === 'Contact')!
@@ -133,8 +134,8 @@ const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: 'Free games by Jade Allen Cook',
-  url: Astro.url.href,
-  author: { '@type': 'Person', name: 'Jade Allen Cook' },
+  url: canonicalUrl(Astro.url.pathname),
+  author: { '@type': 'Person', '@id': personId, name: 'Jade Allen Cook' },
   mainEntity: {
     '@type': 'ItemList',
     itemListElement: games.map(({ name, url }, index) => ({

@@ -16,6 +16,8 @@ const blog = defineCollection({
       description: z.string(),
       // Optional: shown on the post and used for sorting once posts have dates.
       pubDate: z.coerce.date().optional(),
+      // Optional: set when a post is meaningfully revised (dateModified).
+      updatedDate: z.coerce.date().optional(),
       // Link preview image: 1200x630 JPG in src/assets/og/ (source in og/),
       // path relative to the post file. Always pass imageAlt with it.
       image: image().optional(),
