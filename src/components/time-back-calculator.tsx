@@ -306,194 +306,204 @@ export function TimeBackCalculator() {
   ];
 
   return (
-    <div className="grid grid-cols-1 gap-8 rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-8 lg:grid-cols-12 lg:gap-12 lg:p-10">
-      <form
-        className="flex flex-col gap-8 lg:sticky lg:top-24 lg:col-span-5 lg:self-start"
-        onSubmit={(event) => event.preventDefault()}
-        aria-labelledby={`${id}-form-heading`}
-      >
-        <h3 id={`${id}-form-heading`} className="text-xl font-semibold">
-          Your week
-        </h3>
-        <SliderField
-          id={`${id}-hours`}
-          label="Hours a week lost to busywork"
-          hint="Replying to the same questions, scheduling, data entry, paperwork. Your best guess is fine."
-          text={hoursText}
-          value={hours}
-          valueText={`${exactFormat.format(hours)} ${hours === 1 ? 'hour' : 'hours'} a week`}
-          slider={HOURS_SLIDER}
-          typedMax={HOURS_MAX}
-          suffix="hrs a week"
-          error={hoursError}
-          onSlide={(v) => {
-            setHours(v);
-            setHoursText(String(v));
-          }}
-          onType={(text) => {
-            setHoursText(text);
-            const n = parse(text, HOURS_MAX);
-            if (n !== null) setHours(n);
-          }}
-        />
-        <SliderField
-          id={`${id}-rate`}
-          label="What an hour of your time is worth, in dollars"
-          hint="Your billable rate, or roughly what you earn in a year divided by 2,300 hours."
-          text={rateText}
-          value={rate}
-          valueText={`${money.format(rate)} an hour`}
-          slider={RATE_SLIDER}
-          typedMax={RATE_MAX}
-          prefix="$"
-          suffix="an hour"
-          error={rateError}
-          onSlide={(v) => {
-            setRate(v);
-            setRateText(String(v));
-          }}
-          onType={(text) => {
-            setRateText(text);
-            const n = parse(text, RATE_MAX);
-            if (n !== null) setRate(n);
-          }}
-        />
-      </form>
+    // Layout: the two columns live in their own grid, and the fine print sits
+    // outside it. The inputs column is sticky on desktop, and a sticky
+    // element can travel anywhere inside its containing block. When the fine
+    // print was a third row of the same grid, scrolling slid the inputs down
+    // on top of it (Jade, PR #55, ~1250px). Keeping the fine print out of the
+    // grid stops the sticky column at the end of the results. Sticky also
+    // only applies on tall-enough screens so the inputs never get cut off.
+    <div className="flex flex-col gap-8 rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-8 lg:gap-10 lg:p-10">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+        <form
+          className="flex flex-col gap-8 lg:col-span-5 lg:self-start lg:[@media(min-height:50rem)]:sticky lg:[@media(min-height:50rem)]:top-8"
+          onSubmit={(event) => event.preventDefault()}
+          aria-labelledby={`${id}-form-heading`}
+        >
+          <h3 id={`${id}-form-heading`} className="text-xl font-semibold">
+            Your week
+          </h3>
+          <SliderField
+            id={`${id}-hours`}
+            label="Hours a week lost to busywork"
+            hint="Replying to the same questions, scheduling, data entry, paperwork. Your best guess is fine."
+            text={hoursText}
+            value={hours}
+            valueText={`${exactFormat.format(hours)} ${hours === 1 ? 'hour' : 'hours'} a week`}
+            slider={HOURS_SLIDER}
+            typedMax={HOURS_MAX}
+            suffix="hrs a week"
+            error={hoursError}
+            onSlide={(v) => {
+              setHours(v);
+              setHoursText(String(v));
+            }}
+            onType={(text) => {
+              setHoursText(text);
+              const n = parse(text, HOURS_MAX);
+              if (n !== null) setHours(n);
+            }}
+          />
+          <SliderField
+            id={`${id}-rate`}
+            label="What an hour of your time is worth, in dollars"
+            hint="Your billable rate, or roughly what you earn in a year divided by 2,300 hours."
+            text={rateText}
+            value={rate}
+            valueText={`${money.format(rate)} an hour`}
+            slider={RATE_SLIDER}
+            typedMax={RATE_MAX}
+            prefix="$"
+            suffix="an hour"
+            error={rateError}
+            onSlide={(v) => {
+              setRate(v);
+              setRateText(String(v));
+            }}
+            onType={(text) => {
+              setRateText(text);
+              const n = parse(text, RATE_MAX);
+              if (n !== null) setRate(n);
+            }}
+          />
+        </form>
 
-      <div className="flex min-w-0 flex-col gap-6 lg:col-span-7">
-        <div className="flex flex-col gap-1">
-          <h3 className="text-xl font-semibold">Your estimate</h3>
-          <p className="text-2xl font-semibold text-balance sm:text-3xl">{evenHeadline}</p>
-          <p className="text-muted-foreground">{evenDetail}</p>
-        </div>
+        <div className="flex min-w-0 flex-col gap-6 lg:col-span-7">
+          <div className="flex flex-col gap-1">
+            <h3 className="text-xl font-semibold">Your estimate</h3>
+            <p className="text-2xl font-semibold text-balance sm:text-3xl">{evenHeadline}</p>
+            <p className="text-muted-foreground">{evenDetail}</p>
+          </div>
 
-        <dl className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-          {stats.map((stat) => (
-            <div key={stat.label} className={`${cardClass} flex flex-col justify-between gap-1`}>
-              <dt className="text-sm text-muted-foreground">{stat.label}</dt>
-              <dd className="text-2xl font-semibold tabular-nums">{stat.value}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <figure className="flex flex-col gap-3">
-          <figcaption className="font-semibold">
-            First 12 months: what your time back adds up to, next to what Standard costs
-          </figcaption>
-          <div role="img" aria-label={chartLabel} className={`relative ms-12 me-2 mb-8 h-52 sm:h-60 ${even.month !== null ? 'mt-12' : 'mt-4'}`}>
-            {ticks.map((t) => (
-              <div
-                key={t}
-                aria-hidden="true"
-                className="absolute inset-x-0 border-t border-border"
-                style={{ top: `${y(t)}%` }}
-              >
-                <span className="absolute -start-12 w-10 -translate-y-1/2 text-end text-xs text-muted-foreground tabular-nums">
-                  {moneyShort.format(t)}
-                </span>
+          <dl className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+            {stats.map((stat) => (
+              <div key={stat.label} className={`${cardClass} flex flex-col justify-between gap-1`}>
+                <dt className="text-sm text-muted-foreground">{stat.label}</dt>
+                <dd className="text-2xl font-semibold tabular-nums">{stat.value}</dd>
               </div>
             ))}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 100 100"
-              preserveAspectRatio="none"
-              className="absolute inset-0 h-full w-full overflow-visible"
-            >
-              <polygon points={valueArea} className="fill-(--calc-accent)" fillOpacity={0.14} />
-              <polyline
-                points={planLine}
-                fill="none"
-                className="stroke-foreground"
-                strokeWidth={2}
-                strokeDasharray="6 5"
-                vectorEffect="non-scaling-stroke"
-              />
-              <polyline
-                points={valueLine}
-                fill="none"
-                className="stroke-(--calc-accent)"
-                strokeWidth={3}
-                vectorEffect="non-scaling-stroke"
-              />
-              {evenX !== null && (
-                <line
-                  x1={evenX}
-                  x2={evenX}
-                  y1={-8}
-                  y2={100}
-                  className="stroke-muted-foreground"
-                  strokeWidth={1.5}
-                  strokeDasharray="2 3"
+          </dl>
+
+          <figure className="flex flex-col gap-3">
+            <figcaption className="font-semibold">
+              First 12 months: what your time back adds up to, next to what Standard costs
+            </figcaption>
+            <div role="img" aria-label={chartLabel} className={`relative ms-12 me-2 mb-8 h-52 sm:h-60 ${even.month !== null ? 'mt-12' : 'mt-4'}`}>
+              {ticks.map((t) => (
+                <div
+                  key={t}
+                  aria-hidden="true"
+                  className="absolute inset-x-0 border-t border-border"
+                  style={{ top: `${y(t)}%` }}
+                >
+                  <span className="absolute -start-12 w-10 -translate-y-1/2 text-end text-xs text-muted-foreground tabular-nums">
+                    {moneyShort.format(t)}
+                  </span>
+                </div>
+              ))}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                className="absolute inset-0 h-full w-full overflow-visible"
+              >
+                <polygon points={valueArea} className="fill-(--calc-accent)" fillOpacity={0.14} />
+                <polyline
+                  points={planLine}
+                  fill="none"
+                  className="stroke-foreground"
+                  strokeWidth={2}
+                  strokeDasharray="6 5"
                   vectorEffect="non-scaling-stroke"
                 />
-              )}
-            </svg>
-            {even.month !== null && evenX !== null && (
-              <>
-                <span
-                  aria-hidden="true"
-                  className="absolute size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-card bg-foreground"
-                  style={{ left: `${evenX}%`, top: `${y(planCostBy(even.month))}%` }}
+                <polyline
+                  points={valueLine}
+                  fill="none"
+                  className="stroke-(--calc-accent)"
+                  strokeWidth={3}
+                  vectorEffect="non-scaling-stroke"
                 />
-                <span
-                  aria-hidden="true"
-                  className={`absolute -top-10 rounded-full border border-border bg-background px-3 py-1 text-sm font-semibold whitespace-nowrap ${badgeShift}`}
-                  style={{ left: `${evenX}%` }}
-                >
-                  Pays for itself: month {even.month}
-                </span>
-              </>
-            )}
-            <div aria-hidden="true" className="absolute inset-x-0 top-full mt-2 text-xs text-muted-foreground">
-              {[0, 3, 6, 9, 12].map((m) => (
-                <span key={m} className={`absolute whitespace-nowrap tabular-nums ${m === 0 ? '' : m === 12 ? '-translate-x-full' : '-translate-x-1/2'}`}
-                  style={{ left: `${x(m)}%` }}>
-                  {m === 0 ? 'Start' : `Mo ${m}`}
-                </span>
-              ))}
+                {evenX !== null && (
+                  <line
+                    x1={evenX}
+                    x2={evenX}
+                    y1={-8}
+                    y2={100}
+                    className="stroke-muted-foreground"
+                    strokeWidth={1.5}
+                    strokeDasharray="2 3"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                )}
+              </svg>
+              {even.month !== null && evenX !== null && (
+                <>
+                  <span
+                    aria-hidden="true"
+                    className="absolute size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-card bg-foreground"
+                    style={{ left: `${evenX}%`, top: `${y(planCostBy(even.month))}%` }}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -top-10 rounded-full border border-border bg-background px-3 py-1 text-sm font-semibold whitespace-nowrap ${badgeShift}`}
+                    style={{ left: `${evenX}%` }}
+                  >
+                    Pays for itself: month {even.month}
+                  </span>
+                </>
+              )}
+              <div aria-hidden="true" className="absolute inset-x-0 top-full mt-2 text-xs text-muted-foreground">
+                {[0, 3, 6, 9, 12].map((m) => (
+                  <span key={m} className={`absolute whitespace-nowrap tabular-nums ${m === 0 ? '' : m === 12 ? '-translate-x-full' : '-translate-x-1/2'}`}
+                    style={{ left: `${x(m)}%` }}>
+                    {m === 0 ? 'Start' : `Mo ${m}`}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
-          <ul className="flex flex-col gap-2 text-sm sm:flex-row sm:flex-wrap sm:gap-x-6">
-            <li className="flex items-center gap-2">
-              <svg aria-hidden="true" width="28" height="10" className="shrink-0">
-                <line x1="0" y1="5" x2="28" y2="5" className="stroke-(--calc-accent)" strokeWidth="3" />
-              </svg>
-              <span>
-                Your time back (solid): <strong className="tabular-nums">{money.format(shown.valueYear)}</strong> by month 12
-              </span>
-            </li>
-            <li className="flex items-center gap-2">
-              <svg aria-hidden="true" width="28" height="10" className="shrink-0">
-                <line x1="0" y1="5" x2="28" y2="5" className="stroke-foreground" strokeWidth="2" strokeDasharray="6 5" />
-              </svg>
-              <span>
-                Standard plan (dashed): <strong className="tabular-nums">{money.format(STANDARD_FIRST_YEAR)}</strong> by month 12
-              </span>
-            </li>
-          </ul>
-          <p className="text-sm text-muted-foreground">
-            The chart spreads the year's value evenly over 12 months. Standard
-            starts at the {money.format(STANDARD_SETUP)} setup and adds{' '}
-            {money.format(STANDARD_MONTHLY)} each month.
-          </p>
-        </figure>
+            <ul className="flex flex-col gap-2 text-sm sm:flex-row sm:flex-wrap sm:gap-x-6">
+              <li className="flex items-center gap-2">
+                <svg aria-hidden="true" width="28" height="10" className="shrink-0">
+                  <line x1="0" y1="5" x2="28" y2="5" className="stroke-(--calc-accent)" strokeWidth="3" />
+                </svg>
+                <span>
+                  Your time back (solid): <strong className="tabular-nums">{money.format(shown.valueYear)}</strong> by month 12
+                </span>
+              </li>
+              <li className="flex items-center gap-2">
+                <svg aria-hidden="true" width="28" height="10" className="shrink-0">
+                  <line x1="0" y1="5" x2="28" y2="5" className="stroke-foreground" strokeWidth="2" strokeDasharray="6 5" />
+                </svg>
+                <span>
+                  Standard plan (dashed): <strong className="tabular-nums">{money.format(STANDARD_FIRST_YEAR)}</strong> by month 12
+                </span>
+              </li>
+            </ul>
+            <p className="text-sm text-muted-foreground">
+              The chart spreads the year's value evenly over 12 months. Standard
+              starts at the {money.format(STANDARD_SETUP)} setup and adds{' '}
+              {money.format(STANDARD_MONTHLY)} each month.
+            </p>
+          </figure>
 
-        <div className={cardClass}>
-          <p className="font-semibold">Compared with the Standard plan</p>
-          <p className="mt-1">
-            Standard is {money.format(STANDARD_MONTHLY)} a month, or{' '}
-            {money.format(STANDARD_FIRST_YEAR)} for the first year with the{' '}
-            {money.format(STANDARD_SETUP)} setup.
-          </p>
-          <p className="mt-2">
-            {firstYearNet >= 0
-              ? `By this estimate, your first year comes out about ${money.format(firstYearNet)} ahead.`
-              : `By this estimate, Standard costs about ${money.format(-firstYearNet)} more than the time it gives back in year one. Starter might fit better, or the timing isn't right yet. The free call is where we figure that out, honestly.`}
-          </p>
+          <div className={cardClass}>
+            <p className="font-semibold">Compared with the Standard plan</p>
+            <p className="mt-1">
+              Standard is {money.format(STANDARD_MONTHLY)} a month, or{' '}
+              {money.format(STANDARD_FIRST_YEAR)} for the first year with the{' '}
+              {money.format(STANDARD_SETUP)} setup.
+            </p>
+            <p className="mt-2">
+              {firstYearNet >= 0
+                ? `By this estimate, your first year comes out about ${money.format(firstYearNet)} ahead.`
+                : `By this estimate, Standard costs about ${money.format(-firstYearNet)} more than the time it gives back in year one. Starter might fit better, or the timing isn't right yet. The free call is where we figure that out, honestly.`}
+            </p>
+          </div>
         </div>
+
       </div>
 
-      <div className="text-sm text-muted-foreground lg:col-span-12 lg:border-t lg:border-border lg:pt-6">
+      <div className="border-t border-border pt-6 text-sm text-muted-foreground">
         <p className="font-semibold">This is an estimate, not a promise.</p>
         <ul className="mt-1 list-disc space-y-1 ps-5">
           <li>Assumes we automate about half of the hours you entered.</li>

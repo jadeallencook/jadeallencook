@@ -152,12 +152,17 @@
  * chart line keep 3:1+ against the dark card (WCAG 1.4.11).
  */
 :root {
-  --calc-accent: var(--primary);
+  /* --ui-accent: brand blue for small UI accents (selected tab borders, check
+   * icons, step circles). In dark mode --primary is too dark for 3:1 against
+   * the card, so this switches to a lighter blue there. Text in
+   * --background color on it passes 4.5:1 in both modes. */
+  --ui-accent: var(--primary);
+  --calc-accent: var(--ui-accent);
   --calc-track: var(--muted-foreground);
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --calc-accent: oklch(0.685 0.169 237.323);
+    --ui-accent: oklch(0.685 0.169 237.323);
   }
 }
 @layer components {

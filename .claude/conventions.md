@@ -50,6 +50,8 @@ Jade's feedback on the first homepage draft: one left-aligned column with dead r
 - Vary treatments instead of boxing everything: accent-bordered quotes, a tinted rounded-3xl panel for "How it works" and the contact form, cards only where items are parallel (business types, credentials). Sections breathe with `py-16 lg:py-24` instead of `SectionSpacer` rules.
 - Hero CTAs are large (`h-12 px-6 text-base`) and the h1 scales up to `xl:text-[5rem]`.
 - Panels use `bg-card`, not `bg-muted`: in light mode `text-muted-foreground` on `bg-muted` drops under 4.5:1.
+- **Accent UI color:** use `--ui-accent` (`border-(--ui-accent)`, `text-(--ui-accent)`, `bg-(--ui-accent) text-background`) for selected borders, check icons and step circles, not `--primary`. Dark-mode `--primary` is under 3:1 against the dark card (WCAG 1.4.11); `--ui-accent` switches to a lighter blue there. Defined in `global.css`.
+- **Sticky columns:** a sticky element moves within its whole containing block. Never put a full-width row after a sticky column in the same grid; wrap the sticky columns in their own grid (see `time-back-calculator.tsx`). Gate sticky on viewport height (`lg:[@media(min-height:50rem)]:sticky`) so tall content is never cut off.
 
 ## Inline links in Astro templates
 
