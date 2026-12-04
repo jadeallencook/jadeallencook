@@ -197,7 +197,7 @@ const service = {
     <figure class="m-0 lg:col-span-5">
       <div
         role="img"
-        aria-label="A chat thread. Jade writes: “Draft a pull request for me.” The team bot replies: “Draft PR #128 is ready,” with desktop and phone screenshots, a preview link, and a green “Approved” label."
+        aria-label="A chat thread. Jade writes: “Draft a pull request for me.” The team bot replies: “Draft PR #128 is ready,” with desktop and phone screenshots, a preview link, and a note: “Approved by Jade, from his phone.”"
         class="relative rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-7"
       >
         <div aria-hidden="true" class="flex flex-col gap-4 text-sm">
@@ -240,9 +240,11 @@ const service = {
               </span>
             </div>
           </div>
-          <div class="ms-12 inline-flex w-fit items-center gap-2 rounded-full bg-(--ui-accent) px-3 py-1.5 font-semibold text-background">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d={check} /></svg>
-            Approved from a phone
+          <div class="ms-12 flex items-center gap-2 font-semibold">
+            <span class="flex size-6 items-center justify-center rounded-full bg-(--ui-accent) text-background">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="size-3.5"><path d={check} /></svg>
+            </span>
+            Approved by Jade, from his phone
           </div>
         </div>
       </div>
