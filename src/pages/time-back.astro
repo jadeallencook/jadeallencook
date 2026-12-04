@@ -5,6 +5,7 @@
 // consulting-two-week-setup-scope-template.md (process, guardrails),
 // demo-business-real-estate-plan.md (the fictional demo business).
 // The pilot founding rate is intentionally NOT shown here.
+import eastBayHills from '../assets/east-bay-golden-hills-winding-road.jpg';
 import ButtonLink from '../components/button-link.astro';
 import Header from '../components/header.astro';
 import { LanternLaneDemo } from '../components/lantern-lane-demo';
@@ -102,6 +103,8 @@ const navCta = { label: 'Free 15-min call', href: consultingCall.href };
   <Header
     heading="Get hours back every week."
     eyebrow="For local businesses in Oakland and the East Bay"
+    image={eastBayHills}
+    imageAlt="Golden East Bay hills dotted with oak trees, a road winding through them."
   >
     <p class="max-w-prose text-lg">
       The new lead that came in at 8:42 pm. The showing that took six texts to
