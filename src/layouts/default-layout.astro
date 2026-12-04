@@ -10,6 +10,10 @@ interface Props {
   imageAlt?: string;
   /** Link preview title. Defaults to the page title. */
   socialTitle?: string;
+  /** Full <title> text, used as-is instead of "{title} | Jade Allen Cook". */
+  fullTitle?: string;
+  /** Show the footer's CTA block. Off on pages with their own contact form. */
+  showFooterCta?: boolean;
 }
 
 const {
@@ -18,6 +22,8 @@ const {
   image,
   imageAlt,
   socialTitle = `${title} | Jade Allen Cook`,
+  fullTitle = `${title} | Jade Allen Cook`,
+  showFooterCta = true,
 } = Astro.props;
 
 // Link previews need an absolute image URL.
@@ -32,9 +38,7 @@ const imageUrl = image && new URL(image.src, Astro.site).href;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
-    <title>
-      {title} | Jade Allen Cook
-    </title>
+    <title>{fullTitle}</title>
     {description && <meta name="description" content={description} />}
     <meta property="og:title" content={socialTitle} />
     {description && <meta property="og:description" content={description} />}
@@ -66,6 +70,6 @@ const imageUrl = image && new URL(image.src, Astro.site).href;
     >
       <slot />
     </main>
-    <Footer />
+    <Footer showCta={showFooterCta} />
   </body>
 </html>

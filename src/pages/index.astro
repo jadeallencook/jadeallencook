@@ -1,61 +1,329 @@
 ---
+// DRAFT consulting-first homepage. Spec: second-brain/documentation/
+// website-homepage-outline-consulting-first.md. Every <Placeholder> marks a
+// decision or a real fact Jade still needs to supply. Nothing here is live.
 import rooftopPool from '../assets/jade-allen-cook-mai-abe-utah-snow-rooftop-pool.png';
 import jadeSelfie from '../assets/jade-allen-cook-selfie-san-jose-fountain.png';
+import appleLogo from '../assets/logos/apple.png';
+import clearLogo from '../assets/logos/clear.png';
+import deseretNewsLogo from '../assets/logos/deseret-news.png';
+import googleLogo from '../assets/logos/google.png';
+import playstationLogo from '../assets/logos/playstation.png';
+import waveorthoLogo from '../assets/logos/waveortho.png';
 import ButtonLink from '../components/button-link.astro';
+import { FaqAccordion } from '../components/faq-accordion';
 import Header from '../components/header.astro';
-import { primaryCtas } from '../components/nav-links';
+import LogoList from '../components/logo-list.astro';
+import Placeholder from '../components/placeholder.astro';
 import SectionSpacer from '../components/section-spacer.astro';
 import Section from '../components/section.astro';
+import { buttonVariants } from '../components/ui/button';
+import YouTubeVideo from '../components/youtube-video.astro';
 import Layout from '../layouts/default-layout.astro';
+
+// Placeholder form action until Formspree is set up. Not a real endpoint.
+const formAction = 'FORMSPREE_ENDPOINT_TODO';
+
+const painPoints = [
+  'I spend Sunday night answering emails.',
+  'Leads go cold because nobody followed up.',
+  'The same questions, every day, from every client.',
+  'Paperwork and data entry that should take minutes take hours.',
+];
+
+const businessTypes = [
+  {
+    name: 'Real estate',
+    examples: [
+      'Lead follow-up drafts',
+      'Showing scheduling',
+      'Listing descriptions',
+      'Transaction checklists',
+    ],
+  },
+  {
+    name: 'Law offices',
+    examples: [
+      'Intake summaries',
+      'Document checklists',
+      'Client status updates',
+    ],
+  },
+  {
+    name: 'Accounting',
+    examples: [
+      'Document-collection reminders',
+      'Client Q&A',
+      'Organizing for tax season',
+    ],
+  },
+  {
+    name: 'Insurance',
+    examples: ['Quote follow-ups', 'Renewal reminders', 'Policy FAQs'],
+  },
+];
+
+const logos = [
+  { name: 'Apple', src: appleLogo },
+  { name: 'Google', src: googleLogo },
+  { name: 'PlayStation', src: playstationLogo },
+  { name: 'CLEAR', src: clearLogo },
+  { name: 'Deseret News', src: deseretNewsLogo },
+  { name: 'WaveOrtho', src: waveorthoLogo },
+];
+
+const cardClass = 'rounded-xl border border-border bg-card p-6 shadow-sm';
+const fieldClass =
+  'w-full rounded-lg border border-muted-foreground bg-background px-3 py-2 text-base text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+const labelClass = 'font-semibold';
 ---
 
-<Layout image={rooftopPool}>
+<Layout
+  title="Get Hours Back Every Week"
+  fullTitle="Get Hours Back Every Week | Jade Allen Cook, Oakland"
+  description="I set up an assistant and automations for your business that handle the busywork, so you get your week back. Local to Oakland and the Bay Area."
+  image={rooftopPool}
+  showFooterCta={false}
+>
   <Header
-    heading="Software Engineer & Content Creator"
-    eyebrow="I've built for millions of users. The ones I think about most are the ones I almost missed."
+    heading="Get hours back every week."
+    eyebrow="Assistants and simple automations for local businesses"
     image={jadeSelfie}
-    imageAlt="Jade Allen Cook selfie in front of the San Jose fountain."
+    imageAlt="Jade Allen Cook smiling in a selfie in front of the San Jose fountain."
   >
-    <p>
-      The web and I have grown up together, and more than fifteen years of
-      building for it have shaped how I create inclusive digital experiences
-      today. My work blends inclusive interfaces and scalable design systems to
-      help teams deliver products that are both high quality and easy to use.
-      From early planning and design through implementation and launch, each
-      project is guided by clean code, thoughtful collaboration, and a belief
-      that technology should meet people where they are.
+    <p class="max-w-prose text-lg">
+      I set up an assistant and simple automations for your business:
+      follow-ups, scheduling, paperwork, the stuff that eats your evenings. You
+      get your time back.
+    </p>
+    <p class="text-muted-foreground">
+      Oakland, CA · working with <Placeholder>[East Bay / Bay Area]</Placeholder> businesses
     </p>
     <div>
-      <ButtonLink href={primaryCtas.contentShoot.href} external>
-        {primaryCtas.contentShoot.label}
-      </ButtonLink>
-      <ButtonLink
-        href={primaryCtas.recruiterCall.href}
-        external
-        isSecondary={true}
-      >
-        {primaryCtas.recruiterCall.label}
-      </ButtonLink>
+      <ButtonLink href="#contact">Tell me what eats up your week</ButtonLink>
+      <ButtonLink href="#how-it-works" isSecondary>See how it works</ButtonLink>
     </div>
   </Header>
 
   <SectionSpacer />
 
   <Section
-    id="software-engineering-cta"
-    heading="Looking to Hire a Software Engineer?"
-    eyebrow="Fifteen years of building for the web, from Apple to Google to PlayStation."
+    id="sound-familiar"
+    heading="Sound familiar?"
+    eyebrow="The work that follows you home"
   >
-    <p>
-      Software engineering is the career that's funded all of this, building
-      accessible, scalable products for companies large and small. If you're
-      hiring, or just curious about that side of the work, I put together a page
-      that covers all of it: the companies, the projects, and the experience
-      behind them.
+    <ul class="grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2">
+      {
+        painPoints.map((pain) => (
+          <li class={cardClass}>
+            <p class="text-lg">&ldquo;{pain}&rdquo;</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <SectionSpacer />
+
+  <Section
+    id="how-it-works"
+    heading="How it works"
+    eyebrow="Four steps, and you approve each one"
+  >
+    <ol class="grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2">
+      <li class={cardClass}>
+        <h3 class="text-xl font-semibold">1. Free 15-minute call</h3>
+        <p class="mt-2">We find where your hours go.</p>
+      </li>
+      <li class={cardClass}>
+        <h3 class="text-xl font-semibold">
+          2. Two-week setup, <Placeholder>[PRICE: flat setup fee]</Placeholder>
+        </h3>
+        <p class="mt-2">
+          I learn your business and load an assistant with it: your services,
+          prices, policies and tone. Then I automate two or three of the biggest
+          time-sinks.
+        </p>
+      </li>
+      <li class={cardClass}>
+        <h3 class="text-xl font-semibold">3. Handoff and training</h3>
+        <p class="mt-2">
+          Short how-to videos made for your team, so it actually gets used.
+        </p>
+      </li>
+      <li class={cardClass}>
+        <h3 class="text-xl font-semibold">
+          4. Monthly support, <Placeholder>[PRICE: monthly fee]</Placeholder>
+        </h3>
+        <p class="mt-2">
+          I keep it running, tune it, and add new automations as you grow.
+        </p>
+      </li>
+    </ol>
+  </Section>
+
+  <SectionSpacer />
+
+  <Section
+    id="by-business-type"
+    heading="What it looks like for your business"
+    eyebrow="Examples to show the idea, not client results"
+  >
+    <ul class="grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        businessTypes.map((type) => (
+          <li class={cardClass}>
+            <h3 class="text-xl font-semibold">{type.name}</h3>
+            <ul class="mt-2 list-disc space-y-1 ps-5">
+              {type.examples.map((example) => (
+                <li>{example}</li>
+              ))}
+            </ul>
+            {type.name === 'Real estate' && (
+              <p class="mt-3 text-sm">
+                <Placeholder>
+                  [PILOT RESULTS: real estate client, with permission]
+                </Placeholder>
+              </p>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+    <p class="text-sm text-muted-foreground">
+      You approve anything that goes out. Your data stays yours. <Placeholder>[PRIVACY PROMISE: confirm exact wording]</Placeholder>
     </p>
-    <ButtonLink href="/software-engineering">
-      See My Software Engineering Work
-    </ButtonLink>
+  </Section>
+
+  <SectionSpacer />
+
+  <Section
+    id="why-me"
+    heading="Why me"
+    eyebrow="Engineer, teacher, and a daily user of what I set up"
+  >
+    <ul class="flex list-none flex-col gap-4 p-0">
+      <li>
+        <p>
+          <strong><Placeholder>[YEARS: since 2008 / N+ years]</Placeholder> building software</strong>, for teams at Apple, Google and PlayStation.
+          <Placeholder>[CHECK: logo and name use is OK under past contracts]</Placeholder>
+        </p>
+        <LogoList logos={logos} />
+      </li>
+      <li>
+        <p>
+          <strong>Accessibility specialist.</strong> What I build works for everyone,
+          including your customers with disabilities.
+        </p>
+      </li>
+      <li>
+        <p>
+          <strong>Making videos for 20+ years.</strong> Training your team is part
+          of the job, not an afterthought. My JavaScript tutorials on YouTube have
+          drawn close to 100k views.
+        </p>
+        <div class="mt-4 max-w-xl">
+          <YouTubeVideo id="NhYMlbKgQzU" title="Advanced JavaScript" />
+        </div>
+      </li>
+      <li>
+        <p>
+          <strong>I use this every day.</strong> My own business runs on the same
+          kind of assistant I'll set up for you. If you want to look under the
+          hood, the <a href="https://github.com/jadeallencook/skills" target="_blank" rel="noopener noreferrer">skills I use are on GitHub</a>.
+        </p>
+      </li>
+      <li>
+        <p>
+          <strong>Local.</strong> I've built websites for Bay Area small businesses
+          like <Placeholder>[CLIENT NAME, with permission]</Placeholder>.
+        </p>
+      </li>
+    </ul>
+  </Section>
+
+  <SectionSpacer />
+
+  <Section id="faq" heading="Questions people ask" eyebrow="FAQ">
+    <FaqAccordion client:visible />
+  </Section>
+
+  <SectionSpacer />
+
+  <Section
+    id="contact"
+    heading="What eats up most of your week?"
+    eyebrow="Tell me, and I'll tell you what I'd automate first"
+  >
+    <form
+      action={formAction}
+      method="POST"
+      class="flex max-w-xl flex-col gap-5"
+    >
+      <div class="flex flex-col gap-2">
+        <label for="contact-name" class={labelClass}>Name</label>
+        <input
+          id="contact-name"
+          name="name"
+          type="text"
+          autocomplete="name"
+          required
+          class={fieldClass}
+        />
+      </div>
+      <div class="flex flex-col gap-2">
+        <label for="contact-email" class={labelClass}>Email</label>
+        <input
+          id="contact-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+          class={fieldClass}
+        />
+      </div>
+      <div class="flex flex-col gap-2">
+        <label for="contact-business-type" class={labelClass}>
+          Business type
+        </label>
+        <select
+          id="contact-business-type"
+          name="business_type"
+          required
+          class={fieldClass}
+        >
+          <option value="">Choose one</option>
+          <option value="real-estate">Real estate</option>
+          <option value="law">Law</option>
+          <option value="accounting">Accounting</option>
+          <option value="insurance">Insurance</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="flex flex-col gap-2">
+        <label for="contact-message" class={labelClass}>
+          What eats up most of your week?
+        </label>
+        <textarea
+          id="contact-message"
+          name="message"
+          rows="5"
+          required
+          class={fieldClass}></textarea>
+      </div>
+      <p class="text-sm text-muted-foreground">All fields are required.</p>
+      <div>
+        <button type="submit" class={buttonVariants({ size: 'lg' })}>
+          Send
+        </button>
+      </div>
+    </form>
+    <p>
+      Prefer to talk? Book a free 15-minute call: <Placeholder>[CALENDLY LINK: new consulting event type, not /recruit]</Placeholder>
+    </p>
+    <p>
+      Or call <a href="tel:+1-510-255-5233">(510) 255-5233</a>. <Placeholder>[KEEP PHONE PUBLIC?]</Placeholder>
+    </p>
   </Section>
 
   <SectionSpacer />

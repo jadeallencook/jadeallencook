@@ -12,7 +12,7 @@ This project uses [shadcn/ui](https://ui.shadcn.com) on Tailwind CSS v4 + React 
 
 ## Layout shell
 
-`default-layout.astro` wraps every page. It renders `<Navigation />` → `<main><slot /></main>` → `<Footer />`, sets `bg-background`/`text-foreground` from the shadcn theme. Theme tokens themselves live in `src/styles/global.css`, not in the layout. Never put page-specific styles here. Optional `socialTitle` (link preview title; Messages drops a trailing site name, so it should make sense alone) and `imageAlt` (link preview alt text); `<slot name="head">` takes page-only tags such as canonical links and JSON-LD. Umami analytics loads here on every page, limited to the live domains with `data-domains`.
+`default-layout.astro` wraps every page. Optional `fullTitle` replaces the default `"{title} | Jade Allen Cook"` `<title>` text as-is; `showFooterCta` (default `true`) passes through to `Footer`'s `showCta`, turned off on the homepage since it has its own contact form. It renders `<Navigation />` → `<main><slot /></main>` → `<Footer />`, sets `bg-background`/`text-foreground` from the shadcn theme. Theme tokens themselves live in `src/styles/global.css`, not in the layout. Never put page-specific styles here. Optional `socialTitle` (link preview title; Messages drops a trailing site name, so it should make sense alone) and `imageAlt` (link preview alt text); `<slot name="head">` takes page-only tags such as canonical links and JSON-LD. Umami analytics loads here on every page, limited to the live domains with `data-domains`.
 
 ## Components
 
@@ -151,9 +151,19 @@ The whole card is tappable: the button's `::after` covers it. `translate-none` o
 
 ---
 
+### `placeholder.astro` (`Placeholder`)
+Yellow `<mark>` (black text, high contrast in both themes) for copy that still needs a decision or a real fact from Jade, e.g. `[PRICE: monthly fee]`. Used on the draft consulting homepage. Every use must be removed before the page goes live; `grep -rn "Placeholder\|bg-yellow-200" src` finds them all.
+
+---
+
+### `faq-accordion.tsx` (`FaqAccordion`)
+React island for the homepage FAQ, same pattern as `ExperienceAccordion` (questions authored in the file). Has its own inline `Placeholder` with the same look as `placeholder.astro`. **Gotcha:** composing `Accordion`/`AccordionItem`/`AccordionTrigger` directly in an `.astro` page fails the build with "Base UI error #9" (each React child renders as its own island, so `AccordionItem`'s context is missing). Put the whole accordion in one `.tsx` component instead.
+
+---
+
 ### Pages overview
 
-- `index.astro` — homepage, content-creation-forward: hero (dual SWE/content-creator identity), YouTube Web Development Series, then a short teaser `Section` (`id="software-engineering-cta"`) pointing to `/software-engineering`.
+- `index.astro` — **draft (branch `draft/consulting-homepage`, not live):** consulting-first homepage for local businesses, built from the second-brain outline `website-homepage-outline-consulting-first.md`. Sections: hero ("Get hours back every week."), Sound familiar?, How it works (`#how-it-works`), By business type, Why me (logos + one YouTube tutorial), FAQ (`FaqAccordion`), and a contact form (`#contact`) whose `action` is the placeholder `FORMSPREE_ENDPOINT_TODO`. Unresolved facts are yellow `Placeholder` marks. The footer CTA block is hidden here. The previous homepage (content-creation-forward, SWE teaser) lives in git history on `master`.
 - `content-creation-for-startups.astro` — service page for startups hiring Jade for product video work.
 - `games.astro` — landing page for the menu links inside Jade's games. Games come first, with no hero image, so they're reachable right away on a phone; the pitch follows. It's for non-technical people with an idea, so talk to the visitor ("you bring the idea") in plain words, not job titles or tech terms. The goal is "Jade can build my idea." Its main CTA emails the Contact address from `nav-links.ts`. Don't pitch accessibility on this page. Linked from the footer's Pages column and the nav's Projects group (with `/community`), not the Services group. When a game's share art changes, recopy it into `src/assets/games/` and re-render `share.jpg`, the page's own link preview image (source and command in `og/games.html`). When adding a game, add its card, its entry in the structured data list, and a place in the share image.
 - `software-engineering.astro` — the recruiter-facing page: Skills & Tech Stack, Companies I've Worked With, Work Experience, How I Got Started, Why Accessibility Matters To Me, Testimonials, About Me. Meant to be linked directly to recruiters/hiring managers, so its `Header` leads with `primaryCtas.recruiterCall` + `resumeLink` CTAs rather than the content-shoot CTA. The "Skills & Tech Stack" and "Testimonials" sections are hardcoded page content (no new shared component), same pattern as `ExperienceAccordion`'s inline prose — skills are derived only from facts already present in `ExperienceAccordion`'s role write-ups, and testimonial quotes must be real, user-supplied quotes (never fabricated).
@@ -177,7 +187,9 @@ Full-bleed nav bar (`border-b`, spans the viewport) with an inner `max-w-7xl` co
 Full-bleed section with an inner `max-w-7xl` container matching nav/main, in three stacked parts separated by shadcn `Separator`s:
 
 1. **CTA block** — headline ("Good work starts with a conversation."), a subtext paragraph, and the same `primaryCtas.contentShoot` / `primaryCtas.recruiterCall` `ButtonLink`s used in `Header.astro` and the nav. Mirrors a typical marketing-site footer CTA (see the shadcnblocks.com reference this was modeled on).
-2. **Link columns** (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-4`) — **Pages** (Home, Content Creation for Startups, Software Engineering, Games, hardcoded), **Resources** (Download My Resume + both `primaryCtas` links, opened in a new tab), **Contact** (phone, email), and **Follow** (the 9 social links) — the latter two pulled from `nav-links.ts`'s `Contact` and `Connect` groups, not duplicated here.
-3. **Bottom bar** — just the copyright line.
+2. **Link columns** (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-4`) — **Other work** (Software engineering (portfolio + resume), Product videos for startups, Games, Community tools, hardcoded; renamed from "Pages" and "Home" dropped on the consulting-homepage draft, since the nav name link covers home), **Resources** (Download My Resume + both `primaryCtas` links, opened in a new tab), **Contact** (phone, email), and **Follow** (the 9 social links) — the latter two pulled from `nav-links.ts`'s `Contact` and `Connect` groups, not duplicated here.
+3. **Bottom bar** — just the copyright line ("Jade Allen Cook · Oakland, CA · Frontend engineer & accessibility specialist" on the consulting draft).
+
+`showCta` prop (default `true`) hides the CTA block and its separator.
 
 `nav-links.ts` (see `navigation.astro` above) is the shared source for Contact, Connect, and the CTA links — editing that file updates the nav dropdowns, the nav/hero/footer CTA buttons, and the footer's Resources column simultaneously. Only `Pages` is footer-specific, since the nav's equivalent ("Services") intentionally excludes "Home" and "Games." The Resources column exists so the resume and both Calendly links stay reachable somewhere even though they're no longer both featured as top-level primary buttons everywhere (previously "Book a Call" + "Download My Resume" filled that role; now the primary pair is audience-specific and resume moved down to a secondary/reference link).
