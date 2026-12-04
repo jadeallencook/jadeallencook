@@ -9,9 +9,10 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+// headings go to MDX posts as props.headings (for ArticleToc).
+const { Content, headings } = await render(post);
 ---
 
 <ArticleLayout {...post.data}>
-  <Content />
+  <Content headings={headings} />
 </ArticleLayout>

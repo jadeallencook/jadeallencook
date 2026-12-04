@@ -212,3 +212,21 @@ Full-bleed section with an inner `max-w-7xl` container matching nav/main, in thr
 `showCta` prop (default `true`) hides the CTA block and its separator.
 
 `nav-links.ts` (see `navigation.astro` above) is the shared source for Contact, Connect, and the CTA links — editing that file updates the nav dropdowns, the nav/hero/footer CTA buttons, and the footer's Resources column simultaneously. Only `Pages` is footer-specific, since the nav's equivalent ("Services") intentionally excludes "Home" and "Games." The Resources column exists so the resume and both Calendly links stay reachable somewhere even though they're no longer both featured as top-level primary buttons everywhere (previously "Book a Call" + "Download My Resume" filled that role; now the primary pair is audience-specific and resume moved down to a secondary/reference link).
+
+---
+
+## Article components (`src/components/article/`)
+
+Added for the real estate article layout pass (PR #58, 2026-12-04), after Jade called the plain markdown version "a GIANT wall of text". Use them from `.mdx` posts in `src/content/blog/`. Rules: the words stay real text in document order (reads fine with CSS off), every list keeps `<ol>`/`<ul>` semantics with `role="list"` (the article layout's markdown list styles skip `role="list"` lists), and decorative chrome is `aria-hidden`.
+
+- `article-toc.astro` (`ArticleToc`): `<nav aria-label="In this article">` with the post's h2s. In MDX: `<ArticleToc headings={props.headings} />` (`[...slug].astro` passes `headings` from `render()`). A box under the intro below `xl`; at `xl` (1280px+) it sits in the left margin and sticks. A small script sets `aria-current="location"` on the section you're reading.
+- `timeline.astro` + `timeline-item.astro`: vertical timeline (`<ol>`). Each item starts with an h3 whose time is wrapped in a span: `### <span>Tuesday, 9:04 pm:</span> a lead comes in`; the span shows as a muted label above the rest. Pass `last` to the final item to end the rail.
+- `mock-figure.astro` (`MockFigure caption="..."`): `<figure>` for made-up UI mocks; the figcaption always starts with "Example:". Inside: `email-draft-mock.astro` (`to`, `subject`, body `<p>`s in the slot; uses `fake-link.astro` for link-looking text that isn't a link), `text-alert-mock.astro`, `calendar-mock.astro`, `listing-versions-mock.astro` (placeholder lines, no invented listing copy). `draft-badge.astro` is the "Draft · waiting for your OK" pill. Mock text must match the article and invent no client data.
+- `time-saved-chart.astro`: before/after bar chart in plain HTML/CSS, `groups` of `{ title, rows: [{ label, minutes, value, after? }] }` plus a visible `caption`. Every value is visible text, bars are `aria-hidden`.
+- `not-list.astro` + `not-item.astro` (`lead`): "what it doesn't do" cards with an ✕ icon.
+- `numbered-steps.astro` + `numbered-step.astro` (`n`, `lead`): numbered circles, same look as the homepage "How it works".
+- `part-cards.astro` + `part-card.astro` (`n`, `lead`): two or three parallel parts side by side.
+- `callout.astro`: accent-bordered highlight for one key sentence.
+- `prompt-list.astro` (`prompts`): example requests as chat bubbles.
+
+Props are plain strings, so SmartyPants doesn't run on them: type curly apostrophes (’) in `lead` props yourself.

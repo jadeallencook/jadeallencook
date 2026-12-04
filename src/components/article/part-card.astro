@@ -1,0 +1,12 @@
+---
+interface Props {
+  n: number;
+  lead: string;
+}
+const { n, lead } = Astro.props;
+---
+
+<li class="m-0 flex flex-col gap-3 rounded-2xl border border-border bg-card p-5 text-base sm:p-6">
+  <span aria-hidden="true" class="text-sm font-semibold text-muted-foreground">Part {n}</span>
+  <p class="m-0"><strong class="block text-lg">{lead}</strong> <slot /></p>
+</li>

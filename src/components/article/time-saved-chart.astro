@@ -1,0 +1,57 @@
+---
+// Before/after bar chart for the real estate article's own example numbers.
+// Plain HTML/CSS. Every value is visible text, so the bars themselves are
+// aria-hidden and screen readers get the same numbers as the labels.
+interface Row {
+  label: string;
+  minutes: number;
+  value: string;
+  after?: boolean;
+}
+interface Group {
+  title: string;
+  rows: Row[];
+}
+interface Props {
+  groups: Group[];
+  caption: string;
+  max?: number;
+}
+const { groups, caption } = Astro.props;
+const max = Astro.props.max ?? Math.max(...groups.flatMap((g) => g.rows.map((r) => r.minutes)));
+---
+
+<figure class="m-0 flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 text-base shadow-sm sm:p-6">
+  <figcaption class="flex flex-col gap-1">
+    <span class="font-semibold">Minutes per week, before and after</span>
+    <span class="text-sm text-muted-foreground">{caption}</span>
+  </figcaption>
+  <div class="flex flex-col gap-6">
+    {
+      groups.map((g) => (
+        <div class="flex flex-col gap-3">
+          <p class="m-0 font-semibold">{g.title}</p>
+          <ul role="list" class="m-0 flex list-none flex-col gap-3 p-0">
+            {g.rows.map((r) => (
+              <li class="m-0 flex flex-col gap-1 p-0">
+                <span class="flex items-baseline justify-between gap-3">
+                  <span class="min-w-0 text-muted-foreground">{r.label}</span>
+                  <span class="shrink-0 whitespace-nowrap font-semibold tabular-nums">{r.value}</span>
+                </span>
+                <span aria-hidden="true" class="block h-3 w-full rounded-full bg-muted">
+                  <span
+                    class:list={[
+                      'block h-3 rounded-full',
+                      r.after ? 'bg-primary dark:bg-sky-400' : 'bg-muted-foreground',
+                    ]}
+                    style={`width:${Math.max(2, (r.minutes / max) * 100)}%`}
+                  />
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</figure>

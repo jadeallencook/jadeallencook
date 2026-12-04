@@ -1,11 +1,12 @@
-// Content collections. Blog posts are markdown files in src/content/blog/;
+// Content collections. Blog posts are markdown (.md) or MDX (.mdx,
+// for posts that use article components) files in src/content/blog/;
 // the file name is the URL slug (/blog/<file-name>).
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const blog = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
   schema: z.object({
     // The h1 and the <title>.
     title: z.string(),

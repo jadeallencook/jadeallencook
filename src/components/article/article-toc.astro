@@ -1,0 +1,77 @@
+---
+// "In this article" jump links for a blog post. Takes the post's headings
+// from render() (passed into MDX as props.headings) and lists the h2s.
+// Below xl it's a box in the reading flow; at xl and up it moves into the
+// left margin and sticks while you scroll. A small script marks the section
+// you're reading with aria-current.
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const { headings = [] } = Astro.props;
+const items = headings.filter((h) => h.depth === 2);
+---
+
+<nav
+  aria-label="In this article"
+  data-article-toc
+  class="not-prose rounded-2xl border border-border bg-card p-5 text-base sm:p-6 xl:absolute xl:top-0 xl:right-full xl:mr-12 xl:h-full xl:w-52 xl:rounded-none xl:border-0 xl:bg-transparent xl:p-0"
+>
+  <div class="xl:sticky xl:top-8">
+    <p class="mb-3 font-semibold">In this article</p>
+    <ol
+      role="list"
+      class="m-0 grid list-none gap-1 p-0 sm:grid-cols-2 sm:gap-x-6 xl:grid-cols-1 xl:border-s xl:border-border"
+    >
+      {
+        items.map((h) => (
+          <li class="m-0 p-0">
+            <a
+              href={`#${h.slug}`}
+              class="-ms-px block rounded-md py-1.5 leading-snug text-muted-foreground underline underline-offset-4 hover:text-foreground aria-[current]:font-semibold aria-[current]:text-foreground xl:border-s-2 xl:border-transparent xl:ps-4 xl:no-underline xl:hover:underline xl:aria-[current]:border-foreground xl:rounded-none"
+            >
+              {h.text}
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</nav>
+
+<script>
+  // Highlight the section in view (aria-current). Progressive enhancement only.
+  const nav = document.querySelector('[data-article-toc]');
+  const links = nav ? [...nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')] : [];
+  const targets = links
+    .map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+    .filter((el): el is HTMLElement => !!el);
+  if (targets.length) {
+    const update = () => {
+      let current: HTMLElement | undefined;
+      for (const t of targets) {
+        if (t.getBoundingClientRect().top < window.innerHeight * 0.3) current = t;
+      }
+      links.forEach((a) => {
+        if (current && a.hash === `#${current.id}`) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    let ticking = false;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          update();
+          ticking = false;
+        });
+      },
+      { passive: true }
+    );
+    update();
+  }
+</script>

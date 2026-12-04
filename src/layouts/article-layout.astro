@@ -26,7 +26,10 @@ const bodyClass = [
   '[&_h2]:mt-8 [&_h2]:text-balance [&_h2]:text-2xl sm:[&_h2]:text-3xl [&_h2]:font-semibold [&_h2]:leading-tight [&_h2]:tracking-tight',
   '[&_h3]:mt-4 [&_h3]:text-balance [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:leading-snug sm:[&_h3]:text-2xl',
   '[&_h2+*]:-mt-2 [&_h3+*]:-mt-3',
-  '[&_ul]:list-disc [&_ol]:list-decimal [&_ul]:ps-6 [&_ol]:ps-6 [&_li+li]:mt-3 [&_li]:ps-1 [&_li::marker]:text-muted-foreground',
+  // Plain markdown lists only: article components mark their lists
+  // role="list" and style themselves.
+  '[&_ul:not([role=list])]:list-disc [&_ol:not([role=list])]:list-decimal [&_:is(ul,ol):not([role=list])]:ps-6',
+  '[&_:is(ul,ol):not([role=list])>li+li]:mt-3 [&_:is(ul,ol):not([role=list])>li]:ps-1 [&_li::marker]:text-muted-foreground',
   '[&_strong]:font-semibold',
   '[&_li_a]:underline [&_li_a]:underline-offset-2',
   '[&_:is(h2,h3)]:scroll-mt-8',
@@ -68,7 +71,7 @@ const bodyClass = [
         )
       }
     </header>
-    <div class:list={[bodyClass]}>
+    <div class:list={['relative', bodyClass]}>
       <slot />
     </div>
   </article>

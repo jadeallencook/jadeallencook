@@ -30,7 +30,8 @@ src/
     default-layout.astro → shell + shadcn theme classes
     article-layout.astro → long-form post layout (blog), wraps default-layout
   content/
-    blog/*.md            → blog posts; file name = URL slug (/blog/<file-name>)
+    blog/*.md|*.mdx      → blog posts; file name = URL slug (/blog/<file-name>). Use .mdx
+                           to use article components (src/components/article/)
   content.config.ts      → content collections (blog schema: title, description, pubDate?)
   lib/
     utils.ts             → cn() helper (clsx + tailwind-merge)
@@ -55,7 +56,7 @@ components.json          → shadcn CLI config
 .prettierrc           → htmlWhitespaceInsensitivity: "strict"
 ```
 
-Stack: Astro + React (`@astrojs/react`, for shadcn's interactive components only) + Tailwind CSS v4 + shadcn/ui. Most components stay plain `.astro`; only components needing real interactivity (e.g. `ExperienceAccordion.tsx`) are React islands.
+Stack: Astro + MDX (`@astrojs/mdx`, blog posts only) + React (`@astrojs/react`, for shadcn's interactive components only) + Tailwind CSS v4 + shadcn/ui. Most components stay plain `.astro`; only components needing real interactivity (e.g. `ExperienceAccordion.tsx`) are React islands.
 
 ---
 
