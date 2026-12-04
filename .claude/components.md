@@ -140,14 +140,22 @@ Card for one game on `/games`, and one project on `/community`. Renders an `<li>
 
 | Prop | Type | Description |
 |---|---|---|
-| `name` | `string` | Game or project name, used for the h2 and the "{action} {name}" button |
-| `action` | `string?` | The button's verb, default `Play`. `/community` uses `Visit`. Joined in a template string: a bare `{action} {name}` in Astro loses the space |
-| `href` | `string` | The game's own domain |
+| `name` | `string` | Game or project name, used for the h2 (which holds the card's one link) |
+| `action` | `string?` | Verb on the decorative "Play →" affordance, default `Play`. `/community` uses `Visit` |
+| `href` | `string` | The game's own domain. Its hostname is shown at the bottom of the card |
 | `image` | `ImageMetadata` | 1200x630 share art, copied from the game's repo into `src/assets/games/` (or the project's into `src/assets/community/`) |
+| `tag` | `string?` | Short label above the name ("Dice game"), eyebrow-style (`order-[-1]`, after the h2 in the DOM) |
+| `compact` | `boolean?` | Phones only: one-row card (small art, name, "Play →"), no blurb or domain, so all four games fit above the fold. `/games` uses it |
 
 `<slot />` accepts one or two sentences of plain text.
 
-The whole card is tappable: the button's `::after` covers it. `translate-none` on `:active` is required, because the button's default press animation would make it the containing block and shrink the tap area mid-click. Links open in the same tab on purpose, since players come and go between games. The image `alt` is empty because the h2 names the game.
+The whole card is one link (2026-12-04 rework, PR "games build offer"): the h2's `<a>` stretches over the card with `::after`, so screen readers hear one link named after the game instead of four identical "Play X" buttons. "Play →" is `aria-hidden`. Hover and `:has(a:focus-visible)` both lift the card, darken its border and zoom the art (`motion-safe` only). Links open in the same tab on purpose, since players come and go between games. The image `alt` is empty because the h2 names the game.
+
+### `idea-to-game-walkthrough.tsx` (`IdeaToGameWalkthrough`)
+React island on `/games` (`client:idle`): four real moments from Acey-Deucey's git history (the idea written down, first playable 36 minutes later, art and characters, live on its own site), each with real commit messages and a visual. Same WAI-ARIA tabs + Next/Back + live region pattern as `lantern-lane-demo.tsx`. Prop `images` = URLs from `getImage()` in `games.astro` (React can't use `<Image>`). Assets live in `src/assets/games/acey-deucey-story/`: `first-playable.jpg` is a screenshot of commit b9e8836 rebuilt as-is, `live-home.jpg` the live site on 2026-12-04, `cartoon-mike.png` cropped from the first. Every time and message is verbatim from `git log`; don't edit them into marketing copy.
+
+### `games-commit-chart.astro` (`GamesCommitChart`)
+Static small-multiples bar chart on `/games`: commits per day per game, Nov 28 to Dec 2, 2026, from each repo's `git log` (counts hardcoded, method in the file's comment). Single hue `--ui-accent`, shared linear scale, direct labels on non-zero days, chart `aria-hidden` with the same numbers in a real `<table>` inside "Show the numbers as a table".
 
 ---
 
