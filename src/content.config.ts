@@ -7,14 +7,20 @@ import { z } from 'astro/zod';
 
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
-  schema: z.object({
-    // The h1 and the <title>.
-    title: z.string(),
-    // Meta description and link preview text. Aim for 150 to 160 characters.
-    description: z.string(),
-    // Optional: shown on the post and used for sorting once posts have dates.
-    pubDate: z.coerce.date().optional(),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      // The h1 and the <title>.
+      title: z.string(),
+      // Meta description and link preview text. 155 characters max, so
+      // search results don't cut it off.
+      description: z.string(),
+      // Optional: shown on the post and used for sorting once posts have dates.
+      pubDate: z.coerce.date().optional(),
+      // Link preview image: 1200x630 JPG in src/assets/og/ (source in og/),
+      // path relative to the post file. Always pass imageAlt with it.
+      image: image().optional(),
+      imageAlt: z.string().optional(),
+    }),
 });
 
 export const collections = { blog };

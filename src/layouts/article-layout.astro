@@ -9,9 +9,11 @@ interface Props {
   title: string;
   description: string;
   pubDate?: Date;
+  image?: ImageMetadata;
+  imageAlt?: string;
 }
 
-const { title, description, pubDate } = Astro.props;
+const { title, description, pubDate, image, imageAlt } = Astro.props;
 
 // Same nav button as the consulting homepage: the free call.
 const navCta = { label: 'Free 15-min call', href: consultingCall.href };
@@ -40,13 +42,12 @@ const bodyClass = [
   title={title}
   description={description}
   ogType="article"
+  image={image}
+  imageAlt={imageAlt}
   showFooterCta={false}
   showRecruiterCta={false}
   navCta={navCta}
 >
-  <Fragment slot="head">
-    <link rel="canonical" href={Astro.url} />
-  </Fragment>
   <article
     class="mx-auto w-full max-w-[68ch] pb-16 text-lg leading-relaxed lg:pt-8 lg:pb-24"
   >

@@ -2,6 +2,8 @@
 // /blog: list of posts in the blog collection, newest first once posts have dates.
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/default-layout.astro';
+// The newest post's share image, until the blog has its own.
+import shareImage from '../../assets/og/ai-assistant-for-real-estate-agents.jpg';
 import { consultingCall } from '../../components/nav-links';
 
 const posts = (await getCollection('blog')).sort(
@@ -12,7 +14,9 @@ const navCta = { label: 'Free 15-min call', href: consultingCall.href };
 
 <Layout
   title="Blog"
-  description="Plain-language articles from Jade Allen Cook about assistants and simple automations for small businesses."
+  description="Plain-language articles on AI assistants and simple automations for small businesses, with real examples of the busywork they take off your plate."
+  image={shareImage}
+  imageAlt="What an AI Assistant Looks Like for a Real Estate Agent, by Jade Allen Cook. A text from the assistant says a new lead draft is ready, above a Monday list of who to call this week, each with a draft ready."
   showFooterCta={false}
   showRecruiterCta={false}
   navCta={navCta}

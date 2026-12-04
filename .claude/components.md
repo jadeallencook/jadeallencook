@@ -178,7 +178,7 @@ A11y decisions: Next/Back are never `disabled` (that drops focus to `<body>`); B
 ---
 
 ### `article-layout.astro` (blog posts)
-Shared layout for long-form posts, used by `src/pages/blog/[...slug].astro`. Props: `title` (the h1 and `<title>`), `description` (meta + OG), optional `pubDate` (renders a `<time>` under the h1 only if set). Wraps `default-layout` with `ogType="article"`, a canonical link, the consulting nav button ("Free 15-min call"), footer CTA and recruiter button off.
+Shared layout for long-form posts, used by `src/pages/blog/[...slug].astro`. Props: `title` (the h1 and `<title>`), `description` (meta + OG), optional `pubDate` (renders a `<time>` under the h1 only if set), optional `image` + `imageAlt` (link preview; set in the post's frontmatter, e.g. `image: ../../assets/og/<slug>.jpg`, rendered from `og/<slug>.html`). Wraps `default-layout` with `ogType="article"` (canonical comes from the default layout), the consulting nav button ("Free 15-min call"), footer CTA and recruiter button off.
 
 Content-first: one centered `<article>` column at `max-w-[68ch]` and `text-lg leading-relaxed` (about 70 characters a line), so it reads like a plain document. Markdown output can't take classes, so heading/list/strong styles are arbitrary variants on the body wrapper (`[&_h2]:...`); the first paragraph is styled as a standfirst (`text-xl`). Inline links inherit `<main>`'s underline rule. To add a post: drop a `.md` file in `src/content/blog/` with `title` and `description` frontmatter; don't put an `# h1` in the body (the layout renders it). No images/screenshots yet; when they come, use `astro:assets` or markdown images with real alt text.
 
