@@ -43,6 +43,10 @@ export const navGroups: NavGroup[] = [
         label: 'Software Engineering',
         href: '/software-engineering',
       },
+      {
+        label: 'Book a Content Shoot',
+        href: 'https://calendly.com/jadeallencook/educational-content-consultation',
+      },
     ],
   },
   {

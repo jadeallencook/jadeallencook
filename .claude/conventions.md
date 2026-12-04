@@ -41,6 +41,16 @@ The site was migrated from a hand-rolled CSS-variable design-token system to [sh
 - Tailwind v4's Preflight does **not** set `cursor: pointer` on `<button>` (unlike `<a>`, which gets it from the browser UA stylesheet by default) — every custom `<button>` looks unclickable on hover unless something sets the cursor. Fixed globally in `global.css`'s `@layer base` with `button:not(:disabled) { cursor: pointer; }`, so this covers every button on the site (including generated `ui/*.tsx` triggers) without hand-editing those files. Don't re-add `cursor-pointer` piecemeal on individual buttons — the global rule already covers it.
 - shadcn's `buttonVariants()` base classes are `inline-flex items-center justify-center` — that `inline-flex` is what vertically *and* horizontally centers the label. If a responsive override switches `display` away from `flex`/`inline-flex` (e.g. a breakpoint variant like `max-sm:block` to make a button full-width), it silently kills that centering too, since `items-center`/`justify-center` do nothing on non-flex elements — the text then sits per the browser's default line-box positioning, which reads as vertically off-center. When making a `ButtonLink` full-width at a breakpoint, switch to `max-sm:flex` (keeps flex, just changes width), never `max-sm:block`. `text-center`/`justify-center` alone won't fix vertical centering if display isn't flex.
 
+## Homepage layout (PR #55 layout pass, 2026-12-04)
+
+Jade's feedback on the first homepage draft: one left-aligned column with dead right half, inconsistent widths and identical dark boxes everywhere did not look "modern or clean". The rules the homepage now follows:
+
+- Every section spans the same `max-w-7xl` container from `<main>`; only running text is capped at `max-w-prose`. No section-specific narrower widths (the old FAQ `max-w-3xl` / form `max-w-xl` mismatch).
+- Use the full width with 12-column grids: hero 7/5 (text/photo), "split" sections with the heading on the left 4 cols and content on the right 8 (Sound familiar, FAQ), Why me as credential cards beside the video, contact as intro + form side by side.
+- Vary treatments instead of boxing everything: accent-bordered quotes, a tinted rounded-3xl panel for "How it works" and the contact form, cards only where items are parallel (business types, credentials). Sections breathe with `py-16 lg:py-24` instead of `SectionSpacer` rules.
+- Hero CTAs are large (`h-12 px-6 text-base`) and the h1 scales up to `xl:text-[5rem]`.
+- Panels use `bg-card`, not `bg-muted`: in light mode `text-muted-foreground` on `bg-muted` drops under 4.5:1.
+
 ## Inline links in Astro templates
 
 **Problem:** Astro strips whitespace between a text node and an `<a>` tag when they appear on separate lines, producing "wordlink" instead of "word link".
