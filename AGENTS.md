@@ -35,7 +35,7 @@ src/
   content.config.ts      → content collections (blog schema: title, description, pubDate?, updatedDate?, image?, imageAlt?)
   lib/
     utils.ts             → cn() helper (clsx + tailwind-merge)
-    structured-data.ts   → site-level JSON-LD (Person, WebSite), canonicalUrl(), priceNumber()
+    structured-data.ts   → site-level JSON-LD (Person, WebSite), canonicalUrl(), priceNumber(), profilePage()
   styles/
     global.css           → Tailwind + shadcn theme tokens, dark mode
   pages/
@@ -47,6 +47,8 @@ src/
                            "Got an idea? Let's build it" (walkthrough, commit chart, free call)
     community.astro      → Techletariats, Communalists, Fedbook (same cards as games)
     software-engineering.astro
+    about.astro          → /about: hero, story timeline (src/components/about/), what I care
+                           about, outside work photo grid, find me, free call
     blog/index.astro     → /blog, lists posts
     blog/[...slug].astro → one page per post in src/content/blog/
     404.astro            → branded not-found page (noindex); Vercel serves dist/404.html with a 404 status
@@ -55,6 +57,8 @@ src/
 public/robots.txt        → allow all + Sitemap line
 og/games.html            → source for the /games link preview image
 og/community.html        → source for the /community link preview image
+og/about.html            → source for src/assets/og/about.jpg (the /about share image)
+documentation/analytics-events.md → every Umami custom event (data-umami-event)
 og/home.html, og/time-back.html, og/ai-assistant-for-real-estate-agents.html → sources for src/assets/og/*.jpg (share images; /blog reuses the article's)
 components.json          → shadcn CLI config
 .claude/

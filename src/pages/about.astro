@@ -1,0 +1,495 @@
+---
+// /about: the longer version of Jade. Hero, an interactive story timeline,
+// what Jade cares about, life outside work (a photo grid), where to find
+// Jade online, and the free 15-minute call.
+//
+// Content source: second-brain/documentation/content-about-page.md (research,
+// outline, draft copy) plus Jade's two 2026-12-04 answer blocks, which win
+// where they differ. Left out on purpose: the partner's name, birthday,
+// phone number, proudest moment and "friends' 3 words". Values language
+// (neighbors, community, sharing, equality), never party politics.
+import { Image } from 'astro:assets';
+import {
+  AirplaneTiltIcon,
+  ButterflyIcon,
+  CameraIcon,
+  ChairIcon,
+  DiscoBallIcon,
+  EqualsIcon,
+  FacebookLogoIcon,
+  GithubLogoIcon,
+  HandHeartIcon,
+  HouseLineIcon,
+  InstagramLogoIcon,
+  LinkedinLogoIcon,
+  MaskHappyIcon,
+  MountainsIcon,
+  PawPrintIcon,
+  PlantIcon,
+  ShareNetworkIcon,
+  ThreadsLogoIcon,
+  TumblrLogoIcon,
+  UsersThreeIcon,
+  XLogoIcon,
+  YoutubeLogoIcon,
+} from '@phosphor-icons/react/dist/ssr';
+import desertSelfie from '../assets/jade-allen-cook-selfie-joshua-tree-desert.png';
+import shareImage from '../assets/og/about.jpg';
+import { outsidePhotos, photoImage } from '../components/about/outside-photos';
+import StoryTimeline from '../components/about/story-timeline.astro';
+import ButtonLink from '../components/button-link.astro';
+import Eyebrow from '../components/eyebrow.astro';
+import { consultingCall, navGroups } from '../components/nav-links';
+import Layout from '../layouts/default-layout.astro';
+import { canonicalUrl, profilePage } from '../lib/structured-data';
+
+// Same building blocks as /time-back and the homepage.
+const sectionClass = 'py-16 lg:py-24';
+const headingGroupClass = 'flex flex-col gap-3';
+const h2Class = 'text-balance text-3xl font-semibold tracking-tight lg:text-4xl';
+const panelClass =
+  'rounded-3xl border border-border bg-card px-6 py-10 sm:px-10 lg:px-14 lg:py-16';
+const bigButtonClass = 'h-12 px-6 text-base me-0 max-sm:mt-0';
+const iconClass = 'size-6 shrink-0';
+
+const onThisPage = [
+  { label: 'My story', href: '#story' },
+  { label: 'What I care about', href: '#what-i-care-about' },
+  { label: 'Outside work', href: '#outside-work' },
+  { label: 'Find me', href: '#find-me' },
+];
+
+const quickFacts = [
+  { term: 'On the web', detail: 'Since before MySpace' },
+  { term: 'Teams', detail: 'Apple, Google, PlayStation' },
+  { term: 'Home', detail: 'West Oakland, CA' },
+  { term: 'Sidekick', detail: 'Dilla, my dog' },
+];
+
+const values = [
+  {
+    icon: HandHeartIcon,
+    title: 'Accessibility',
+    body: 'Before I build anything, I picture someone with a different access need than mine and build for them first. Captions made for Deaf viewers also help everyone watching on a quiet train. It tends to work better for everyone.',
+  },
+  {
+    icon: UsersThreeIcon,
+    title: 'Community',
+    body: 'I build tools for people organizing together, like Communalists for mutual aid groups. I’d rather teach someone a skill than gatekeep it.',
+    link: { label: 'See the community tools', href: '/community' },
+  },
+  {
+    icon: HouseLineIcon,
+    title: 'Neighbors',
+    body: 'I like knowing the people around me. A little book box in Berkeley that lends out movies made my week once. Small things like that turn a street into a neighborhood.',
+  },
+  {
+    icon: ShareNetworkIcon,
+    title: 'Sharing',
+    body: 'Most of what I know, someone shared for free. So I share back: 600+ videos on YouTube and 130+ public projects on GitHub.',
+  },
+  {
+    icon: EqualsIcon,
+    title: 'Equality',
+    body: 'Everyone deserves the same shot at using what we build. The more I learned about the hurdles some communities face, the more I noticed the privileges I’d taken for granted.',
+  },
+  {
+    icon: PlantIcon,
+    title: 'Being vegan',
+    body: 'I eat vegan. It’s one of the most impactful things one person can do, and the Bay makes it easy. Vegan pastries help.',
+  },
+];
+
+const outsideList = [
+  {
+    icon: CameraIcon,
+    title: 'Photo and video',
+    body: 'Since I was a kid. Lifestyle, unstaged moments, nature and adventure.',
+  },
+  {
+    icon: AirplaneTiltIcon,
+    title: 'Travel',
+    body: 'You’ll usually find me in the middle of nowhere.',
+  },
+  {
+    icon: MountainsIcon,
+    title: 'Adventure',
+    body: 'Climbing at the gym nearby, skateboarding, biking, snorkeling, bodyboarding and kayaking.',
+  },
+  {
+    icon: PawPrintIcon,
+    title: 'Walks with Dilla',
+    body: 'Around West Oakland with my dog, J Dilla Dingo. Dilla for short.',
+  },
+  {
+    icon: MaskHappyIcon,
+    title: 'Musical theater nights',
+    body: 'My partner does musical theater, so we see a lot of shows.',
+  },
+  {
+    icon: DiscoBallIcon,
+    title: 'Roller skate night',
+    body: 'Music, lights and a lot of people going in circles together.',
+  },
+  {
+    icon: ChairIcon,
+    title: 'The skateboard chair',
+    body: 'Yes, a chair on a skateboard. I’ve ridden it around Lake Merritt.',
+  },
+];
+
+// The footer's Follow links (the Connect nav group), same order and URLs.
+const socialIcons = {
+  LinkedIn: LinkedinLogoIcon,
+  GitHub: GithubLogoIcon,
+  YouTube: YoutubeLogoIcon,
+  Bluesky: ButterflyIcon,
+  Instagram: InstagramLogoIcon,
+  Twitter: XLogoIcon,
+  Tumblr: TumblrLogoIcon,
+  Facebook: FacebookLogoIcon,
+  Threads: ThreadsLogoIcon,
+} as const;
+const socialDetails: Record<keyof typeof socialIcons, string> = {
+  LinkedIn: 'The professional version.',
+  GitHub: '130+ public projects, including the games and community tools.',
+  YouTube: '600+ videos, from JavaScript lessons to swans and skateboard chairs.',
+  Bluesky: 'Photos, quotes and little discoveries.',
+  Instagram: 'Reels from around the Bay.',
+  Twitter: 'Short posts, now and then.',
+  Tumblr: 'Photos, quotes and things worth keeping.',
+  Facebook: 'Life updates, now and then.',
+  Threads: 'Little finds, like that Berkeley book box.',
+};
+const socialLinks = navGroups
+  .find((group) => group.label === 'Connect')!
+  .items.map((link) => {
+    const label = link.label as keyof typeof socialIcons;
+    return {
+      ...link,
+      icon: socialIcons[label],
+      detail: socialDetails[label],
+      event: `about-social-${link.label.toLowerCase()}`,
+    };
+  });
+const emailLink = navGroups
+  .find((group) => group.label === 'Contact')!
+  .items.find((link) => link.href.startsWith('mailto:'))!;
+
+// The first photo is wide; the rest sit two by two. If one would be left
+// alone on the last row, it goes wide too, so the grid never has a hole.
+const photos = outsidePhotos.map((photo, i, all) => ({
+  ...photo,
+  image: photoImage(photo.file),
+  wide: i === 0 || (i === all.length - 1 && (all.length - 1) % 2 === 1),
+}));
+
+const navCta = { label: 'Free 15-min call', href: consultingCall.href };
+const title = 'About Jade Allen Cook';
+const description =
+  'Born in Michigan, building for the web since before MySpace, now in West Oakland. My story, what I care about, and where to find me.';
+const pageUrl = canonicalUrl(Astro.url.pathname);
+const schema = profilePage({
+  pageUrl,
+  name: title,
+  description,
+  imageUrl: new URL(shareImage.src, Astro.site).href,
+  personDetails: {
+    jobTitle: 'Frontend software engineer',
+    description:
+      'Frontend software engineer and accessibility specialist who helps small businesses get hours back with AI.',
+    homeLocation: {
+      '@type': 'Place',
+      name: 'West Oakland, California',
+    },
+    knowsAbout: [
+      'Frontend development',
+      'Web accessibility',
+      'AI assistants and automations',
+      'Photography and video',
+    ],
+  },
+});
+---
+
+<Layout
+  title={title}
+  fullTitle={title}
+  description={description}
+  image={shareImage}
+  imageAlt="Hi, I'm Jade. Building for the web since before MySpace. A selfie of Jade in a cream sweater in the desert at dusk, beside a route from Michigan (before MySpace) to Utah (2015), San Jose (2019) and West Oakland (2025)."
+  showFooterCta={false}
+  showRecruiterCta={false}
+  navCta={navCta}
+  schema={schema}
+>
+  <header
+    class="grid grid-cols-1 items-center gap-10 pb-8 lg:grid-cols-12 lg:gap-16 lg:pt-8 lg:pb-16"
+  >
+    <div class="flex flex-col gap-6 lg:col-span-7">
+      <h1
+        class="text-balance text-5xl font-extrabold tracking-tight sm:text-6xl xl:text-[5rem] xl:leading-[1.05]"
+      >
+        Hi, I’m Jade.
+      </h1>
+      <Eyebrow>Born in Michigan, now in West Oakland</Eyebrow>
+      <p class="max-w-prose text-lg sm:text-xl">
+        I was making web pages before MySpace was a thing, and now I build apps
+        you’ve probably used. These days I help small businesses get hours back
+        with AI, and make games and community tools on the side.
+      </p>
+      <p class="max-w-prose text-muted-foreground">
+        This is the longer version: where I came from, what I care about, and
+        where to find me.
+      </p>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <ButtonLink
+          href={consultingCall.href}
+          external
+          class={bigButtonClass}
+          data-umami-event="about-cta-hero"
+        >
+          {consultingCall.label}
+        </ButtonLink>
+        <ButtonLink
+          href="#story"
+          isSecondary
+          class={bigButtonClass}
+          data-umami-event="about-cta-story"
+        >
+          Read my story
+        </ButtonLink>
+      </div>
+      <dl class="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-6 sm:grid-cols-4">
+        {
+          quickFacts.map((fact) => (
+            <div class="flex flex-col gap-0.5">
+              <dt class="text-sm text-muted-foreground">{fact.term}</dt>
+              <dd class="font-semibold">{fact.detail}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+    <figure class="flex flex-col gap-3 lg:col-span-5">
+      <Image
+        src={desertSelfie}
+        alt="Jade in a cream cable-knit sweater, taking a selfie in the desert at dusk, with a gravel lot, a small white house and a palm tree behind him."
+        widths={[480, 760, 1000]}
+        sizes="(min-width: 1024px) 40vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="aspect-[4/3] h-auto w-full rounded-3xl border border-border object-cover object-[45%_50%] shadow-sm lg:aspect-[4/5]"
+      />
+      <figcaption class="text-sm text-muted-foreground">
+        Out in the Joshua Tree desert.
+      </figcaption>
+    </figure>
+  </header>
+
+  <nav aria-label="On this page" class="border-y border-border py-4">
+    <ul role="list" class="flex list-none flex-wrap gap-x-6 gap-y-2 p-0">
+      {
+        onThisPage.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="font-medium text-foreground underline underline-offset-4 hover:text-muted-foreground"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <section
+    aria-labelledby="story"
+    class:list={[sectionClass, 'flex scroll-mt-6 flex-col gap-10']}
+  >
+    <div class={headingGroupClass}>
+      <h2 id="story" class={h2Class}>My story</h2>
+      <Eyebrow>Michigan to Utah to San Jose to West Oakland</Eyebrow>
+      <p class="max-w-prose text-lg">
+        Everything is connected. The way I write code comes from how I move
+        through the world. Step through it one chapter at a time with Next and
+        Back, or pick a year.
+      </p>
+    </div>
+    <StoryTimeline />
+  </section>
+
+  <section
+    aria-labelledby="what-i-care-about"
+    class:list={[sectionClass, 'flex flex-col gap-10 border-t border-border']}
+  >
+    <div class={headingGroupClass}>
+      <h2 id="what-i-care-about" class={h2Class}>What I care about</h2>
+      <Eyebrow>Technology should meet people where they are</Eyebrow>
+      <p class="max-w-prose text-lg">
+        The work is technical, but it’s also deeply human. These show up in
+        everything I build, and in how I try to live.
+      </p>
+    </div>
+    <ul role="list" class="grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+      {
+        values.map((value) => (
+          <li class="flex flex-col gap-3 rounded-2xl border border-border bg-card p-6 shadow-sm">
+            <div class="flex items-center gap-3">
+              <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-(--ui-accent) text-background">
+                <value.icon aria-hidden="true" className={iconClass} />
+              </span>
+              <h3 class="text-xl font-semibold tracking-tight">{value.title}</h3>
+            </div>
+            <p class="text-muted-foreground">{value.body}</p>
+            {value.link && (
+              <p class="mt-auto pt-1">
+                <a href={value.link.href} class="font-medium">
+                  {value.link.label}
+                </a>
+              </p>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section
+    aria-labelledby="outside-work"
+    class:list={[sectionClass, 'flex flex-col gap-10 border-t border-border']}
+  >
+    <div class={headingGroupClass}>
+      <h2 id="outside-work" class={h2Class}>Outside work</h2>
+      <Eyebrow>Usually outside, usually with a camera</Eyebrow>
+      <p class="max-w-prose text-lg">
+        I’ve been taking photos and making videos since I was a kid. These days
+        it’s mostly people in the moment, nothing staged, plus a lot of nature
+        and adventure. A few of mine are below.
+      </p>
+    </div>
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+      <ul role="list" class="flex list-none flex-col gap-5 p-0 lg:col-span-5">
+        {
+          outsideList.map((item) => (
+            <li class="flex gap-4">
+              <span class="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border bg-card text-(--ui-accent)">
+                <item.icon aria-hidden="true" className="size-5" />
+              </span>
+              <span class="flex flex-col gap-0.5">
+                <span class="font-semibold">{item.title}</span>
+                <span class="text-muted-foreground">{item.body}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+      <!-- Photos: one entry each in src/components/about/outside-photos.ts. -->
+      <ul
+        role="list"
+        class="grid list-none grid-cols-2 gap-3 p-0 sm:gap-4 lg:col-span-7"
+      >
+        {
+          photos.map((photo, i) => (
+            <li class:list={[photo.wide && 'col-span-2']}>
+              <figure class="flex h-full flex-col gap-2">
+                <Image
+                  src={photo.image}
+                  alt={photo.alt}
+                  widths={photo.wide ? [640, 960, 1280] : [400, 640]}
+                  sizes={
+                    photo.wide
+                      ? '(min-width: 1024px) 680px, 100vw'
+                      : '(min-width: 1024px) 340px, 50vw'
+                  }
+                  class:list={[
+                    'h-auto w-full rounded-2xl border border-border object-cover shadow-sm',
+                    photo.wide ? 'aspect-[16/9]' : 'aspect-square sm:aspect-[4/3]',
+                  ]}
+                />
+                <figcaption class="text-sm text-muted-foreground">
+                  {photo.caption}
+                </figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section
+    aria-labelledby="find-me"
+    class:list={[sectionClass, 'flex flex-col gap-10 border-t border-border']}
+  >
+    <div class={headingGroupClass}>
+      <h2 id="find-me" class={h2Class}>Find me</h2>
+      <Eyebrow>I post about life more than code</Eyebrow>
+      <p class="max-w-prose text-lg">Come say hi.</p>
+    </div>
+    <ul role="list" class="grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+      {
+        socialLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-umami-event={link.event}
+              class="group flex h-full items-center gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm transition-colors hover:border-muted-foreground motion-reduce:transition-none sm:p-5"
+            >
+              <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground">
+                <link.icon aria-hidden="true" className={iconClass} />
+              </span>
+              <span class="flex min-w-0 flex-col gap-0.5">
+                <span class="font-semibold text-foreground underline underline-offset-4">
+                  {link.label}
+                  <span class="sr-only">: Jade Allen Cook (opens in a new tab)</span>
+                </span>
+                <span class="text-sm text-muted-foreground">{link.detail}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section
+    aria-labelledby="lets-talk"
+    class:list={[
+      panelClass,
+      'mb-16 grid grid-cols-1 items-end gap-8 lg:mb-24 lg:grid-cols-12 lg:gap-16',
+    ]}
+  >
+    <div class="flex flex-col gap-6 lg:col-span-7">
+      <div class={headingGroupClass}>
+        <h2 id="lets-talk" class={h2Class}>Let’s talk.</h2>
+        <Eyebrow>The first call is free</Eyebrow>
+      </div>
+      <p class="max-w-prose text-lg">
+        If something here connects with what you’re working on, I’d like to hear
+        about it. It takes 15 minutes, and there’s no pitch deck.
+      </p>
+    </div>
+    <div class="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:flex-col lg:items-stretch">
+      <ButtonLink
+        href={consultingCall.href}
+        external
+        class={`${bigButtonClass} lg:w-full`}
+        data-umami-event="about-cta-footer"
+      >
+        {consultingCall.label}
+      </ButtonLink>
+      <ButtonLink
+        href={emailLink.href}
+        isSecondary
+        class={`${bigButtonClass} lg:w-full`}
+        data-umami-event="about-cta-email"
+      >
+        Or send me an email
+      </ButtonLink>
+    </div>
+  </section>
+</Layout>
