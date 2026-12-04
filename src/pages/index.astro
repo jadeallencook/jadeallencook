@@ -311,13 +311,23 @@ const labelClass = 'font-semibold';
           <strong class="font-extrabold">I use this every day.</strong> My own business runs on the
           same kind of assistant I'll set up for you.
         </p>
-        <p class="shrink-0 text-muted-foreground lg:text-end">
-          Have a product idea? <a
-            href="/games#build"
-            class="font-semibold whitespace-nowrap text-foreground underline underline-offset-4"
-            >I build those too<span aria-hidden="true"> →</span></a
-          >
-        </p>
+        <div class="flex shrink-0 flex-col gap-2 text-muted-foreground lg:text-end">
+          <p>
+            Have a product idea? <a
+              href="/games#build"
+              class="font-semibold whitespace-nowrap text-foreground underline underline-offset-4"
+              >I build those too<span aria-hidden="true"> →</span></a
+            >
+          </p>
+          <p>
+            Run a software team? <a
+              href="/ai-for-dev-teams"
+              data-umami-event="home-devteams-link"
+              class="font-semibold whitespace-nowrap text-foreground underline underline-offset-4"
+              >AI workflows for dev teams<span aria-hidden="true"> →</span></a
+            >
+          </p>
+        </div>
       </div>
       <ul role="list" class="grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-3 lg:gap-6">
         {
