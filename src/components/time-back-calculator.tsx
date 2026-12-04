@@ -5,21 +5,25 @@ import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
 // value per month = hours saved per week x 4.33 x the owner's hourly value.
 // Every assumption used here is printed on the page next to the results.
 
-const AUTOMATED_SHARE = 0.5; // "assumes we automate about half of those hours"
-const WEEKS_PER_MONTH = 4.33;
-const WEEKS_PER_YEAR = 52;
-const STANDARD_SETUP = 4500;
-const STANDARD_MONTHLY = 850;
-const STANDARD_FIRST_YEAR = STANDARD_SETUP + STANDARD_MONTHLY * 12;
+// Constants live in src/lib/time-back-math.ts, shared with the homepage
+// teaser so both pages always show the same numbers.
+import {
+  AUTOMATED_SHARE,
+  DEFAULT_HOURS,
+  DEFAULT_RATE,
+  HOURS_SLIDER,
+  STANDARD_FIRST_YEAR,
+  STANDARD_MONTHLY,
+  STANDARD_SETUP,
+  WEEKS_PER_MONTH,
+  WEEKS_PER_YEAR,
+} from '../lib/time-back-math';
 
 // Typed entry accepts the full range; the sliders cover the common range and
 // sit at their end when a typed value is beyond it.
 const HOURS_MAX = 80;
 const RATE_MAX = 2000;
-const HOURS_SLIDER = { min: 1, max: 40, step: 1 };
 const RATE_SLIDER = { min: 25, max: 300, step: 5 };
-const DEFAULT_HOURS = 10;
-const DEFAULT_RATE = 75;
 
 const money = new Intl.NumberFormat('en-US', {
   style: 'currency',
