@@ -1,0 +1,414 @@
+---
+// /time-back page: how the consulting offer works and what it's worth.
+// Content sources (second-brain/documentation/): decision-log.md 2026-12-03
+// (approved prices), consulting-pricing-research.md (tiers, time-back math),
+// consulting-two-week-setup-scope-template.md (process, guardrails),
+// demo-business-real-estate-plan.md (the fictional demo business).
+// The pilot founding rate is intentionally NOT shown here.
+import eastBayHills from '../assets/east-bay-golden-hills-winding-road.jpg';
+import shareImage from '../assets/og/time-back.jpg';
+import ButtonLink from '../components/button-link.astro';
+import Eyebrow from '../components/eyebrow.astro';
+import { Image } from 'astro:assets';
+import { LanternLaneDemo } from '../components/lantern-lane-demo';
+import { consultingCall } from '../components/nav-links';
+import { TimeBackCalculator } from '../components/time-back-calculator';
+import Layout from '../layouts/default-layout.astro';
+
+// Same layout building blocks as the homepage (src/pages/index.astro), so the
+// two pages share one rhythm: every section spans the max-w-7xl container,
+// sections breathe with py-16/py-24, panels are rounded-3xl bg-card.
+const cardClass = 'rounded-xl border border-border bg-card p-6 shadow-sm';
+const sectionClass = 'py-16 lg:py-24';
+const headingGroupClass = 'flex flex-col gap-3';
+const h2Class = 'text-balance text-3xl font-semibold tracking-tight lg:text-4xl';
+const panelClass =
+  'rounded-3xl border border-border bg-card px-6 py-10 sm:px-10 lg:px-14 lg:py-16';
+const bigButtonClass = 'h-12 px-6 text-base me-0 max-sm:mt-0';
+// Check mark for plan lists. Decorative: the list item text carries meaning.
+const checkPath = 'M5 12.5l4.5 4.5L19 7.5';
+
+const plans = [
+  {
+    name: 'Starter',
+    setup: '$1,950',
+    monthly: '$350',
+    forWho: 'Solo agents and very small offices.',
+    setupIncludes: [
+      'An assistant loaded with your services, prices, policies and tone',
+      '1 automation of your biggest time-sink',
+      '3 short training videos',
+      'Done in about a week',
+    ],
+    monthlyIncludes: ['Fixes and monitoring, so it keeps working'],
+  },
+  {
+    name: 'Standard',
+    setup: '$4,500',
+    monthly: '$850',
+    forWho: 'Small offices where a few people share the busywork.',
+    setupIncludes: [
+      'An assistant loaded with your services, prices, policies and tone',
+      'Up to 3 automations',
+      '5 to 8 short training videos',
+      'A one-page guide to how your office uses it',
+      'Two-week setup',
+    ],
+    monthlyIncludes: [
+      'Up to about 4 hours a month of tweaks and fixes',
+      'One new small automation each quarter',
+      'A monthly "hours saved" report',
+      'New videos when your tools change',
+    ],
+  },
+  {
+    name: 'Office',
+    setup: '$9,500',
+    monthly: '$1,800',
+    forWho:
+      'Law, accounting and insurance offices, and brokerages, with 5 to 25 people.',
+    setupIncludes: [
+      'A team assistant set up by role',
+      'Up to 5 automations, like intake, document drafts, client follow-up and reporting',
+      'A training video library for the whole team',
+      'A data-handling and confidentiality checklist',
+      '2 live team sessions',
+    ],
+    monthlyIncludes: [
+      'Up to about 10 hours a month of changes and fixes',
+      'A new automation each month',
+      'A quarterly review',
+    ],
+  },
+];
+
+const steps = [
+  {
+    title: 'Free 15-minute call',
+    body: "We find where your hours go, and I tell you which plan fits. If it won't save you time, I'll say so.",
+  },
+  {
+    title: 'Two-week setup',
+    body: 'I learn your business, load an assistant with it, and automate the biggest time-sinks. It takes about 3 to 4 hours of your time across the two weeks.',
+  },
+  {
+    title: 'Training videos',
+    body: 'Short how-to videos, 2 to 5 minutes each with captions, made with your real examples. Your team can rewatch them anytime.',
+  },
+  {
+    title: 'Monthly support',
+    body: 'I keep it running when your tools change, update what the assistant knows, and add improvements as you go.',
+  },
+];
+const navCta = { label: 'Free 15-min call', href: consultingCall.href };
+---
+
+<Layout
+  title="How It Works and What It's Worth"
+  fullTitle="Get Hours Back Every Week: How It Works | Jade Allen Cook"
+  description="See how many hours an assistant and a few automations could give back to your business each week. Try the calculator and a demo, then compare plans."
+  image={shareImage}
+  imageAlt="What's your time worth? A chart from the calculator: at 10 hours a week of busywork and $75 an hour, your time back passes the plan cost at month 6."
+  showFooterCta={false}
+  showRecruiterCta={false}
+  navCta={navCta}
+>
+  <header
+    class="grid grid-cols-1 items-center gap-10 pb-8 lg:grid-cols-12 lg:gap-16 lg:pt-8 lg:pb-16"
+  >
+    <div class="flex flex-col gap-6 lg:col-span-7">
+      <h1
+        class="text-balance text-5xl font-extrabold tracking-tight sm:text-6xl xl:text-[5rem] xl:leading-[1.05]"
+      >
+        Get hours back every week.
+      </h1>
+      <Eyebrow>Based in Oakland, working with small businesses anywhere</Eyebrow>
+      <p class="max-w-prose text-lg sm:text-xl">
+        The new lead that came in at 8:42 pm. The showing that took six texts to
+        book. The listing description you rewrote three times. I set up an
+        assistant and a few automations that draft that work for you, so you
+        approve it in a minute instead of writing it in an hour.
+      </p>
+      <p class="max-w-prose text-muted-foreground">
+        Below: an estimate of what that's worth to you, a short demo, and the
+        plans with prices.
+      </p>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <ButtonLink href="#calculator" class={bigButtonClass}
+          >Estimate your time back</ButtonLink
+        >
+        <ButtonLink href="#see-it-work" isSecondary class={bigButtonClass}
+          >See it work</ButtonLink
+        >
+      </div>
+    </div>
+    <div class="lg:col-span-5">
+      <Image
+        src={eastBayHills}
+        alt="Golden East Bay hills dotted with oak trees, a road winding through them."
+        width={1200}
+        class="aspect-[4/3] h-auto w-full rounded-3xl border border-border object-cover shadow-sm lg:aspect-square"
+      />
+    </div>
+  </header>
+
+  <section
+    aria-labelledby="calculator"
+    class:list={[sectionClass, 'flex flex-col gap-10']}
+  >
+    <div class={headingGroupClass}>
+      <h2 id="calculator" class={h2Class}>What's your time worth?</h2>
+      <Eyebrow>A quick estimate, with the math shown</Eyebrow>
+    </div>
+    <TimeBackCalculator client:idle />
+  </section>
+
+  <section
+    aria-labelledby="see-it-work"
+    class:list={[sectionClass, 'flex flex-col gap-10 border-t border-border']}
+  >
+    <div class={headingGroupClass}>
+      <h2 id="see-it-work" class={h2Class}>See it work</h2>
+      <Eyebrow>Four steps from a real estate office's week</Eyebrow>
+      <p class="max-w-prose text-lg">
+        Step through what happens when a new lead writes in. Use Next and Back.
+        Each draft waits for a person to approve it.
+      </p>
+    </div>
+    <LanternLaneDemo client:idle />
+  </section>
+
+  <section
+    aria-labelledby="plans"
+    class:list={[sectionClass, 'flex flex-col gap-10 border-t border-border']}
+  >
+    <div class={headingGroupClass}>
+      <h2 id="plans" class={h2Class}>Plans</h2>
+      <Eyebrow>A setup fee, then a monthly plan</Eyebrow>
+    </div>
+    <!--
+      Cards share rows through CSS subgrid on desktop, so the price, the setup
+      list, the monthly list and the button line up across all three cards no
+      matter how long each list is. Below lg the cards stack.
+    -->
+    <ul
+      role="list"
+      class="grid list-none grid-cols-1 gap-6 p-0 lg:grid-cols-3 lg:grid-rows-[auto_auto_auto_1fr_auto] lg:gap-x-6 lg:gap-y-0"
+    >
+      {
+        plans.map((plan) => {
+          const featured = plan.name === 'Standard';
+          return (
+            <li
+              class:list={[
+                'flex flex-col gap-6 rounded-3xl border bg-card p-6 shadow-sm sm:p-8 lg:row-span-5 lg:grid lg:grid-rows-subgrid lg:gap-0',
+                featured
+                  ? 'border-(--ui-accent) ring-1 ring-(--ui-accent) ring-inset'
+                  : 'border-border',
+              ]}
+            >
+              <div class="flex flex-col gap-2 lg:pb-6">
+                <h3 class="text-2xl font-semibold tracking-tight">
+                  {plan.name}
+                </h3>
+                <p class="text-sm text-muted-foreground">
+                  <span class="font-semibold text-foreground">
+                    Who it's for:
+                  </span>{' '}
+                  {plan.forWho}
+                </p>
+              </div>
+              <div class="flex flex-col gap-1 border-y border-border py-6">
+                <p class="flex flex-wrap items-baseline gap-x-2">
+                  <span class="text-5xl font-bold tracking-tight tabular-nums">
+                    {plan.setup}
+                  </span>
+                  <span class="text-lg text-muted-foreground">
+                    setup<span class="sr-only">,</span>
+                  </span>
+                </p>
+                <p class="text-lg text-muted-foreground">
+                  then{' '}
+                  <span class="font-semibold text-foreground tabular-nums">
+                    {plan.monthly}
+                  </span>{' '}
+                  a month
+                </p>
+              </div>
+              <div class="flex flex-col gap-3 lg:pt-6">
+                <h4 class="font-semibold">The setup includes</h4>
+                <ul role="list" class="flex list-none flex-col gap-2.5 p-0">
+                  {plan.setupIncludes.map((item) => (
+                    <li class="flex gap-3">
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="mt-0.5 size-5 shrink-0 text-(--ui-accent)"
+                      >
+                        <path d={checkPath} />
+                      </svg>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div class="flex flex-col gap-3 lg:pt-6">
+                <h4 class="font-semibold">Each month includes</h4>
+                <ul role="list" class="flex list-none flex-col gap-2.5 p-0">
+                  {plan.monthlyIncludes.map((item) => (
+                    <li class="flex gap-3">
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="mt-0.5 size-5 shrink-0 text-(--ui-accent)"
+                      >
+                        <path d={checkPath} />
+                      </svg>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div class="mt-auto lg:mt-0 lg:pt-8">
+                <ButtonLink
+                  href={consultingCall.href}
+                  external
+                  isSecondary={!featured}
+                  class="h-12 w-full px-6 text-base me-0 max-sm:mt-0"
+                >
+                  Start with a free call
+                </ButtonLink>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+    <ul class="flex max-w-3xl list-disc flex-col gap-1.5 ps-5 text-muted-foreground">
+      <li>
+        You get a fixed price after the free call, once we know what you need.
+        No surprises later.
+      </li>
+      <li>
+        The monthly plan has a 3-month minimum. After that you can cancel
+        anytime.
+      </li>
+      <li>
+        Tools like Claude or Zapier are in your name and billed to you directly,
+        usually about $60 to $150 a month for a small office.
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="how-it-works" class={panelClass}>
+    <div class={headingGroupClass}>
+      <h2 id="how-it-works" class={h2Class}>How it works</h2>
+      <Eyebrow>From a phone call to a calmer week</Eyebrow>
+    </div>
+    <!--
+      A connected timeline: vertical on phones and tablets (line runs down
+      from each circle to the next), horizontal on desktop (line runs right).
+      The connectors are decorative; the <ol> carries the order.
+    -->
+    <ol
+      class="mt-10 grid list-none grid-cols-1 gap-10 p-0 lg:mt-12 lg:grid-cols-4 lg:gap-10"
+    >
+      {
+        steps.map((step, i) => (
+          <li class="relative grid grid-cols-[2.5rem_1fr] content-start gap-x-5 lg:grid-cols-1 lg:gap-y-4">
+            {i < steps.length - 1 && (
+              <span
+                aria-hidden="true"
+                class="absolute top-13 -bottom-8 left-5 w-0.5 -translate-x-1/2 rounded-full bg-muted-foreground/40 lg:top-5 lg:right-[-1.75rem] lg:bottom-auto lg:left-14 lg:h-0.5 lg:w-auto lg:translate-x-0 lg:-translate-y-1/2"
+              />
+            )}
+            <span
+              aria-hidden="true"
+              class="relative flex size-10 items-center justify-center rounded-full bg-(--ui-accent) text-lg font-bold text-background"
+            >
+              {i + 1}
+            </span>
+            <div class="flex flex-col gap-2 pt-1.5 lg:pt-0">
+              <h3 class="text-xl font-semibold">{step.title}</h3>
+              <p class="max-w-prose text-muted-foreground">{step.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section
+    aria-labelledby="guardrails"
+    class:list={[sectionClass, 'flex flex-col gap-10']}
+  >
+    <div class={headingGroupClass}>
+      <h2 id="guardrails" class={h2Class}>You stay in control</h2>
+      <Eyebrow>The ground rules for every setup</Eyebrow>
+    </div>
+    <ul class="grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-3 lg:gap-6">
+      <li class={cardClass}>
+        <h3 class="text-xl font-semibold">You approve what goes out</h3>
+        <p class="mt-2 text-muted-foreground">
+          Client-facing messages are saved as drafts. A person on your team
+          reads each one and clicks send. Nothing posts to social media or
+          listing sites on its own.
+        </p>
+      </li>
+      <li class={cardClass}>
+        <h3 class="text-xl font-semibold">Your data stays yours</h3>
+        <p class="mt-2 text-muted-foreground">
+          Every account is in your name, and you own everything I set up.
+          Sensitive details like Social Security numbers, account numbers and
+          case files stay out of AI tools.
+        </p>
+      </li>
+      <li class={cardClass}>
+        <h3 class="text-xl font-semibold">Privacy</h3>
+        <p class="mt-2 text-muted-foreground">
+          You approve anything that goes out. Your data stays in your
+          accounts, and I never use it for anything but your setup.
+        </p>
+      </li>
+    </ul>
+  </section>
+
+  <section
+    aria-labelledby="book-a-call"
+    class:list={[
+      panelClass,
+      'mb-16 grid grid-cols-1 items-end gap-8 lg:mb-24 lg:grid-cols-12 lg:gap-16',
+    ]}
+  >
+    <div class="flex flex-col gap-6 lg:col-span-7">
+      <div class={headingGroupClass}>
+        <h2 id="book-a-call" class={h2Class}>
+          Book a free <span class="whitespace-nowrap">15-minute</span> call
+        </h2>
+        <Eyebrow>Tell me where your week goes</Eyebrow>
+      </div>
+      <p class="max-w-prose text-lg">
+        We'll look at what eats your time and whether any of this would actually
+        help. No pitch deck.
+      </p>
+    </div>
+    <div class="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:flex-col lg:items-stretch">
+      <ButtonLink href={consultingCall.href} external class={`${bigButtonClass} lg:w-full`}>
+        {consultingCall.label}
+      </ButtonLink>
+      <ButtonLink href="/#contact" isSecondary class={`${bigButtonClass} lg:w-full`}
+        >Or tell me what eats up your week</ButtonLink
+      >
+    </div>
+  </section>
+</Layout>

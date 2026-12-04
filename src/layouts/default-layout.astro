@@ -1,6 +1,7 @@
 ---
 import Footer from '../components/footer.astro';
 import Navigation from '../components/navigation.astro';
+import type { NavLink } from '../components/nav-links';
 import '../styles/global.css';
 
 interface Props {
@@ -10,6 +11,14 @@ interface Props {
   imageAlt?: string;
   /** Link preview title. Defaults to the page title. */
   socialTitle?: string;
+  /** Full <title> text, used as-is instead of "{title} | Jade Allen Cook". */
+  fullTitle?: string;
+  /** Show the footer's CTA block. Off on pages with their own contact form. */
+  showFooterCta?: boolean;
+  /** Show the recruiter call button in the top nav. Off on the consulting homepage. */
+  showRecruiterCta?: boolean;
+  /** Override the nav's highlighted top-right button. */
+  navCta?: NavLink;
 }
 
 const {
@@ -18,10 +27,19 @@ const {
   image,
   imageAlt,
   socialTitle = `${title} | Jade Allen Cook`,
+  fullTitle = `${title} | Jade Allen Cook`,
+  showFooterCta = true,
+  showRecruiterCta = true,
+  navCta,
 } = Astro.props;
 
-// Link previews need an absolute image URL.
+// Link previews and canonical links need absolute URLs (built from
+// astro.config's `site`, so previews point at production paths; the files
+// exist at the same paths on every deploy).
 const imageUrl = image && new URL(image.src, Astro.site).href;
+// No trailing slash (except the root), to match the site's own links.
+const canonicalPath = Astro.url.pathname.replace(/(.)\/$/, '$1');
+const canonicalUrl = new URL(canonicalPath, Astro.site).href;
 ---
 
 <!doctype html>
@@ -32,17 +50,17 @@ const imageUrl = image && new URL(image.src, Astro.site).href;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
-    <title>
-      {title} | Jade Allen Cook
-    </title>
+    <title>{fullTitle}</title>
     {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:site_name" content="Jade Allen Cook" />
     <meta property="og:title" content={socialTitle} />
     {description && <meta property="og:description" content={description} />}
     {imageUrl && <meta property="og:image" content={imageUrl} />}
     {image && <meta property="og:image:width" content={String(image.width)} />}
     {image && <meta property="og:image:height" content={String(image.height)} />}
     {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
-    <meta property="og:url" content={Astro.url} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:type" content="website" />
     <meta
       name="twitter:card"
@@ -60,12 +78,19 @@ const imageUrl = image && new URL(image.src, Astro.site).href;
     <slot name="head" />
   </head>
   <body class="bg-background text-foreground">
-    <Navigation />
+    <a
+      href="#main"
+      class="sr-only rounded-md bg-background px-4 py-2 font-semibold text-foreground underline underline-offset-4 focus:not-sr-only focus:absolute focus:px-4 focus:py-2 focus:start-4 focus:top-4 focus:z-50"
+      >Skip to main content</a
+    >
+    <Navigation showRecruiterCta={showRecruiterCta} primaryCta={navCta} />
     <main
+      id="main"
+      tabindex="-1"
       class="mx-auto flex max-w-7xl flex-col px-4 pt-12 sm:px-6 lg:px-8 [&_p_a]:text-foreground [&_p_a]:underline [&_p_a]:underline-offset-2"
     >
       <slot />
     </main>
-    <Footer />
+    <Footer showCta={showFooterCta} />
   </body>
 </html>

@@ -19,6 +19,12 @@ export const primaryCtas = {
   },
 };
 
+// Free 15-minute consulting call, used by the homepage and /time-back.
+export const consultingCall: NavLink = {
+  label: 'Book a free 15-minute call',
+  href: 'https://calendly.com/jadeallencook/free-15-minute-call-get-time-back',
+};
+
 export const resumeLink: NavLink = {
   label: 'Download My Resume',
   href: 'https://docs.google.com/document/d/1u_Nt4nNpvNyrSYuzycSSUmB2mbTVSvcCB64o1D4Vkxg',
@@ -28,6 +34,7 @@ export const navGroups: NavGroup[] = [
   {
     label: 'Services',
     items: [
+      { label: 'Get Hours Back: How It Works', href: '/time-back' },
       {
         label: 'Content Creation for Startups',
         href: '/content-creation-for-startups',
@@ -35,6 +42,10 @@ export const navGroups: NavGroup[] = [
       {
         label: 'Software Engineering',
         href: '/software-engineering',
+      },
+      {
+        label: 'Book a Content Shoot',
+        href: 'https://calendly.com/jadeallencook/educational-content-consultation',
       },
     ],
   },
@@ -51,7 +62,7 @@ export const navGroups: NavGroup[] = [
       { label: '(510) 255-5233', href: 'tel:+1-510-255-5233' },
       {
         label: 'jadeallencook@protonmail.com',
-        href: 'mailto:jadeallencook@icloud.com',
+        href: 'mailto:jadeallencook@protonmail.com',
       },
     ],
   },

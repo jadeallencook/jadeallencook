@@ -33,13 +33,15 @@ src/
   styles/
     global.css           → Tailwind + shadcn theme tokens, dark mode
   pages/
-    index.astro
+    index.astro          → DRAFT consulting-first homepage on branch draft/consulting-homepage
+    time-back.astro      → DRAFT "how it works + what it's worth" page (calculator, demo, plans)
     content-creation-for-startups.astro
     games.astro
     community.astro      → Techletariats, Communalists, Fedbook (same cards as games)
     software-engineering.astro
 og/games.html            → source for the /games link preview image
 og/community.html        → source for the /community link preview image
+og/home.html, og/time-back.html → sources for src/assets/og/{home,time-back}.jpg (share images)
 components.json          → shadcn CLI config
 .claude/
   components.md       → component props and usage

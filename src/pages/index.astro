@@ -1,62 +1,386 @@
 ---
-import rooftopPool from '../assets/jade-allen-cook-mai-abe-utah-snow-rooftop-pool.png';
+// Consulting-first homepage. Spec: second-brain/documentation/
+// website-homepage-outline-consulting-first.md. Launch decisions:
+// second-brain/documentation/questions-homepage-launch.md.
+import shareImage from '../assets/og/home.jpg';
 import jadeSelfie from '../assets/jade-allen-cook-selfie-san-jose-fountain.png';
 import ButtonLink from '../components/button-link.astro';
-import Header from '../components/header.astro';
-import { primaryCtas } from '../components/nav-links';
-import SectionSpacer from '../components/section-spacer.astro';
-import Section from '../components/section.astro';
+import { FaqAccordion } from '../components/faq-accordion';
+import { Image } from 'astro:assets';
+import Eyebrow from '../components/eyebrow.astro';
+import { consultingCall } from '../components/nav-links';
+import { buttonVariants } from '../components/ui/button';
 import Layout from '../layouts/default-layout.astro';
+
+// Contact form handler (FormSubmit: free, no account). Swap this one constant
+// for an alias address later; nothing else needs to change.
+const formAction = 'https://formsubmit.co/jadeallencook.assistant@gmail.com';
+// Where FormSubmit sends people after a submission. Must be absolute.
+const thanksUrl = new URL('/thanks', Astro.site).href;
+
+const painPoints = [
+  'I spend Sunday night answering emails.',
+  'Leads go cold because nobody followed up.',
+  'The same questions, every day, from every client.',
+  'Paperwork and data entry that should take minutes take hours.',
+];
+
+const businessTypes = [
+  {
+    name: 'Real estate',
+    examples: [
+      'Lead follow-up drafts',
+      'Showing scheduling',
+      'Listing descriptions',
+      'Transaction checklists',
+    ],
+  },
+  {
+    name: 'Law offices',
+    examples: [
+      'Intake summaries',
+      'Document checklists',
+      'Client status updates',
+    ],
+  },
+  {
+    name: 'Accounting',
+    examples: [
+      'Document-collection reminders',
+      'Client Q&A',
+      'Organizing for tax season',
+    ],
+  },
+  {
+    name: 'Insurance',
+    examples: ['Quote follow-ups', 'Renewal reminders', 'Policy FAQs'],
+  },
+];
+
+const cardClass = 'rounded-xl border border-border bg-card p-6 shadow-sm';
+// Layout building blocks. Every section spans the same max-w-7xl container
+// (set on <main>); long-form text is capped at max-w-prose (~65ch).
+const sectionClass = 'py-16 lg:py-24';
+const headingGroupClass = 'flex flex-col gap-3';
+const h2Class = 'text-balance text-3xl font-semibold tracking-tight lg:text-4xl';
+// Tinted panel used for two sections only, so they stand apart from the rest.
+const panelClass =
+  'rounded-3xl border border-border bg-card px-6 py-10 sm:px-10 lg:px-14 lg:py-16';
+const bigButtonClass = 'h-12 px-6 text-base';
+// Nav's highlighted button on this page: the free call, not the content shoot.
+const navCta = { label: 'Free 15-min call', href: consultingCall.href };
+const fieldClass =
+  'w-full rounded-lg border border-muted-foreground bg-background px-3 py-2.5 text-base text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+const labelClass = 'font-semibold';
 ---
 
-<Layout image={rooftopPool}>
-  <Header
-    heading="Software Engineer & Content Creator"
-    eyebrow="I've built for millions of users. The ones I think about most are the ones I almost missed."
-    image={jadeSelfie}
-    imageAlt="Jade Allen Cook selfie in front of the San Jose fountain."
+<Layout
+  title="Get Hours Back Every Week"
+  fullTitle="Get Hours Back Every Week | Jade Allen Cook"
+  description="I set up an assistant and simple automations that handle follow-ups, scheduling and paperwork for your small business, so you get your week back."
+  image={shareImage}
+  imageAlt="Get hours back every week: assistants and simple automations for small businesses, by Jade Allen Cook. A photo of Jade with two assistant notifications: a new lead reply drafted and an appointment booked."
+  showFooterCta={false}
+  showRecruiterCta={false}
+  navCta={navCta}
+>
+  <header
+    class="grid grid-cols-1 items-center gap-10 pb-8 lg:grid-cols-12 lg:gap-16 lg:pt-8 lg:pb-16"
   >
-    <p>
-      The web and I have grown up together, and more than fifteen years of
-      building for it have shaped how I create inclusive digital experiences
-      today. My work blends inclusive interfaces and scalable design systems to
-      help teams deliver products that are both high quality and easy to use.
-      From early planning and design through implementation and launch, each
-      project is guided by clean code, thoughtful collaboration, and a belief
-      that technology should meet people where they are.
-    </p>
-    <div>
-      <ButtonLink href={primaryCtas.contentShoot.href} external>
-        {primaryCtas.contentShoot.label}
-      </ButtonLink>
-      <ButtonLink
-        href={primaryCtas.recruiterCall.href}
-        external
-        isSecondary={true}
+    <div class="flex flex-col gap-6 lg:col-span-7">
+      <h1
+        class="text-balance text-5xl font-extrabold tracking-tight sm:text-6xl xl:text-[5rem] xl:leading-[1.05]"
       >
-        {primaryCtas.recruiterCall.label}
-      </ButtonLink>
+        Get hours back every week.
+      </h1>
+      <Eyebrow>Assistants and simple automations for small businesses</Eyebrow>
+      <p class="max-w-prose text-lg sm:text-xl">
+        I set up an assistant and simple automations for your business:
+        follow-ups, scheduling, paperwork, the stuff that eats your evenings. You
+        get your time back.
+      </p>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <ButtonLink href="#contact" class={`${bigButtonClass} me-0 max-sm:mt-0`}
+          >Tell me what eats up your week</ButtonLink
+        >
+        <ButtonLink
+          href="/time-back"
+          isSecondary
+          class={`${bigButtonClass} me-0 max-sm:mt-0`}>See how it works</ButtonLink
+        >
+      </div>
     </div>
-  </Header>
+    <div class="lg:col-span-5">
+      <Image
+        src={jadeSelfie}
+        alt="Jade Allen Cook smiling in a selfie in front of the San Jose fountain."
+        width={1000}
+        class="aspect-[4/3] h-auto w-full rounded-3xl border border-border object-cover shadow-sm lg:aspect-[4/5]"
+      />
+    </div>
+  </header>
 
-  <SectionSpacer />
-
-  <Section
-    id="software-engineering-cta"
-    heading="Looking to Hire a Software Engineer?"
-    eyebrow="Fifteen years of building for the web, from Apple to Google to PlayStation."
+  <section
+    aria-labelledby="sound-familiar"
+    class:list={[sectionClass, 'grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16']}
   >
-    <p>
-      Software engineering is the career that's funded all of this, building
-      accessible, scalable products for companies large and small. If you're
-      hiring, or just curious about that side of the work, I put together a page
-      that covers all of it: the companies, the projects, and the experience
-      behind them.
-    </p>
-    <ButtonLink href="/software-engineering">
-      See My Software Engineering Work
-    </ButtonLink>
-  </Section>
+    <div class:list={[headingGroupClass, 'lg:col-span-4']}>
+      <h2 id="sound-familiar" class={h2Class}>Sound familiar?</h2>
+      <Eyebrow>The work that follows you home</Eyebrow>
+    </div>
+    <ul
+      class="grid list-none grid-cols-1 gap-x-12 gap-y-8 p-0 sm:grid-cols-2 lg:col-span-8"
+    >
+      {
+        painPoints.map((pain) => (
+          <li class="border-s-4 border-primary ps-5">
+            <p class="text-xl font-medium text-balance">&ldquo;{pain}&rdquo;</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 
-  <SectionSpacer />
+  <section aria-labelledby="how-it-works" class={panelClass}>
+    <div class={headingGroupClass}>
+      <h2 id="how-it-works" class={h2Class}>How it works</h2>
+      <Eyebrow>Four steps, and you approve each one</Eyebrow>
+    </div>
+    <ol
+      class="mt-10 grid list-none grid-cols-1 gap-8 p-0 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-10"
+    >
+      {
+        [
+          {
+            title: 'Free 15-minute call',
+            body: 'We find where your hours go.',
+          },
+          {
+            title: 'Two-week setup',
+            body: 'I learn your business and load an assistant with it: your services, prices, policies and tone. Then I automate two or three of the biggest time-sinks. Setups start at $1,950.',
+          },
+          {
+            title: 'Handoff and training',
+            body: 'Short how-to videos made for your team, so it actually gets used.',
+          },
+          {
+            title: 'Monthly support',
+            body: 'I keep it running, tune it, and add new automations as you grow.',
+          },
+        ].map((step, i) => (
+          <li class="flex flex-col gap-3">
+            <span
+              aria-hidden="true"
+              class="flex size-10 items-center justify-center rounded-full bg-primary text-lg font-bold text-primary-foreground"
+            >
+              {i + 1}
+            </span>
+            <h3 class="text-xl font-semibold">
+              {step.title}
+            </h3>
+            <p class="text-muted-foreground">{step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section aria-labelledby="by-business-type" class:list={[sectionClass, 'flex flex-col gap-10']}>
+    <div class={headingGroupClass}>
+      <h2 id="by-business-type" class={h2Class}>
+        What it looks like for your business
+      </h2>
+      <Eyebrow>Examples to show the idea, not client results</Eyebrow>
+    </div>
+    <div class="flex flex-col gap-6">
+      <ul
+        class="grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6"
+      >
+        {
+          businessTypes.map((type) => (
+            <li class={cardClass}>
+              <h3 class="text-xl font-semibold">{type.name}</h3>
+              <ul class="mt-3 list-disc space-y-1.5 ps-5">
+                {type.examples.map((example) => (
+                  <li>{example}</li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="max-w-prose text-sm text-muted-foreground">
+        You approve anything that goes out. Your data stays in your accounts, and
+        I never use it for anything but your setup.
+      </p>
+    </div>
+  </section>
+
+  <section
+    aria-labelledby="why-me"
+    class:list={[sectionClass, 'flex flex-col gap-10 border-t border-border']}
+  >
+    <div class={headingGroupClass}>
+      <h2 id="why-me" class={h2Class}>Why me</h2>
+      <Eyebrow>Engineer, teacher, and a daily user of what I set up</Eyebrow>
+    </div>
+    <div class="flex flex-col gap-8">
+      <ul class="grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-3">
+        <li class={cardClass}>
+          <h3 class="text-lg font-semibold">Building for the web since 2008</h3>
+          <p class="mt-1 text-muted-foreground">
+            For teams at Apple, Google and PlayStation.
+          </p>
+        </li>
+        <li class={cardClass}>
+          <h3 class="text-lg font-semibold">Accessibility specialist</h3>
+          <p class="mt-1 text-muted-foreground">
+            What I build works for everyone, including your customers with
+            disabilities.
+          </p>
+        </li>
+        <li class={cardClass}>
+          <h3 class="text-lg font-semibold">Making videos for 20+ years</h3>
+          <p class="mt-1 text-muted-foreground">
+            Training your team is part of the job, not an afterthought. My
+            JavaScript tutorials on YouTube have drawn close to 100k views.
+          </p>
+        </li>
+      </ul>
+      <div>
+        <p class="max-w-prose text-lg">
+          <strong>I use this every day.</strong> My own business runs on the same
+          kind of assistant I'll set up for you.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section
+    aria-labelledby="faq"
+    class:list={[
+      sectionClass,
+      'grid grid-cols-1 gap-8 border-t border-border lg:grid-cols-12 lg:gap-16',
+    ]}
+  >
+    <div class:list={[headingGroupClass, 'lg:col-span-4']}>
+      <h2 id="faq" class={h2Class}>Questions people ask</h2>
+      <Eyebrow>FAQ</Eyebrow>
+    </div>
+    <div class="lg:col-span-8">
+      <FaqAccordion client:idle />
+    </div>
+  </section>
+
+  <section
+    aria-labelledby="contact"
+    class:list={[panelClass, 'mb-16 grid grid-cols-1 gap-10 lg:mb-24 lg:grid-cols-12 lg:gap-x-16 lg:gap-y-8']}
+  >
+    <div class="flex flex-col gap-6 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:self-end">
+      <div class={headingGroupClass}>
+        <h2 id="contact" class={h2Class}>What eats up most of your week?</h2>
+        <Eyebrow>Tell me, and I'll tell you what I'd automate first</Eyebrow>
+      </div>
+      <p class="max-w-prose text-lg">
+        I read every message myself and reply personally within one business day.
+      </p>
+    </div>
+    <form
+      action={formAction}
+      method="POST"
+      class="flex flex-col gap-5 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1"
+    >
+      <input type="hidden" name="_subject" value="New website lead" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_next" value={thanksUrl} />
+      <input
+        type="text"
+        name="_honey"
+        hidden
+        tabindex="-1"
+        autocomplete="off"
+      />
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div class="flex flex-col gap-2">
+          <label for="contact-name" class={labelClass}>Name</label>
+          <input
+            id="contact-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            required
+            class={fieldClass}
+          />
+        </div>
+        <div class="flex flex-col gap-2">
+          <label for="contact-email" class={labelClass}>Email</label>
+          <input
+            id="contact-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            class={fieldClass}
+          />
+        </div>
+      </div>
+      <div class="flex flex-col gap-2">
+        <label for="contact-business-type" class={labelClass}>
+          Business type
+        </label>
+        <select
+          id="contact-business-type"
+          name="business_type"
+          required
+          class={fieldClass}
+        >
+          <option value="">Choose one</option>
+          <option value="real-estate">Real estate</option>
+          <option value="law">Law</option>
+          <option value="accounting">Accounting</option>
+          <option value="insurance">Insurance</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="flex flex-col gap-2">
+        <label for="contact-week" class={labelClass}>
+          What eats up most of your week?
+        </label>
+        <textarea
+          id="contact-week"
+          name="week"
+          rows="5"
+          required
+          class={fieldClass}></textarea>
+      </div>
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-sm text-muted-foreground">All fields are required.</p>
+        <button
+          type="submit"
+          class={buttonVariants({ size: 'lg', className: bigButtonClass + ' px-10' })}
+        >
+          Send
+        </button>
+      </div>
+    </form>
+    <div
+      class="flex flex-col gap-4 border-t border-border pt-6 lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-start"
+    >
+      <p>
+        Prefer to talk? Book a free 15-minute call, or call <a
+          href="tel:+1-510-255-5233">(510) 255-5233</a>.
+      </p>
+      <div>
+        <ButtonLink
+          href={consultingCall.href}
+          external
+          isSecondary
+          class={`${bigButtonClass} me-0 max-sm:mt-0`}
+        >
+          {consultingCall.label}
+        </ButtonLink>
+      </div>
+    </div>
+  </section>
 </Layout>

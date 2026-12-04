@@ -143,3 +143,92 @@
     @apply cursor-pointer;
     }
 }
+/*
+ * Range sliders (time-back calculator). Tailwind can't reach the vendor
+ * track/thumb pseudo-elements cleanly, so they live here. The input itself is
+ * 44px tall (touch target); the visible track is 8px. --fill (0-100%) is set
+ * inline by the component to paint the filled part of the track.
+ * --calc-accent is the brand blue, lighter in dark mode so the thumb and the
+ * chart line keep 3:1+ against the dark card (WCAG 1.4.11).
+ */
+:root {
+  /* --ui-accent: brand blue for small UI accents (selected tab borders, check
+   * icons, step circles). In dark mode --primary is too dark for 3:1 against
+   * the card, so this switches to a lighter blue there. Text in
+   * --background color on it passes 4.5:1 in both modes. */
+  --ui-accent: var(--primary);
+  --calc-accent: var(--ui-accent);
+  --calc-track: var(--muted-foreground);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ui-accent: oklch(0.685 0.169 237.323);
+  }
+}
+@layer components {
+  .range-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 44px;
+    background: transparent;
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+  .range-slider::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 9999px;
+    background: linear-gradient(
+      to right,
+      var(--calc-accent) var(--fill, 50%),
+      var(--calc-track) var(--fill, 50%)
+    );
+  }
+  .range-slider::-moz-range-track {
+    height: 8px;
+    border-radius: 9999px;
+    background: var(--calc-track);
+  }
+  .range-slider::-moz-range-progress {
+    height: 8px;
+    border-radius: 9999px;
+    background: var(--calc-accent);
+  }
+  .range-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    margin-top: -10px;
+    border-radius: 9999px;
+    background: var(--calc-accent);
+    border: 4px solid var(--card);
+    box-shadow: 0 0 0 1px var(--calc-accent), 0 1px 3px rgb(0 0 0 / 0.3);
+  }
+  .range-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 9999px;
+    background: var(--calc-accent);
+    border: 4px solid var(--card);
+    box-shadow: 0 0 0 1px var(--calc-accent), 0 1px 3px rgb(0 0 0 / 0.3);
+  }
+}
+
+/*
+ * Focus indicator (WCAG 2.2 SC 1.4.11 + 2.4.7). shadcn's default focus ring is
+ * `ring-ring/50`, a half-transparent gray that measures about 1.6:1 against the
+ * page in light mode and about 1.9:1 in dark mode, under the 3:1 needed.
+ * This rule is deliberately unlayered: unlayered styles beat every Tailwind
+ * layer, so it also covers `outline-none` on generated src/components/ui/*.tsx
+ * without hand-editing them. :where() keeps specificity at zero.
+ */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+/* <main tabindex="-1"> is only the skip link's target, not a control. */
+:where(main[tabindex="-1"]):focus-visible {
+  outline: none;
+}

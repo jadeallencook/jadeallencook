@@ -10,6 +10,10 @@ a11y is the highest priority on all work.
 - Every `<section>` must have `aria-labelledby` pointing to its heading `id` — use the `Section` component and this is automatic
 - Landmark order: `<nav>` → `<main>` → `<footer>`
 - `target="_blank"` links must always include `rel="noopener noreferrer"` — the `external` prop on `ButtonLink` handles this automatically
+- **Focus indicator:** an unlayered `:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible` rule at the bottom of `global.css` draws a 2px `--foreground` outline with a 2px offset on every control. shadcn's default `ring-ring/50` measured about 1.6:1 (light) and 1.9:1 (dark), under WCAG 1.4.11's 3:1. The rule is unlayered on purpose so it beats `outline-none` in generated `ui/*.tsx`. Don't remove it or add per-component focus outlines that fight it. (PR #55 QA, 2026-12-03)
+- **Skip link:** `default-layout.astro` has a "Skip to main content" link as the first tab stop; `<main id="main" tabindex="-1">` is its target (no outline on main itself).
+- **Islands with controls use `client:idle`, not `client:visible`.** With `client:visible`, a keyboard user can reach a button before it hydrates and nothing happens.
+- **Live regions:** don't announce on page load or hydration, only after the visitor acts. Debounce announcements from inputs, and announce validation errors too, not only results. Don't use fade-ins that start at opacity 0 on first render: the text fails contrast mid-animation (axe flagged this).
 - Body font is a `system-ui` stack (`--font-sans` in `src/styles/global.css`), not a loaded webfont — this lets each visitor's OS/browser font substitution (dyslexia-friendly fonts, larger x-height fonts, etc.) take effect instead of forcing one typeface on everyone. Don't reintroduce a webfont (e.g. via `@fontsource-*` or Google Fonts) without discussing the accessibility tradeoff first.
 
 ## Eyebrow pattern
@@ -36,6 +40,18 @@ The site was migrated from a hand-rolled CSS-variable design-token system to [sh
 - Preflight also strips default heading *font sizes* — `h1`–`h6` all inherit the body's font size unless you set one explicitly. shadcn has no installable "Typography" component (checked the registry — it's not there); its docs just show a reference class scale to copy. This site's headings: `h1` (`Header.astro`) is `text-4xl font-extrabold tracking-tight lg:text-5xl`; `h2` (`Section.astro`) is `text-3xl font-semibold tracking-tight`. Keep both `text-balance` so multi-line headings wrap evenly.
 - Tailwind v4's Preflight does **not** set `cursor: pointer` on `<button>` (unlike `<a>`, which gets it from the browser UA stylesheet by default) — every custom `<button>` looks unclickable on hover unless something sets the cursor. Fixed globally in `global.css`'s `@layer base` with `button:not(:disabled) { cursor: pointer; }`, so this covers every button on the site (including generated `ui/*.tsx` triggers) without hand-editing those files. Don't re-add `cursor-pointer` piecemeal on individual buttons — the global rule already covers it.
 - shadcn's `buttonVariants()` base classes are `inline-flex items-center justify-center` — that `inline-flex` is what vertically *and* horizontally centers the label. If a responsive override switches `display` away from `flex`/`inline-flex` (e.g. a breakpoint variant like `max-sm:block` to make a button full-width), it silently kills that centering too, since `items-center`/`justify-center` do nothing on non-flex elements — the text then sits per the browser's default line-box positioning, which reads as vertically off-center. When making a `ButtonLink` full-width at a breakpoint, switch to `max-sm:flex` (keeps flex, just changes width), never `max-sm:block`. `text-center`/`justify-center` alone won't fix vertical centering if display isn't flex.
+
+## Homepage layout (PR #55 layout pass, 2026-12-04)
+
+Jade's feedback on the first homepage draft: one left-aligned column with dead right half, inconsistent widths and identical dark boxes everywhere did not look "modern or clean". The rules the homepage now follows:
+
+- Every section spans the same `max-w-7xl` container from `<main>`; only running text is capped at `max-w-prose`. No section-specific narrower widths (the old FAQ `max-w-3xl` / form `max-w-xl` mismatch).
+- Use the full width with 12-column grids: hero 7/5 (text/photo), "split" sections with the heading on the left 4 cols and content on the right 8 (Sound familiar, FAQ), Why me as credential cards beside the video, contact as intro + form side by side.
+- Vary treatments instead of boxing everything: accent-bordered quotes, a tinted rounded-3xl panel for "How it works" and the contact form, cards only where items are parallel (business types, credentials). Sections breathe with `py-16 lg:py-24` instead of `SectionSpacer` rules.
+- Hero CTAs are large (`h-12 px-6 text-base`) and the h1 scales up to `xl:text-[5rem]`.
+- Panels use `bg-card`, not `bg-muted`: in light mode `text-muted-foreground` on `bg-muted` drops under 4.5:1.
+- **Accent UI color:** use `--ui-accent` (`border-(--ui-accent)`, `text-(--ui-accent)`, `bg-(--ui-accent) text-background`) for selected borders, check icons and step circles, not `--primary`. Dark-mode `--primary` is under 3:1 against the dark card (WCAG 1.4.11); `--ui-accent` switches to a lighter blue there. Defined in `global.css`.
+- **Sticky columns:** a sticky element moves within its whole containing block. Never put a full-width row after a sticky column in the same grid; wrap the sticky columns in their own grid (see `time-back-calculator.tsx`). Gate sticky on viewport height (`lg:[@media(min-height:50rem)]:sticky`) so tall content is never cut off.
 
 ## Inline links in Astro templates
 

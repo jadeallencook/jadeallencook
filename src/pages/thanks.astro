@@ -1,0 +1,29 @@
+---
+// Thank-you page after the homepage contact form. FormSubmit redirects here
+// (the form's `_next` field). Kept out of search results.
+import ButtonLink from '../components/button-link.astro';
+import Header from '../components/header.astro';
+import SectionSpacer from '../components/section-spacer.astro';
+import Layout from '../layouts/default-layout.astro';
+import shareImage from '../assets/og/home.jpg';
+---
+
+<Layout
+  title="Thanks"
+  description="Thanks for getting in touch. I'll reply personally within one business day."
+  image={shareImage}
+  imageAlt="Get hours back every week: assistants and simple automations for small businesses, by Jade Allen Cook. A photo of Jade with two assistant notifications: a new lead reply drafted and an appointment booked."
+  showFooterCta={false}
+  showRecruiterCta={false}
+>
+  <meta slot="head" name="robots" content="noindex" />
+  <Header heading="Thanks." eyebrow="Message sent">
+    <p class="max-w-prose text-lg">
+      I'll reply personally within one business day.
+    </p>
+    <div>
+      <ButtonLink href="/">Back to home</ButtonLink>
+    </div>
+  </Header>
+  <SectionSpacer />
+</Layout>

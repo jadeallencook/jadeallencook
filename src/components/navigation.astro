@@ -2,7 +2,18 @@
 import ButtonLink from './button-link.astro';
 import { DesktopNavMenu } from './desktop-nav-menu';
 import { MobileNavAccordion } from './mobile-nav-accordion';
-import { primaryCtas } from './nav-links';
+import { isExternalNavLink, primaryCtas, type NavLink } from './nav-links';
+
+interface Props {
+  /** Hide the recruiter call button (e.g. on the consulting homepage). */
+  showRecruiterCta?: boolean;
+  /** Highlighted top-right button. Defaults to "Book a Content Shoot". */
+  primaryCta?: NavLink;
+}
+
+const { showRecruiterCta = true, primaryCta = primaryCtas.contentShoot } =
+  Astro.props;
+const primaryCtaExternal = isExternalNavLink(primaryCta.href);
 ---
 
 <nav aria-label="Site" class="border-b border-border">
@@ -14,17 +25,21 @@ import { primaryCtas } from './nav-links';
     </div>
 
     <div class="hidden items-center lg:flex">
-      <ButtonLink href={primaryCtas.contentShoot.href} external>
-        {primaryCtas.contentShoot.label}
+      <ButtonLink href={primaryCta.href} external={primaryCtaExternal}>
+        {primaryCta.label}
       </ButtonLink>
-      <ButtonLink
-        href={primaryCtas.recruiterCall.href}
-        external
-        isSecondary
-        class="me-0"
-      >
-        {primaryCtas.recruiterCall.label}
-      </ButtonLink>
+      {
+        showRecruiterCta && (
+          <ButtonLink
+            href={primaryCtas.recruiterCall.href}
+            external
+            isSecondary
+            class="me-0"
+          >
+            {primaryCtas.recruiterCall.label}
+          </ButtonLink>
+        )
+      }
     </div>
 
     <button
@@ -70,20 +85,24 @@ import { primaryCtas } from './nav-links';
     <MobileNavAccordion client:load />
     <div class="flex flex-col gap-2">
       <ButtonLink
-        href={primaryCtas.contentShoot.href}
-        external
+        href={primaryCta.href}
+        external={primaryCtaExternal}
         class="me-0 w-full"
       >
-        {primaryCtas.contentShoot.label}
+        {primaryCta.label}
       </ButtonLink>
-      <ButtonLink
-        href={primaryCtas.recruiterCall.href}
-        external
-        isSecondary
-        class="me-0 w-full"
-      >
-        {primaryCtas.recruiterCall.label}
-      </ButtonLink>
+      {
+        showRecruiterCta && (
+          <ButtonLink
+            href={primaryCtas.recruiterCall.href}
+            external
+            isSecondary
+            class="me-0 w-full"
+          >
+            {primaryCtas.recruiterCall.label}
+          </ButtonLink>
+        )
+      }
     </div>
   </div>
 </nav>
