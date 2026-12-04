@@ -48,6 +48,7 @@ src/
     blog/[...slug].astro → one page per post in src/content/blog/
 og/games.html            → source for the /games link preview image
 og/community.html        → source for the /community link preview image
+og/home.html, og/time-back.html → sources for src/assets/og/{home,time-back}.jpg (share images)
 components.json          → shadcn CLI config
 .claude/
   components.md       → component props and usage
