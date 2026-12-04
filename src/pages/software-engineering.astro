@@ -30,6 +30,7 @@ import ExperienceExplorer from '../components/software-engineering/experience-ex
 import { roleById, roles } from '../components/software-engineering/roles';
 import TutorialPlayer from '../components/software-engineering/tutorial-player.astro';
 import Layout from '../layouts/default-layout.astro';
+import { JOB_TITLE } from '../lib/positioning';
 import {
   breadcrumbList,
   canonicalUrl,
@@ -63,7 +64,7 @@ const jumpLinks = [
 ];
 
 const heroFacts = [
-  { value: '15+', label: 'years building for the web' },
+  { value: '15+', label: 'years of software engineering' },
   { value: 'WCAG 2.2', label: 'led accessibility on PlayStation’s website' },
   { value: '1,000s', label: 'of employees used the AI assistant I led the frontend of' },
   { value: '3×', label: 'engagement time on an award-winning interactive' },
@@ -129,8 +130,8 @@ const skills: {
   {
     id: 'ai',
     title: 'AI and agents',
-    proof: 'Led the frontend of an internal AI assistant, and I run my own work with agents every day.',
-    items: ['Claude Code', 'Custom skills & subagents', 'MCP integrations', 'Persistent context docs', 'LangChain', 'LangSmith evals'],
+    proof: 'Led the frontend of an internal AI assistant, and I run my own work with agentic workflows every day.',
+    items: ['Agentic workflows', 'Context engineering', 'Claude Code', 'Custom skills & subagents', 'MCP integrations', 'Persistent context docs', 'LangChain', 'LangSmith evals'],
     where: ['ai-assistant'],
     more: { label: 'AI workflows for dev teams', href: '/ai-for-dev-teams' },
   },
@@ -189,11 +190,11 @@ const teachingAtWork = [
   { role: 'early-roles', text: 'A scripted, filmed and edited tutorial for every analytics insight at Diib.' },
 ];
 
-const title = 'Frontend & Accessibility Engineer';
+const title = `${JOB_TITLE}, Frontend & Accessibility`;
 const description =
-  'Frontend engineer and accessibility specialist. 15+ years of React, Angular and TypeScript for Apple, Google, PlayStation and CLEAR. Work and résumé.';
+  'AI engineer setting up agentic workflows, on 15+ years of software engineering and accessible frontends for Apple, Google Cloud and PlayStation. Résumé.';
 const imageAlt =
-  'I build frontends that work for everyone. Jade Allen Cook, frontend engineer and accessibility specialist: 15+ years for Apple, Google Cloud, PlayStation and CLEAR. A timeline of roles from 2009 to today, and four accessibility checks: keyboard only, screen reader, contrast and captions.';
+  'Good design is accessible design. Jade Allen Cook, AI engineer with 15+ years of software engineering: agentic workflows for software teams, built on accessible frontends for Apple, Google Cloud, PlayStation and CLEAR. A timeline of roles from 2009 to today, and four accessibility checks: keyboard only, screen reader, contrast and captions.';
 
 // JSON-LD: a ProfilePage about Jade, plus details that merge into the
 // site-level Person by @id, and a breadcrumb. Only facts shown on this page.
@@ -216,10 +217,9 @@ const schema = [
   },
   {
     '@id': personId,
-    jobTitle: 'Frontend Software Engineer & Accessibility Specialist',
+    // jobTitle and the core knowsAbout come from the site-level Person
+    // (src/lib/positioning.ts); these add the skills this page shows.
     knowsAbout: [
-      'Frontend development',
-      'Web accessibility',
       'WCAG 2.2',
       'Screen reader testing',
       'React',
@@ -230,7 +230,6 @@ const schema = [
       'Design systems',
       'GraphQL',
       'Test-driven development',
-      'AI agent workflows',
       'Video tutorials',
     ],
     alumniOf: organizations.map((name) => ({ '@type': 'Organization', name })),
@@ -252,11 +251,14 @@ const schema = [
   <header class="grid grid-cols-1 items-center gap-10 pb-10 lg:grid-cols-12 lg:gap-16 lg:pt-8 lg:pb-14">
     <div class="flex flex-col gap-6 lg:col-span-7">
       <h1 class="text-balance text-5xl font-extrabold tracking-tight sm:text-6xl xl:text-[4.75rem] xl:leading-[1.05]">
-        I build frontends that work for everyone.
+        I build AI workflows and interfaces that work for everyone.
       </h1>
-      <Eyebrow>Frontend engineer and accessibility specialist</Eyebrow>
+      <Eyebrow>{JOB_TITLE} · 15+ years of software engineering</Eyebrow>
       <p class="max-w-prose text-lg sm:text-xl">
-        More than fifteen years of React, Angular and TypeScript, for teams at Apple, PlayStation, CLEAR and Google Cloud. Before I ship anything, I picture someone with a different access need than mine, like a screen reader or a keyboard instead of a mouse, and build for them first. It tends to work better for everyone.
+        I set up agentic workflows across product, design, development and testing, inside a team’s own repo and tools. I’m not new to this: more than fifteen years of React, Angular and TypeScript, building interfaces for teams at Apple, PlayStation, CLEAR and Google Cloud, so I know how real teams ship.
+      </p>
+      <p class="max-w-prose text-lg">
+        <strong class="font-semibold">Good design is accessible design.</strong> Before I ship anything, I picture someone with a different access need than mine, like a screen reader or a keyboard instead of a mouse, and build for them first. I bring that same care to AI tools. People are the point.
       </p>
       <div class="flex flex-col gap-3 sm:flex-row">
         <ButtonLink href={recruiterCall.href} external class={bigButtonClass} data-umami-event="se-cta-hero">
@@ -489,7 +491,7 @@ const schema = [
   <section aria-labelledby="get-in-touch" class:list={[panelClass, 'mb-16 grid scroll-mt-6 grid-cols-1 gap-10 lg:mb-24 lg:grid-cols-12 lg:gap-16']}>
     <div class="flex flex-col gap-6 lg:col-span-7">
       <div class={headingGroupClass}>
-        <h2 id="get-in-touch" class={h2Class}>Hiring for frontend or accessibility?</h2>
+        <h2 id="get-in-touch" class={h2Class}>Hiring for AI, frontend or accessibility?</h2>
         <Eyebrow>Recruiters and engineering leads</Eyebrow>
       </div>
       <p class="max-w-prose text-lg">

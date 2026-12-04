@@ -36,6 +36,12 @@ src/
   lib/
     utils.ts             → cn() helper (clsx + tailwind-merge)
     structured-data.ts   → site-level JSON-LD (Person, WebSite), canonicalUrl(), breadcrumbList(), priceNumber(), faqPage(), profilePage()
+    positioning.ts       → JOB_TITLE ("AI Engineer"), SPECIALTY, HEADLINE (the LinkedIn
+                           headline, exact), KNOWS_ABOUT. Feeds the site-wide Person schema,
+                           the footer, /about and /software-engineering. Change them here only.
+                           Story order (Jade, 2026-12-04): AI engineer → 15+ years of software
+                           engineering → deep frontend → accessibility as the through-line
+                           ("Good design is accessible design", Jade's own line).
     analytics.ts         → track(): guarded umami.track for events a data-umami-event attribute can't express.
                            Every Umami custom event is listed in documentation/analytics-events.md.
     time-back-math.ts    → /time-back + homepage teaser math

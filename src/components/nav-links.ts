@@ -27,6 +27,13 @@ export const consultingCall: NavLink = {
   href: 'https://calendly.com/jadeallencook/free-15-minute-call-get-time-back',
 };
 
+// The /ai-for-dev-teams free call (its own 20-minute Calendly event, Jade
+// 2026-12-04). Every CTA on that page uses it; other pages keep consultingCall.
+export const devTeamsCall: NavLink = {
+  label: 'Free 20-min call',
+  href: 'https://calendly.com/jadeallencook/free-20-minute-call-ai-workflows-for-your-dev-team',
+};
+
 // Short label for the nav's highlighted top-right button (default on every page).
 export const consultingCallNav: NavLink = {
   label: 'Free 15-min call',
