@@ -4,7 +4,7 @@
 // second-brain/documentation/questions-homepage-launch.md.
 import shareImage from '../assets/og/home.jpg';
 import ButtonLink from '../components/button-link.astro';
-import { FaqAccordion } from '../components/faq-accordion';
+import { FaqAccordion, faqs } from '../components/faq-accordion';
 import Eyebrow from '../components/eyebrow.astro';
 import AssistantNotification from '../components/home/assistant-notification.astro';
 import HeroPortrait from '../components/home/hero-portrait.astro';
@@ -15,6 +15,7 @@ import LeadAtDinnerScene from '../components/article/lead-at-dinner-scene.astro'
 import { consultingCall } from '../components/nav-links';
 import { buttonVariants } from '../components/ui/button';
 import Layout from '../layouts/default-layout.astro';
+import { faqPage } from '../lib/structured-data';
 
 // Contact form handler (FormSubmit: free, no account). Swap this one constant
 // for an alias address later; nothing else needs to change.
@@ -98,6 +99,9 @@ const panelClass =
 const bigButtonClass = 'h-12 px-6 text-base';
 // Nav's highlighted button on this page: the free call, not the content shoot.
 const navCta = { label: 'Free 15-min call', href: consultingCall.href };
+
+// FAQ rich result: built from the same list the FAQ accordion renders.
+const faqSchema = faqPage(Astro.url.pathname, faqs);
 const fieldClass =
   'w-full rounded-lg border border-muted-foreground bg-background px-3 py-2.5 text-base text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
 const labelClass = 'font-semibold';
@@ -112,6 +116,7 @@ const labelClass = 'font-semibold';
   showFooterCta={false}
   showRecruiterCta={false}
   navCta={navCta}
+  schema={faqSchema}
 >
   <header
     class="grid grid-cols-1 items-center gap-10 pb-8 lg:grid-cols-12 lg:gap-16 lg:pt-8 lg:pb-16"
