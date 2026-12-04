@@ -26,6 +26,7 @@
 import { Image } from 'astro:assets';
 import mliveArticle from '../../assets/jade-allen-cook-mlive-article.png';
 import googleCloud from '../../assets/google-cloud.png';
+import advancedJavaScript from '../../assets/youtube-advanced-javascript.jpg';
 import campingWithDilla from '../../assets/jade-allen-cook-selfie-camping-tent.png';
 
 type Place = 'Michigan' | 'Utah' | 'San Jose' | 'West Oakland';
@@ -382,13 +383,11 @@ const buttonBase =
             )}
             {chapter.visual === 'youtube' && (
               <div aria-hidden="true" class={visualCard}>
-                <img
-                  src="/advanced-javascript.png"
+                <Image
+                  src={advancedJavaScript}
                   alt=""
-                  width="640"
-                  height="360"
-                  loading="lazy"
-                  decoding="async"
+                  widths={[480, 800]}
+                  sizes="(min-width: 1280px) 480px, (min-width: 768px) 40vw, 100vw"
                   class="aspect-video h-auto w-full rounded-xl object-cover"
                 />
                 <div class="flex flex-col gap-1">
