@@ -41,7 +41,7 @@ const visualCard =
   'flex flex-col gap-4 rounded-2xl border border-border bg-background p-5 md:h-full text-sm shadow-sm sm:p-6';
 const check = 'M5 12.5l4.5 4.5L19 7.5';
 const buttonBase =
-  'inline-flex h-11 items-center justify-center gap-1.5 rounded-lg border px-5 text-base font-medium transition-colors motion-reduce:transition-none';
+  'inline-flex h-11 shrink-0 whitespace-nowrap items-center justify-center gap-1.5 rounded-lg border px-5 text-base font-medium transition-colors motion-reduce:transition-none';
 ---
 
 <div class="steps mt-10 flex flex-col gap-6 lg:mt-12" data-steps>
@@ -255,7 +255,7 @@ const buttonBase =
     >
       Back
     </button>
-    <p aria-hidden="true" class="text-sm text-muted-foreground tabular-nums" data-count>
+    <p aria-hidden="true" class="whitespace-nowrap max-[22.5rem]:hidden text-sm text-muted-foreground tabular-nums" data-count>
       1 of {steps.length}
     </p>
     <button
