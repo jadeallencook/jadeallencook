@@ -1,0 +1,113 @@
+---
+// Reusable wrapper for a short, accessible story animation (see
+// "Story animations" in .claude/components.md). The scene goes in the slot.
+//
+// What this wrapper owns:
+// - role="img" + aria-label: the whole story in one or two sentences. The
+//   scene inside is aria-hidden, so screen readers get the label only.
+// - The stage's data-story attribute, which the scene's CSS keys off:
+//     (none)     → final frame. No JS, reduced motion, or no
+//                  IntersectionObserver all land here.
+//     "ready"    → first frame, waiting to scroll into view.
+//     "playing"  → runs the scene's keyframes once (fill-mode both).
+// - Plays once when 40% of it is in view, never loops.
+// - A real "Replay animation" button (outside the role="img" part). Hidden
+//   without JS and under prefers-reduced-motion, since nothing would move.
+// - Visible "Example:" caption, same as MockFigure.
+//
+// Scenes must keep the whole animation at 5 seconds or less (WCAG 2.2.2),
+// put every "ready"/"playing" rule inside
+// @media (prefers-reduced-motion: no-preference), never flash (2.3.1), and
+// keep text at 4.5:1 in the final frame in light and dark mode.
+interface Props {
+  /** The whole story for screen readers, one or two sentences. */
+  label: string;
+  /** Visible caption; "Example:" is added in front. */
+  caption: string;
+  replayLabel?: string;
+}
+const { label, caption, replayLabel = 'Replay animation' } = Astro.props;
+---
+
+<figure class="m-0 flex flex-col gap-2 text-base" data-story-animation>
+  <div class="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+    <div role="img" aria-label={label} data-story-stage>
+      <div aria-hidden="true">
+        <slot />
+      </div>
+    </div>
+    <script is:inline>
+      // Runs during parse so the first frame is set before paint (no flash of
+      // the final frame). The module script below does the rest.
+      (function (s) {
+        if (
+          s &&
+          'IntersectionObserver' in window &&
+          !matchMedia('(prefers-reduced-motion: reduce)').matches
+        )
+          s.dataset.story = 'ready';
+      })(document.currentScript.previousElementSibling);
+    </script>
+    <div class="hidden justify-end border-t border-border px-3 py-2" data-story-controls>
+      <button
+        type="button"
+        class="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium hover:bg-muted"
+        data-story-replay
+      >
+        <svg
+          aria-hidden="true"
+          class="size-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          ><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg
+        >
+        {replayLabel}
+      </button>
+    </div>
+  </div>
+  <figcaption class="text-sm text-muted-foreground">
+    <span class="font-semibold">Example:</span>{' '}{caption}
+  </figcaption>
+</figure>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll<HTMLElement>('[data-story-animation]').forEach((root) => {
+    const stage = root.querySelector<HTMLElement>('[data-story-stage]');
+    const controls = root.querySelector<HTMLElement>('[data-story-controls]');
+    const replay = root.querySelector<HTMLButtonElement>('[data-story-replay]');
+    // The inline script only sets "ready" when motion is OK and
+    // IntersectionObserver exists; otherwise leave the final frame alone.
+    if (!stage || stage.dataset.story !== 'ready') return;
+
+    const play = () => {
+      stage.dataset.story = 'ready';
+      void stage.offsetWidth; // restart the CSS animations
+      stage.dataset.story = 'playing';
+    };
+
+    const showControls = () => {
+      controls?.classList.toggle('hidden', reduce.matches);
+      controls?.classList.toggle('flex', !reduce.matches);
+    };
+    showControls();
+    reduce.addEventListener('change', showControls);
+    replay?.addEventListener('click', play);
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          play();
+        }
+      },
+      { threshold: 0.4 }
+    );
+    io.observe(stage);
+  });
+</script>

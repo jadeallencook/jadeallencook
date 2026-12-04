@@ -60,6 +60,12 @@ Stack: Astro + MDX (`@astrojs/mdx`, blog posts only) + React (`@astrojs/react`, 
 
 ---
 
+## Animations
+
+Story animations (an animation that acts out something the text says) use `src/components/article/story-animation.astro` with a scene component as its child. Rules: `role="img"` + an `aria-label` with the whole story, inner content `aria-hidden`; plays once when scrolled into view, 5s or less, never loops, a real "Replay animation" button; `prefers-reduced-motion: reduce` and no-JS show the final frame with no motion; no flashing; text ≥ 4.5:1 in light and dark. Details and the scene contract are in `.claude/components.md` ("Story animations"). No animation libraries.
+
+---
+
 ## Docs to load by task
 
 | Task                          | Read first                                         |

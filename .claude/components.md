@@ -230,3 +230,19 @@ Added for the real estate article layout pass (PR #58, 2026-12-04), after Jade c
 - `prompt-list.astro` (`prompts`): example requests as chat bubbles.
 
 Props are plain strings, so SmartyPants doesn't run on them: type curly apostrophes (’) in `lead` props yourself.
+
+### Story animations (`story-animation.astro` + a scene)
+
+Added 2026-12-04 (PR #58) so the "9 pm lead at dinner" story could play out next to its paragraph. Reusable for any article or site section where a short animation helps tell a story the prose already tells. Don't use one for information that isn't also in the text.
+
+```mdx
+<StoryAnimation label="The whole story in one or two sentences." caption="what this shows.">
+  <LeadAtDinnerScene />
+</StoryAnimation>
+```
+
+- **Wrapper** (`StoryAnimation`, props `label`, `caption`, `replayLabel = 'Replay animation'`): `<figure>` with the same card look and "Example:" figcaption as `MockFigure`. Inside: a `role="img"` stage with `aria-label={label}` wrapping an `aria-hidden` slot, and a real `<button>` "Replay animation" outside the `role="img"` part.
+- **States** (`data-story` on the stage): none = **final frame** (no JS, reduced motion, no IntersectionObserver), `ready` = first frame (set by a tiny inline script during parse, so there's no flash), `playing` = keyframes run once with `fill-mode: both`. The wrapper plays it once when 40% is in view, then disconnects the observer. Replay sets `ready`, forces a reflow and sets `playing` again. The button is hidden without JS and under `prefers-reduced-motion: reduce`.
+- **Scene contract** (e.g. `lead-at-dinner-scene.astro`): the markup and base CSS draw the **final frame**. Put every `:global([data-story='ready'])` / `:global([data-story='playing'])` rule inside `@media (prefers-reduced-motion: no-preference)`, so reduced motion shows the final frame with zero motion. Scenes keep motion in a scoped `<style>` (a coordinated keyframe timeline is something Tailwind can't express). One shared duration with percentage keyframes is easiest to keep in sync.
+- **Accessibility rules:** total 5s or less (WCAG 2.2.2; longer needs a Pause button too), never loops, no flashing or rapid color swaps (2.3.1), text in the final frame ≥ 4.5:1 in light and dark mode (fade-ins from opacity 0 are fine only because the resting/no-JS state is the final frame), the label tells the whole story, inner content is decorative. Invent no client data: messages come from the article.
+- `lead-at-dinner-scene.astro`: phone lock screen. Tue 9:04 pm + "At dinner" + one lead ("Is the condo still available?"), the chip rolls to "I'll answer in the morning" and the message dims, the sky and clock roll to Wed 7:30 am, then three more messages arrive (the questions the article lists) and the badge counts to 4. 4.8s. Fixed phone colors with a light/dark notification palette via CSS variables.

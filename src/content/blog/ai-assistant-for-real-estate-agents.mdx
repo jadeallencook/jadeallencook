@@ -21,6 +21,8 @@ import NotItem from '../../components/article/not-item.astro';
 import TimeSavedChart from '../../components/article/time-saved-chart.astro';
 import NumberedSteps from '../../components/article/numbered-steps.astro';
 import NumberedStep from '../../components/article/numbered-step.astro';
+import StoryAnimation from '../../components/article/story-animation.astro';
+import LeadAtDinnerScene from '../../components/article/lead-at-dinner-scene.astro';
 
 A plain-language walkthrough of one week with an assistant and a few simple automations. It drafts the busywork, and you approve everything before it goes out.
 
@@ -31,6 +33,13 @@ A plain-language walkthrough of one week with an assistant and a few simple auto
 If you're a solo agent or run a small team, you probably know this week.
 
 A new lead writes in at 9 pm on a Tuesday. You see it, but you're at dinner, so you tell yourself you'll answer in the morning. By morning there are three more messages.
+
+<StoryAnimation
+  label="A phone at 9:04 pm on Tuesday shows a new lead asking if the condo is still available, but you’re at dinner, so you leave it for the morning. At 7:30 am on Wednesday, three more messages are waiting: can I see it this weekend, do I need to be pre-approved, and is it still available, so four are unanswered."
+  caption="a lead that comes in during dinner, and what’s waiting by morning."
+>
+  <LeadAtDinnerScene />
+</StoryAnimation>
 
 Half of them ask the same things. Is it still available? Can I see it this weekend? Do I need to be pre-approved? You've typed those answers hundreds of times.
 
