@@ -6,6 +6,7 @@
 // demo-business-real-estate-plan.md (the fictional demo business).
 // The pilot founding rate is intentionally NOT shown here.
 import eastBayHills from '../assets/east-bay-golden-hills-winding-road.jpg';
+import shareImage from '../assets/og/time-back.jpg';
 import ButtonLink from '../components/button-link.astro';
 import Eyebrow from '../components/eyebrow.astro';
 import { Image } from 'astro:assets';
@@ -104,8 +105,10 @@ const navCta = { label: 'Free 15-min call', href: consultingCall.href };
 
 <Layout
   title="How It Works and What It's Worth"
-  fullTitle="Get Hours Back Every Week: How It Works | Jade Allen Cook, Oakland"
-  description="See what an assistant and a few automations could give back to your Oakland business each week, try a demo, and compare plans."
+  fullTitle="Get Hours Back Every Week: How It Works | Jade Allen Cook"
+  description="See how many hours an assistant and a few automations could give back to your business each week. Try the calculator and a demo, then compare plans."
+  image={shareImage}
+  imageAlt="What's your time worth? A chart from the calculator: at 10 hours a week of busywork and $75 an hour, your time back passes the plan cost at month 6."
   showFooterCta={false}
   showRecruiterCta={false}
   navCta={navCta}
@@ -119,7 +122,7 @@ const navCta = { label: 'Free 15-min call', href: consultingCall.href };
       >
         Get hours back every week.
       </h1>
-      <Eyebrow>For local businesses in Oakland and the East Bay</Eyebrow>
+      <Eyebrow>Based in Oakland, working with small businesses anywhere</Eyebrow>
       <p class="max-w-prose text-lg sm:text-xl">
         The new lead that came in at 8:42 pm. The showing that took six texts to
         book. The listing description you rewrote three times. I set up an
