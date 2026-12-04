@@ -82,6 +82,8 @@ const buttonBase =
           id={`flow-tab-${i}`}
           aria-controls={`flow-panel-${i}`}
           aria-selected={i === 0 ? 'true' : 'false'}
+          data-umami-event="devteams-flow-tab"
+          data-umami-event-step={i + 1}
           tabindex={i === 0 ? '0' : '-1'}
           class="group flex items-center gap-3 rounded-xl border border-border bg-card p-3 text-start transition-colors hover:border-muted-foreground aria-selected:border-(--ui-accent) aria-selected:bg-background aria-selected:shadow-sm aria-selected:ring-1 aria-selected:ring-(--ui-accent) aria-selected:ring-inset motion-reduce:transition-none lg:p-4"
         >
@@ -304,6 +306,8 @@ const buttonBase =
     <button
       type="button"
       data-back
+      data-umami-event="devteams-flow-back"
+      data-umami-event-step="1"
       aria-disabled="true"
       aria-controls="flow-panel-0"
       class={`${buttonBase} cursor-not-allowed border-border bg-background text-muted-foreground aria-[disabled=false]:cursor-pointer aria-[disabled=false]:text-foreground aria-[disabled=false]:hover:bg-muted`}
@@ -317,6 +321,8 @@ const buttonBase =
       <button
         type="button"
         data-replay
+        data-umami-event="devteams-flow-replay"
+        data-umami-event-step="1"
         aria-controls="flow-panel-0"
         class="flow-replay h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-base font-medium hover:bg-muted"
       >
@@ -327,6 +333,8 @@ const buttonBase =
     <button
       type="button"
       data-next
+      data-umami-event="devteams-flow-next"
+      data-umami-event-step="1"
       aria-controls="flow-panel-0"
       class={`${buttonBase} border-transparent bg-primary text-primary-foreground hover:bg-primary/85`}
     >
@@ -492,6 +500,11 @@ const buttonBase =
       for (const button of [back, next, replay]) button.setAttribute('aria-controls', panels[index].id);
       back.setAttribute('aria-disabled', String(index === 0));
       next.textContent = index === last ? 'Start over' : 'Next';
+      // Umami reads these on click, before this script moves the step, so
+      // `step` is the step the visitor was on (1-based). Tabs carry the step
+      // they open, set in the markup.
+      for (const button of [back, next, replay]) button.dataset.umamiEventStep = String(index + 1);
+      next.dataset.umamiEvent = index === last ? 'devteams-flow-restart' : 'devteams-flow-next';
       count.textContent = `${index + 1} of ${tabs.length}`;
     }
 

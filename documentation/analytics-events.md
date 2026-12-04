@@ -1,0 +1,49 @@
+# Analytics events (Umami)
+
+The site loads Umami (cloud.umami.is, cookieless) on every page from `src/layouts/default-layout.astro`. Pageviews are automatic. This file lists every **custom event**. Add new ones here when you add them.
+
+Umami only records visits on `jadeallencook.com` and `www.jadeallencook.com` (the script's `data-domains`), so local dev and Vercel previews send nothing.
+
+## How to add an event
+
+- **Clicks: no JS.** Put `data-umami-event="name"` on the link or button. Extra properties go in `data-umami-event-<key>="value"` (they show up as event data in Umami). `ButtonLink` passes any extra attribute through, and a nav CTA takes `umamiEvent` (see `NavLink` in `src/components/nav-links.ts`).
+- **Anything else** (input, toggle, once per view): `import { track } from '../lib/analytics'` and call `track('name', { key: 'value' })`. It does nothing when Umami isn't loaded (blocked, or not on the live domain).
+- Umami reads the attributes on click, in the capture phase, **before** the page's own click handlers run. So a value a script updates (like the diagram's `step`) is the value at the moment of the click.
+
+## Naming
+
+- Lowercase kebab-case: `<page>-<thing>-<action>`.
+- Page prefix: `devteams-` for `/ai-for-dev-teams`.
+- Property keys are lowercase single words (`step`, `filter`, `slider`, `question`).
+
+## /ai-for-dev-teams
+
+### Call CTAs (all open the Calendly free call, except follow-idea)
+
+- `devteams-cta-nav`: "Free 15-min call" in the top nav (desktop and mobile menu).
+- `devteams-cta-hero`: "Book a free 15-minute call" in the hero.
+- `devteams-cta-follow-idea`: "Follow an idea to a PR" in the hero (jumps to the diagram, not a call).
+- `devteams-cta-pricing`: "Start with a free call" on the pilot card.
+- `devteams-cta-footer`: "Book a free 15-minute call" in the closing section.
+
+### Idea-to-PR diagram
+
+All carry `step` (1 to 4).
+
+- `devteams-flow-next`: Next. `step` is the step the visitor was on.
+- `devteams-flow-back`: Back. `step` is the step the visitor was on. Also fires on step 1, where Back is disabled.
+- `devteams-flow-restart`: "Start over" (the Next button on the last step). `step` is 4.
+- `devteams-flow-replay`: Replay. `step` is the step replayed.
+- `devteams-flow-tab`: a step tab clicked. `step` is the step opened. Arrow-key moves between tabs don't send an event.
+
+### Workflow menu
+
+- `devteams-menu-filter`: a filter button. `filter` is `all`, `chat`, `review` or `ops`.
+
+### Hours-back calculator
+
+- `devteams-calc-first-use`: the first slider moved, once per page view (`track()` in `hours-back-calculator.astro`). `slider` is the slider's key from `SLIDERS` in `src/lib/dev-team-time-math.ts`.
+
+### FAQ
+
+- `devteams-faq-open`: a question opened (not closed). `question` is the FAQ's `id` in `src/pages/ai-for-dev-teams.astro`: `tools`, `mcp`, `code-access`, `agent-merges`, `adoption`, `gitlab-bitbucket`, `smaller-option`.

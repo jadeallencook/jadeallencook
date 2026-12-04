@@ -1,6 +1,8 @@
 export interface NavLink {
   label: string;
   href: string;
+  /** Umami event name for clicks (data-umami-event). See documentation/analytics-events.md. */
+  umamiEvent?: string;
 }
 
 export interface NavGroup {

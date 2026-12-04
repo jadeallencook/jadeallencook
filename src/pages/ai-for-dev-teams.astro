@@ -14,7 +14,7 @@ import IdeaToPrFlow from '../components/dev-teams/idea-to-pr-flow.astro';
 import WorkflowMenu from '../components/dev-teams/workflow-menu.astro';
 import { consultingCall } from '../components/nav-links';
 import Layout from '../layouts/default-layout.astro';
-import { canonicalUrl, personId, priceNumber } from '../lib/structured-data';
+import { canonicalUrl, faqPage, personId, priceNumber } from '../lib/structured-data';
 
 // ── Pending decisions (decisions-queue #8). Flip here. ──────────────────
 const PILOT_NAME = 'Agentic Workflow Pilot';
@@ -93,32 +93,40 @@ const guardrails = [
   { title: 'Easy to switch off', body: 'Remove my access in one click when we’re done.' },
 ];
 
+// `id` is the Umami event's `question` value (devteams-faq-open).
 const faqs = [
   {
+    id: 'tools',
     q: 'Which tools do you use?',
     a: 'The ones you already pay for: Claude Code, GitHub Copilot, Cursor and GitHub Actions, plus Slack or Discord for the chat bot. Your seats and API usage stay on your own accounts.',
   },
   {
+    id: 'mcp',
     q: 'What’s an MCP server, and do we need one?',
     a: 'MCP (Model Context Protocol) is a standard way to connect an agent to a tool, like your issue tracker or design files. You only need the connections your workflows use, and each one gets scoped, read-first permissions.',
   },
   {
+    id: 'code-access',
     q: 'Do you need access to our code?',
     a: 'Yes, through a scoped GitHub app or a guest seat that you control. An NDA is welcome. When we’re done, you remove the access.',
   },
   {
+    id: 'agent-merges',
     q: 'Will agents merge code on their own?',
     a: 'No. Agents work on branches and open draft pull requests. A person on your team reviews and merges every one.',
   },
   {
+    id: 'adoption',
     q: 'What if the team doesn’t use it?',
     a: 'If a workflow isn’t in daily use by day 30, I keep working on it at no charge until it is.',
   },
   {
+    id: 'gitlab-bitbucket',
     q: 'We use GitLab or Bitbucket. Does that work?',
     a: 'Yes. Tell me on the call and I’ll quote it after.',
   },
   {
+    id: 'smaller-option',
     q: 'We’re not ready for a pilot. Is there something smaller?',
     a: 'Yes, a half-day, hands-on workshop in your own repo, and monthly care after a pilot. Ask on the call.',
   },
@@ -130,7 +138,8 @@ const h2Class = 'text-balance text-3xl font-semibold tracking-tight lg:text-4xl'
 const panelClass = 'rounded-3xl border border-border bg-card px-6 py-10 sm:px-10 lg:px-14 lg:py-16';
 const bigButtonClass = 'h-12 px-6 text-base me-0 max-sm:mt-0';
 const check = 'M5 12.5l4.5 4.5L19 7.5';
-const navCta = { label: 'Free 15-min call', href: consultingCall.href };
+// Umami event names on this page: see documentation/analytics-events.md.
+const navCta = { label: 'Free 15-min call', href: consultingCall.href, umamiEvent: 'devteams-cta-nav' };
 
 const jumpLinks = [
   { href: '#follow-an-idea', label: 'Idea to PR' },
@@ -143,27 +152,33 @@ const jumpLinks = [
 const description =
   'Your team already uses AI agents. I set up the workflows around them: chat bots, living docs, MCP servers, PR review and screenshots, with people approving every merge. A 3-week pilot.';
 const pageUrl = canonicalUrl(Astro.url.pathname);
+// Page JSON-LD: the Service with the pilot as its Offer (price only when
+// PILOT_PRICE is set, as "from", matching "Pilots from $X"), plus the FAQ
+// built from the same `faqs` strings rendered below.
 const service = {
-  '@type': 'ProfessionalService',
+  '@type': 'Service',
   '@id': `${pageUrl}#service`,
   name: 'AI workflows for software teams',
+  serviceType: 'AI agent workflow consulting',
   description,
   url: pageUrl,
   provider: { '@id': personId },
   areaServed: 'Worldwide',
-  ...(PILOT_PRICE && {
-    makesOffer: {
-      '@type': 'Offer',
-      name: PILOT_NAME,
-      url: `${pageUrl}#pilot`,
+  offers: {
+    '@type': 'Offer',
+    name: PILOT_NAME,
+    url: `${pageUrl}#pilot`,
+    ...(PILOT_PRICE && {
+      priceCurrency: 'USD',
       priceSpecification: {
         '@type': 'PriceSpecification',
         minPrice: priceNumber(PILOT_PRICE),
         priceCurrency: 'USD',
       },
-    },
-  }),
+    }),
+  },
 };
+const schema = [service, faqPage(pageUrl, faqs)];
 ---
 
 <Layout
@@ -174,7 +189,7 @@ const service = {
   showFooterCta={false}
   showRecruiterCta={false}
   navCta={navCta}
-  schema={service}
+  schema={schema}
 >
   <header class="grid grid-cols-1 items-center gap-10 pb-8 lg:grid-cols-12 lg:gap-16 lg:pt-8 lg:pb-12">
     <div class="flex flex-col gap-6 lg:col-span-7">
@@ -189,8 +204,8 @@ const service = {
         I’m a frontend engineer with 15+ years building for Apple, Google and PlayStation, and I run my own business this way every day.
       </p>
       <div class="flex flex-col gap-3 sm:flex-row">
-        <ButtonLink href={consultingCall.href} external class={bigButtonClass}>{consultingCall.label}</ButtonLink>
-        <ButtonLink href="#follow-an-idea" isSecondary class={bigButtonClass}>Follow an idea to a PR</ButtonLink>
+        <ButtonLink href={consultingCall.href} external class={bigButtonClass} data-umami-event="devteams-cta-hero">{consultingCall.label}</ButtonLink>
+        <ButtonLink href="#follow-an-idea" isSecondary class={bigButtonClass} data-umami-event="devteams-cta-follow-idea">Follow an idea to a PR</ButtonLink>
       </div>
     </div>
 
@@ -427,7 +442,7 @@ const service = {
             </li>
           ))}
         </ul>
-        <ButtonLink href={consultingCall.href} external class="h-12 w-full px-6 text-base me-0 max-sm:mt-0 sm:w-fit">Start with a free call</ButtonLink>
+        <ButtonLink href={consultingCall.href} external data-umami-event="devteams-cta-pricing" class="h-12 w-full px-6 text-base me-0 max-sm:mt-0 sm:w-fit">Start with a free call</ButtonLink>
       </div>
       <div class="flex flex-col gap-4 lg:col-span-5">
         <div class="flex flex-1 flex-col gap-4 rounded-3xl border border-border p-6 sm:p-8">
@@ -491,7 +506,7 @@ const service = {
     <div class="flex flex-col border-t border-border lg:col-span-8">
       {
         faqs.map((f) => (
-          <details class="group border-b border-border">
+          <details class="group border-b border-border" data-faq-id={f.id}>
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
               {f.q}
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none"><path d="M6 9l6 6 6-6" /></svg>
@@ -514,7 +529,18 @@ const service = {
       </p>
     </div>
     <div class="flex flex-col gap-3 lg:col-span-5">
-      <ButtonLink href={consultingCall.href} external class={`${bigButtonClass} lg:w-full`}>{consultingCall.label}</ButtonLink>
+      <ButtonLink href={consultingCall.href} external class={`${bigButtonClass} lg:w-full`} data-umami-event="devteams-cta-footer">{consultingCall.label}</ButtonLink>
     </div>
   </section>
 </Layout>
+
+<script>
+  import { track } from '../lib/analytics';
+
+  // devteams-faq-open: only on open, not on close.
+  document.querySelectorAll<HTMLDetailsElement>('details[data-faq-id]').forEach((details) => {
+    details.addEventListener('toggle', () => {
+      if (details.open) track('devteams-faq-open', { question: details.dataset.faqId! });
+    });
+  });
+</script>

@@ -177,6 +177,7 @@ const segmentClass: Record<string, string> = {
     yearValue,
     type TeamInputs,
   } from '../../lib/dev-team-time-math';
+  import { track } from '../../lib/analytics';
 
   const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 
@@ -185,6 +186,7 @@ const segmentClass: Record<string, string> = {
     const live = root.querySelector<HTMLElement>('[data-calc-live]')!;
     const state: TeamInputs = { ...DEFAULT_INPUTS };
     let timer = 0;
+    let used = false;
 
     function update(announce: boolean) {
       const parts = hoursBack(state);
@@ -225,6 +227,11 @@ const segmentClass: Record<string, string> = {
       // A browser may restore a moved slider on back/forward; pick it up.
       sync();
       input.addEventListener('input', () => {
+        // One devteams-calc-first-use per page view, on the first slider moved.
+        if (!used) {
+          used = true;
+          track('devteams-calc-first-use', { slider: spec.key });
+        }
         sync();
         update(true);
       });

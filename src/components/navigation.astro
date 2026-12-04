@@ -25,7 +25,11 @@ const primaryCtaExternal = isExternalNavLink(primaryCta.href);
     </div>
 
     <div class="hidden items-center lg:flex">
-      <ButtonLink href={primaryCta.href} external={primaryCtaExternal}>
+      <ButtonLink
+        href={primaryCta.href}
+        external={primaryCtaExternal}
+        data-umami-event={primaryCta.umamiEvent}
+      >
         {primaryCta.label}
       </ButtonLink>
       {
@@ -87,6 +91,7 @@ const primaryCtaExternal = isExternalNavLink(primaryCta.href);
       <ButtonLink
         href={primaryCta.href}
         external={primaryCtaExternal}
+        data-umami-event={primaryCta.umamiEvent}
         class="me-0 w-full"
       >
         {primaryCta.label}
