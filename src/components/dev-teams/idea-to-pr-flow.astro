@@ -56,7 +56,7 @@ const check = 'M5 12.5l4.5 4.5L19 7.5';
 const visualCard =
   'flex h-full flex-col gap-4 rounded-2xl border border-border bg-background p-4 text-sm shadow-sm sm:p-6';
 const buttonBase =
-  'inline-flex h-11 items-center justify-center gap-1.5 rounded-lg border px-4 text-base font-medium transition-colors motion-reduce:transition-none sm:px-5';
+  'inline-flex h-11 shrink-0 whitespace-nowrap items-center justify-center gap-1.5 rounded-lg border px-4 text-base font-medium transition-colors motion-reduce:transition-none sm:px-5';
 ---
 
 <div class="flow flex flex-col gap-6" data-flow>
@@ -310,18 +310,18 @@ const buttonBase =
     >
       Back
     </button>
-    <div class="flex items-center gap-2 sm:gap-4">
-      <p aria-hidden="true" class="text-sm text-muted-foreground tabular-nums" data-count>
+    <div class="flex min-w-0 items-center gap-1 sm:gap-4">
+      <p aria-hidden="true" class="whitespace-nowrap max-[22.5rem]:hidden text-sm text-muted-foreground tabular-nums" data-count>
         1 of {steps.length}
       </p>
       <button
         type="button"
         data-replay
         aria-controls="flow-panel-0"
-        class="flow-replay h-11 items-center gap-1.5 rounded-lg px-3 text-base font-medium hover:bg-muted"
+        class="flow-replay h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-base font-medium hover:bg-muted"
       >
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
-        Replay<span class="sr-only"> this step’s animation</span>
+        <span class="max-sm:sr-only">Replay</span><span class="sr-only"> this step’s animation</span>
       </button>
     </div>
     <button
