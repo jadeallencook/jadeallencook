@@ -181,7 +181,10 @@ const emailLink = navGroups
 const photos = outsidePhotos.map((photo, i, all) => ({
   ...photo,
   image: photoImage(photo.file),
-  wide: i === 0 || (i === all.length - 1 && (all.length - 1) % 2 === 1),
+  // First photo: the big tile (2x2 on wide screens). Last photo: a full-width
+  // panorama when the rest don't fill the last row on their own.
+  feature: i === 0,
+  panorama: i === all.length - 1 && all.length > 2 && (all.length - 1) % 2 === 1,
 }));
 
 const navCta = { label: 'Free 15-min call', href: consultingCall.href };
@@ -369,8 +372,8 @@ const schema = profilePage({
         and adventure. A few of mine are below.
       </p>
     </div>
-    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
-      <ul role="list" class="flex list-none flex-col gap-5 p-0 lg:col-span-5">
+    <div class="flex flex-col gap-12">
+      <ul role="list" class="grid list-none grid-cols-1 gap-x-10 gap-y-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
         {
           outsideList.map((item) => (
             <li class="flex gap-4">
@@ -388,24 +391,36 @@ const schema = profilePage({
       <!-- Photos: one entry each in src/components/about/outside-photos.ts. -->
       <ul
         role="list"
-        class="grid list-none grid-cols-2 gap-3 p-0 sm:gap-4 lg:col-span-7"
+        class="grid list-none grid-cols-2 gap-3 p-0 sm:gap-4 lg:grid-cols-3"
       >
         {
           photos.map((photo, i) => (
-            <li class:list={[photo.wide && 'col-span-2']}>
+            <li
+              class:list={[
+                photo.feature && 'col-span-2 lg:row-span-2',
+                photo.panorama && 'col-span-2 lg:col-span-3',
+              ]}
+            >
               <figure class="flex h-full flex-col gap-2">
                 <Image
                   src={photo.image}
                   alt={photo.alt}
-                  widths={photo.wide ? [640, 960, 1280] : [400, 640]}
+                  widths={photo.feature || photo.panorama ? [640, 960, 1280, 1600] : [400, 640]}
                   sizes={
-                    photo.wide
-                      ? '(min-width: 1024px) 680px, 100vw'
-                      : '(min-width: 1024px) 340px, 50vw'
+                    photo.panorama
+                      ? '(min-width: 1280px) 1200px, 100vw'
+                      : photo.feature
+                        ? '(min-width: 1280px) 800px, 100vw'
+                        : '(min-width: 1280px) 400px, (min-width: 1024px) 33vw, 50vw'
                   }
+                  loading={i === 0 ? 'eager' : 'lazy'}
                   class:list={[
-                    'h-auto w-full rounded-2xl border border-border object-cover shadow-sm',
-                    photo.wide ? 'aspect-[16/9]' : 'aspect-square sm:aspect-[4/3]',
+                    'w-full rounded-2xl border border-border object-cover shadow-sm',
+                    photo.feature
+                      ? 'aspect-[4/3] h-auto lg:aspect-auto lg:h-0 lg:min-h-0 lg:flex-1'
+                      : photo.panorama
+                        ? 'aspect-[16/9] h-auto lg:aspect-[21/9]'
+                        : 'aspect-square h-auto sm:aspect-[4/3]',
                   ]}
                 />
                 <figcaption class="text-sm text-muted-foreground">
