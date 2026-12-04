@@ -1,0 +1,416 @@
+---
+// /ai-for-dev-teams/real-example centerpiece: a step-by-step replay of a real
+// Discord conversation between Jade and his AI assistant, with a stage track
+// (Idea → Decision → Spec → Draft PR → Review → Merged → Live) and a
+// "Behind the scenes" rail for each step. Story data: real-example-story.ts.
+//
+// Same progressive-enhancement pattern as idea-to-pr-flow.astro (plain Astro
+// + a small vanilla script, no hydration gap):
+// - Without JS: the whole conversation renders as an ordered list of steps,
+//   each with its time, stage, messages and its own "Behind the scenes"
+//   list. The stage track, rail and buttons stay hidden. The inline script
+//   marks the root `data-enhanced` during parse, so there's no flash.
+// - With JS: the chat shows every step up to the current one (like a real
+//   thread filling in) and scrolls the newest step to the top of the chat
+//   window. The rail shows the current step's notes.
+// - Keyboard: Back / Next / Auto-play are native buttons. Back is
+//   aria-disabled on step 1 (never disabled, so it stays focusable). Next
+//   becomes "Start over" on the last step and moves focus to step 1's
+//   heading. The chat window is a focusable, labelled region so it can be
+//   scrolled from the keyboard.
+// - A polite live region announces each step (time, stage, title and the new
+//   messages), only after the visitor acts, never on load.
+// - Auto-play is off by default. It's a toggle (aria-pressed), advances
+//   every 8 seconds, stops on the last step, and stops when the visitor
+//   presses Back or Next.
+// - Motion: new messages slide in once (transform + clip-path, never
+//   opacity) only under prefers-reduced-motion: no-preference; scrolling is
+//   instant under reduce.
+import { STAGES, messageText, steps, type Message } from './real-example-story';
+
+const chapters = JSON.stringify(steps.map((s) => s.chapter));
+
+const total = steps.length;
+const speaker = { jade: 'Jade', ai: 'Jade’s AI assistant', event: 'GitHub' } as const;
+
+function announce(i: number) {
+  const s = steps[i];
+  const lines = s.messages.map((m: Message) =>
+    m.from === 'event' ? `${m.time}, on GitHub: ${messageText(m)}` : `${speaker[m.from]}, ${m.time}: ${messageText(m)}`
+  );
+  return [`Step ${i + 1} of ${total}. ${s.time}. ${s.stage}: ${s.title}.`, ...lines].join(' ');
+}
+
+const buttonBase =
+  'inline-flex h-11 shrink-0 whitespace-nowrap items-center justify-center gap-1.5 rounded-lg border px-4 text-base font-medium transition-colors motion-reduce:transition-none sm:px-5';
+const check = 'M5 12.5l4.5 4.5L19 7.5';
+const linkClass = 'font-medium text-foreground underline underline-offset-4';
+---
+
+<div class="replay flex flex-col gap-6" data-replay data-chapters={chapters}>
+  <script is:inline>
+    document.currentScript.parentElement.setAttribute('data-enhanced', '');
+  </script>
+
+  <div class="replay-track flex flex-col gap-2">
+    <ol aria-label="Stages" class="m-0 grid list-none grid-cols-7 gap-1 p-0 sm:gap-2">
+      {
+        STAGES.map((stage, i) => (
+          <li data-stage={stage} aria-current={i === 0 ? 'step' : undefined} class="group flex min-w-0 flex-col gap-1.5">
+            <span aria-hidden="true" class="block h-1.5 rounded-full bg-muted group-data-done:bg-(--ui-accent) group-aria-[current=step]:bg-(--ui-accent)" />
+            <span class="truncate text-xs font-medium text-muted-foreground group-aria-[current=step]:font-semibold group-aria-[current=step]:text-foreground max-sm:sr-only sm:text-sm">
+              {stage}
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+    <p aria-hidden="true" class="text-sm text-muted-foreground sm:hidden">
+      Stage: <span class="font-semibold text-foreground" data-stage-now>{steps[0].stage}</span>
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:grid-rows-[1fr_auto] lg:gap-x-8">
+    <div class="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-sm lg:col-span-8">
+      <div aria-hidden="true" class="flex items-center justify-between gap-3 border-b border-border px-4 py-3 text-sm sm:px-5">
+        <span class="truncate font-semibold"># <span data-chapter>{steps[0].chapter}</span></span>
+        <span class="shrink-0 text-muted-foreground">Discord</span>
+      </div>
+      <div data-log tabindex="0" role="region" aria-label="Conversation" class="replay-log relative px-4 py-4 sm:px-5">
+        <ol role="list" class="m-0 flex list-none flex-col gap-6 p-0">
+          {
+            steps.map((step, i) => (
+              <li data-step data-announce={announce(i)} class="flex flex-col gap-4">
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-border pt-3">
+                  <span data-stage-chip class="rounded-full border border-(--ui-accent) px-2.5 py-0.5 text-xs font-semibold text-(--ui-accent)">{step.stage}</span>
+                  <h3 tabindex="-1" class="rounded-sm text-base font-semibold">
+                    <span class="sr-only">Step {i + 1} of {total}: </span>
+                    {step.title}
+                  </h3>
+                  <span class="text-sm text-muted-foreground">{step.time}</span>
+                </div>
+
+                {step.messages.map((m) =>
+                  m.from === 'event' ? (
+                    <div class="msg flex items-start gap-3 text-sm text-muted-foreground">
+                      <span aria-hidden="true" class="flex size-9 shrink-0 items-center justify-center">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5"><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M6 9v6M18 15V9a3 3 0 0 0-3-3h-2" /><circle cx="18" cy="18" r="3" /></svg>
+                      </span>
+                      <p class="pt-2">
+                        <span class="sr-only">GitHub, </span>
+                        <span class="font-medium">{m.time}</span> · {m.body.join(' ')}
+                      </p>
+                    </div>
+                  ) : (
+                    <div class="msg flex gap-3">
+                      {m.from === 'jade' ? (
+                        <span aria-hidden="true" class="flex size-9 shrink-0 items-center justify-center rounded-full bg-muted font-bold">J</span>
+                      ) : (
+                        <span aria-hidden="true" class="flex size-9 shrink-0 items-center justify-center rounded-full bg-(--ui-accent) text-background">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2M20 14h2M15 13v2M9 13v2" /></svg>
+                        </span>
+                      )}
+                      <div class="flex min-w-0 flex-1 flex-col gap-1">
+                        <p class="flex flex-wrap items-baseline gap-x-2 text-sm">
+                          <span class="font-semibold">{speaker[m.from]}</span>
+                          {m.from === 'ai' && <span class="rounded border border-border px-1 text-xs text-muted-foreground">AI</span>}
+                          <span class="text-muted-foreground">{m.time}</span>
+                        </p>
+                        <div class:list={['flex max-w-prose flex-col gap-2 rounded-xl rounded-tl-sm px-3.5 py-2.5 text-base break-words', m.from === 'jade' ? 'bg-muted' : 'border border-border bg-card']}>
+                          {m.attachment && (
+                            <p class="flex items-center gap-2 rounded-lg border border-border bg-background px-3 py-2 text-sm">
+                              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0"><rect width="18" height="18" x="3" y="3" rx="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21" /></svg>
+                              {m.attachment}
+                            </p>
+                          )}
+                          {m.body.map((b) =>
+                            typeof b === 'string' ? (
+                              <p>{b}</p>
+                            ) : (
+                              <ol class="m-0 flex list-decimal flex-col gap-1 ps-5">
+                                {b.list.map((item) => (
+                                  <li>{item}</li>
+                                ))}
+                              </ol>
+                            )
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  )
+                )}
+
+                <div class="replay-inline-notes flex flex-col gap-2 rounded-xl border border-dashed border-border p-4">
+                  <h4 class="text-sm font-semibold">Behind the scenes</h4>
+                  <ul role="list" class="m-0 flex list-none flex-col gap-2 p-0 text-sm">
+                    {step.behind.map((n) => (
+                      <li class="flex gap-2">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 size-4 shrink-0 text-(--ui-accent)"><path d={check} /></svg>
+                        <span>
+                          {n.text}
+                          {n.href && (
+                            <>
+                              {' '}<a href={n.href} target="_blank" rel="noopener noreferrer" class={linkClass} data-umami-event="realex-pr-link" data-umami-event-pr={n.pr} data-umami-event-place="list">{n.linkText}<span class="sr-only"> on GitHub (opens in a new tab)</span></a>
+                            </>
+                          )}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p class="text-sm text-muted-foreground">Tools: {step.tools.join(', ')}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+
+    <div class="replay-rail flex flex-col gap-4 rounded-2xl border border-border bg-background p-5 lg:col-span-4 lg:row-span-2 lg:self-start">
+      {
+        steps.map((step, i) => (
+          <div data-rail class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1">
+              <h3 class="text-lg font-semibold">Behind the scenes</h3>
+              <p class="order-first text-sm text-muted-foreground">
+                {step.time} · {step.stage}
+              </p>
+            </div>
+            <ul role="list" class="m-0 flex list-none flex-col gap-3 p-0">
+              {step.behind.map((n) => (
+                <li class="flex gap-3">
+                  <span aria-hidden="true" class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-(--ui-accent) text-background">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="size-3"><path d={check} /></svg>
+                  </span>
+                  <span>
+                    {n.text}
+                    {n.href && (
+                      <>
+                        {' '}<a href={n.href} target="_blank" rel="noopener noreferrer" class={linkClass} data-umami-event="realex-pr-link" data-umami-event-pr={n.pr} data-umami-event-place="rail">{n.linkText}<span class="sr-only"> on GitHub (opens in a new tab)</span></a>
+                      </>
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div class="flex flex-col gap-2 border-t border-border pt-4">
+              <h4 class="text-sm font-semibold">Tools in this step</h4>
+              <ul role="list" class="m-0 flex list-none flex-wrap gap-2 p-0">
+                {step.tools.map((t) => (
+                  <li class="rounded-md bg-muted px-2 py-0.5 text-sm font-medium">{t}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="replay-nav items-center justify-between gap-2 border-t border-border pt-5 lg:col-span-8">
+      <button
+        type="button"
+        data-back
+        data-umami-event="realex-replay-back"
+        data-umami-event-step="1"
+        aria-disabled="true"
+        class={`${buttonBase} cursor-not-allowed border-border bg-background text-muted-foreground aria-[disabled=false]:cursor-pointer aria-[disabled=false]:text-foreground aria-[disabled=false]:hover:bg-muted`}
+      >
+        Back
+      </button>
+      <div class="flex min-w-0 items-center gap-1 sm:gap-3">
+        <p aria-hidden="true" class="whitespace-nowrap text-sm text-muted-foreground tabular-nums max-[25rem]:hidden" data-count>
+          {1} of {total}
+        </p>
+        <button
+          type="button"
+          data-auto
+          aria-pressed="false"
+          data-umami-event="realex-replay-autoplay"
+          data-umami-event-state="on"
+          class="inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-base font-medium hover:bg-muted aria-pressed:bg-muted"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" class="size-4" data-icon-play><path d="M7 4.5v15l13-7.5z" /></svg>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" class="hidden size-4" data-icon-pause><path d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg>
+          <span class="max-sm:sr-only">Auto-play</span>
+        </button>
+      </div>
+      <button
+        type="button"
+        data-next
+        data-umami-event="realex-replay-next"
+        data-umami-event-step="1"
+        class={`${buttonBase} border-transparent bg-primary text-primary-foreground hover:bg-primary/85`}
+      >
+        Next
+      </button>
+    </div>
+  </div>
+  <p class="sr-only" aria-live="polite" aria-atomic="true" data-live></p>
+</div>
+
+<style>
+  /* Without JS: the whole conversation, in order, with each step's notes. */
+  .replay-track,
+  .replay-rail,
+  .replay-nav {
+    display: none;
+  }
+  [data-enhanced] .replay-track {
+    display: flex;
+  }
+  [data-enhanced] .replay-rail {
+    display: flex;
+  }
+  [data-enhanced] .replay-nav {
+    display: flex;
+  }
+  [data-enhanced] .replay-inline-notes {
+    display: none;
+  }
+  [data-enhanced] .replay-log {
+    height: min(26rem, 60vh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  @media (min-width: 64rem) {
+    [data-enhanced] .replay-log {
+      height: min(34rem, 70vh);
+    }
+  }
+  /* The script sets `hidden` on future steps and other rails. Until it runs
+     (it's a deferred module), show only step 1 so nothing flashes. Without
+     JS, nothing is hidden. */
+  [data-enhanced]:not([data-ready]) li[data-step]:not(:first-child),
+  [data-enhanced]:not([data-ready]) [data-rail]:not(:first-child) {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-new] .msg {
+      animation: replay-in 450ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both;
+    }
+  }
+  @keyframes replay-in {
+    from {
+      transform: translateY(10px);
+      clip-path: inset(0 0 100% 0 round 12px);
+    }
+    to {
+      transform: none;
+      clip-path: inset(0 0 0 0 round 0);
+    }
+  }
+</style>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const AUTO_MS = 8000;
+
+  document.querySelectorAll<HTMLElement>('[data-replay]').forEach((root) => {
+    const log = root.querySelector<HTMLElement>('[data-log]')!;
+    const items = [...root.querySelectorAll<HTMLElement>('[data-step]')];
+    const rails = [...root.querySelectorAll<HTMLElement>('[data-rail]')];
+    const stages = [...root.querySelectorAll<HTMLElement>('[data-stage]')];
+    const stageNow = root.querySelector<HTMLElement>('[data-stage-now]')!;
+    const chapter = root.querySelector<HTMLElement>('[data-chapter]')!;
+    const back = root.querySelector<HTMLButtonElement>('[data-back]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+    const auto = root.querySelector<HTMLButtonElement>('[data-auto]')!;
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const live = root.querySelector<HTMLElement>('[data-live]')!;
+    const stageNames = stages.map((s) => s.dataset.stage!);
+    const last = items.length - 1;
+    let index = 0;
+    let timer = 0;
+    let finished = false;
+
+    // Chapter names come from the story data via data attributes.
+    const chapterNames = JSON.parse(root.dataset.chapters ?? '[]') as string[];
+
+    function render() {
+      items.forEach((li, i) => {
+        li.hidden = i > index;
+        li.toggleAttribute('data-new', false);
+      });
+      rails.forEach((rail, i) => (rail.hidden = i !== index));
+      const stage = items[index].querySelector('[data-stage-chip]')?.textContent?.trim() ?? '';
+      const current = stageNames.indexOf(stage);
+      stages.forEach((li, i) => {
+        if (i === current) li.setAttribute('aria-current', 'step');
+        else li.removeAttribute('aria-current');
+        li.toggleAttribute('data-done', i < current);
+      });
+      stageNow.textContent = stage;
+      chapter.textContent = chapterNames[index] ?? '';
+      back.setAttribute('aria-disabled', String(index === 0));
+      next.textContent = index === last ? 'Start over' : 'Next';
+      next.dataset.umamiEvent = index === last ? 'realex-replay-restart' : 'realex-replay-next';
+      // Umami reads these on click, before this script moves the step, so
+      // `step` is the step the visitor was on (1-based).
+      back.dataset.umamiEventStep = String(index + 1);
+      next.dataset.umamiEventStep = String(index + 1);
+      count.textContent = `${index + 1} of ${items.length}`;
+    }
+
+    function scrollToCurrent() {
+      const li = items[index];
+      log.scrollTo({ top: Math.max(0, li.offsetTop - 8), behavior: reduce.matches ? 'auto' : 'smooth' });
+    }
+
+    function go(i: number, { animate = true, speak = true } = {}) {
+      index = i;
+      render();
+      if (animate) {
+        const li = items[index];
+        li.querySelectorAll<HTMLElement>('.msg').forEach((m, n) => m.style.setProperty('--d', `${n * 350}ms`));
+        void li.offsetWidth; // restart the CSS animations
+        li.setAttribute('data-new', '');
+      }
+      scrollToCurrent();
+      live.textContent = speak ? items[index].dataset.announce ?? '' : '';
+      if (index === last && !finished) {
+        finished = true;
+        import('../../lib/analytics').then(({ track }) => track('realex-replay-complete'));
+      }
+    }
+
+    function setAuto(on: boolean) {
+      window.clearInterval(timer);
+      auto.setAttribute('aria-pressed', String(on));
+      auto.dataset.umamiEventState = on ? 'off' : 'on';
+      auto.querySelector('[data-icon-play]')!.classList.toggle('hidden', on);
+      auto.querySelector('[data-icon-pause]')!.classList.toggle('hidden', !on);
+      const label = auto.querySelector('span')!;
+      label.textContent = on ? 'Pause' : 'Auto-play';
+      if (!on) return;
+      if (index === last) go(0);
+      else go(index + 1);
+      timer = window.setInterval(() => {
+        if (index >= last) return setAuto(false);
+        go(index + 1);
+        if (index >= last) setAuto(false);
+      }, AUTO_MS);
+    }
+
+    back.addEventListener('click', () => {
+      setAuto(false);
+      if (index === 0) return;
+      go(index - 1, { animate: false });
+    });
+
+    next.addEventListener('click', () => {
+      setAuto(false);
+      if (index === last) {
+        go(0, { speak: false });
+        requestAnimationFrame(() => items[0].querySelector<HTMLElement>('h3')?.focus());
+        return;
+      }
+      go(index + 1);
+    });
+
+    auto.addEventListener('click', () => setAuto(auto.getAttribute('aria-pressed') !== 'true'));
+
+    render();
+    root.setAttribute('data-ready', '');
+  });
+</script>

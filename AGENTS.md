@@ -54,6 +54,12 @@ src/
     ai-for-dev-teams.astro → DRAFT second offer: AI agent workflows for software teams (idea-to-PR
                            diagram, workflow menu, hours-back calculator, pilot). Pending decisions
                            are constants at the top of the page. Components in src/components/dev-teams/
+    ai-for-dev-teams/real-example.astro → proof piece: a chat replay of one real afternoon (2026-12-04)
+                           with Jade's AI assistant (PRs #82, #81, #76, all public), what this shows,
+                           setup + toolkit, "Coming next" (labeled planned), "With a team" (labeled
+                           examples, no links), dev-teams call. Story data + sources in
+                           src/components/dev-teams/real-example-story.ts; every time/number must match
+                           GitHub and Discord. SHOW_NAV_OPENER there toggles the #82 opener.
     content-creation-for-startups.astro
     games.astro          → games first (every game's "See all games" links to
                            https://www.jadeallencook.com/games), then the second offer,
@@ -72,7 +78,7 @@ src/
 public/robots.txt        → allow all + Sitemap line
 og/games.html            → source for the /games link preview image
 og/community.html        → source for the /community link preview image
-og/home.html, og/time-back.html, og/ai-assistant-for-real-estate-agents.html, og/ai-for-dev-teams.html, og/software-engineering.html, og/about.html → sources for src/assets/og/*.jpg (share images; /blog reuses the article's)
+og/home.html, og/time-back.html, og/ai-assistant-for-real-estate-agents.html, og/ai-for-dev-teams.html, og/real-example.html, og/software-engineering.html, og/about.html → sources for src/assets/og/*.jpg (share images; /blog reuses the article's)
 components.json          → shadcn CLI config
 .claude/
   components.md       → component props and usage
@@ -80,6 +86,8 @@ components.json          → shadcn CLI config
   verbal-branding.md  → voice, tone, copy principles
 .prettierrc           → htmlWhitespaceInsensitivity: "strict"
 ```
+
+Tailwind v4's Preflight sets `[hidden] { display: none !important }`, so a CSS rule can't un-hide a server-rendered `hidden` attribute for the no-JS view. For progressive enhancement, let the script set `hidden` (see `chat-replay.astro`).
 
 Build note: `astro.config.mjs` sets `build.inlineStylesheets: 'always'`, so page CSS is inlined into the HTML (no render-blocking stylesheet request). Added in the homepage visual pass when a second small scoped stylesheet pushed Lighthouse mobile FCP from 0.8s to 1.2s.
 

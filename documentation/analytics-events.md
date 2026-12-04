@@ -13,8 +13,8 @@ Umami only records visits on `jadeallencook.com` and `www.jadeallencook.com` (th
 ## Naming
 
 - Lowercase kebab-case: `<page>-<thing>-<action>`.
-- Page prefix: `devteams-` for `/ai-for-dev-teams`, `se-` for `/software-engineering`, `about-` for `/about`.
-- Property keys are lowercase single words (`step`, `chapter`, `filter`, `slider`, `question`).
+- Page prefix: `devteams-` for `/ai-for-dev-teams`, `realex-` for `/ai-for-dev-teams/real-example`, `se-` for `/software-engineering`, `about-` for `/about`.
+- Property keys are lowercase single words (`step`, `chapter`, `filter`, `slider`, `question`, `place`, `pr`, `state`).
 
 ## /ai-for-dev-teams
 
@@ -36,6 +36,10 @@ All carry `step` (1 to 4).
 - `devteams-flow-replay`: Replay. `step` is the step replayed.
 - `devteams-flow-tab`: a step tab clicked. `step` is the step opened. Arrow-key moves between tabs don't send an event.
 
+### Links to the real example
+
+- `devteams-real-example`: a "See a real one" link to `/ai-for-dev-teams/real-example`. `place` is `follow-idea` (under the diagram) or `proof` (in "I don't just set this up").
+
 ### Workflow menu
 
 - `devteams-menu-filter`: a filter button. `filter` is `all`, `chat`, `review` or `ops`.
@@ -50,3 +54,23 @@ All carry `step` (1 to 4).
 
 - Page prefix: `devteams-` for `/ai-for-dev-teams`, `se-` for `/software-engineering`, `about-` for `/about`.
 - Property keys are lowercase single words (`step`, `chapter`, `filter`, `slider`, `question`).
+
+## /ai-for-dev-teams/real-example
+
+### Call and page CTAs
+
+- `realex-cta-nav`: "Free 20-min call" in the top nav (dev-teams Calendly, `devTeamsCall`).
+- `realex-cta-hero`: "Book a free 20-minute call" in the hero.
+- `realex-cta-replay`: "Start the replay" in the hero (jumps to `#replay`, not a call).
+- `realex-cta-footer`: "Book a free 20-minute call" in the closing section.
+- `realex-cta-offer`: "See the dev-teams offer" in the closing section (to `/ai-for-dev-teams`).
+- `realex-back-to-offer`: the "AI Workflows for Dev Teams" breadcrumb link.
+
+### Chat replay
+
+- `realex-replay-next`: Next. `step` is the step the visitor was on (1-based).
+- `realex-replay-back`: Back. `step` is the step the visitor was on. Also fires on step 1, where Back is disabled.
+- `realex-replay-restart`: "Start over" (Next on the last step). `step` is the last step.
+- `realex-replay-autoplay`: the Auto-play toggle. `state` is `on` (started) or `off` (paused).
+- `realex-replay-complete`: the visitor reached the last step, once per page view (`track()` in `chat-replay.astro`).
+- `realex-pr-link`: a GitHub link to a PR or commit. `pr` is `82`, `81` or `76`; `place` is `rail` (side panel, with JS) or `list` (the no-JS list).
