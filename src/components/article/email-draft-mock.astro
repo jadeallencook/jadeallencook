@@ -1,0 +1,47 @@
+---
+// Email draft mock for articles. Wrap in MockFigure. Body goes in the slot
+// as <p>s; keep it consistent with the article and invent no client data.
+import DraftBadge from './draft-badge.astro';
+
+interface Props {
+  to: string;
+  subject: string;
+}
+const { to, subject } = Astro.props;
+---
+
+<div class="flex flex-col">
+  <div
+    class="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3"
+  >
+    <span class="flex items-center gap-2 font-semibold">
+      <svg
+        aria-hidden="true"
+        class="size-4 text-muted-foreground"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        ><rect x="3" y="5" width="18" height="14" rx="2"></rect><path
+          d="m3 7 9 6 9-6"></path></svg
+      >
+      Drafts
+    </span>
+    <DraftBadge />
+  </div>
+  <dl class="m-0 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 border-b border-border px-4 py-3">
+    <dt class="text-muted-foreground">To:</dt>
+    <dd class="m-0">{to}</dd>
+    <dt class="text-muted-foreground">Subject:</dt>
+    <dd class="m-0">{subject}</dd>
+  </dl>
+  <div class="flex flex-col gap-3 px-4 py-4 leading-relaxed">
+    <slot />
+  </div>
+  <div aria-hidden="true" class="flex gap-2 px-4 pb-4">
+    <span class="rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground">Send</span>
+    <span class="rounded-md border border-border px-3 py-1.5 text-sm font-medium">Edit</span>
+  </div>
+</div>

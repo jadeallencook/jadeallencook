@@ -1,0 +1,19 @@
+---
+// Wrapper for an illustrative, made-up UI mock inside an article. Renders a
+// <figure> whose <figcaption> names it and says it's an example, so screen
+// readers get "figure, Example: ...". Mock chrome inside should be
+// aria-hidden; the meaningful text stays real text.
+interface Props {
+  caption: string;
+}
+const { caption } = Astro.props;
+---
+
+<figure class="m-0 flex flex-col gap-2 text-base">
+  <div class="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+    <slot />
+  </div>
+  <figcaption class="text-sm text-muted-foreground">
+    <span class="font-semibold">Example:</span>{' '}{caption}
+  </figcaption>
+</figure>

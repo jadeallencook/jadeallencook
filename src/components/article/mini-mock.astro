@@ -1,0 +1,21 @@
+---
+// Tiny example inside a MoveCard (or anywhere a full MockFigure is too much):
+// a <figure> whose small header is its figcaption ("Example: <label>"),
+// with the example text in the slot. Pass `draft` to show the amber
+// "draft" dot (decorative; the caption already says what it is).
+interface Props {
+  label: string;
+  draft?: boolean;
+}
+const { label, draft = true } = Astro.props;
+---
+
+<figure class="m-0 overflow-hidden rounded-xl border border-border bg-background text-base">
+  <figcaption class="flex items-center justify-between gap-2 border-b border-border px-3 py-2 text-sm text-muted-foreground">
+    <span><span class="font-semibold">Example:</span>{' '}{label}</span>
+    {draft && <span aria-hidden="true" class="size-2 shrink-0 rounded-full bg-amber-500"></span>}
+  </figcaption>
+  <div class="px-3 py-2.5 leading-relaxed text-pretty [&>p]:m-0">
+    <slot />
+  </div>
+</figure>

@@ -1,0 +1,9 @@
+---
+// Grid of small parallel "moves" (2×2 from sm, 1 column on phones). Use with
+// MoveCard. Keeps <ul> semantics; each card has an h3, so set `headingLevel`
+// on the cards if the grid sits under an h3 instead of an h2.
+---
+
+<ul role="list" class="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2">
+  <slot />
+</ul>

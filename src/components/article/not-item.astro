@@ -1,0 +1,17 @@
+---
+// One item in a NotList: an ✕ icon (decorative), a bold lead-in, then text.
+interface Props {
+  lead: string;
+}
+const { lead } = Astro.props;
+---
+
+<li class="m-0 flex gap-4 rounded-2xl border border-border bg-card p-4 sm:p-5">
+  <span
+    aria-hidden="true"
+    class="flex size-7 shrink-0 items-center justify-center rounded-full border-2 border-foreground"
+  >
+    <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+  </span>
+  <p class="m-0"><strong>{lead}</strong> <slot /></p>
+</li>
