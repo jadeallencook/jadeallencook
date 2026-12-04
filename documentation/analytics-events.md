@@ -13,7 +13,7 @@ Umami only records visits on `jadeallencook.com` and `www.jadeallencook.com` (th
 ## Naming
 
 - Lowercase kebab-case: `<page>-<thing>-<action>`.
-- Page prefix: `devteams-` for `/ai-for-dev-teams`, `about-` for `/about`.
+- Page prefix: `devteams-` for `/ai-for-dev-teams`, `se-` for `/software-engineering`, `about-` for `/about`.
 - Property keys are lowercase single words (`step`, `chapter`, `filter`, `slider`, `question`).
 
 ## /ai-for-dev-teams
@@ -48,25 +48,5 @@ All carry `step` (1 to 4).
 
 - `devteams-faq-open`: a question opened (not closed). `question` is the FAQ's `id` in `src/pages/ai-for-dev-teams.astro`: `tools`, `mcp`, `code-access`, `agent-merges`, `adoption`, `gitlab-bitbucket`, `smaller-option`.
 
-## /about
-
-### Call CTAs
-
-- `about-cta-hero`: "Book a free 15-minute call" in the hero (Calendly free call).
-- `about-cta-story`: "Read my story" in the hero (jumps to `#story`, not a call).
-- `about-cta-footer`: "Book a free 15-minute call" in the closing "Let's talk." panel.
-- `about-cta-email`: "Or send me an email" in the closing panel (mailto).
-
-### Story timeline
-
-All carry `chapter`, a chapter id from `src/components/about/story-timeline.astro`: `cursor`, `first-clients`, `neighbor`, `utah`, `teaching`, `california`, `oakland`, `today`.
-
-- `about-timeline-next`: Next. `chapter` is the chapter the visitor was on.
-- `about-timeline-back`: Back. `chapter` is the chapter the visitor was on. Also fires on chapter 1, where Back is disabled.
-- `about-timeline-restart`: "Start over" (the Next button on the last chapter). `chapter` is `today`.
-- `about-timeline-tab`: a year on the timeline clicked. `chapter` is the chapter opened. Arrow-key moves between years don't send an event.
-- `about-timeline-link`: a link inside a chapter. `chapter` is `neighbor` (the MLive article) or `today-time-back`, `today-games`, `today-community` (the three "Today" cards).
-
-### Find me
-
-- `about-social-<network>`: a social card. `<network>` is the footer's Follow label, lowercased: `linkedin`, `github`, `youtube`, `bluesky`, `instagram`, `twitter`, `tumblr`, `facebook`, `threads`.
+- Page prefix: `devteams-` for `/ai-for-dev-teams`, `se-` for `/software-engineering`, `about-` for `/about`.
+- Property keys are lowercase single words (`step`, `chapter`, `filter`, `slider`, `question`).

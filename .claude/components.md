@@ -62,12 +62,13 @@ Muted label that renders visually above its sibling heading using `order-[-1]` o
 
 ---
 
-### `ExperienceAccordion.tsx`
-React island wrapping shadcn's `Accordion`/`AccordionItem`/`AccordionTrigger`/`AccordionContent` (from `src/components/ui/accordion`). Holds the "Work Experience" write-ups on the homepage — content is authored directly as JSX inside this file rather than passed as props, since it's long-form prose specific to that one section.
+### `/software-engineering` components (`src/components/software-engineering/`)
+Built in the December 2026 refresh (replaced `ExperienceAccordion.tsx` and the React `VideoPlayer`). All plain Astro + a small vanilla script, so there's no hydration gap for keyboard users, and all of them work without JS.
 
-Used as `<ExperienceAccordion client:visible />` — the `client:visible` directive is required (Accordion needs React for open/close state) and deferring hydration until scroll keeps it off the initial JS bundle.
-
-If you need another accordion elsewhere, prefer composing `Accordion`/`AccordionItem`/`AccordionTrigger`/`AccordionContent` directly in the `.astro` page rather than adding props to this component — it's purpose-built for the experience section.
+- `roles.ts`: the one source for roles (dates, employer, contract agency, location, highlights, stack, optional long `story` and `links`). Facts come from Jade's résumé (the public Google Doc behind "Download my résumé") and the old accordion copy. The enterprise AI assistant's company stays unnamed; Google is "ML data-labeling tools for Google Cloud". Newest first. Feeds the explorer, the skills section's "Used at" links (`roleById`) and the page's JSON-LD `alumniOf` (`organization`, omitted for the unnamed company).
+- `experience-explorer.astro`: a timeline chart (vertical WAI-ARIA tabs; one row per role with a bar on a shared 2009 → 2026 axis) beside the chosen role's panel. Earlier/Later sit above the panel (aria-disabled at the ends, announce via a polite live region). Any `#role-<id>` link on the page selects that role and focuses its heading. Rows stack name/dates over the bar below `sm` and between `lg` and `xl`. Without JS: every role in order, full width. Don't reuse `data-play` inside it (the tutorial player owns that name).
+- `a11y-check-demo.astro`: "How I check a page", four tabs (keyboard, screen reader, contrast, captions), each with a decorative mock and a "Show the fix" toggle (`aria-pressed`). Each check opens on "before". The "before" low-contrast sample is SVG text on purpose so it never fails a real contrast check.
+- `tutorial-player.astro`: featured YouTube video plus a list. Without JS everything links to YouTube; with JS the list items become toggle buttons that swap the featured video (never auto-play) and Play swaps in a `youtube-nocookie.com` embed. Thumbnails: `vi_webp/<id>/maxresdefault.webp` for the featured one, `mqdefault.jpg` (16:9, no letterbox) in the list. View counts are typed by hand on the page.
 
 ---
 
@@ -101,22 +102,6 @@ No slot — content is the facade/iframe itself.
 
 ---
 
-### `video-player.tsx` (`VideoPlayer`)
-React island — YouTube-style playlist player used by the homepage's "YouTube Web Development Series" section. A large main player on the left (`lg:col-span-2`) plus a "Video Tutorials" list of thumbnail + title buttons on the right (not scrollable — the list always renders at full height); clicking an item swaps the main player to that video and resets it back to a click-to-play facade (does not autoplay on swap). The active item gets a `border-primary` left accent plus `bg-muted`. Video titles are kept short in the `videos` prop (no "tutorial" suffix) since the section heading already establishes that context.
-
-| Prop | Type | Description |
-|---|---|---|
-| `videos` | `Array<{ id: string; title: string; views: string; releaseYear: number }>` | First item is selected by default. `views` is a pre-formatted string (e.g. `'9.8K'`) — no live YouTube API call, the numbers were supplied by hand and need manual updates if they go stale |
-
-Used as `<VideoPlayer client:visible videos={[...]} />` — needs real component state (which video is active, whether it's playing), so unlike `YouTubeVideo.astro`'s facade this can't be done with a vanilla `<script>`.
-
-Each sidebar item shows `{views} views · {N years ago}` under the title. The "years ago" text is computed at render time from `releaseYear` (`new Date().getFullYear() - releaseYear`), not stored as a static string — so it stays accurate on its own as time passes instead of needing a yearly copy update.
-
-**Trade-off:** thumbnails render as plain `<img>` tags, not `astro:assets` `Image` — React components can't use Astro's build-time image pipeline. This loses the local optimization/format-conversion `YouTubeVideo.astro` gets from `astro:assets`, but YouTube's `hqdefault.jpg` thumbnails are already reasonably sized and served from a fast CDN, so the trade-off was judged worth it for the interactivity. The click-to-load deferral for the actual iframe (the bigger Lighthouse win — avoids YouTube's iframe JS until the user clicks play) is preserved.
-
-Replaced `VideoGrid.astro` (deleted, was only used here) and the homepage's standalone hero `YouTubeVideo.astro` usage. `YouTubeVideo.astro` itself is still used directly for the three single, non-playlist embeds on the startups page.
-
----
 
 ### `LogoList.astro`
 Each logo renders inside its own bordered/shadowed card (`rounded-xl border border-border bg-card p-6 shadow-sm`) in a plain responsive grid (`grid-cols-2 sm:grid-cols-3 lg:grid-cols-6`). Logos use `dark:invert` (intended for black logos on white/transparent backgrounds).
@@ -160,7 +145,7 @@ Static small-multiples bar chart on `/games`: commits per day per game, Nov 28 t
 ---
 
 ### `faq-accordion.tsx` (`FaqAccordion`)
-React island for the homepage FAQ, same pattern as `ExperienceAccordion` (questions authored in the file). **Gotcha:** composing `Accordion`/`AccordionItem`/`AccordionTrigger` directly in an `.astro` page fails the build with "Base UI error #9" (each React child renders as its own island, so `AccordionItem`'s context is missing). Put the whole accordion in one `.tsx` component instead.
+React island for the homepage FAQ (questions authored in the file). **Gotcha:** composing `Accordion`/`AccordionItem`/`AccordionTrigger` directly in an `.astro` page fails the build with "Base UI error #9" (each React child renders as its own island, so `AccordionItem`'s context is missing). Put the whole accordion in one `.tsx` component instead.
 
 ---
 
@@ -201,7 +186,7 @@ Content-first: one centered `<article>` column at `max-w-[68ch]` and `text-lg le
 - `thanks.astro` — `/thanks`, where FormSubmit sends people after the homepage form. One `Header` ("Thanks." + "I'll reply personally within one business day.") and a link home; `noindex`.
 - `content-creation-for-startups.astro` — service page for startups hiring Jade for product video work.
 - `games.astro` — landing page for the menu links inside Jade's games. Games come first, with no hero image, so they're reachable right away on a phone; the pitch follows. It's for non-technical people with an idea, so talk to the visitor ("you bring the idea") in plain words, not job titles or tech terms. The goal is "Jade can build my idea." Its main CTA emails the Contact address from `nav-links.ts`. Don't pitch accessibility on this page. Linked from the footer's Pages column and the nav's Projects group (with `/community`), not the Services group. When a game's share art changes, recopy it into `src/assets/games/` and re-render `share.jpg`, the page's own link preview image (source and command in `og/games.html`). When adding a game, add its card, its entry in the structured data list, and a place in the share image.
-- `software-engineering.astro` — the recruiter-facing page: Skills & Tech Stack, Companies I've Worked With, Work Experience, How I Got Started, Why Accessibility Matters To Me, Testimonials, About Me. Meant to be linked directly to recruiters/hiring managers, so its `Header` leads with `primaryCtas.recruiterCall` + `resumeLink` CTAs rather than the content-shoot CTA. The "Skills & Tech Stack" and "Testimonials" sections are hardcoded page content (no new shared component), same pattern as `ExperienceAccordion`'s inline prose — skills are derived only from facts already present in `ExperienceAccordion`'s role write-ups, and testimonial quotes must be real, user-supplied quotes (never fabricated).
+- `software-engineering.astro` — the résumé/portfolio page for recruiters and engineering leads, and the only page with the recruiter call (nav button via `navCta`, hero and closing section; the footer CTA block is off). Refreshed December 2026 to the /ai-for-dev-teams standard: hero (one-line value statement, recruiter call + résumé PDF download, Google Cloud photo), proof strip, logo row, "On this page" jump links, `#experience` (`ExperienceExplorer`), `#skills` (cards with a proof sentence and "Used at" links into the explorer), `#accessibility` (why it matters + `A11yCheckDemo`), `#teaching` (`TutorialPlayer`), "Before the résumé" (a short origin card linking to `/about#story` instead of repeating the life story, plus the "Passion taught me the code" card), `#get-in-touch` (recruiter call, résumé, and the free 15-minute call for consulting). Share image `og/software-engineering.html`. JSON-LD: `ProfilePage` + Person details (`jobTitle`, `knowsAbout`, `alumniOf`) + `breadcrumbList()`. Umami events `se-*` (documentation/analytics-events.md). Testimonials stay out until there are real, user-supplied quotes.
 
 - `about.astro` — `/about` (2026-12-04, content from second-brain `content-about-page.md` plus Jade's answer blocks). Same layout blocks as `/time-back`. Sections: hero (Joshua Tree desert selfie, quick facts `<dl>`, free-call + "Read my story" buttons), an "On this page" jump nav, `#story` (`StoryTimeline`), `#what-i-care-about` (6 value cards), `#outside-work` (interests list + photo grid), `#find-me` (the footer's Follow links as icon cards, Phosphor icons from `@phosphor-icons/react/dist/ssr` rendered at build time, no JS), `#lets-talk` (`consultingCall`). JSON-LD: `profilePage()` (ProfilePage + AboutPage, plus about-only Person facts merged by @id). Umami events in `documentation/analytics-events.md`. Left out on purpose: partner's name, birthday, phone number. Values language only, never party politics. Okta is never named ("a major enterprise software company").
 
