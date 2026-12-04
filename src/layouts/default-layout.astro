@@ -19,6 +19,8 @@ interface Props {
   showRecruiterCta?: boolean;
   /** Override the nav's highlighted top-right button. */
   navCta?: NavLink;
+  /** Open Graph type: "article" for blog posts. */
+  ogType?: 'website' | 'article';
 }
 
 const {
@@ -31,6 +33,7 @@ const {
   showFooterCta = true,
   showRecruiterCta = true,
   navCta,
+  ogType = 'website',
 } = Astro.props;
 
 // Link previews need an absolute image URL.
@@ -54,7 +57,7 @@ const imageUrl = image && new URL(image.src, Astro.site).href;
     {image && <meta property="og:image:height" content={String(image.height)} />}
     {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
     <meta property="og:url" content={Astro.url} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta
       name="twitter:card"
       content={image ? 'summary_large_image' : 'summary'}

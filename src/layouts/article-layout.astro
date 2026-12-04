@@ -1,0 +1,75 @@
+---
+// Shared layout for long-form posts (blog). Content-first: one readable
+// column, real heading order, and typography that still reads like a plain
+// document. Markdown body styles live in the class list on <div> below.
+import Layout from './default-layout.astro';
+import { consultingCall } from '../components/nav-links';
+
+interface Props {
+  title: string;
+  description: string;
+  pubDate?: Date;
+}
+
+const { title, description, pubDate } = Astro.props;
+
+// Same nav button as the consulting homepage: the free call.
+const navCta = { label: 'Free 15-min call', href: consultingCall.href };
+
+// Markdown elements can't take classes, so style them from the wrapper.
+// Body links get the site's underline style from <main> ([&_p_a]); list links
+// are covered here too.
+const bodyClass = [
+  'flex flex-col gap-6',
+  // The first paragraph is the standfirst under the h1.
+  '[&>p:first-child]:text-xl [&>p:first-child]:leading-relaxed',
+  '[&_h2]:mt-8 [&_h2]:text-balance [&_h2]:text-2xl sm:[&_h2]:text-3xl [&_h2]:font-semibold [&_h2]:leading-tight [&_h2]:tracking-tight',
+  '[&_h3]:mt-4 [&_h3]:text-balance [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:leading-snug sm:[&_h3]:text-2xl',
+  '[&_h2+*]:-mt-2 [&_h3+*]:-mt-3',
+  '[&_ul]:list-disc [&_ol]:list-decimal [&_ul]:ps-6 [&_ol]:ps-6 [&_li+li]:mt-3 [&_li]:ps-1 [&_li::marker]:text-muted-foreground',
+  '[&_strong]:font-semibold',
+  '[&_li_a]:underline [&_li_a]:underline-offset-2',
+  '[&_:is(h2,h3)]:scroll-mt-8',
+].join(' ');
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  showFooterCta={false}
+  showRecruiterCta={false}
+  navCta={navCta}
+>
+  <Fragment slot="head">
+    <link rel="canonical" href={Astro.url} />
+  </Fragment>
+  <article
+    class="mx-auto w-full max-w-[68ch] pb-16 text-lg leading-relaxed lg:pt-8 lg:pb-24"
+  >
+    <header class="mb-10 flex flex-col gap-4">
+      <h1
+        class="text-balance text-4xl font-extrabold leading-tight tracking-tight lg:text-5xl"
+      >
+        {title}
+      </h1>
+      {
+        pubDate && (
+          <p class="text-base text-muted-foreground">
+            <time datetime={pubDate.toISOString().slice(0, 10)}>
+              {pubDate.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                timeZone: 'UTC',
+              })}
+            </time>
+          </p>
+        )
+      }
+    </header>
+    <div class:list={[bodyClass]}>
+      <slot />
+    </div>
+  </article>
+</Layout>

@@ -1,0 +1,17 @@
+---
+// One page per post in the blog collection (src/content/blog/).
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/article-layout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<ArticleLayout {...post.data}>
+  <Content />
+</ArticleLayout>

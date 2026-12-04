@@ -28,6 +28,10 @@ src/
     ...                  → site components, see .claude/components.md
   layouts/
     default-layout.astro → shell + shadcn theme classes
+    article-layout.astro → long-form post layout (blog), wraps default-layout
+  content/
+    blog/*.md            → blog posts; file name = URL slug (/blog/<file-name>)
+  content.config.ts      → content collections (blog schema: title, description, pubDate?)
   lib/
     utils.ts             → cn() helper (clsx + tailwind-merge)
   styles/
@@ -39,6 +43,8 @@ src/
     games.astro
     community.astro      → Techletariats, Communalists, Fedbook (same cards as games)
     software-engineering.astro
+    blog/index.astro     → /blog, lists posts
+    blog/[...slug].astro → one page per post in src/content/blog/
 og/games.html            → source for the /games link preview image
 og/community.html        → source for the /community link preview image
 components.json          → shadcn CLI config

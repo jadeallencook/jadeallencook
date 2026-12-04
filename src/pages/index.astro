@@ -29,6 +29,11 @@ const painPoints = [
 const businessTypes = [
   {
     name: 'Real estate',
+    // Long-form walkthrough on the blog; the link text is the post title.
+    article: {
+      label: 'What an AI Assistant Looks Like for a Real Estate Agent',
+      href: '/blog/ai-assistant-for-real-estate-agents',
+    },
     examples: [
       'Lead follow-up drafts',
       'Showing scheduling',
@@ -208,6 +213,11 @@ const labelClass = 'font-semibold';
                   <li>{example}</li>
                 ))}
               </ul>
+              {type.article && (
+                <p class="mt-4">
+                  <a href={type.article.href}>{type.article.label}</a>
+                </p>
+              )}
             </li>
           ))
         }

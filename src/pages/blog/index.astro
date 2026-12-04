@@ -1,0 +1,37 @@
+---
+// /blog: list of posts in the blog collection, newest first once posts have dates.
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/default-layout.astro';
+import { consultingCall } from '../../components/nav-links';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => (b.data.pubDate?.getTime() ?? 0) - (a.data.pubDate?.getTime() ?? 0)
+);
+const navCta = { label: 'Free 15-min call', href: consultingCall.href };
+---
+
+<Layout
+  title="Blog"
+  description="Plain-language articles from Jade Allen Cook about assistants and simple automations for small businesses."
+  showFooterCta={false}
+  showRecruiterCta={false}
+  navCta={navCta}
+>
+  <div class="mx-auto w-full max-w-[68ch] pb-16 text-lg leading-relaxed lg:pt-8 lg:pb-24">
+    <h1 class="mb-10 text-4xl font-extrabold tracking-tight lg:text-5xl">Blog</h1>
+    <ul class="flex list-none flex-col gap-10 p-0">
+      {
+        posts.map((post) => (
+          <li class="flex flex-col gap-2">
+            <h2 class="text-balance text-2xl font-semibold leading-snug tracking-tight">
+              <a href={`/blog/${post.id}`} class="underline underline-offset-4">
+                {post.data.title}
+              </a>
+            </h2>
+            <p class="text-muted-foreground">{post.data.description}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Layout>
