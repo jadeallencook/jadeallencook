@@ -1,0 +1,546 @@
+---
+// /ai-for-dev-teams: the second offer, AI agent workflows for software teams.
+// Source: second-brain/documentation/offer-ai-workflows-for-software-teams.md
+// (page outline, safe claims, claims to avoid) plus Jade's 2026-12-04 note:
+// chat bots, persistent context docs, MCP servers, and "idea in chat → draft
+// PR" as the centerpiece. Decisions-queue #8 is still pending; this page
+// follows the doc's recommendations. Every pending choice is a constant in
+// the "Pending decisions" block below, so each one is a one-line flip.
+import shareImage from '../assets/og/ai-for-dev-teams.jpg';
+import ButtonLink from '../components/button-link.astro';
+import Eyebrow from '../components/eyebrow.astro';
+import HoursBackCalculator from '../components/dev-teams/hours-back-calculator.astro';
+import IdeaToPrFlow from '../components/dev-teams/idea-to-pr-flow.astro';
+import WorkflowMenu from '../components/dev-teams/workflow-menu.astro';
+import { consultingCall } from '../components/nav-links';
+import Layout from '../layouts/default-layout.astro';
+import { canonicalUrl, faqPage, personId, priceNumber } from '../lib/structured-data';
+
+// ── Pending decisions (decisions-queue #8). Flip here. ──────────────────
+const PILOT_NAME = 'Agentic Workflow Pilot';
+/** Shown as "Pilots from $12,000". Set to null to hide the price. */
+const PILOT_PRICE: string | null = '$12,000';
+/** Founding-team rate. Set to null to hide it. */
+const FOUNDING_PRICE: string | null = '$7,500';
+const FOUNDING_SPOTS = 2;
+// ────────────────────────────────────────────────────────────────────────
+
+// Proof numbers, counted from GitHub and the second-brain repo. Update by
+// hand (as-of date printed on the page).
+const PROOF_AS_OF = 'December 4, 2026';
+const proof = [
+  { value: '10', label: 'pull requests opened by agents on this site since December 1' },
+  { value: '0', label: 'merged by an agent. Every merge is mine, usually from my phone' },
+  { value: '47', label: 'living docs the agents read and update as they work' },
+  { value: '157', label: 'commits to that docs repo, with every task logged' },
+];
+
+const stats = [
+  {
+    value: '+91%',
+    label: 'review time on teams with high AI use, while PRs merged went up 98%.',
+    source: 'Faros AI, 2025',
+    href: 'https://www.faros.ai/blog/ai-productivity-paradox-report-2025',
+  },
+  {
+    value: '45%',
+    label: 'of engineers name code review capacity as their single biggest bottleneck.',
+    source: 'LeadDev, 2026',
+    href: 'https://leaddev.com/wp-content/uploads/2026/11/FINALL-AI-Code-Review-Report-2026.pdf',
+  },
+  {
+    value: '96%',
+    label: 'of developers don’t fully trust AI-generated code.',
+    source: 'Sonar, 2026',
+    href: 'https://www.sonarsource.com/es/blog/state-of-code-developer-survey-report-the-current-reality-of-ai-coding',
+  },
+];
+
+const timeline = [
+  {
+    when: 'Week 0',
+    title: 'Baseline',
+    body: 'A free 15-minute call, then a 60-minute discovery session. We measure cycle time and review wait, and list where the team loses time.',
+  },
+  {
+    when: 'Week 1',
+    title: 'Context and a quick win',
+    body: 'Living docs and context files, guardrails, the chat bot, and your first workflow running on real PRs.',
+  },
+  {
+    when: 'Week 2',
+    title: 'Two more workflows',
+    body: 'Workflows two and three, plus the MCP connections they need, tuned on your real pull requests.',
+  },
+  {
+    when: 'Week 3',
+    title: 'Handoff',
+    body: 'A recorded team session, a playbook, and a before-and-after report with your numbers.',
+  },
+  {
+    when: 'Day 30',
+    title: 'Check-in',
+    body: 'A second measurement. If a workflow isn’t in daily use, I keep working on it at no charge until it is.',
+  },
+];
+
+const guardrails = [
+  { title: 'Branches and draft PRs only', body: 'Agents propose. People review and merge.' },
+  { title: 'Secrets stay in your vault', body: 'Never in prompts, docs, commits or logs.' },
+  { title: 'Scoped permissions', body: 'Each tool and MCP server gets only what it needs, read-first.' },
+  { title: 'Everything is logged', body: 'Every agent action leaves a trail you can audit.' },
+  { title: 'Your accounts, your data', body: 'Seats, API keys and repos stay in your name. You own everything I set up.' },
+  { title: 'Easy to switch off', body: 'Remove my access in one click when we’re done.' },
+];
+
+// `id` is the Umami event's `question` value (devteams-faq-open).
+const faqs = [
+  {
+    id: 'tools',
+    q: 'Which tools do you use?',
+    a: 'The ones you already pay for: Claude Code, GitHub Copilot, Cursor and GitHub Actions, plus Slack or Discord for the chat bot. Your seats and API usage stay on your own accounts.',
+  },
+  {
+    id: 'mcp',
+    q: 'What’s an MCP server, and do we need one?',
+    a: 'MCP (Model Context Protocol) is a standard way to connect an agent to a tool, like your issue tracker or design files. You only need the connections your workflows use, and each one gets scoped, read-first permissions.',
+  },
+  {
+    id: 'code-access',
+    q: 'Do you need access to our code?',
+    a: 'Yes, through a scoped GitHub app or a guest seat that you control. An NDA is welcome. When we’re done, you remove the access.',
+  },
+  {
+    id: 'agent-merges',
+    q: 'Will agents merge code on their own?',
+    a: 'No. Agents work on branches and open draft pull requests. A person on your team reviews and merges every one.',
+  },
+  {
+    id: 'adoption',
+    q: 'What if the team doesn’t use it?',
+    a: 'If a workflow isn’t in daily use by day 30, I keep working on it at no charge until it is.',
+  },
+  {
+    id: 'gitlab-bitbucket',
+    q: 'We use GitLab or Bitbucket. Does that work?',
+    a: 'Yes. Tell me on the call and I’ll quote it after.',
+  },
+  {
+    id: 'smaller-option',
+    q: 'We’re not ready for a pilot. Is there something smaller?',
+    a: 'Yes, a half-day, hands-on workshop in your own repo, and monthly care after a pilot. Ask on the call.',
+  },
+];
+
+const sectionClass = 'py-16 lg:py-24';
+const headingGroupClass = 'flex flex-col gap-3';
+const h2Class = 'text-balance text-3xl font-semibold tracking-tight lg:text-4xl';
+const panelClass = 'rounded-3xl border border-border bg-card px-6 py-10 sm:px-10 lg:px-14 lg:py-16';
+const bigButtonClass = 'h-12 px-6 text-base me-0 max-sm:mt-0';
+const check = 'M5 12.5l4.5 4.5L19 7.5';
+// Umami event names on this page: see documentation/analytics-events.md.
+const navCta = { label: 'Free 15-min call', href: consultingCall.href, umamiEvent: 'devteams-cta-nav' };
+
+const jumpLinks = [
+  { href: '#follow-an-idea', label: 'Idea to PR' },
+  { href: '#workflows', label: 'Workflows' },
+  { href: '#hours-back', label: 'Hours back' },
+  { href: '#pilot', label: 'The pilot' },
+  { href: '#faq', label: 'FAQ' },
+];
+
+const description =
+  'Your team already uses AI agents. I set up the workflows around them: chat bots, living docs, MCP servers, PR review and screenshots, with people approving every merge. A 3-week pilot.';
+const pageUrl = canonicalUrl(Astro.url.pathname);
+// Page JSON-LD: the Service with the pilot as its Offer (price only when
+// PILOT_PRICE is set, as "from", matching "Pilots from $X"), plus the FAQ
+// built from the same `faqs` strings rendered below.
+const service = {
+  '@type': 'Service',
+  '@id': `${pageUrl}#service`,
+  name: 'AI workflows for software teams',
+  serviceType: 'AI agent workflow consulting',
+  description,
+  url: pageUrl,
+  provider: { '@id': personId },
+  areaServed: 'Worldwide',
+  offers: {
+    '@type': 'Offer',
+    name: PILOT_NAME,
+    url: `${pageUrl}#pilot`,
+    ...(PILOT_PRICE && {
+      priceCurrency: 'USD',
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        minPrice: priceNumber(PILOT_PRICE),
+        priceCurrency: 'USD',
+      },
+    }),
+  },
+};
+const schema = [service, faqPage(pageUrl, faqs)];
+---
+
+<Layout
+  title="AI Workflows for Software Teams"
+  description={description}
+  image={shareImage}
+  imageAlt="From an idea in chat to a draft pull request: AI agent workflows for software teams, with a person approving every merge. A diagram: a Slack message saying “Draft a pull request for me,” four agents working at once, a draft pull request with screenshots, passing tests and a preview link, then “Approved from my phone.” By Jade Allen Cook."
+  showFooterCta={false}
+  showRecruiterCta={false}
+  navCta={navCta}
+  schema={schema}
+>
+  <header class="grid grid-cols-1 items-center gap-10 pb-8 lg:grid-cols-12 lg:gap-16 lg:pt-8 lg:pb-12">
+    <div class="flex flex-col gap-6 lg:col-span-7">
+      <h1 class="text-balance text-5xl font-extrabold tracking-tight sm:text-6xl xl:text-[4.75rem] xl:leading-[1.05]">
+        Your team adopted AI. Now make it trustworthy.
+      </h1>
+      <Eyebrow>For engineering teams already using Claude Code, Copilot or Cursor</Eyebrow>
+      <p class="max-w-prose text-lg sm:text-xl">
+        Someone types an idea in Slack. A few minutes later there’s a draft pull request with screenshots and a preview link, and a person approves it from their phone. I set that up in your repo: the chat bots, the living docs agents read, the MCP connections to your tools, and the review checks that make the output trustworthy.
+      </p>
+      <p class="max-w-prose text-muted-foreground">
+        I’m a frontend engineer with 15+ years building for Apple, Google and PlayStation, and I run my own business this way every day.
+      </p>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <ButtonLink href={consultingCall.href} external class={bigButtonClass} data-umami-event="devteams-cta-hero">{consultingCall.label}</ButtonLink>
+        <ButtonLink href="#follow-an-idea" isSecondary class={bigButtonClass} data-umami-event="devteams-cta-follow-idea">Follow an idea to a PR</ButtonLink>
+      </div>
+    </div>
+
+    <figure class="m-0 lg:col-span-5">
+      <div
+        role="img"
+        aria-label="A chat thread. Jade writes: “Draft a pull request for me.” The team bot replies: “Draft PR #128 is ready,” with desktop and phone screenshots, a preview link, and a note: “Approved by Jade, from his phone.”"
+        class="relative rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-7"
+      >
+        <div aria-hidden="true" class="flex flex-col gap-4 text-sm">
+          <div class="flex items-center justify-between border-b border-border pb-3">
+            <span class="font-semibold"># product-ideas</span>
+            <span class="inline-flex items-center gap-1.5 text-muted-foreground"><span class="size-2 rounded-full bg-emerald-500"></span>3 agents online</span>
+          </div>
+          <div class="flex gap-3">
+            <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted font-bold">J</span>
+            <p class="rounded-xl rounded-tl-sm bg-muted px-3 py-2 text-base">Draft a pull request for me.</p>
+          </div>
+          <div class="flex gap-3">
+            <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-(--ui-accent) text-background">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2M20 14h2M15 13v2M9 13v2" /></svg>
+            </span>
+            <div class="flex flex-1 flex-col gap-3 rounded-xl rounded-tl-sm border border-border bg-background p-3">
+              <span class="flex flex-wrap items-center gap-2">
+                <span class="rounded-full border border-muted-foreground px-2 py-0.5 text-xs font-semibold">Draft</span>
+                <span class="font-semibold">PR #128 is ready</span>
+              </span>
+              <span class="grid grid-cols-[3fr_1fr] gap-2">
+                <span class="flex flex-col gap-1.5 rounded-md bg-muted p-2.5">
+                  <span class="block h-2 w-2/5 rounded-full bg-muted-foreground/60"></span>
+                  <span class="block h-1.5 w-3/4 rounded-full bg-muted-foreground/30"></span>
+                  <span class="mt-2 grid grid-cols-3 gap-1.5">
+                    <span class="block h-8 rounded-sm bg-background"></span>
+                    <span class="block h-8 rounded-sm bg-background"></span>
+                    <span class="block h-8 rounded-sm bg-background"></span>
+                  </span>
+                </span>
+                <span class="flex flex-col gap-1 rounded-md bg-muted p-1.5">
+                  <span class="block h-1.5 w-3/4 rounded-full bg-muted-foreground/60"></span>
+                  <span class="block h-4 rounded-sm bg-background"></span>
+                  <span class="block h-4 rounded-sm bg-background"></span>
+                  <span class="block h-4 rounded-sm bg-background"></span>
+                </span>
+              </span>
+              <span class="flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground">
+                <span>Tests pass</span><span>0 a11y issues</span><span>Preview ready</span>
+              </span>
+            </div>
+          </div>
+          <div class="ms-12 flex items-center gap-2 font-semibold">
+            <span class="flex size-6 items-center justify-center rounded-full bg-(--ui-accent) text-background">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="size-3.5"><path d={check} /></svg>
+            </span>
+            Approved by Jade, from his phone
+          </div>
+        </div>
+      </div>
+    </figure>
+  </header>
+
+  <nav aria-label="On this page" class="flex flex-wrap items-center gap-x-2 gap-y-2 border-y border-border py-4">
+    <span class="me-2 text-sm font-semibold text-muted-foreground">On this page</span>
+    {
+      jumpLinks.map((link) => (
+        <a href={link.href} class="rounded-full border border-border px-3.5 py-1.5 text-sm font-medium underline-offset-4 hover:border-muted-foreground hover:underline">
+          {link.label}
+        </a>
+      ))
+    }
+  </nav>
+
+  <section aria-labelledby="the-problem" class:list={[sectionClass, 'grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16']}>
+    <div class:list={[headingGroupClass, 'lg:col-span-4']}>
+      <h2 id="the-problem" class={h2Class}>More code, slower reviews</h2>
+      <Eyebrow>Where AI-assisted teams get stuck</Eyebrow>
+      <p class="max-w-prose text-lg">The tools work. The workflow around them hasn’t caught up.</p>
+    </div>
+    <ul role="list" class="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-3 lg:col-span-8 lg:gap-6">
+      {
+        stats.map((s) => (
+          <li class="flex flex-col gap-3 border-s-4 border-(--ui-accent) ps-5">
+            <p class="text-5xl font-extrabold tracking-tight tabular-nums">{s.value}</p>
+            <p class="text-lg">{s.label}</p>
+            <p class="mt-auto text-sm text-muted-foreground">
+              Source: <a href={s.href} target="_blank" rel="noopener noreferrer" class="text-foreground underline underline-offset-2">{s.source}<span class="sr-only"> (opens in a new tab)</span></a>
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="follow-an-idea" class:list={[panelClass, 'flex flex-col gap-10 scroll-mt-6']}>
+    <div class={headingGroupClass}>
+      <h2 id="follow-an-idea" class={h2Class}>Follow an idea to a pull request</h2>
+      <Eyebrow>How it works on my own business, every day</Eyebrow>
+      <p class="max-w-prose text-lg">
+        Step through it with Next and Back. Every step is a real part of the setup, and a person approves at the end.
+      </p>
+    </div>
+    <IdeaToPrFlow />
+  </section>
+
+  <section aria-labelledby="workflows" class:list={[sectionClass, 'flex flex-col gap-10 scroll-mt-6']}>
+    <div class={headingGroupClass}>
+      <h2 id="workflows" class={h2Class}>Pick three. I’ll install them in your repo.</h2>
+      <Eyebrow>The workflow menu</Eyebrow>
+      <p class="max-w-prose text-lg">
+        Every pilot starts with living docs, because the rest depend on them. Then we pick the three that save your team the most time.
+      </p>
+    </div>
+    <WorkflowMenu />
+  </section>
+
+  <section aria-labelledby="hours-back" class:list={[sectionClass, 'flex flex-col gap-10 border-t border-border scroll-mt-6']}>
+    <div class={headingGroupClass}>
+      <h2 id="hours-back" class={h2Class}>Hours your team gets back</h2>
+      <Eyebrow>A conservative estimate, with the math shown</Eyebrow>
+    </div>
+    <HoursBackCalculator pilotPrice={PILOT_PRICE} />
+  </section>
+
+  <section aria-labelledby="proof" class:list={[panelClass, 'grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16']}>
+    <div class="flex flex-col gap-8 lg:col-span-6">
+      <div class={headingGroupClass}>
+        <h2 id="proof" class={h2Class}>I don’t just set this up. I work this way.</h2>
+        <Eyebrow>The demo is my own business</Eyebrow>
+      </div>
+      <blockquote class="m-0 border-s-4 border-(--ui-accent) ps-6">
+        <p class="text-2xl leading-snug font-semibold tracking-tight text-balance sm:text-3xl sm:leading-snug">
+          “We go from cooking up a feature idea to drafting a pull request. It feels like having a team of engineers work for me.”
+        </p>
+        <footer class="mt-3 text-muted-foreground">Jade Allen Cook</footer>
+      </blockquote>
+      <p class="max-w-prose text-lg">
+        I send ideas from my phone. Agents read the living docs, do the work in parallel, and open draft pull requests with screenshots and a preview link. I look, then approve or ask for changes. Nothing merges without me.
+      </p>
+    </div>
+    <div class="flex flex-col gap-6 lg:col-span-6">
+      <ul role="list" class="m-0 grid list-none grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border p-0">
+        {
+          proof.map((p) => (
+            <li class="flex flex-col gap-1 bg-background p-5">
+              <span class="text-4xl font-extrabold tracking-tight tabular-nums">{p.value}</span>
+              <span class="text-sm text-muted-foreground">{p.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="text-sm text-muted-foreground">Counted from GitHub and my docs repo, as of {PROOF_AS_OF}.</p>
+      <div class="flex flex-col gap-3">
+        <h3 class="text-xl font-semibold">Before this, at scale</h3>
+        <ul role="list" class="m-0 flex list-none flex-col gap-3 p-0">
+          {[
+            'Led the frontend of an internal AI assistant (built on LangChain) used by thousands of employees at a major enterprise software company.',
+            'Built ML data-labeling tools for Google Cloud, used to prepare machine-learning training data.',
+            'Hands-on with agentic workflows, context engineering, evals (LangSmith) and persistent context docs.',
+            '15+ years of frontend work for Apple, Google and PlayStation.',
+          ].map((item) => (
+            <li class="flex gap-3">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 size-5 shrink-0 text-(--ui-accent)"><path d={check} /></svg>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="pilot" class:list={[sectionClass, 'flex flex-col gap-12 scroll-mt-6']}>
+    <div class={headingGroupClass}>
+      <h2 id="pilot" class={h2Class}>Three weeks, three workflows, real numbers</h2>
+      <Eyebrow>The {PILOT_NAME}</Eyebrow>
+      <p class="max-w-prose text-lg">Fixed scope, for teams of 5 to 30 engineers, working in your repo and your chat.</p>
+    </div>
+    <!-- Connected timeline: vertical on phones and tablets, horizontal from lg.
+         The connectors are decorative; the <ol> carries the order. -->
+    <ol class="m-0 grid list-none grid-cols-1 gap-10 p-0 lg:grid-cols-5 lg:gap-8">
+      {
+        timeline.map((step, i) => (
+          <li class="relative grid grid-cols-[2.5rem_1fr] content-start gap-x-5 lg:grid-cols-1 lg:gap-y-4">
+            {i < timeline.length - 1 && (
+              <span aria-hidden="true" class="absolute top-13 -bottom-8 left-5 w-0.5 -translate-x-1/2 rounded-full bg-muted-foreground/40 lg:top-5 lg:right-[-1.5rem] lg:bottom-auto lg:left-14 lg:h-0.5 lg:w-auto lg:translate-x-0 lg:-translate-y-1/2" />
+            )}
+            <span aria-hidden="true" class:list={['relative flex size-10 items-center justify-center rounded-full text-lg font-bold', i === timeline.length - 1 ? 'border-2 border-(--ui-accent) bg-background text-(--ui-accent)' : 'bg-(--ui-accent) text-background']}>
+              {i === timeline.length - 1 ? (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path d={check} /></svg>
+              ) : (
+                i
+              )}
+            </span>
+            <div class="flex flex-col gap-1.5 pt-1 lg:pt-0">
+              <p class="text-sm font-semibold text-muted-foreground">{step.when}</p>
+              <h3 class="text-xl font-semibold">{step.title}</h3>
+              <p class="max-w-prose text-muted-foreground">{step.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div class="flex flex-col gap-6 rounded-3xl border border-(--ui-accent) bg-card p-6 shadow-sm ring-1 ring-(--ui-accent) ring-inset sm:p-8 lg:col-span-7">
+        <div class="flex flex-col gap-2">
+          <h3 class="text-2xl font-semibold tracking-tight">{PILOT_NAME}</h3>
+          <p class="text-muted-foreground">3 weeks · 3 workflows · before-and-after numbers · day-30 check-in</p>
+        </div>
+        {
+          PILOT_PRICE && (
+            <p class="flex flex-wrap items-baseline gap-x-2 border-y border-border py-5">
+              <span class="text-lg text-muted-foreground">Pilots from</span>
+              <span class="text-5xl font-bold tracking-tight tabular-nums">{PILOT_PRICE}</span>
+              <span class="text-lg text-muted-foreground">fixed price</span>
+            </p>
+          )
+        }
+        {
+          FOUNDING_PRICE && (
+            <p class="text-lg">
+              <span class="font-semibold">Founding teams:</span> the first {FOUNDING_SPOTS} teams pay <span class="font-semibold tabular-nums">{FOUNDING_PRICE}</span> in exchange for a case study with their before-and-after numbers.
+            </p>
+          )
+        }
+        <ul role="list" class="m-0 flex list-none flex-col gap-2.5 p-0">
+          {[
+            'Living docs and context files for your codebase',
+            'Three workflows from the menu, running on real PRs',
+            'Guardrails your security team can sign off on',
+            'A recorded team session and a playbook',
+          ].map((item) => (
+            <li class="flex gap-3">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 size-5 shrink-0 text-(--ui-accent)"><path d={check} /></svg>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+        <ButtonLink href={consultingCall.href} external data-umami-event="devteams-cta-pricing" class="h-12 w-full px-6 text-base me-0 max-sm:mt-0 sm:w-fit">Start with a free call</ButtonLink>
+      </div>
+      <div class="flex flex-col gap-4 lg:col-span-5">
+        <div class="flex flex-1 flex-col gap-4 rounded-3xl border border-border p-6 sm:p-8">
+          <div class="flex items-center gap-3">
+            <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-(--ui-accent)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8" /></svg>
+            </span>
+            <div class="flex flex-col">
+              <h3 class="text-xl font-semibold">A half-day workshop</h3>
+              <p class="order-first text-sm text-muted-foreground">Not ready for a pilot?</p>
+            </div>
+          </div>
+          <p class="text-muted-foreground">A hands-on session in your own repo for up to 15 engineers. Everyone leaves with a working CLAUDE.md, a custom agent and a GitHub Action.</p>
+          <p class="mt-auto border-t border-border pt-4 text-sm font-semibold">Price on the call</p>
+        </div>
+        <div class="flex flex-1 flex-col gap-4 rounded-3xl border border-border p-6 sm:p-8">
+          <div class="flex items-center gap-3">
+            <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-(--ui-accent)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5" /></svg>
+            </span>
+            <div class="flex flex-col">
+              <h3 class="text-xl font-semibold">Monthly care</h3>
+              <p class="order-first text-sm text-muted-foreground">After the pilot</p>
+            </div>
+          </div>
+          <p class="text-muted-foreground">I keep the workflows tuned as models and tools change, fix what breaks within two business days, and add a new workflow each quarter.</p>
+          <p class="mt-auto border-t border-border pt-4 text-sm font-semibold">Price on the call</p>
+        </div>
+        <p class="text-sm text-muted-foreground">Your team’s seats and API usage are billed to you directly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="guardrails" class:list={[sectionClass, 'grid grid-cols-1 gap-10 border-t border-border lg:grid-cols-12 lg:gap-16']}>
+    <div class:list={[headingGroupClass, 'lg:col-span-4']}>
+      <h2 id="guardrails" class={h2Class}>Agents draft. People merge.</h2>
+      <Eyebrow>Built so your security team says yes</Eyebrow>
+    </div>
+    <ul role="list" class="m-0 grid list-none grid-cols-1 gap-x-8 gap-y-6 p-0 sm:grid-cols-2 lg:col-span-8">
+      {
+        guardrails.map((g) => (
+          <li class="flex gap-4">
+            <span aria-hidden="true" class="flex size-9 shrink-0 items-center justify-center rounded-full border-2 border-(--ui-accent) text-(--ui-accent)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d={check} /></svg>
+            </span>
+            <div class="flex flex-col gap-1">
+              <h3 class="text-lg font-semibold">{g.title}</h3>
+              <p class="text-muted-foreground">{g.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="faq" class:list={[sectionClass, 'grid grid-cols-1 gap-10 border-t border-border lg:grid-cols-12 lg:gap-16 scroll-mt-6']}>
+    <div class:list={[headingGroupClass, 'lg:col-span-4']}>
+      <h2 id="faq" class={h2Class}>Questions engineering leads ask</h2>
+      <Eyebrow>FAQ</Eyebrow>
+    </div>
+    <div class="flex flex-col border-t border-border lg:col-span-8">
+      {
+        faqs.map((f) => (
+          <details class="group border-b border-border" data-faq-id={f.id}>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+              {f.q}
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none"><path d="M6 9l6 6 6-6" /></svg>
+            </summary>
+            <p class="max-w-prose pb-5 text-lg text-muted-foreground">{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <section aria-labelledby="book-a-call" class:list={[panelClass, 'mb-16 grid grid-cols-1 items-end gap-8 lg:mb-24 lg:grid-cols-12 lg:gap-16']}>
+    <div class="flex flex-col gap-6 lg:col-span-7">
+      <div class={headingGroupClass}>
+        <h2 id="book-a-call" class={h2Class}>See if it fits in 15 minutes</h2>
+        <Eyebrow>Free call, no pitch deck</Eyebrow>
+      </div>
+      <p class="max-w-prose text-lg">
+        Tell me where your team loses the most time. I’ll tell you which three workflows I’d start with, even if you never hire me.
+      </p>
+    </div>
+    <div class="flex flex-col gap-3 lg:col-span-5">
+      <ButtonLink href={consultingCall.href} external class={`${bigButtonClass} lg:w-full`} data-umami-event="devteams-cta-footer">{consultingCall.label}</ButtonLink>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { track } from '../lib/analytics';
+
+  // devteams-faq-open: only on open, not on close.
+  document.querySelectorAll<HTMLDetailsElement>('details[data-faq-id]').forEach((details) => {
+    details.addEventListener('toggle', () => {
+      if (details.open) track('devteams-faq-open', { question: details.dataset.faqId! });
+    });
+  });
+</script>

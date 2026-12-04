@@ -53,3 +53,23 @@ export const website: SchemaNode = {
 export function priceNumber(price: string): number {
   return Number(price.replace(/[^0-9.]/g, ''));
 }
+
+/**
+ * FAQPage built from the same question/answer strings the page renders, so
+ * the markup always matches the visible text.
+ */
+export function faqPage(
+  pageUrl: string,
+  faqs: Array<{ q: string; a: string }>
+): SchemaNode {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${pageUrl}#faq`,
+    url: pageUrl,
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: { '@type': 'Answer', text: faq.a },
+    })),
+  };
+}

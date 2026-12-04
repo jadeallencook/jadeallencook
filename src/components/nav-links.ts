@@ -1,6 +1,8 @@
 export interface NavLink {
   label: string;
   href: string;
+  /** Umami event name for clicks (data-umami-event). See documentation/analytics-events.md. */
+  umamiEvent?: string;
 }
 
 export interface NavGroup {
@@ -35,6 +37,7 @@ export const navGroups: NavGroup[] = [
     label: 'Services',
     items: [
       { label: 'Get Hours Back: How It Works', href: '/time-back' },
+      { label: 'AI Workflows for Dev Teams', href: '/ai-for-dev-teams' },
       {
         label: 'Content Creation for Startups',
         href: '/content-creation-for-startups',
