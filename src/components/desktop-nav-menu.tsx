@@ -17,13 +17,8 @@ export function DesktopNavMenu() {
           <NavigationMenuItem key={group.label}>
             <NavigationMenuTrigger>{group.label}</NavigationMenuTrigger>
             <NavigationMenuContent>
-              <ul
-                className={
-                  group.items.length > 4
-                    ? 'grid w-72 grid-cols-2 gap-1'
-                    : 'w-56'
-                }
-              >
+              {/* One item per line, each on a single line (Jade, 2026-12-04). */}
+              <ul className="flex w-max min-w-56 flex-col gap-1">
                 {group.items.map((item) => (
                   <li key={item.href}>
                     <NavigationMenuLink
@@ -36,7 +31,7 @@ export function DesktopNavMenu() {
                           : undefined
                       }
                     >
-                      {item.label}
+                      <span className="whitespace-nowrap">{item.label}</span>
                     </NavigationMenuLink>
                   </li>
                 ))}

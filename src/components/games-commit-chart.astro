@@ -1,5 +1,5 @@
 ---
-// "Five days, four games": commits per day in each game's public GitHub repo,
+// "Five days, four games": commits per day in each game's repo (the repos are private),
 // Nov 28 to Dec 2, 2026 (author dates, Pacific). Counted on 2026-12-04 with
 // `git log --since=2026-11-01 --format=%ad --date=short | sort | uniq -c`
 // in each repo. Cup-Tac-Toe began in 2021 (7 older commits not shown).
@@ -10,10 +10,10 @@
 // aria-hidden; the same numbers are in a real <table> under "Show the numbers".
 const days = ['Nov 28', 'Nov 29', 'Nov 30', 'Dec 1', 'Dec 2'];
 const rows = [
-  { name: 'Thirty-One', repo: 'thirty-one-card-game', counts: [5, 1, 1, 0, 2] },
-  { name: 'Cup-Tac-Toe', repo: 'cup-tac-toe', counts: [25, 0, 0, 0, 1], note: 'started in 2021, rebuilt here' },
-  { name: 'Acey-Deucey', repo: 'acey-deucey-backgammon', counts: [0, 69, 8, 1, 1] },
-  { name: "Let's Shoot Dice", repo: 'lets-shoot-dice', counts: [0, 0, 0, 7, 3] },
+  { name: 'Thirty-One', repo: 'thirty-one-card-game', site: 'https://www.thirtyonecardgame.com/', counts: [5, 1, 1, 0, 2] },
+  { name: 'Cup-Tac-Toe', repo: 'cup-tac-toe', site: 'https://www.cuptactoe.com/', counts: [25, 0, 0, 0, 1], note: 'started in 2021, rebuilt here' },
+  { name: 'Acey-Deucey', repo: 'acey-deucey-backgammon', site: 'https://www.aceydeuceybackgammon.com/', counts: [0, 69, 8, 1, 1] },
+  { name: "Let's Shoot Dice", repo: 'lets-shoot-dice', site: 'https://www.letsshootdice.com/', counts: [0, 0, 0, 7, 3] },
 ];
 const max = Math.max(...rows.flatMap((r) => r.counts));
 const total = rows.reduce((sum, r) => sum + r.counts.reduce((a, b) => a + b, 0), 0);
@@ -64,7 +64,7 @@ const barHeight = (n: number) => (n === 0 ? 0 : Math.max(6, Math.round((n / max)
     }
   </div>
   <figcaption class="text-sm text-muted-foreground">
-    Commits per day in each game's public GitHub repo, Nov 28 to Dec 2, 2026:{' '}{total} in all. Cup-Tac-Toe started in 2021; these are its 2026 rebuild.
+    Commits per day in each game's repo, Nov 28 to Dec 2, 2026:{' '}{total} in all. Cup-Tac-Toe started in 2021; these are its 2026 rebuild.
   </figcaption>
   <details class="group text-sm">
     <summary
@@ -86,7 +86,7 @@ const barHeight = (n: number) => (n === 0 ? 0 : Math.max(6, Math.round((n / max)
     <div class="mt-3 overflow-x-auto">
       <table class="w-full min-w-[28rem] border-collapse text-start tabular-nums">
         <caption class="sr-only">
-          Commits per day in each game's GitHub repo, Nov 28 to Dec 2, 2026
+          Commits per day in each game's repo, Nov 28 to Dec 2, 2026
         </caption>
         <thead>
           <tr class="border-b border-border">
@@ -99,7 +99,7 @@ const barHeight = (n: number) => (n === 0 ? 0 : Math.max(6, Math.round((n / max)
             rows.map((row) => (
               <tr class="border-b border-border">
                 <th scope="row" class="py-2 pe-3 text-start font-normal">
-                  <a href={`https://github.com/jadeallencook/${row.repo}`} class="underline underline-offset-2">{row.name}</a>
+                  <a href={row.site} class="underline underline-offset-2">{row.name}</a>
                 </th>
                 {row.counts.map((n) => (
                   <td class="px-2 py-2 text-end">{n}</td>
