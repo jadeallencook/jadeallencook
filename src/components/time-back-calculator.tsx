@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 
 // Time-back estimate for /time-back. Math from second-brain
 // consulting-pricing-research.md, section 4:
@@ -32,7 +32,7 @@ function parse(value: string, max: number): number | null {
 }
 
 const fieldClass =
-  'w-full rounded-lg border border-muted-foreground bg-background px-3 py-2 text-base text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-invalid:border-destructive';
+  'w-full rounded-lg border border-muted-foreground bg-background px-3 py-2 text-base text-foreground aria-invalid:border-destructive';
 const cardClass = 'rounded-xl border border-border bg-card p-6 shadow-sm';
 
 export function TimeBackCalculator() {
@@ -52,14 +52,23 @@ export function TimeBackCalculator() {
   const valueYear = valid ? hoursBackYear * rate : 0;
   const firstYearNet = valueYear - STANDARD_FIRST_YEAR;
 
+  const hoursError = `Enter a number of hours from 0 to ${HOURS_MAX}.`;
+  const rateError = `Enter a dollar amount from 0 to ${RATE_MAX.toLocaleString('en-US')}.`;
+
   const summary = valid
     ? `Estimate: about ${hoursFormat.format(hoursBackMonth)} hours back a month, worth about ${money.format(valueMonth)} a month, or ${money.format(valueYear)} a year. The Standard plan's first year costs ${money.format(STANDARD_FIRST_YEAR)}.`
-    : '';
+    : `No estimate yet. ${[hours === null ? `Hours: ${hoursError}` : '', rate === null ? `Hourly value: ${rateError}` : ''].filter(Boolean).join(' ')}`;
 
   // One short, debounced announcement after typing stops, instead of
-  // re-reading every number on every keystroke.
+  // re-reading every number on every keystroke. Errors are announced the same
+  // way. Nothing is announced on page load: only after the visitor changes a
+  // field.
+  const isFirstRun = useRef(true);
   useEffect(() => {
-    if (!summary) return;
+    if (isFirstRun.current) {
+      isFirstRun.current = false;
+      return;
+    }
     const timer = window.setTimeout(() => setAnnouncement(summary), 900);
     return () => window.clearTimeout(timer);
   }, [summary]);
@@ -100,7 +109,7 @@ export function TimeBackCalculator() {
           />
           {hours === null && (
             <p id={`${hoursId}-error`} className="text-sm font-semibold text-destructive">
-              Enter a number of hours from 0 to {HOURS_MAX}.
+              {hoursError}
             </p>
           )}
         </div>
@@ -127,7 +136,7 @@ export function TimeBackCalculator() {
           />
           {rate === null && (
             <p id={`${rateId}-error`} className="text-sm font-semibold text-destructive">
-              Enter a dollar amount from 0 to {RATE_MAX.toLocaleString('en-US')}.
+              {rateError}
             </p>
           )}
         </div>
@@ -174,7 +183,9 @@ export function TimeBackCalculator() {
             </div>
           </>
         ) : (
-          <p>Fix the highlighted field to see your estimate.</p>
+          <p>
+            Your estimate shows here once both fields have a number in range.
+          </p>
         )}
         <div className="text-sm text-muted-foreground">
           <p className="font-semibold">This is an estimate, not a promise.</p>

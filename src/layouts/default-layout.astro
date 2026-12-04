@@ -67,8 +67,15 @@ const imageUrl = image && new URL(image.src, Astro.site).href;
     <slot name="head" />
   </head>
   <body class="bg-background text-foreground">
+    <a
+      href="#main"
+      class="sr-only rounded-md bg-background px-4 py-2 font-semibold text-foreground underline underline-offset-4 focus:not-sr-only focus:absolute focus:px-4 focus:py-2 focus:start-4 focus:top-4 focus:z-50"
+      >Skip to main content</a
+    >
     <Navigation showRecruiterCta={showRecruiterCta} />
     <main
+      id="main"
+      tabindex="-1"
       class="mx-auto flex max-w-7xl flex-col px-4 pt-12 sm:px-6 lg:px-8 [&_p_a]:text-foreground [&_p_a]:underline [&_p_a]:underline-offset-2"
     >
       <slot />

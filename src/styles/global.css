@@ -143,3 +143,20 @@
     @apply cursor-pointer;
     }
 }
+/*
+ * Focus indicator (WCAG 2.2 SC 1.4.11 + 2.4.7). shadcn's default focus ring is
+ * `ring-ring/50`, a half-transparent gray that measures about 1.6:1 against the
+ * page in light mode and about 1.9:1 in dark mode, under the 3:1 needed.
+ * This rule is deliberately unlayered: unlayered styles beat every Tailwind
+ * layer, so it also covers `outline-none` on generated src/components/ui/*.tsx
+ * without hand-editing them. :where() keeps specificity at zero.
+ */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+/* <main tabindex="-1"> is only the skip link's target, not a control. */
+:where(main[tabindex="-1"]):focus-visible {
+  outline: none;
+}

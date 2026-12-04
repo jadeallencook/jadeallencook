@@ -10,6 +10,10 @@ a11y is the highest priority on all work.
 - Every `<section>` must have `aria-labelledby` pointing to its heading `id` — use the `Section` component and this is automatic
 - Landmark order: `<nav>` → `<main>` → `<footer>`
 - `target="_blank"` links must always include `rel="noopener noreferrer"` — the `external` prop on `ButtonLink` handles this automatically
+- **Focus indicator:** an unlayered `:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible` rule at the bottom of `global.css` draws a 2px `--foreground` outline with a 2px offset on every control. shadcn's default `ring-ring/50` measured about 1.6:1 (light) and 1.9:1 (dark), under WCAG 1.4.11's 3:1. The rule is unlayered on purpose so it beats `outline-none` in generated `ui/*.tsx`. Don't remove it or add per-component focus outlines that fight it. (PR #55 QA, 2026-12-03)
+- **Skip link:** `default-layout.astro` has a "Skip to main content" link as the first tab stop; `<main id="main" tabindex="-1">` is its target (no outline on main itself).
+- **Islands with controls use `client:idle`, not `client:visible`.** With `client:visible`, a keyboard user can reach a button before it hydrates and nothing happens.
+- **Live regions:** don't announce on page load or hydration, only after the visitor acts. Debounce announcements from inputs, and announce validation errors too, not only results. Don't use fade-ins that start at opacity 0 on first render: the text fails contrast mid-animation (axe flagged this).
 - Body font is a `system-ui` stack (`--font-sans` in `src/styles/global.css`), not a loaded webfont — this lets each visitor's OS/browser font substitution (dyslexia-friendly fonts, larger x-height fonts, etc.) take effect instead of forcing one typeface on everyone. Don't reintroduce a webfont (e.g. via `@fontsource-*` or Google Fonts) without discussing the accessibility tradeoff first.
 
 ## Eyebrow pattern

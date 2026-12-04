@@ -13,7 +13,8 @@ import { useId, useRef, useState, type ReactNode } from 'react';
 // - The step heading is focusable (tabIndex -1) only so "Start over" can move
 //   focus back to the top of the demo content.
 // - The fade-in only runs with motion-safe, so prefers-reduced-motion users
-//   get an instant swap.
+//   get an instant swap. It also only runs after the first Next/Back, never on
+//   page load, so the first step is never half-transparent (low contrast).
 
 const cardClass = 'rounded-xl border border-border bg-card p-6 shadow-sm';
 const panelClass = 'rounded-lg border border-border bg-background p-4';
@@ -158,6 +159,7 @@ export function LanternLaneDemo() {
   const id = useId();
   const [index, setIndex] = useState(0);
   const [announcement, setAnnouncement] = useState('');
+  const [hasNavigated, setHasNavigated] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   const step = steps[index];
@@ -166,6 +168,7 @@ export function LanternLaneDemo() {
 
   function goTo(next: number, moveFocus = false) {
     setIndex(next);
+    setHasNavigated(true);
     // When focus moves to the heading, the screen reader reads it there, so
     // skip the live announcement to avoid hearing the same thing twice.
     setAnnouncement(
@@ -231,12 +234,14 @@ export function LanternLaneDemo() {
       <div
         key={index}
         id={`${id}-panel`}
-        className="flex flex-col gap-3 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300"
+        className={`flex flex-col gap-3 ${
+          hasNavigated ? 'motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300' : ''
+        }`}
       >
         <h3
           ref={headingRef}
           tabIndex={-1}
-          className="text-xl font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring/50 rounded-sm"
+          className="rounded-sm text-xl font-semibold"
         >
           Step {index + 1} of {steps.length}: {step.title}
         </h3>
