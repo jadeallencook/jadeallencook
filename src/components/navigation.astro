@@ -2,16 +2,21 @@
 import ButtonLink from './button-link.astro';
 import { DesktopNavMenu } from './desktop-nav-menu';
 import { MobileNavAccordion } from './mobile-nav-accordion';
-import { isExternalNavLink, primaryCtas, type NavLink } from './nav-links';
+import {
+  consultingCallNav,
+  isExternalNavLink,
+  primaryCtas,
+  type NavLink,
+} from './nav-links';
 
 interface Props {
-  /** Hide the recruiter call button (e.g. on the consulting homepage). */
+  /** Show the recruiter call button (only /software-engineering). */
   showRecruiterCta?: boolean;
-  /** Highlighted top-right button. Defaults to "Book a Content Shoot". */
+  /** Highlighted top-right button. Defaults to the free 15-minute call. */
   primaryCta?: NavLink;
 }
 
-const { showRecruiterCta = true, primaryCta = primaryCtas.contentShoot } =
+const { showRecruiterCta = false, primaryCta = consultingCallNav } =
   Astro.props;
 const primaryCtaExternal = isExternalNavLink(primaryCta.href);
 ---
