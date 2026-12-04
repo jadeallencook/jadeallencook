@@ -18,13 +18,13 @@ Umami only records visits on `jadeallencook.com` and `www.jadeallencook.com` (th
 
 ## /ai-for-dev-teams
 
-### Call CTAs (all open the Calendly free call, except follow-idea)
+### Call CTAs (all open the 20-minute dev-teams Calendly call, `devTeamsCall`, except follow-idea)
 
-- `devteams-cta-nav`: "Free 15-min call" in the top nav (desktop and mobile menu).
-- `devteams-cta-hero`: "Book a free 15-minute call" in the hero.
+- `devteams-cta-nav`: "Free 20-min call" in the top nav (desktop and mobile menu).
+- `devteams-cta-hero`: "Book a free 20-minute call" in the hero.
 - `devteams-cta-follow-idea`: "Follow an idea to a PR" in the hero (jumps to the diagram, not a call).
 - `devteams-cta-pricing`: "Start with a free call" on the pilot card.
-- `devteams-cta-footer`: "Book a free 15-minute call" in the closing section.
+- `devteams-cta-footer`: "Book a free 20-minute call" in the closing section.
 
 ### Idea-to-PR diagram
 

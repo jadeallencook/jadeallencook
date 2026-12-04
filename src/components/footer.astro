@@ -2,6 +2,7 @@
 import ButtonLink from './button-link.astro';
 import { aboutLink, navGroups, primaryCtas, resumeLink } from './nav-links';
 import { Separator } from './ui/separator';
+import { JOB_TITLE, SPECIALTY } from '../lib/positioning';
 
 interface Props {
   /** Hide the CTA block on pages that have their own contact form. */
@@ -135,7 +136,7 @@ const resourceLinks = [
   <Separator />
 
   <p class="m-0 text-muted-foreground">
-    &copy; {new Date().getFullYear()} Jade Allen Cook · Oakland, CA · Frontend
-    engineer & accessibility specialist
+    &copy; {new Date().getFullYear()} Jade Allen Cook · Oakland, CA · {JOB_TITLE},
+    {SPECIALTY}
   </p>
 </footer>
