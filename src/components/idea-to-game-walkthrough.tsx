@@ -8,7 +8,7 @@ import {
 } from 'react';
 
 // "Idea → live game" walkthrough for /games: four real moments from
-// Acey-Deucey's public GitHub history (github.com/jadeallencook/acey-deucey-backgammon).
+// Acey-Deucey's commit history (the repo is private as of 2026-12-04).
 // Every time and commit message below is copied from `git log` (author times,
 // Pacific). The "first playable" screenshot was taken from commit b9e8836,
 // rebuilt as-is; the "live" one is aceydeuceybackgammon.com on 2026-12-04.
