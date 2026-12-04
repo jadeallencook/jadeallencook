@@ -14,6 +14,8 @@ interface Props {
   fullTitle?: string;
   /** Show the footer's CTA block. Off on pages with their own contact form. */
   showFooterCta?: boolean;
+  /** Show the recruiter call button in the top nav. Off on the consulting homepage. */
+  showRecruiterCta?: boolean;
 }
 
 const {
@@ -24,6 +26,7 @@ const {
   socialTitle = `${title} | Jade Allen Cook`,
   fullTitle = `${title} | Jade Allen Cook`,
   showFooterCta = true,
+  showRecruiterCta = true,
 } = Astro.props;
 
 // Link previews need an absolute image URL.
@@ -64,7 +67,7 @@ const imageUrl = image && new URL(image.src, Astro.site).href;
     <slot name="head" />
   </head>
   <body class="bg-background text-foreground">
-    <Navigation />
+    <Navigation showRecruiterCta={showRecruiterCta} />
     <main
       class="mx-auto flex max-w-7xl flex-col px-4 pt-12 sm:px-6 lg:px-8 [&_p_a]:text-foreground [&_p_a]:underline [&_p_a]:underline-offset-2"
     >

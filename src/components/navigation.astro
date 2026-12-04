@@ -3,6 +3,13 @@ import ButtonLink from './button-link.astro';
 import { DesktopNavMenu } from './desktop-nav-menu';
 import { MobileNavAccordion } from './mobile-nav-accordion';
 import { primaryCtas } from './nav-links';
+
+interface Props {
+  /** Hide the recruiter call button (e.g. on the consulting homepage). */
+  showRecruiterCta?: boolean;
+}
+
+const { showRecruiterCta = true } = Astro.props;
 ---
 
 <nav aria-label="Site" class="border-b border-border">
@@ -17,14 +24,18 @@ import { primaryCtas } from './nav-links';
       <ButtonLink href={primaryCtas.contentShoot.href} external>
         {primaryCtas.contentShoot.label}
       </ButtonLink>
-      <ButtonLink
-        href={primaryCtas.recruiterCall.href}
-        external
-        isSecondary
-        class="me-0"
-      >
-        {primaryCtas.recruiterCall.label}
-      </ButtonLink>
+      {
+        showRecruiterCta && (
+          <ButtonLink
+            href={primaryCtas.recruiterCall.href}
+            external
+            isSecondary
+            class="me-0"
+          >
+            {primaryCtas.recruiterCall.label}
+          </ButtonLink>
+        )
+      }
     </div>
 
     <button
@@ -76,14 +87,18 @@ import { primaryCtas } from './nav-links';
       >
         {primaryCtas.contentShoot.label}
       </ButtonLink>
-      <ButtonLink
-        href={primaryCtas.recruiterCall.href}
-        external
-        isSecondary
-        class="me-0 w-full"
-      >
-        {primaryCtas.recruiterCall.label}
-      </ButtonLink>
+      {
+        showRecruiterCta && (
+          <ButtonLink
+            href={primaryCtas.recruiterCall.href}
+            external
+            isSecondary
+            class="me-0 w-full"
+          >
+            {primaryCtas.recruiterCall.label}
+          </ButtonLink>
+        )
+      }
     </div>
   </div>
 </nav>

@@ -84,6 +84,7 @@ const labelClass = 'font-semibold';
   description="I set up an assistant and automations for your business that handle the busywork, so you get your week back. Local to Oakland and the Bay Area."
   image={rooftopPool}
   showFooterCta={false}
+  showRecruiterCta={false}
 >
   <Header
     heading="Get hours back every week."
@@ -97,7 +98,7 @@ const labelClass = 'font-semibold';
       get your time back.
     </p>
     <p class="text-muted-foreground">
-      Oakland, CA · working with <Placeholder>[East Bay / Bay Area]</Placeholder> businesses
+      Oakland, CA
     </p>
     <div>
       <ButtonLink href="#contact">Tell me what eats up your week</ButtonLink>
@@ -137,12 +138,12 @@ const labelClass = 'font-semibold';
       </li>
       <li class={cardClass}>
         <h3 class="text-xl font-semibold">
-          2. Two-week setup, <Placeholder>[PRICE: flat setup fee]</Placeholder>
+          2. Two-week setup
         </h3>
         <p class="mt-2">
           I learn your business and load an assistant with it: your services,
           prices, policies and tone. Then I automate two or three of the biggest
-          time-sinks.
+          time-sinks. Setups start at $1,950.
         </p>
       </li>
       <li class={cardClass}>
@@ -153,7 +154,7 @@ const labelClass = 'font-semibold';
       </li>
       <li class={cardClass}>
         <h3 class="text-xl font-semibold">
-          4. Monthly support, <Placeholder>[PRICE: monthly fee]</Placeholder>
+          4. Monthly support
         </h3>
         <p class="mt-2">
           I keep it running, tune it, and add new automations as you grow.
@@ -205,7 +206,7 @@ const labelClass = 'font-semibold';
     <ul class="flex list-none flex-col gap-4 p-0">
       <li>
         <p>
-          <strong><Placeholder>[YEARS: since 2008 / N+ years]</Placeholder> building software</strong>, for teams at Apple, Google and PlayStation.
+          <strong>Building for the web since 2008</strong>, for teams at Apple, Google and PlayStation.
           <Placeholder>[CHECK: logo and name use is OK under past contracts]</Placeholder>
         </p>
         <LogoList logos={logos} />
@@ -312,6 +313,9 @@ const labelClass = 'font-semibold';
           class={fieldClass}></textarea>
       </div>
       <p class="text-sm text-muted-foreground">All fields are required.</p>
+      <p class="text-sm text-muted-foreground">
+        I read every message myself and reply personally within one business day.
+      </p>
       <div>
         <button type="submit" class={buttonVariants({ size: 'lg' })}>
           Send

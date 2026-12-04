@@ -21,7 +21,8 @@ const faqs: Array<{ id: string; question: string; answer: ReactNode }> = [
   {
     id: 'cost',
     question: 'What does it cost?',
-    answer: <Placeholder>[PRICE: setup + monthly, or "starts at"]</Placeholder>,
+    answer:
+      "Setups start at $1,950, plus a monthly plan. You'll get a fixed price after a free 15-minute call.",
   },
   {
     id: 'data',

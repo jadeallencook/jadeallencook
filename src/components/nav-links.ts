@@ -51,7 +51,7 @@ export const navGroups: NavGroup[] = [
       { label: '(510) 255-5233', href: 'tel:+1-510-255-5233' },
       {
         label: 'jadeallencook@protonmail.com',
-        href: 'mailto:jadeallencook@icloud.com',
+        href: 'mailto:jadeallencook@protonmail.com',
       },
     ],
   },
