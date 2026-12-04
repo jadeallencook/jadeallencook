@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import {
   Accordion,
   AccordionContent,
@@ -6,17 +5,7 @@ import {
   AccordionTrigger,
 } from './ui/accordion';
 
-// Visible marker for an answer Jade still needs to decide. Same look as
-// placeholder.astro. Remove every use before the page goes live.
-function Placeholder({ children }: { children: ReactNode }) {
-  return (
-    <mark className="rounded-sm bg-yellow-200 px-1 font-semibold text-black">
-      {children}
-    </mark>
-  );
-}
-
-const faqs: Array<{ id: string; question: string; answer: ReactNode }> = [
+const faqs: Array<{ id: string; question: string; answer: string }> = [
   { id: 'techy', question: 'Do I need to be techy?', answer: 'No.' },
   {
     id: 'cost',
@@ -27,12 +16,14 @@ const faqs: Array<{ id: string; question: string; answer: ReactNode }> = [
   {
     id: 'data',
     question: 'Is my client data safe?',
-    answer: <Placeholder>[DATA ANSWER: to agree on]</Placeholder>,
+    answer:
+      "Everything runs in accounts you own, on business plans that don't train AI on your data. I don't put sensitive things like Social Security numbers, bank details or case files into AI tools. When we're done, you remove my access with one click.",
   },
   {
     id: 'guarantee',
     question: "What if it doesn't save me time?",
-    answer: <Placeholder>[GUARANTEE: Jade decides]</Placeholder>,
+    answer:
+      "If the setup isn't saving you time after 30 days, I'll keep working on it at no charge until it does.",
   },
   {
     id: 'robot',

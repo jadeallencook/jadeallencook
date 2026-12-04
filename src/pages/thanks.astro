@@ -1,0 +1,26 @@
+---
+// Thank-you page after the homepage contact form. FormSubmit redirects here
+// (the form's `_next` field). Kept out of search results.
+import ButtonLink from '../components/button-link.astro';
+import Header from '../components/header.astro';
+import SectionSpacer from '../components/section-spacer.astro';
+import Layout from '../layouts/default-layout.astro';
+---
+
+<Layout
+  title="Thanks"
+  description="Thanks for getting in touch."
+  showFooterCta={false}
+  showRecruiterCta={false}
+>
+  <meta slot="head" name="robots" content="noindex" />
+  <Header heading="Thanks." eyebrow="Message sent">
+    <p class="max-w-prose text-lg">
+      I'll reply personally within one business day.
+    </p>
+    <div>
+      <ButtonLink href="/">Back to home</ButtonLink>
+    </div>
+  </Header>
+  <SectionSpacer />
+</Layout>

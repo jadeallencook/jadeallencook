@@ -1,15 +1,14 @@
 ---
-// DRAFT /time-back page: how the consulting offer works and what it's worth.
+// /time-back page: how the consulting offer works and what it's worth.
 // Content sources (second-brain/documentation/): decision-log.md 2026-12-03
 // (approved prices), consulting-pricing-research.md (tiers, time-back math),
 // consulting-two-week-setup-scope-template.md (process, guardrails),
 // demo-business-real-estate-plan.md (the fictional demo business).
 // The pilot founding rate is intentionally NOT shown here.
-// Every <Placeholder> must be resolved before this page goes live.
 import ButtonLink from '../components/button-link.astro';
 import Header from '../components/header.astro';
 import { LanternLaneDemo } from '../components/lantern-lane-demo';
-import Placeholder from '../components/placeholder.astro';
+import { consultingCall } from '../components/nav-links';
 import SectionSpacer from '../components/section-spacer.astro';
 import Section from '../components/section.astro';
 import { TimeBackCalculator } from '../components/time-back-calculator';
@@ -239,7 +238,8 @@ const steps = [
       <li class={cardClass}>
         <h3 class="text-xl font-semibold">Privacy</h3>
         <p class="mt-2">
-          <Placeholder>[PRIVACY PROMISE: confirm exact wording]</Placeholder>
+          You approve anything that goes out. Your data stays in your
+          accounts, and I never use it for anything but your setup.
         </p>
       </li>
     </ul>
@@ -256,11 +256,11 @@ const steps = [
       We'll look at what eats your time and whether any of this would actually
       help. No pitch deck.
     </p>
-    <p>
-      Book a free 15-minute call: <Placeholder>[CALENDLY LINK: new consulting event type, not /recruit]</Placeholder>
-    </p>
     <div>
-      <ButtonLink href="/#contact">Or tell me what eats up your week</ButtonLink>
+      <ButtonLink href={consultingCall.href} external>
+        {consultingCall.label}
+      </ButtonLink>
+      <ButtonLink href="/#contact" isSecondary>Or tell me what eats up your week</ButtonLink>
     </div>
   </Section>
 

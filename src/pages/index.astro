@@ -1,28 +1,24 @@
 ---
-// DRAFT consulting-first homepage. Spec: second-brain/documentation/
-// website-homepage-outline-consulting-first.md. Every <Placeholder> marks a
-// decision or a real fact Jade still needs to supply. Nothing here is live.
+// Consulting-first homepage. Spec: second-brain/documentation/
+// website-homepage-outline-consulting-first.md. Launch decisions:
+// second-brain/documentation/questions-homepage-launch.md.
 import rooftopPool from '../assets/jade-allen-cook-mai-abe-utah-snow-rooftop-pool.png';
 import jadeSelfie from '../assets/jade-allen-cook-selfie-san-jose-fountain.png';
-import appleLogo from '../assets/logos/apple.png';
-import clearLogo from '../assets/logos/clear.png';
-import deseretNewsLogo from '../assets/logos/deseret-news.png';
-import googleLogo from '../assets/logos/google.png';
-import playstationLogo from '../assets/logos/playstation.png';
-import waveorthoLogo from '../assets/logos/waveortho.png';
 import ButtonLink from '../components/button-link.astro';
 import { FaqAccordion } from '../components/faq-accordion';
 import Header from '../components/header.astro';
-import LogoList from '../components/logo-list.astro';
-import Placeholder from '../components/placeholder.astro';
+import { consultingCall } from '../components/nav-links';
 import SectionSpacer from '../components/section-spacer.astro';
 import Section from '../components/section.astro';
 import { buttonVariants } from '../components/ui/button';
 import YouTubeVideo from '../components/youtube-video.astro';
 import Layout from '../layouts/default-layout.astro';
 
-// Placeholder form action until Formspree is set up. Not a real endpoint.
-const formAction = 'FORMSPREE_ENDPOINT_TODO';
+// Contact form handler (FormSubmit: free, no account). Swap this one constant
+// for an alias address later; nothing else needs to change.
+const formAction = 'https://formsubmit.co/jadeallencook.assistant@gmail.com';
+// Where FormSubmit sends people after a submission. Must be absolute.
+const thanksUrl = new URL('/thanks', Astro.site).href;
 
 const painPoints = [
   'I spend Sunday night answering emails.',
@@ -61,15 +57,6 @@ const businessTypes = [
     name: 'Insurance',
     examples: ['Quote follow-ups', 'Renewal reminders', 'Policy FAQs'],
   },
-];
-
-const logos = [
-  { name: 'Apple', src: appleLogo },
-  { name: 'Google', src: googleLogo },
-  { name: 'PlayStation', src: playstationLogo },
-  { name: 'CLEAR', src: clearLogo },
-  { name: 'Deseret News', src: deseretNewsLogo },
-  { name: 'WaveOrtho', src: waveorthoLogo },
 ];
 
 const cardClass = 'rounded-xl border border-border bg-card p-6 shadow-sm';
@@ -180,19 +167,13 @@ const labelClass = 'font-semibold';
                 <li>{example}</li>
               ))}
             </ul>
-            {type.name === 'Real estate' && (
-              <p class="mt-3 text-sm">
-                <Placeholder>
-                  [PILOT RESULTS: real estate client, with permission]
-                </Placeholder>
-              </p>
-            )}
           </li>
         ))
       }
     </ul>
     <p class="text-sm text-muted-foreground">
-      You approve anything that goes out. Your data stays yours. <Placeholder>[PRIVACY PROMISE: confirm exact wording]</Placeholder>
+      You approve anything that goes out. Your data stays in your accounts, and
+      I never use it for anything but your setup.
     </p>
   </Section>
 
@@ -206,10 +187,9 @@ const labelClass = 'font-semibold';
     <ul class="flex list-none flex-col gap-4 p-0">
       <li>
         <p>
-          <strong>Building for the web since 2008</strong>, for teams at Apple, Google and PlayStation.
-          <Placeholder>[CHECK: logo and name use is OK under past contracts]</Placeholder>
+          <strong>Building for the web since 2008</strong>, for teams at Apple,
+          Google and PlayStation.
         </p>
-        <LogoList logos={logos} />
       </li>
       <li>
         <p>
@@ -234,12 +214,6 @@ const labelClass = 'font-semibold';
           hood, the <a href="https://github.com/jadeallencook/skills" target="_blank" rel="noopener noreferrer">skills I use are on GitHub</a>.
         </p>
       </li>
-      <li>
-        <p>
-          <strong>Local.</strong> I've built websites for Bay Area small businesses
-          like <Placeholder>[CLIENT NAME, with permission]</Placeholder>.
-        </p>
-      </li>
     </ul>
   </Section>
 
@@ -261,6 +235,17 @@ const labelClass = 'font-semibold';
       method="POST"
       class="flex max-w-xl flex-col gap-5"
     >
+      <input type="hidden" name="_subject" value="New website lead" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_next" value={thanksUrl} />
+      <input
+        type="text"
+        name="_honey"
+        hidden
+        tabindex="-1"
+        autocomplete="off"
+      />
       <div class="flex flex-col gap-2">
         <label for="contact-name" class={labelClass}>Name</label>
         <input
@@ -302,12 +287,12 @@ const labelClass = 'font-semibold';
         </select>
       </div>
       <div class="flex flex-col gap-2">
-        <label for="contact-message" class={labelClass}>
+        <label for="contact-week" class={labelClass}>
           What eats up most of your week?
         </label>
         <textarea
-          id="contact-message"
-          name="message"
+          id="contact-week"
+          name="week"
           rows="5"
           required
           class={fieldClass}></textarea>
@@ -323,11 +308,14 @@ const labelClass = 'font-semibold';
       </div>
     </form>
     <p>
-      Prefer to talk? Book a free 15-minute call: <Placeholder>[CALENDLY LINK: new consulting event type, not /recruit]</Placeholder>
+      Prefer to talk? Book a free 15-minute call, or call <a
+        href="tel:+1-510-255-5233">(510) 255-5233</a>.
     </p>
-    <p>
-      Or call <a href="tel:+1-510-255-5233">(510) 255-5233</a>. <Placeholder>[KEEP PHONE PUBLIC?]</Placeholder>
-    </p>
+    <div>
+      <ButtonLink href={consultingCall.href} external>
+        {consultingCall.label}
+      </ButtonLink>
+    </div>
   </Section>
 
   <SectionSpacer />
