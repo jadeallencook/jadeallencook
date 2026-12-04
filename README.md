@@ -2,12 +2,12 @@
 
 I am a software engineer using technology to empower communities and promote sustainability.
 
-[Personal Website](https://www.jadeallencook) |
+[Personal Website](https://jadeallencook.com) |
 [Download Resume](https://docs.google.com/document/d/1u_Nt4nNpvNyrSYuzycSSUmB2mbTVSvcCB64o1D4Vkxg) |
 [Schedule Call](https://calendly.com/jadeallencook/recruit)
 
 [Communalists](https://github.com/jadeallencook/communalists) |
-[Fedbook](https://github.com/jadeallencook/communalists)
+[Fedbook](https://github.com/techletariats/fedbook)
 
 ## Programming Tutorials
 
