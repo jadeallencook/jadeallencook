@@ -1,0 +1,17 @@
+---
+// "TK" placeholder for numbers or copy that aren't in yet. Deliberately loud
+// (dashed amber outline, "TK" tag) so it can't ship by accident. Search the
+// repo for data-tk before publishing a post.
+interface Props {
+  /** What goes here, e.g. "total CDN requests". */
+  note?: string;
+}
+const { note } = Astro.props;
+---
+
+<span
+  data-tk
+  class="inline-flex items-baseline gap-1.5 rounded-md border-2 border-dashed border-amber-600 bg-amber-50 px-1.5 text-[0.9em] font-semibold text-amber-950 dark:border-amber-400 dark:bg-amber-950 dark:text-amber-100"
+  ><span class="rounded-sm bg-amber-600 px-1 text-xs font-bold text-white dark:bg-amber-400 dark:text-amber-950">TK</span
+  >{note}<slot /></span
+>

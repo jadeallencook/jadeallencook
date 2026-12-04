@@ -1,0 +1,220 @@
+---
+// Story scene for the GPTBot article's "Did it work?" section: GPTBot's
+// requests pass through the firewall and the site serves pages, then the
+// custom "deny GPTBot" rule turns on, requests stop at the firewall with a
+// 4XX, and data sent to GPTBot drops to 0 B (what screenshot #7 shows).
+// Use inside StoryAnimation, which supplies role="img", the label, play-once,
+// replay and reduced motion. The markup is the final frame; the CSS below
+// rewinds it for data-story="ready" and plays it for "playing". 4.8s total,
+// the rule flips at about 45%.
+const bot = 'M12 8V4H8M2 14h2M20 14h2M15 13v2M9 13v2';
+const shield = 'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z';
+---
+
+<div class="fw-scene flex flex-col gap-5 bg-muted px-4 py-6 text-base sm:px-8 sm:py-8">
+  <!-- The path: GPTBot → firewall → your site -->
+  <div class="grid grid-cols-[4.5rem_1fr_4.5rem_1fr_4.5rem] items-start gap-1 sm:grid-cols-[6rem_1fr_6rem_1fr_6rem] sm:gap-2">
+    <div class="node flex flex-col items-center gap-2 text-center">
+      <span class="flex size-12 items-center justify-center rounded-2xl border border-border bg-card sm:size-14">
+        <svg class="size-6 sm:size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={bot}></path><rect width="16" height="12" x="4" y="8" rx="2"></rect></svg>
+      </span>
+      <span class="text-sm font-semibold leading-tight">GPTBot</span>
+    </div>
+
+    <div class="lane relative mt-6 h-0 sm:mt-7">
+      <span class="absolute inset-x-0 top-0 border-t-2 border-dashed border-muted-foreground/60"></span>
+      <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+      <span class="blocked absolute -top-3 end-0 flex size-6 items-center justify-center rounded-full bg-amber-600 text-white dark:bg-amber-400 dark:text-amber-950">
+        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+      </span>
+    </div>
+
+    <div class="node flex flex-col items-center gap-2 text-center">
+      <span class="wall flex size-12 items-center justify-center rounded-2xl border-2 sm:size-14">
+        <svg class="size-6 sm:size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={shield}></path></svg>
+      </span>
+      <span class="text-sm font-semibold leading-tight">Firewall</span>
+    </div>
+
+    <div class="lane relative mt-6 h-0 sm:mt-7">
+      <span class="absolute inset-x-0 top-0 border-t-2 border-dashed border-muted-foreground/60"></span>
+      <span class="lane2 absolute inset-0">
+        <span class="dot p1"></span><span class="dot p2"></span><span class="dot p3"></span>
+      </span>
+    </div>
+
+    <div class="node flex flex-col items-center gap-2 text-center">
+      <span class="flex size-12 items-center justify-center rounded-2xl border border-border bg-card sm:size-14">
+        <svg class="size-6 sm:size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"></path></svg>
+      </span>
+      <span class="text-sm font-semibold leading-tight">Your site</span>
+    </div>
+  </div>
+
+  <!-- The rule -->
+  <div class="flex items-center justify-between gap-4 rounded-xl border border-border bg-card px-4 py-3">
+    <span class="min-w-0 text-sm leading-snug sm:text-base">
+      <span class="font-semibold">Custom rule:</span> User Agent contains <code class="font-mono">GPTBot</code> → Deny
+    </span>
+    <span class="flex shrink-0 items-center gap-2">
+      <span class="swap grid text-sm font-semibold">
+        <span class="off-text col-start-1 row-start-1 text-muted-foreground">Off</span>
+        <span class="on-text col-start-1 row-start-1">On</span>
+      </span>
+      <span class="track relative block h-6 w-11 rounded-full">
+        <span class="knob absolute top-0.5 left-0.5 block size-5 rounded-full bg-white shadow"></span>
+      </span>
+    </span>
+  </div>
+
+  <!-- What GPTBot gets back -->
+  <div class="grid grid-cols-2 gap-3">
+    <div class="flex flex-col gap-1 rounded-xl border border-border bg-card px-4 py-3">
+      <span class="text-sm text-muted-foreground">GPTBot gets</span>
+      <span class="grid text-lg font-bold leading-tight sm:text-xl">
+        <span class="served col-start-1 row-start-1 text-(--ui-accent)">2XX: pages</span>
+        <span class="denied col-start-1 row-start-1 text-amber-800 dark:text-amber-300">4XX: denied</span>
+      </span>
+    </div>
+    <div class="flex flex-col gap-1 rounded-xl border border-border bg-card px-4 py-3">
+      <span class="text-sm text-muted-foreground">Data sent to it</span>
+      <span class="grid text-lg font-bold leading-tight tabular-nums sm:text-xl">
+        <span class="flowing col-start-1 row-start-1 text-(--ui-accent)">Flowing</span>
+        <span class="zero col-start-1 row-start-1">0 B</span>
+      </span>
+      <span class="mt-1 block h-2 w-full overflow-hidden rounded-full bg-muted">
+        <span class="meter block h-2 rounded-full bg-(--ui-accent)"></span>
+      </span>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Final frame: rule on, requests stop at the firewall, 0 B sent. */
+  .fw-scene {
+    --on: var(--ui-accent);
+  }
+  .dot {
+    position: absolute;
+    top: -0.3125rem;
+    left: 0;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 999px;
+    background: var(--ui-accent);
+    opacity: 0;
+  }
+  .wall {
+    border-color: var(--on);
+    color: var(--on);
+    background: var(--card);
+  }
+  .track {
+    background: var(--on);
+  }
+  .knob {
+    transform: translateX(1.25rem);
+  }
+  .off-text,
+  .served,
+  .flowing {
+    opacity: 0;
+  }
+  .meter {
+    width: 0%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* First frame: rule off, everything flowing. */
+    :global([data-story='ready']) .wall {
+      border-color: var(--border);
+      color: var(--muted-foreground);
+    }
+    :global([data-story='ready']) .track {
+      background: var(--muted-foreground);
+    }
+    :global([data-story='ready']) .knob {
+      transform: none;
+    }
+    :global([data-story='ready']) :is(.off-text, .served, .flowing) {
+      opacity: 1;
+    }
+    :global([data-story='ready']) :is(.on-text, .denied, .zero, .blocked) {
+      opacity: 0;
+    }
+    :global([data-story='ready']) .meter {
+      width: 70%;
+    }
+
+    :global([data-story='playing']) :is(.wall, .track, .knob, .off-text, .on-text, .served, .denied, .flowing, .zero, .blocked, .meter, .lane2) {
+      animation-duration: 4.8s;
+      animation-fill-mode: both;
+      animation-timing-function: ease-in-out;
+    }
+    :global([data-story='playing']) .wall { animation-name: wall; }
+    :global([data-story='playing']) .track { animation-name: track; }
+    :global([data-story='playing']) .knob { animation-name: knob; }
+    :global([data-story='playing']) :is(.off-text, .served, .flowing) { animation-name: out-at-flip; }
+    :global([data-story='playing']) :is(.on-text, .denied, .zero, .blocked) { animation-name: in-at-flip; }
+    :global([data-story='playing']) .meter { animation-name: meter; }
+    :global([data-story='playing']) .lane2 { animation-name: out-at-flip; }
+
+    /* Requests travel along a lane, three passes each, staggered. They turn
+       amber once the rule is on (the tint runs on the whole 4.8s clock). */
+    :global([data-story='playing']) .dot {
+      animation:
+        travel 1.2s linear 0s 3 both,
+        tint 4.8s linear 0s 1 both;
+    }
+    :global([data-story='playing']) :is(.d2, .p2) {
+      animation-delay: 0.4s, 0s;
+    }
+    :global([data-story='playing']) :is(.d3, .p3) {
+      animation-delay: 0.8s, 0s;
+    }
+    :global([data-story='playing']) :is(.p1, .p2, .p3) {
+      animation:
+        travel 1.2s linear 0s 2 both;
+    }
+    :global([data-story='playing']) .p2 { animation-delay: 0.4s; }
+    :global([data-story='playing']) .p3 { animation-delay: 0.8s; }
+  }
+
+  @keyframes travel {
+    0% { left: 0; opacity: 0; }
+    12% { opacity: 1; }
+    88% { opacity: 1; }
+    100% { left: calc(100% - 0.625rem); opacity: 0; }
+  }
+  @keyframes tint {
+    0%, 44% { background: var(--ui-accent); }
+    48%, 100% { background: #d97706; }
+  }
+  @keyframes wall {
+    0%, 42% { border-color: var(--border); color: var(--muted-foreground); }
+    48%, 100% { border-color: var(--on); color: var(--on); }
+  }
+  @keyframes track {
+    0%, 42% { background: var(--muted-foreground); }
+    48%, 100% { background: var(--on); }
+  }
+  @keyframes knob {
+    0%, 42% { transform: none; }
+    48%, 100% { transform: translateX(1.25rem); }
+  }
+  @keyframes out-at-flip {
+    0%, 44% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+  @keyframes in-at-flip {
+    0%, 44% { opacity: 0; }
+    50%, 100% { opacity: 1; }
+  }
+  @keyframes meter {
+    0% { width: 62%; }
+    15% { width: 74%; }
+    30% { width: 66%; }
+    44% { width: 72%; }
+    56%, 100% { width: 0%; }
+  }
+</style>

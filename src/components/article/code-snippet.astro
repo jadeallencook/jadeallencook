@@ -1,0 +1,54 @@
+---
+// A short code/config snippet with a file name and a Copy button.
+// The snippet is a plain <pre><code>, so it reads fine without JS; the
+// button only appears once the script runs and the Clipboard API exists.
+// "Copied" is announced through a polite live region, after the click only.
+interface Props {
+  code: string;
+  filename?: string;
+}
+const { code, filename } = Astro.props;
+---
+
+<div class="m-0 overflow-hidden rounded-xl border border-border bg-card text-base" data-code-snippet>
+  <div class="flex items-center justify-between gap-3 border-b border-border px-4 py-1.5">
+    {filename && <p class="m-0 font-mono text-sm text-muted-foreground">{filename}</p>}
+    <button
+      type="button"
+      class="ms-auto hidden items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium hover:bg-muted"
+      data-copy
+    >
+      <svg aria-hidden="true" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      <span data-copy-label>Copy<span class="sr-only"> {filename ?? 'code'}</span></span>
+    </button>
+    <span class="sr-only" aria-live="polite" data-copy-status></span>
+  </div>
+  <pre class="m-0 overflow-x-auto px-4 py-3 font-mono text-[0.95rem] leading-relaxed"><code set:text={code} /></pre>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-code-snippet]').forEach((root) => {
+    const btn = root.querySelector<HTMLButtonElement>('[data-copy]');
+    const label = root.querySelector<HTMLElement>('[data-copy-label]');
+    const status = root.querySelector<HTMLElement>('[data-copy-status]');
+    const code = root.querySelector('code')?.textContent ?? '';
+    if (!btn || !label || !navigator.clipboard) return;
+    btn.classList.replace('hidden', 'inline-flex');
+    const original = label.innerHTML;
+    let timer = 0;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code);
+        label.textContent = 'Copied';
+        if (status) status.textContent = 'Copied to clipboard';
+      } catch {
+        if (status) status.textContent = 'Couldn’t copy. Select the text and copy it instead.';
+      }
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        label.innerHTML = original;
+        if (status) status.textContent = '';
+      }, 2000);
+    });
+  });
+</script>

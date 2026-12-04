@@ -1,10 +1,14 @@
 ---
 // One NumberedStep: a numbered circle (decorative), a bold lead-in, then text.
+// Optional slot="after" holds block content under the text (a code snippet,
+// a small screenshot). With slot="after", put the step text on its own
+// line in MDX (it becomes a <p>, shown inline after the lead).
 interface Props {
   n: number;
   lead: string;
 }
 const { n, lead } = Astro.props;
+const hasAfter = Astro.slots.has('after');
 ---
 
 <li class="m-0 flex gap-4 p-0">
@@ -13,5 +17,18 @@ const { n, lead } = Astro.props;
     class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-lg font-bold text-primary-foreground"
     >{n}</span
   >
-  <p class="m-0 pt-1.5"><strong>{lead}</strong> <slot /></p>
+  {
+    hasAfter ? (
+      <div class="flex min-w-0 flex-1 flex-col gap-4 pt-1.5">
+        <div class="[&>p]:m-0 [&>p]:inline">
+          <strong>{lead}</strong> <slot />
+        </div>
+        <slot name="after" />
+      </div>
+    ) : (
+      <p class="m-0 pt-1.5">
+        <strong>{lead}</strong> <slot />
+      </p>
+    )
+  }
 </li>

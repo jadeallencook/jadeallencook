@@ -1,0 +1,41 @@
+---
+// Nested bars for "what's inside one page": each row is part of the row
+// above it. Values are visible text; bars are aria-hidden.
+interface Row {
+  label: string;
+  kb: number;
+  value: string;
+}
+interface Props {
+  rows: Row[];
+  title: string;
+  caption: string;
+}
+const { rows, title, caption } = Astro.props;
+const max = Math.max(...rows.map((r) => r.kb));
+---
+
+<figure class="m-0 flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 text-base shadow-sm sm:p-6">
+  <figcaption class="flex flex-col gap-1">
+    <span class="font-semibold">{title}</span>
+    <span class="text-sm text-muted-foreground">{caption}</span>
+  </figcaption>
+  <ul role="list" class="m-0 flex list-none flex-col gap-3 p-0">
+    {
+      rows.map((r, i) => (
+        <li class="m-0 flex flex-col gap-1 p-0" style={`padding-inline-start:${i * 0.75}rem`}>
+          <span class="flex items-baseline justify-between gap-3">
+            <span class="min-w-0 text-muted-foreground">{r.label}</span>
+            <span class="shrink-0 whitespace-nowrap font-semibold tabular-nums">{r.value}</span>
+          </span>
+          <span aria-hidden="true" class="block h-3 w-full rounded-full bg-muted">
+            <span
+              class:list={['block h-3 rounded-full', i === rows.length - 1 ? 'bg-(--ui-accent)' : 'bg-muted-foreground']}
+              style={`width:${(r.kb / max) * 100}%`}
+            />
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</figure>

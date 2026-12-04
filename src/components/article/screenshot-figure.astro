@@ -1,0 +1,60 @@
+---
+// Real screenshot(s) in an article: a <figure> with real alt text on each
+// image, a visible caption, and a "full size" link per image (the column is
+// narrow, so dashboard text can get small). Crop and blur private details
+// before adding the file; export with metadata stripped.
+import { Image } from 'astro:assets';
+
+interface Shot {
+  src: ImageMetadata;
+  alt: string;
+  /** Short name for the full-size link, e.g. "CDN Requests chart". */
+  name?: string;
+}
+interface Props {
+  images: Shot[];
+  caption: string;
+  /** Cap the display width in px (for small, tall screenshots). */
+  maxWidth?: number;
+}
+const { images, caption, maxWidth } = Astro.props;
+---
+
+<figure class="m-0 flex flex-col gap-2 text-base" style={maxWidth ? `max-width:${maxWidth}px` : undefined}>
+  <div class="flex flex-col gap-3 rounded-2xl border border-border bg-card p-2 shadow-sm sm:p-3">
+    {
+      images.map((img) => (
+        <Image
+          src={img.src}
+          alt={img.alt}
+          widths={[img.src.width > 760 ? 760 : img.src.width, img.src.width]}
+          sizes={maxWidth ? `${maxWidth}px` : '(min-width: 48rem) 44rem, 100vw'}
+          class="block h-auto w-full rounded-lg border border-border"
+        />
+      ))
+    }
+  </div>
+  <figcaption
+    class:list={[
+      'flex flex-col gap-1 text-sm text-muted-foreground',
+      !maxWidth && 'sm:flex-row sm:items-baseline sm:justify-between sm:gap-4',
+    ]}
+  >
+    <span><span class="font-semibold">Screenshot:</span> {caption}</span>
+    <span class="flex shrink-0 flex-wrap gap-x-4">
+      {
+        images.map((img, i) => (
+          <a
+            href={img.src.src}
+            class="text-foreground underline underline-offset-2"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {images.length > 1 ? `Full size: ${img.name ?? `image ${i + 1}`}` : 'Full size'}
+            <span class="sr-only">{images.length > 1 ? '' : `: ${img.name ?? caption}`} (opens in a new tab)</span>
+          </a>
+        ))
+      }
+    </span>
+  </figcaption>
+</figure>

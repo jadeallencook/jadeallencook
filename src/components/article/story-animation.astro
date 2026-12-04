@@ -25,8 +25,10 @@ interface Props {
   /** Visible caption; "Example:" is added in front. */
   caption: string;
   replayLabel?: string;
+  /** Bold word before the caption. */
+  captionLabel?: string;
 }
-const { label, caption, replayLabel = 'Replay animation' } = Astro.props;
+const { label, caption, replayLabel = 'Replay animation', captionLabel = 'Example:' } = Astro.props;
 ---
 
 <figure class="m-0 flex flex-col gap-2 text-base" data-story-animation>
@@ -70,7 +72,7 @@ const { label, caption, replayLabel = 'Replay animation' } = Astro.props;
     </div>
   </div>
   <figcaption class="text-sm text-muted-foreground">
-    <span class="font-semibold">Example:</span>{' '}{caption}
+    <span class="font-semibold">{captionLabel}</span>{' '}{caption}
   </figcaption>
 </figure>
 
