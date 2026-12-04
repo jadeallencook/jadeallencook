@@ -32,7 +32,7 @@ src/
   content/
     blog/*.md|*.mdx      → blog posts; file name = URL slug (/blog/<file-name>). Use .mdx
                            to use article components (src/components/article/)
-  content.config.ts      → content collections (blog schema: title, description, pubDate?, updatedDate?, image?, imageAlt?)
+  content.config.ts      → content collections (blog schema: title, seoTitle? (shorter <title> when the h1 is long; ≤42 chars), description, pubDate?, updatedDate?, image?, imageAlt?)
   lib/
     utils.ts             → cn() helper (clsx + tailwind-merge)
     structured-data.ts   → site-level JSON-LD (Person, WebSite), canonicalUrl(), breadcrumbList(), priceNumber(), faqPage(), profilePage()
@@ -55,8 +55,10 @@ src/
                            diagram, workflow menu, hours-back calculator, pilot). Pending decisions
                            are constants at the top of the page. Components in src/components/dev-teams/
     ai-for-dev-teams/real-example.astro → proof piece: a chat replay of one real afternoon (2026-12-04)
-                           with Jade's AI assistant (PRs #82, #81, #76, all public), what this shows,
-                           setup + toolkit, "Coming next" (labeled planned), "With a team" (labeled
+                           with Jade's AI assistant (PRs #82, #81, #76, all public), what this shows, "A day with an
+                           AI assistant" (DayTimeline: the service, labeled "Examples from the setups I
+                           build", made-up times/names, present tense, no "planned" tags),
+                           setup + toolkit, "With a team" (labeled
                            examples, no links), dev-teams call. Story data + sources in
                            src/components/dev-teams/real-example-story.ts; every time/number must match
                            GitHub and Discord. SHOW_NAV_OPENER there toggles the #82 opener.
@@ -70,7 +72,8 @@ src/
                            role data (roles.ts) in src/components/software-engineering/
     about.astro          → /about: hero, story timeline (src/components/about/), what I care
                            about, outside work photo grid, find me, free call
-    blog/index.astro     → /blog, lists posts
+    blog/index.astro     → /blog, lists posts. "Blog" is a top-level nav link next to About (blogLink in
+                           nav-links.ts: desktop, phone menu, footer Other work), Jade 2026-12-04
     blog/[...slug].astro → one page per post in src/content/blog/
     404.astro            → branded not-found page (noindex); Vercel serves dist/404.html with a 404 status
     sitemap.xml.ts       → /sitemap.xml, built from src/pages + the blog collection at canonical URLs.

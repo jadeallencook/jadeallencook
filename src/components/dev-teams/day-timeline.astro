@@ -1,0 +1,222 @@
+---
+// /ai-for-dev-teams/real-example: "A day with an AI assistant". What an
+// assistant like the ones Jade sets up handles in a day, morning to evening,
+// as Discord-style cards (same bubble styles as chat-replay.astro).
+//
+// Honesty rules (Jade, 2026-12-04): this is the service, not a log of Jade's
+// own assistant, and the section says so ("Examples from the setups I
+// build"). Times and names are made up ("Dana", "Sam" are invented; never real
+// people). Present tense, no "planned" tags. Every card that sends, books,
+// ships or merges something waits for the person's OK, and the section says
+// so. The real, checkable story is the replay above it.
+//
+// Interactive: a filter by area (All · Leads and email · Calendar and to-dos
+// · Code and shipping · Notes and reports) as aria-pressed toggle buttons,
+// with a polite "Showing N of M" after a click (never on load). Without JS
+// every card shows and the filter stays hidden. No motion.
+
+type Area = 'leads' | 'calendar' | 'code' | 'notes';
+
+interface Card {
+  time: string;
+  area: Area;
+  tools: string[];
+  body: string;
+  /** The person's reply, when the card waits for their OK. */
+  reply?: string;
+}
+
+const cards: Card[] = [
+  {
+    time: '8:57 AM',
+    area: 'notes',
+    tools: ['Discord'],
+    body: 'Good morning. Shipped yesterday: the pricing page FAQ. Waiting on you: 2 pull requests to review and 1 decision, links below. I’m on: the onboarding emails.',
+  },
+  {
+    time: '9:05 AM',
+    area: 'calendar',
+    tools: ['Apple Reminders'],
+    body: 'Today’s to-dos are in your Reminders: review 2 PRs, answer the pricing question, call Dana at 2pm.',
+  },
+  {
+    time: '9:41 AM',
+    area: 'leads',
+    tools: ['Gmail', 'Discord'],
+    body: 'New form submission. Dana, accounting firm. What eats her week: “Chasing clients for documents every tax season.”',
+  },
+  {
+    time: '9:44 AM',
+    area: 'leads',
+    tools: ['Gmail'],
+    body: 'I drafted a reply to Dana that offers two times for a call. Send it?',
+    reply: 'Looks good. Send it.',
+  },
+  {
+    time: '10:15 AM',
+    area: 'calendar',
+    tools: ['Google Calendar'],
+    body: 'Dana booked 2pm. It’s on your Google Calendar, with the prep notes in the event.',
+  },
+  {
+    time: '11:20 AM',
+    area: 'calendar',
+    tools: ['Calendly'],
+    body: 'I updated the descriptions on your 6 booking pages and created a new 20-minute intro call through the Calendly API. One setting only you can change: hide the old event.',
+  },
+  {
+    time: '12:30 PM',
+    area: 'leads',
+    tools: ['Obsidian'],
+    body: 'I drafted 3 outreach emails in the shared notes. Each says it’s from your AI assistant and has an opt-out. Nothing sends until you approve.',
+  },
+  {
+    time: '1:45 PM',
+    area: 'calendar',
+    tools: ['Google Calendar', 'Gmail'],
+    body: 'Prep for your 2pm: who Dana is, what she asked for in the form, and 3 questions to ask.',
+  },
+  {
+    time: '3:02 PM',
+    area: 'code',
+    tools: ['GitHub', 'Discord'],
+    body: 'Saw Sam’s 2 design comments on the homepage PR. Fixing both now, then I’ll send you both the new preview link.',
+  },
+  {
+    time: '4:10 PM',
+    area: 'code',
+    tools: ['App Store Connect'],
+    body: 'Build 1.2 is on TestFlight and your testers have the link. The App Store release waits for your OK.',
+  },
+  {
+    time: '4:30 PM',
+    area: 'calendar',
+    tools: ['Apple Reminders'],
+    body: 'Added “Renew domain” to your Reminders for Friday. It expires in 9 days.',
+  },
+  {
+    time: '5:15 PM',
+    area: 'notes',
+    tools: ['Google Sheets', 'Google Docs'],
+    body: 'This week’s numbers are in the Google Sheet, and the one-page summary for Friday’s review is in a Google Doc.',
+  },
+  {
+    time: '6:10 PM',
+    area: 'notes',
+    tools: ['Obsidian'],
+    body: 'Updated the shared notes: today’s requests, 2 new decisions in the queue, and your new rule for PR updates. Any agent can pick up from here tomorrow.',
+  },
+];
+
+const filters = [
+  { id: 'all', label: 'All' },
+  { id: 'leads', label: 'Leads and email' },
+  { id: 'calendar', label: 'Calendar and to-dos' },
+  { id: 'code', label: 'Code and shipping' },
+  { id: 'notes', label: 'Notes and reports' },
+] as const;
+
+const total = cards.length;
+---
+
+<div class="day flex flex-col gap-6" data-day>
+  <script is:inline>
+    document.currentScript.parentElement.setAttribute('data-enhanced', '');
+  </script>
+
+  <div class="day-filter flex-col gap-3">
+    <div class="flex flex-wrap gap-2" role="group" aria-label="Show">
+      {
+        filters.map((f, i) => (
+          <button
+            type="button"
+            data-filter={f.id}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            data-umami-event="realex-day-filter"
+            data-umami-event-filter={f.id}
+            class="h-10 whitespace-nowrap rounded-full border border-border px-4 text-sm font-medium hover:border-muted-foreground aria-pressed:border-(--ui-accent) aria-pressed:bg-(--ui-accent) aria-pressed:text-background"
+          >
+            {f.label}
+          </button>
+        ))
+      }
+    </div>
+    <p aria-hidden="true" class="text-sm text-muted-foreground tabular-nums" data-day-count>
+      Showing {total} of {total}
+    </p>
+  </div>
+
+  <ol role="list" class="m-0 flex list-none flex-col p-0">
+    {
+      cards.map((c) => (
+        <li data-area={c.area} class="day-item grid grid-cols-1 border-s-2 border-border ps-4 pb-6 sm:grid-cols-[5.5rem_1fr] sm:gap-x-5 sm:border-s-0 sm:ps-0 sm:pb-0">
+          <p class="pb-2 text-sm font-semibold tabular-nums sm:pt-2 sm:pb-0 sm:text-end">{c.time}</p>
+          <div class="relative flex min-w-0 gap-3 sm:border-s-2 sm:border-border sm:ps-5 sm:pb-6">
+            <span aria-hidden="true" class="absolute -top-6 -start-[23px] size-3 rounded-full bg-(--ui-accent) sm:top-3.5 sm:-start-[7px]" />
+            <span aria-hidden="true" class="flex size-9 shrink-0 max-sm:hidden items-center justify-center rounded-full bg-(--ui-accent) text-background">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2M20 14h2M15 13v2M9 13v2" /></svg>
+            </span>
+            <div class="flex min-w-0 flex-1 flex-col gap-2">
+              <p class="flex flex-wrap items-baseline gap-x-2 text-sm">
+                <span class="font-semibold">AI assistant</span>
+                <span class="rounded border border-border px-1 text-xs text-muted-foreground">AI</span>
+              </p>
+              <p class="max-w-prose rounded-xl rounded-tl-sm border border-border bg-background px-3.5 py-2.5 text-base break-words">{c.body}</p>
+              {c.reply && (
+                <p class="flex flex-wrap items-baseline gap-x-2 text-sm">
+                  <span class="font-semibold">You:</span>
+                  <span class="w-fit rounded-xl bg-muted px-3 py-1.5 text-base">{c.reply}</span>
+                </p>
+              )}
+              <p class="flex flex-wrap items-center gap-1.5 text-sm">
+                <span class="text-muted-foreground">Used:</span>
+                {c.tools.map((t) => (
+                  <span class="rounded-md bg-muted px-2 py-0.5 font-medium">{t}</span>
+                ))}
+              </p>
+            </div>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+  <p class="sr-only" aria-live="polite" aria-atomic="true" data-day-live></p>
+</div>
+
+<style>
+  /* Without JS: every card, no filter. */
+  .day-filter {
+    display: none;
+  }
+  [data-enhanced] .day-filter {
+    display: flex;
+  }
+  [data-day] .day-item[data-off] {
+    display: none;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-day]').forEach((root) => {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const items = [...root.querySelectorAll<HTMLElement>('.day-item')];
+    const count = root.querySelector<HTMLElement>('[data-day-count]')!;
+    const live = root.querySelector<HTMLElement>('[data-day-live]')!;
+
+    buttons.forEach((button) =>
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter!;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        let shown = 0;
+        items.forEach((item) => {
+          const on = filter === 'all' || item.dataset.area === filter;
+          item.toggleAttribute('data-off', !on);
+          if (on) shown += 1;
+        });
+        const text = `Showing ${shown} of ${items.length}`;
+        count.textContent = text;
+        live.textContent = `${text}: ${button.textContent?.trim()}.`;
+      })
+    );
+  });
+</script>

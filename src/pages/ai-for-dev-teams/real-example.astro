@@ -6,12 +6,14 @@
 // src/components/dev-teams/real-example-story.ts.
 //
 // Real vs. example: the replay, "What this shows" and "The setup behind it"
-// are real and checkable. "Coming next" is labeled as planned. "With a team"
-// is labeled as illustrative examples, with no links.
+// are real and checkable. "A day with an AI assistant" (DayTimeline) and
+// "With a team" are the service, labeled as examples from the setups Jade
+// builds, with made-up times and names and no links.
 import shareImage from '../../assets/og/real-example.jpg';
 import ButtonLink from '../../components/button-link.astro';
 import Eyebrow from '../../components/eyebrow.astro';
 import ChatReplay from '../../components/dev-teams/chat-replay.astro';
+import DayTimeline from '../../components/dev-teams/day-timeline.astro';
 import { TOOLS, type Tool } from '../../components/dev-teams/real-example-story';
 import { devTeamsCall } from '../../components/nav-links';
 import Layout from '../../layouts/default-layout.astro';
@@ -46,16 +48,6 @@ const setup = [
   'Watchers that wake the assistant for merges, PR comments and website leads',
 ];
 
-const comingNext = [
-  {
-    title: 'Google Calendar, Docs and Sheets',
-    body: 'Drafts and reports in Google Docs and Sheets instead of long chat messages, and scheduling through Google Calendar.',
-  },
-  {
-    title: 'App Store Connect and TestFlight',
-    body: 'Shipping my games to the iPhone App Store, starting with Acey-Deucey: test builds on TestFlight first, then the store.',
-  },
-];
 
 const teamScenes = [
   {
@@ -152,15 +144,18 @@ const schema = [
           <Eyebrow>How I work with an AI teammate</Eyebrow>
         </div>
         <p class="max-w-prose text-lg sm:text-xl">
-          On December 4, 2026, I spent an afternoon in Discord with my AI assistant (Claude). I sent a screenshot of a menu I didn’t like, asked what to call the work I do now, and left review comments it missed at first. By the end, two pull requests were live on this site and a third was fixed and back with me for review.
+          At 2:25 one afternoon I sent my AI assistant (Claude) a screenshot of a menu I didn’t like. Seventeen minutes later the fix was live on this site, and I hadn’t written a line of it.
+        </p>
+        <p class="max-w-prose text-lg">
+          This page has two parts. First, the real afternoon of December 4, 2026, message by message: that menu, a new job title from question to live, and review comments the assistant missed at first, then owned and fixed. Then, beyond pull requests: what an assistant like this handles in an ordinary day.
         </p>
         <p class="max-w-prose text-muted-foreground">
-          Below is the real conversation, step by step. Quotes are trimmed a little for length. The times (Pacific), the numbers and the pull requests are real, and you can click through to them on GitHub.
+          In the replay, quotes are trimmed a little for length. The times (Pacific), the numbers and the pull requests are real, and you can click through to them on GitHub.
         </p>
         <div class="flex flex-col gap-3 sm:flex-row">
           <ButtonLink href="#replay" class={bigButtonClass} data-umami-event="realex-cta-replay">Start the replay</ButtonLink>
-          <ButtonLink href={devTeamsCall.href} external isSecondary class={bigButtonClass} data-umami-event="realex-cta-hero">Book a free 20-minute call</ButtonLink>
-        </div>
+          <ButtonLink href="#a-day" isSecondary class={bigButtonClass} data-umami-event="realex-cta-day">See an ordinary day</ButtonLink>
+                  </div>
       </div>
       <dl class="m-0 grid grid-cols-2 content-start gap-px self-start overflow-hidden rounded-2xl border border-border bg-border lg:col-span-4 lg:grid-cols-1">
         {
@@ -208,6 +203,22 @@ const schema = [
     </ul>
   </section>
 
+  <section aria-labelledby="a-day" class:list={[panelClass, 'flex flex-col gap-10 scroll-mt-6']}>
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-16">
+      <div class:list={[headingGroupClass, 'lg:col-span-7']}>
+        <h2 id="a-day" class={h2Class}>A day with an AI assistant</h2>
+        <Eyebrow>Examples from the setups I build</Eyebrow>
+        <p class="max-w-prose text-lg">
+          Pull requests are only part of it. Here’s what an assistant like this handles in a day, morning to evening, across the tools a team already uses. Unlike the replay above, these are examples: the times are made up, and so are Dana and Sam.
+        </p>
+      </div>
+      <p class="max-w-prose self-end border-s-4 border-(--ui-accent) ps-5 text-lg font-semibold lg:col-span-5">
+        Nothing is sent, booked, shipped or merged without a person’s OK.
+      </p>
+    </div>
+    <DayTimeline />
+  </section>
+
   <section aria-labelledby="setup" class:list={[sectionClass, 'flex flex-col gap-12 border-t border-border']}>
     <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
       <div class:list={[headingGroupClass, 'lg:col-span-4']}>
@@ -238,24 +249,6 @@ const schema = [
         }
       </ul>
     </div>
-  </section>
-
-  <section aria-labelledby="coming-next" class:list={[sectionClass, 'grid grid-cols-1 gap-10 border-t border-border lg:grid-cols-12 lg:gap-16']}>
-    <div class:list={[headingGroupClass, 'lg:col-span-4']}>
-      <h2 id="coming-next" class={h2Class}>Coming next</h2>
-      <Eyebrow>Planned, not running yet</Eyebrow>
-    </div>
-    <ul role="list" class="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:col-span-8">
-      {
-        comingNext.map((c) => (
-          <li class="flex flex-col gap-2 rounded-2xl border border-dashed border-muted-foreground p-5">
-            <p class="w-fit rounded-full border border-border px-2.5 py-0.5 text-xs font-semibold">Planned</p>
-            <h3 class="text-lg font-semibold">{c.title}</h3>
-            <p class="text-muted-foreground">{c.body}</p>
-          </li>
-        ))
-      }
-    </ul>
   </section>
 
   <section aria-labelledby="with-a-team" class:list={[panelClass, 'flex flex-col gap-10']}>

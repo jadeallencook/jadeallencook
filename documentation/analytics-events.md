@@ -60,8 +60,8 @@ All carry `step` (1 to 4).
 ### Call and page CTAs
 
 - `realex-cta-nav`: "Free 20-min call" in the top nav (dev-teams Calendly, `devTeamsCall`).
-- `realex-cta-hero`: "Book a free 20-minute call" in the hero.
 - `realex-cta-replay`: "Start the replay" in the hero (jumps to `#replay`, not a call).
+- `realex-cta-day`: "See an ordinary day" in the hero (jumps to `#a-day`).
 - `realex-cta-footer`: "Book a free 20-minute call" in the closing section.
 - `realex-cta-offer`: "See the dev-teams offer" in the closing section (to `/ai-for-dev-teams`).
 - `realex-back-to-offer`: the "AI Workflows for Dev Teams" breadcrumb link.
@@ -74,3 +74,21 @@ All carry `step` (1 to 4).
 - `realex-replay-autoplay`: the Auto-play toggle. `state` is `on` (started) or `off` (paused).
 - `realex-replay-complete`: the visitor reached the last step, once per page view (`track()` in `chat-replay.astro`).
 - `realex-pr-link`: a GitHub link to a PR or commit. `pr` is `82`, `81` or `76`; `place` is `rail` (side panel, with JS) or `list` (the no-JS list).
+
+### A day with an AI assistant (examples)
+
+- `realex-day-filter`: a filter button above the day timeline. `filter` is `all`, `leads`, `calendar`, `code` or `notes`.
+
+## Site-wide nav and footer
+
+`place` is `desktop` (top nav), `mobile` (phone menu) or `footer`.
+
+- `nav-blog`: the "Blog" link (top-level next to About, the phone menu, and the footer's Other work).
+- `nav-real-example`: "See a Real Example" in the Services dropdown (desktop + phone menu) and "A real example, idea to live" in the footer.
+
+Other nav links don't send events; add `umamiEvent` to a `NavLink` in `src/components/nav-links.ts` and the desktop dropdown, phone menu and footer pass it through.
+
+## Blog: /blog/menu-fix-live-in-17-minutes
+
+- `blog-menufix-replay`: "Replay the whole afternoon, step by step →" (to `/ai-for-dev-teams/real-example`).
+- `blog-menufix-cta`: "Book a free 20-minute call" at the end (`devTeamsCall`).

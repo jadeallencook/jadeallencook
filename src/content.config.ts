@@ -11,6 +11,10 @@ const blog = defineCollection({
     z.object({
       // The h1 and the <title>.
       title: z.string(),
+      // Optional shorter <title> / link preview title, when the h1 is long.
+      // The <title> gets " | Jade Allen Cook" added, so keep this at 42
+      // characters or fewer (60 in total).
+      seoTitle: z.string().optional(),
       // Meta description and link preview text. 155 characters max, so
       // search results don't cut it off.
       description: z.string(),

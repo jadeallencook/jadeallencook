@@ -414,92 +414,60 @@ const navSteps: Step[] = [
     ],
     behind: [
       { text: 'Opened a Discord thread for the fix' },
-      { text: 'Found the menu’s code (desktop-nav-menu.tsx) and the two-column layout causing it' },
+      { text: 'Found the menu’s code and the two-column layout causing it' },
     ],
   },
   {
     stage: 'Draft PR',
     tools: ['Claude Code', 'GitHub', 'Vercel'],
     time: '2:29 PM',
-    title: 'Fixed in a draft PR',
+    title: 'Four minutes later: a draft PR',
     chapter: NAV_CHAPTER,
     messages: [
       {
-        from: 'event',
+        from: 'ai',
         time: '2:29 PM',
-        body: ['Jade’s AI assistant opened draft PR #82 and requested Jade’s review'],
+        body: ['Fixed in PR #82, with a preview link. Every dropdown is now one column, one item per line, no wrapping.'],
+      },
+      {
+        from: 'jade',
+        time: '2:32 PM',
+        body: ['This looks good. In the future, you don’t need to send me photos if there’s a preview link.'],
       },
       {
         from: 'ai',
-        time: '2:29 PM',
-        body: [
-          'Fixed in PR #82, with a preview link. Every top-menu dropdown (Services, Projects, Contact, Connect) is now one column. Each item gets its own line and never wraps. The phone menu was already like this, so it’s unchanged.',
-        ],
+        time: '2:32 PM',
+        body: ['Good call. From now on: PR link and preview link, no screenshots. Updating my notes so every agent follows it.'],
       },
     ],
     behind: [
       { text: 'Changed one file, the menu component: 3 lines added, 8 removed' },
-      { text: 'Vercel built a preview of the real site for Jade to tap through' },
+      { text: 'Jade reviewed the real page on the Vercel preview, not a screenshot' },
+      { text: 'Wrote Jade’s new rule into the shared notes (Second Brain)' },
       { text: 'Opened a draft PR, reviewer: Jade.', href: PR_82, linkText: 'See PR #82', pr: '82' },
     ],
   },
   {
-    stage: 'Review',
-    tools: ['Vercel', 'Discord', 'Obsidian'],
-    time: '2:32 PM',
-    title: 'Jade reviews, and sets a new rule',
-    chapter: NAV_CHAPTER,
-    messages: [
-      {
-        from: 'jade',
-        time: '2:32 PM',
-        body: [
-          'This looks good. In the future though, you don’t need to send me photos if there’s a preview link. Or put images in the pull requests. Would that save us on tokens?',
-        ],
-      },
-      {
-        from: 'ai',
-        time: '2:32 PM',
-        body: [
-          'Yes, good call. It’ll save a real chunk. From now on, PRs and Discord updates get the PR link and a direct preview link, no screenshot uploads. I’ll still look at pages myself to check my work. Updating my notes now so every agent follows it.',
-        ],
-      },
-    ],
-    behind: [
-      { text: 'Wrote the new rule into the shared notes (Second Brain), so every agent follows it from now on' },
-    ],
-  },
-  {
-    stage: 'Merged',
-    tools: ['GitHub'],
+    stage: 'Live',
+    tools: ['GitHub', 'Discord'],
     time: '2:34 PM',
-    title: 'Jade merges',
+    title: 'Merged, then live. 17 minutes.',
     chapter: NAV_CHAPTER,
     messages: [
       {
         from: 'event',
         time: '2:34 PM',
-        body: ['Jade marked PR #82 ready and merged it'],
+        body: ['Jade merged PR #82'],
       },
-    ],
-    behind: [{ text: 'Nine minutes from the screenshot to merged (2:25 to 2:34 PM)' }],
-  },
-  {
-    stage: 'Live',
-    tools: ['Discord'],
-    time: '2:42 PM',
-    title: 'Live',
-    chapter: NAV_CHAPTER,
-    messages: [
       {
         from: 'ai',
         time: '2:42 PM',
-        body: ['Live ✅ I checked jadeallencook.com: every dropdown now shows one item per line. Done, you can close this thread.'],
+        body: ['Live ✅ I checked jadeallencook.com: every dropdown shows one item per line. Done, you can close this thread.'],
       },
     ],
     behind: [
-      { text: 'Checked production, not just the preview' },
-      { text: 'About 17 minutes from gripe to verified live (2:25 to 2:42 PM)' },
+      { text: 'Gripe to merged: 9 minutes (2:25 to 2:34 PM)' },
+      { text: 'Gripe to verified live: 17 minutes (2:25 to 2:42 PM), checked on production, not just the preview' },
     ],
   },
 ];
