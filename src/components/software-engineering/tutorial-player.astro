@@ -1,7 +1,7 @@
 ---
 // /software-engineering YouTube tutorials: one featured video plus a list to
 // pick from. Replaces the React VideoPlayer island (no hydration gap for
-// keyboard users). Thumbnails come from i.ytimg.com.
+// keyboard users). Thumbnails come from i.ytimg.com (YouTube's own CDN).
 //
 // - Nothing plays until the visitor presses Play. Then the YouTube embed
 //   (youtube-nocookie.com) replaces the thumbnail and starts, because they
@@ -24,7 +24,9 @@ interface Props {
 
 const { videos } = Astro.props;
 const first = videos[0];
-const thumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+// Featured: 1280×720 WebP. List: 320×180 (16:9, no letterbox bars).
+const featuredThumb = (id: string) => `https://i.ytimg.com/vi_webp/${id}/maxresdefault.webp`;
+const listThumb = (id: string) => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
 const watchUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 ---
 
@@ -41,10 +43,10 @@ const watchUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
         class="group absolute inset-0"
       >
         <img
-          src={thumb(first.id)}
+          src={featuredThumb(first.id)}
           alt=""
-          width="480"
-          height="360"
+          width="1280"
+          height="720"
           loading="lazy"
           decoding="async"
           class="absolute inset-0 size-full object-cover"
@@ -84,7 +86,7 @@ const watchUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
               aria-current={i === 0 ? 'true' : undefined}
               class="group flex w-full items-center gap-3 rounded-xl border border-transparent p-2 text-start transition-colors hover:bg-muted aria-[current=true]:border-(--ui-accent) aria-[current=true]:bg-card aria-[current=true]:ring-1 aria-[current=true]:ring-(--ui-accent) aria-[current=true]:ring-inset aria-pressed:border-(--ui-accent) aria-pressed:bg-card aria-pressed:ring-1 aria-pressed:ring-(--ui-accent) aria-pressed:ring-inset motion-reduce:transition-none"
             >
-              <img src={thumb(v.id)} alt="" width="480" height="360" loading="lazy" decoding="async" class="aspect-video w-28 shrink-0 rounded-lg object-cover" />
+              <img src={listThumb(v.id)} alt="" width="320" height="180" loading="lazy" decoding="async" class="aspect-video w-28 shrink-0 rounded-lg object-cover" />
               <span class="flex min-w-0 flex-col gap-0.5">
                 <span class="font-semibold leading-snug">{v.title}</span>
                 <span class="text-sm text-muted-foreground tabular-nums">
@@ -143,7 +145,7 @@ const watchUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
       play.hidden = false;
       play.href = `https://www.youtube.com/watch?v=${current}`;
       play.dataset.umamiEventVideo = current;
-      thumb.src = `https://i.ytimg.com/vi/${current}/hqdefault.jpg`;
+      thumb.src = `https://i.ytimg.com/vi_webp/${current}/maxresdefault.webp`;
       stageTitle.textContent = currentTitle;
       stageSr.textContent = currentTitle;
       stageMeta.textContent = pick.dataset.meta!;

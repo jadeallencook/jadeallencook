@@ -75,9 +75,9 @@ const mockCard =
           tabindex={i === 0 ? '0' : '-1'}
           data-umami-event="se-a11y-tab"
           data-umami-event-check={c.id}
-          class="group flex items-center gap-3 rounded-xl border border-border bg-background p-3 text-start transition-colors hover:border-muted-foreground aria-selected:border-(--ui-accent) aria-selected:shadow-sm aria-selected:ring-1 aria-selected:ring-(--ui-accent) aria-selected:ring-inset motion-reduce:transition-none lg:p-4"
+          class="group flex items-center gap-2 rounded-xl border border-border bg-background p-2.5 text-start sm:gap-3 sm:p-3 transition-colors hover:border-muted-foreground aria-selected:border-(--ui-accent) aria-selected:shadow-sm aria-selected:ring-1 aria-selected:ring-(--ui-accent) aria-selected:ring-inset motion-reduce:transition-none lg:p-4"
         >
-          <span aria-hidden="true" class="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-muted-foreground text-sm font-bold text-muted-foreground tabular-nums group-aria-selected:border-(--ui-accent) group-aria-selected:bg-(--ui-accent) group-aria-selected:text-background">
+          <span aria-hidden="true" class="flex size-7 shrink-0 items-center justify-center rounded-full border-2 sm:size-8 border-muted-foreground text-sm font-bold text-muted-foreground tabular-nums group-aria-selected:border-(--ui-accent) group-aria-selected:bg-(--ui-accent) group-aria-selected:text-background">
             {i + 1}
           </span>
           <span class="text-sm leading-snug font-semibold sm:text-base sm:leading-snug">{c.tab}</span>
@@ -134,7 +134,7 @@ const mockCard =
                   </div>
                   <div class="relative flex flex-wrap items-center gap-4">
                     <span class="relative">
-                      <span class="kb-ring absolute -inset-1.5 rounded-lg ring-3 ring-(--ui-accent)" />
+                      <span class="kb-ring absolute -inset-1.5 rounded-lg border-3 border-(--ui-accent)" />
                       <span class="relative flex h-10 items-center rounded-md bg-foreground px-4 font-semibold text-background">Subscribe</span>
                       <span class="kb-badge">
                         <span class="group-data-fixed/mock:hidden">3</span>
@@ -291,7 +291,7 @@ const mockCard =
     content: 'Before';
   }
   [data-fixed] .mock-state::before {
-    content: 'After the fix';
+    content: 'Fixed';
   }
 
   .kb-badge {
