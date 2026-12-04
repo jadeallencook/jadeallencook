@@ -13,8 +13,8 @@ Umami only records visits on `jadeallencook.com` and `www.jadeallencook.com` (th
 ## Naming
 
 - Lowercase kebab-case: `<page>-<thing>-<action>`.
-- Page prefix: `devteams-` for `/ai-for-dev-teams`.
-- Property keys are lowercase single words (`step`, `filter`, `slider`, `question`).
+- Page prefix: `devteams-` for `/ai-for-dev-teams`, `se-` for `/software-engineering`, `about-` for `/about`.
+- Property keys are lowercase single words (`step`, `chapter`, `filter`, `slider`, `question`).
 
 ## /ai-for-dev-teams
 
@@ -47,3 +47,6 @@ All carry `step` (1 to 4).
 ### FAQ
 
 - `devteams-faq-open`: a question opened (not closed). `question` is the FAQ's `id` in `src/pages/ai-for-dev-teams.astro`: `tools`, `mcp`, `code-access`, `agent-merges`, `adoption`, `gitlab-bitbucket`, `smaller-option`.
+
+- Page prefix: `devteams-` for `/ai-for-dev-teams`, `se-` for `/software-engineering`, `about-` for `/about`.
+- Property keys are lowercase single words (`step`, `chapter`, `filter`, `slider`, `question`).

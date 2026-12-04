@@ -20,6 +20,27 @@ export function canonicalUrl(pathname: string): string {
   return new URL(pathname.replace(/(.)\/$/, '$1'), SITE_URL).href;
 }
 
+/**
+ * BreadcrumbList from Home to the page. `trail` is the page's own crumb (and
+ * any in between), with names that match the visible nav labels.
+ */
+export function breadcrumbList(
+  pageUrl: string,
+  trail: Array<{ name: string; url: string }>
+): SchemaNode {
+  const items = [{ name: 'Home', url: `${SITE_URL}/` }, ...trail];
+  return {
+    '@type': 'BreadcrumbList',
+    '@id': `${pageUrl}#breadcrumb`,
+    itemListElement: items.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
 // The footer's "Follow" links (the Connect nav group).
 const socialLinks = navGroups.find((group) => group.label === 'Connect')!.items;
 
@@ -48,6 +69,37 @@ export const website: SchemaNode = {
   inLanguage: 'en-US',
   publisher: { '@id': personId },
 };
+
+/**
+ * The /about page: a ProfilePage (also an AboutPage) whose main entity is the
+ * site-level Person. `personDetails` adds facts the about page shows (they
+ * merge into the same Person node by @id), so the site-wide Person stays
+ * small.
+ */
+export function profilePage(options: {
+  pageUrl: string;
+  name: string;
+  description: string;
+  imageUrl: string;
+  personDetails?: SchemaNode;
+}): SchemaNode[] {
+  const { pageUrl, name, description, imageUrl, personDetails } = options;
+  return [
+    {
+      '@type': ['ProfilePage', 'AboutPage'],
+      '@id': `${pageUrl}#page`,
+      url: pageUrl,
+      name,
+      description,
+      inLanguage: 'en-US',
+      isPartOf: { '@id': websiteId },
+      about: { '@id': personId },
+      mainEntity: { '@id': personId },
+      primaryImageOfPage: { '@type': 'ImageObject', url: imageUrl },
+    },
+    ...(personDetails ? [{ '@id': personId, ...personDetails }] : []),
+  ];
+}
 
 /** "$1,950" → 1950 */
 export function priceNumber(price: string): number {

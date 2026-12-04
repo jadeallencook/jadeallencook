@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- Source for src/assets/og/software-engineering.jpg (link preview for /software-engineering).
+     Same timeline as the page's experience explorer, plus the four checks from "How I check a page".
+     Re-render from the repo root:
+     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --allow-file-access-from-files --screenshot=og/software-engineering.png "file://$PWD/og/software-engineering.html" && sips -s format jpeg -s formatOptions 86 og/software-engineering.png --out src/assets/og/software-engineering.jpg && rm og/software-engineering.png -->
+<meta charset="utf-8" />
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #0b0f11; color: #fff; font-family: system-ui, sans-serif; position: relative; }
+  body::before { content: ''; position: absolute; right: -240px; top: -280px; width: 880px; height: 880px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 120, 190, 0.30), rgba(0, 89, 138, 0) 100%); }
+  .text { position: absolute; left: 72px; top: 68px; bottom: 60px; width: 500px; display: flex; flex-direction: column; }
+  .eyebrow { font-size: 24px; font-weight: 600; color: #b4bcc4; margin-bottom: 18px; }
+  h1 { font-size: 70px; line-height: 1.02; font-weight: 800; letter-spacing: -0.035em; }
+  .sub { text-wrap: balance; margin-top: 24px; font-size: 27px; line-height: 1.3; color: #b4bcc4; }
+  .by { margin-top: auto; display: flex; align-items: center; gap: 16px; font-size: 26px; }
+  .by b { font-weight: 700; }
+  .by span { color: #b4bcc4; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: #5b6770; }
+  .card { position: absolute; right: 60px; width: 540px; border-radius: 22px; background: #161d21; border: 1px solid #2a3236; padding: 20px 24px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); }
+  .timeline { top: 56px; }
+  .label { font-size: 16px; color: #a9b3ba; margin-bottom: 12px; display: flex; justify-content: space-between; }
+  .row { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 14px; height: 33px; font-size: 18px; font-weight: 600; }
+  .row.sel { background: #0f1518; border: 1.5px solid #38bdf8; border-radius: 10px; margin: 0 -10px; padding: 0 10px; }
+  .track { position: relative; height: 9px; border-radius: 5px; background: #232c31; }
+  .bar { position: absolute; top: 0; bottom: 0; border-radius: 5px; background: #7d8a93; }
+  .sel .bar { background: #38bdf8; }
+  .fade { -webkit-mask-image: linear-gradient(to right, #000 55%, transparent); }
+  .axis { display: grid; grid-template-columns: 150px 1fr; gap: 14px; font-size: 14px; color: #8b97a0; margin-top: 8px; }
+  .axis div { position: relative; height: 16px; }
+  .axis span { position: absolute; transform: translateX(-50%); }
+  .checks { bottom: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; padding: 18px 24px; }
+  .check { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 600; }
+  .check i { width: 24px; height: 24px; border-radius: 50%; background: #38bdf8; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+</style>
+<div class="text">
+  <p class="eyebrow">Frontend engineer · accessibility specialist</p>
+  <h1>I build frontends that work for everyone.</h1>
+  <p class="sub">15+ years for Apple, Google Cloud, PlayStation and CLEAR, with accessibility built in.</p>
+  <p class="by"><b>Jade Allen Cook</b><i class="dot"></i><span>jadeallencook.com</span></p>
+</div>
+
+<!-- Bars: same positions as the page (axis 2009 → 2026). -->
+<div class="card timeline">
+  <p class="label"><span>Experience, newest first</span><span>2009 → today</span></p>
+  <div class="row"><span>AI assistant</span><span class="track"><span class="bar fade" style="left:94.7%;right:0"></span></span></div>
+  <div class="row sel"><span>PlayStation</span><span class="track"><span class="bar" style="left:89.7%;width:4.7%"></span></span></div>
+  <div class="row"><span>Apple</span><span class="track"><span class="bar" style="left:77.5%;width:8.8%"></span></span></div>
+  <div class="row"><span>Precor</span><span class="track"><span class="bar" style="left:78.4%;width:3.9%"></span></span></div>
+  <div class="row"><span>CLEAR</span><span class="track"><span class="bar" style="left:69.6%;width:3.6%"></span></span></div>
+  <div class="row"><span>Google Cloud</span><span class="track"><span class="bar" style="left:61.8%;width:3.5%"></span></span></div>
+  <div class="row"><span>Deseret News</span><span class="track"><span class="bar" style="left:51.5%;width:7.9%"></span></span></div>
+  <div class="row"><span>WaveOrtho</span><span class="track"><span class="bar" style="left:39.2%;width:10.2%"></span></span></div>
+  <div class="row"><span>Early roles</span><span class="track"><span class="bar" style="left:0;width:38.8%"></span></span></div>
+  <div class="axis"><i></i><div><span style="left:0;transform:none">2009</span><span style="left:23.5%">2013</span><span style="left:47%">2017</span><span style="left:70.6%">2021</span><span style="left:94.1%">2025</span></div></div>
+</div>
+
+<div class="card checks">
+  <span class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0b0f11" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></i>Keyboard only</span>
+  <span class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0b0f11" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></i>Screen reader</span>
+  <span class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0b0f11" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></i>Contrast</span>
+  <span class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0b0f11" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></i>Captions</span>
+</div>

@@ -35,7 +35,7 @@ src/
   content.config.ts      → content collections (blog schema: title, description, pubDate?, updatedDate?, image?, imageAlt?)
   lib/
     utils.ts             → cn() helper (clsx + tailwind-merge)
-    structured-data.ts   → site-level JSON-LD (Person, WebSite), canonicalUrl(), priceNumber(), faqPage()
+    structured-data.ts   → site-level JSON-LD (Person, WebSite), canonicalUrl(), breadcrumbList(), priceNumber(), faqPage(), profilePage()
     analytics.ts         → track(): guarded umami.track for events a data-umami-event attribute can't express.
                            Every Umami custom event is listed in documentation/analytics-events.md.
     time-back-math.ts    → /time-back + homepage teaser math
@@ -53,7 +53,11 @@ src/
                            https://www.jadeallencook.com/games), then the second offer,
                            "Got an idea? Let's build it" (walkthrough, commit chart, free call)
     community.astro      → Techletariats, Communalists, Fedbook (same cards as games)
-    software-engineering.astro
+    software-engineering.astro → résumé/portfolio page for recruiters (experience explorer, skills with
+                           proof, "How I check a page" demo, tutorials, recruiter call). Components and
+                           role data (roles.ts) in src/components/software-engineering/
+    about.astro          → /about: hero, story timeline (src/components/about/), what I care
+                           about, outside work photo grid, find me, free call
     blog/index.astro     → /blog, lists posts
     blog/[...slug].astro → one page per post in src/content/blog/
     404.astro            → branded not-found page (noindex); Vercel serves dist/404.html with a 404 status
@@ -62,7 +66,7 @@ src/
 public/robots.txt        → allow all + Sitemap line
 og/games.html            → source for the /games link preview image
 og/community.html        → source for the /community link preview image
-og/home.html, og/time-back.html, og/ai-assistant-for-real-estate-agents.html, og/ai-for-dev-teams.html → sources for src/assets/og/*.jpg (share images; /blog reuses the article's)
+og/home.html, og/time-back.html, og/ai-assistant-for-real-estate-agents.html, og/ai-for-dev-teams.html, og/software-engineering.html, og/about.html → sources for src/assets/og/*.jpg (share images; /blog reuses the article's)
 components.json          → shadcn CLI config
 .claude/
   components.md       → component props and usage
@@ -73,7 +77,7 @@ components.json          → shadcn CLI config
 
 Build note: `astro.config.mjs` sets `build.inlineStylesheets: 'always'`, so page CSS is inlined into the HTML (no render-blocking stylesheet request). Added in the homepage visual pass when a second small scoped stylesheet pushed Lighthouse mobile FCP from 0.8s to 1.2s.
 
-Stack: Astro + MDX (`@astrojs/mdx`, blog posts only) + React (`@astrojs/react`, for shadcn's interactive components only) + Tailwind CSS v4 + shadcn/ui. Most components stay plain `.astro`; only components needing real interactivity (e.g. `ExperienceAccordion.tsx`) are React islands.
+Stack: Astro + MDX (`@astrojs/mdx`, blog posts only) + React (`@astrojs/react`, for shadcn's interactive components only) + Tailwind CSS v4 + shadcn/ui. Most components stay plain `.astro`; interactive pieces are plain Astro + a small vanilla script where possible (no hydration gap), and React islands are kept for shadcn's interactive components (e.g. `faq-accordion.tsx`).
 
 ---
 

@@ -33,6 +33,9 @@ export const consultingCallNav: NavLink = {
   href: consultingCall.href,
 };
 
+// The /about page: a top-level nav link (desktop + mobile) and the footer.
+export const aboutLink: NavLink = { label: 'About', href: '/about' };
+
 export const resumeLink: NavLink = {
   label: 'Download My Resume',
   href: 'https://docs.google.com/document/d/1u_Nt4nNpvNyrSYuzycSSUmB2mbTVSvcCB64o1D4Vkxg',

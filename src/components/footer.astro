@@ -1,6 +1,12 @@
 ---
 import ButtonLink from './button-link.astro';
-import { consultingCall, navGroups, primaryCtas, resumeLink } from './nav-links';
+import {
+  aboutLink,
+  consultingCall,
+  navGroups,
+  primaryCtas,
+  resumeLink,
+} from './nav-links';
 import { Separator } from './ui/separator';
 
 interface Props {
@@ -12,9 +18,12 @@ interface Props {
 
 const { showCta = true, showRecruiterCta = false } = Astro.props;
 
-const contactLinks = navGroups.find(
-  (group) => group.label === 'Contact'
-)!.items;
+// "About me" leads the Contact column: the /about page is where people get
+// to know Jade before reaching out.
+const contactLinks = [
+  { label: 'About me', href: aboutLink.href },
+  ...navGroups.find((group) => group.label === 'Contact')!.items,
+];
 const socialLinks = navGroups.find((group) => group.label === 'Connect')!.items;
 
 // The older offers, moved off the homepage but still reachable.
