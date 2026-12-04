@@ -13,8 +13,8 @@ Umami only records visits on `jadeallencook.com` and `www.jadeallencook.com` (th
 ## Naming
 
 - Lowercase kebab-case: `<page>-<thing>-<action>`.
-- Page prefix: `devteams-` for `/ai-for-dev-teams`, `se-` for `/software-engineering`.
-- Property keys are lowercase single words (`step`, `filter`, `slider`, `question`).
+- Page prefix: `devteams-` for `/ai-for-dev-teams`, `se-` for `/software-engineering`, `about-` for `/about`.
+- Property keys are lowercase single words (`step`, `chapter`, `filter`, `slider`, `question`).
 
 ## /ai-for-dev-teams
 
@@ -48,39 +48,5 @@ All carry `step` (1 to 4).
 
 - `devteams-faq-open`: a question opened (not closed). `question` is the FAQ's `id` in `src/pages/ai-for-dev-teams.astro`: `tools`, `mcp`, `code-access`, `agent-merges`, `adoption`, `gitlab-bitbucket`, `smaller-option`.
 
-## /software-engineering
-
-Page prefix: `se-`. Role ids (`role`) are the `id`s in `src/components/software-engineering/roles.ts`: `ai-assistant`, `playstation`, `apple`, `precor`, `clear`, `google-cloud`, `deseret-news`, `waveortho`, `early-roles`.
-
-### Calls and résumé
-
-- `se-cta-nav`: "Book a Recruiter Call" in the top nav (desktop and mobile menu).
-- `se-cta-hero`: "Book a recruiter call" in the hero.
-- `se-cta-footer`: "Book a recruiter call" in the closing "Hiring for frontend or accessibility?" section.
-- `se-cta-free-call`: "Book a free 15-minute call" in the closing section's consultant card (the consulting Calendly, not the recruiter one).
-- `se-resume-download`: "Download my résumé" (PDF export of the résumé Google Doc). `location` is `hero` or `footer`.
-- `se-profile-link`: LinkedIn or GitHub in the closing section. `site` is `linkedin` or `github`.
-- `se-story-link`: "The whole story, on my About page" (→ `/about#story`).
-
-### Experience explorer
-
-- `se-timeline-tab`: a role row in the timeline chart clicked. `role` is the role opened. Arrow-key moves don't send an event.
-- `se-timeline-earlier`: "Earlier". `role` is the role the visitor was on. Also fires on the oldest role, where it's aria-disabled.
-- `se-timeline-later`: "Later". Same `role` rule; also fires on the newest role.
-- `se-timeline-story-open`: "Read the full story" opened (not closed), via `track()`. `role` is the role.
-- `se-timeline-communalists`: the "Alongside: Communalists" row (→ `/community`).
-
-### Skills
-
-- `se-skill-evidence`: a "Used at" link on a skill card (opens that role in the explorer). `skill` is `frontend`, `accessibility`, `design-systems`, `apis`, `testing`, `ai`, `practices` or `earlier`; `role` is the role.
-
-### How I check a page
-
-- `se-a11y-tab`: a check's tab clicked. `check` is `keyboard`, `screen-reader`, `contrast` or `captions`.
-- `se-a11y-fix`: "Show the fix" toggled. `check` as above; `shown` is the state it turns to (`on` or `off`).
-
-### Tutorials
-
-- `se-video-select`: a tutorial in the list chosen (doesn't play it). `video` is the YouTube id.
-- `se-video-play`: the featured video's play button. `video` is the YouTube id.
-- `se-video-channel`: "See the whole channel".
+- Page prefix: `devteams-` for `/ai-for-dev-teams`, `se-` for `/software-engineering`, `about-` for `/about`.
+- Property keys are lowercase single words (`step`, `chapter`, `filter`, `slider`, `question`).

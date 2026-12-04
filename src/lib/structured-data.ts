@@ -70,6 +70,37 @@ export const website: SchemaNode = {
   publisher: { '@id': personId },
 };
 
+/**
+ * The /about page: a ProfilePage (also an AboutPage) whose main entity is the
+ * site-level Person. `personDetails` adds facts the about page shows (they
+ * merge into the same Person node by @id), so the site-wide Person stays
+ * small.
+ */
+export function profilePage(options: {
+  pageUrl: string;
+  name: string;
+  description: string;
+  imageUrl: string;
+  personDetails?: SchemaNode;
+}): SchemaNode[] {
+  const { pageUrl, name, description, imageUrl, personDetails } = options;
+  return [
+    {
+      '@type': ['ProfilePage', 'AboutPage'],
+      '@id': `${pageUrl}#page`,
+      url: pageUrl,
+      name,
+      description,
+      inLanguage: 'en-US',
+      isPartOf: { '@id': websiteId },
+      about: { '@id': personId },
+      mainEntity: { '@id': personId },
+      primaryImageOfPage: { '@type': 'ImageObject', url: imageUrl },
+    },
+    ...(personDetails ? [{ '@id': personId, ...personDetails }] : []),
+  ];
+}
+
 /** "$1,950" → 1950 */
 export function priceNumber(price: string): number {
   return Number(price.replace(/[^0-9.]/g, ''));
