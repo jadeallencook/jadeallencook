@@ -21,10 +21,16 @@ export const primaryCtas = {
   },
 };
 
-// Free 15-minute consulting call, used by the homepage and /time-back.
+// Free 15-minute consulting call: the main CTA across the site.
 export const consultingCall: NavLink = {
   label: 'Book a free 15-minute call',
   href: 'https://calendly.com/jadeallencook/free-15-minute-call-get-time-back',
+};
+
+// Short label for the nav's highlighted top-right button (default on every page).
+export const consultingCallNav: NavLink = {
+  label: 'Free 15-min call',
+  href: consultingCall.href,
 };
 
 export const resumeLink: NavLink = {
@@ -39,16 +45,8 @@ export const navGroups: NavGroup[] = [
       { label: 'Get Hours Back: How It Works', href: '/time-back' },
       { label: 'AI Workflows for Dev Teams', href: '/ai-for-dev-teams' },
       {
-        label: 'Content Creation for Startups',
-        href: '/content-creation-for-startups',
-      },
-      {
         label: 'Software Engineering',
         href: '/software-engineering',
-      },
-      {
-        label: 'Book a Content Shoot',
-        href: 'https://calendly.com/jadeallencook/educational-content-consultation',
       },
     ],
   },

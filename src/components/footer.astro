@@ -1,14 +1,16 @@
 ---
 import ButtonLink from './button-link.astro';
-import { navGroups, primaryCtas, resumeLink } from './nav-links';
+import { consultingCall, navGroups, primaryCtas, resumeLink } from './nav-links';
 import { Separator } from './ui/separator';
 
 interface Props {
   /** Hide the CTA block on pages that have their own contact form. */
   showCta?: boolean;
+  /** Add the recruiter call (CTA block + Resources). Only /software-engineering. */
+  showRecruiterCta?: boolean;
 }
 
-const { showCta = true } = Astro.props;
+const { showCta = true, showRecruiterCta = false } = Astro.props;
 
 const contactLinks = navGroups.find(
   (group) => group.label === 'Contact'
@@ -32,8 +34,8 @@ const otherWorkLinks = [
 
 const resourceLinks = [
   resumeLink,
-  primaryCtas.contentShoot,
-  primaryCtas.recruiterCall,
+  consultingCall,
+  ...(showRecruiterCta ? [primaryCtas.recruiterCall] : []),
 ];
 ---
 
@@ -50,12 +52,14 @@ const resourceLinks = [
       through, I'm happy to chat.
     </p>
     <div>
-      <ButtonLink href={primaryCtas.contentShoot.href} external>
-        {primaryCtas.contentShoot.label}
+      <ButtonLink href={consultingCall.href} external>
+        {consultingCall.label}
       </ButtonLink>
-      <ButtonLink href={primaryCtas.recruiterCall.href} external isSecondary>
-        {primaryCtas.recruiterCall.label}
-      </ButtonLink>
+      {showRecruiterCta && (
+        <ButtonLink href={primaryCtas.recruiterCall.href} external isSecondary>
+          {primaryCtas.recruiterCall.label}
+        </ButtonLink>
+      )}
     </div>
   </div>
     )

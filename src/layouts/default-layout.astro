@@ -22,9 +22,9 @@ interface Props {
   fullTitle?: string;
   /** Show the footer's CTA block. Off on pages with their own contact form. */
   showFooterCta?: boolean;
-  /** Show the recruiter call button in the top nav. Off on the consulting homepage. */
+  /** Show the recruiter call button in the nav and footer. Only /software-engineering turns it on. */
   showRecruiterCta?: boolean;
-  /** Override the nav's highlighted top-right button. */
+  /** Override the nav's highlighted top-right button (default: free 15-min call). */
   navCta?: NavLink;
   /** Open Graph type: "article" for blog posts. */
   ogType?: 'website' | 'article';
@@ -47,7 +47,7 @@ const {
   socialTitle = `${title} | Jade Allen Cook`,
   fullTitle = `${title} | Jade Allen Cook`,
   showFooterCta = true,
-  showRecruiterCta = true,
+  showRecruiterCta = false,
   navCta,
   ogType = 'website',
   schema,
@@ -138,6 +138,6 @@ const structuredData = {
     >
       <slot />
     </main>
-    <Footer showCta={showFooterCta} />
+    <Footer showCta={showFooterCta} showRecruiterCta={showRecruiterCta} />
   </body>
 </html>
