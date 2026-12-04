@@ -38,7 +38,7 @@ src/
   styles/
     global.css           → Tailwind + shadcn theme tokens, dark mode
   pages/
-    index.astro          → DRAFT consulting-first homepage on branch draft/consulting-homepage
+    index.astro          → consulting-first homepage (sections built from src/components/home/)
     time-back.astro      → DRAFT "how it works + what it's worth" page (calculator, demo, plans)
     content-creation-for-startups.astro
     games.astro          → games first (every game's "See all games" links to
@@ -58,6 +58,8 @@ components.json          → shadcn CLI config
   verbal-branding.md  → voice, tone, copy principles
 .prettierrc           → htmlWhitespaceInsensitivity: "strict"
 ```
+
+Build note: `astro.config.mjs` sets `build.inlineStylesheets: 'always'`, so page CSS is inlined into the HTML (no render-blocking stylesheet request). Added in the homepage visual pass when a second small scoped stylesheet pushed Lighthouse mobile FCP from 0.8s to 1.2s.
 
 Stack: Astro + MDX (`@astrojs/mdx`, blog posts only) + React (`@astrojs/react`, for shadcn's interactive components only) + Tailwind CSS v4 + shadcn/ui. Most components stay plain `.astro`; only components needing real interactivity (e.g. `ExperienceAccordion.tsx`) are React islands.
 
