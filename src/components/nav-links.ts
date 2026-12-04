@@ -43,6 +43,10 @@ export const consultingCallNav: NavLink = {
 // The /about page: a top-level nav link (desktop + mobile) and the footer.
 export const aboutLink: NavLink = { label: 'About', href: '/about' };
 
+// The blog: a top-level nav link next to About (desktop + mobile) and the
+// footer (Jade, 2026-12-04: he couldn't find the first post).
+export const blogLink: NavLink = { label: 'Blog', href: '/blog', umamiEvent: 'nav-blog' };
+
 export const resumeLink: NavLink = {
   label: 'Download My Resume',
   href: 'https://docs.google.com/document/d/1u_Nt4nNpvNyrSYuzycSSUmB2mbTVSvcCB64o1D4Vkxg',
@@ -54,6 +58,7 @@ export const navGroups: NavGroup[] = [
     items: [
       { label: 'Get Hours Back: How It Works', href: '/time-back' },
       { label: 'AI Workflows for Dev Teams', href: '/ai-for-dev-teams' },
+      { label: 'See a Real Example', href: '/ai-for-dev-teams/real-example', umamiEvent: 'nav-real-example' },
       {
         label: 'Software Engineering',
         href: '/software-engineering',

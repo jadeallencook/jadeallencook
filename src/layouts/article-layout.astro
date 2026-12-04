@@ -8,6 +8,8 @@ import { canonicalUrl, personId, websiteId } from '../lib/structured-data';
 
 interface Props {
   title: string;
+  /** Shorter <title> and link preview title, when the h1 is long. */
+  seoTitle?: string;
   description: string;
   pubDate?: Date;
   updatedDate?: Date;
@@ -15,7 +17,7 @@ interface Props {
   imageAlt?: string;
 }
 
-const { title, description, pubDate, updatedDate, image, imageAlt } =
+const { title, seoTitle, description, pubDate, updatedDate, image, imageAlt } =
   Astro.props;
 
 // BlogPosting for search engines: author, dates and the share image.
@@ -74,7 +76,7 @@ const bodyClass = [
 ---
 
 <Layout
-  title={title}
+  title={seoTitle ?? title}
   description={description}
   ogType="article"
   image={image}

@@ -1,0 +1,104 @@
+---
+title: I didn't like a menu on my site. 17 minutes later, the fix was live.
+seoTitle: A Menu Gripe, Fixed and Live in 17 Minutes
+pubDate: 2026-12-04
+description: 'A screenshot in Discord at 2:25, a draft pull request at 2:29, live at 2:42. How I work with an AI assistant, with the real times and the real PRs.'
+image: ../../assets/og/real-example.jpg
+imageAlt: A real feature, from idea to live, by Jade Allen Cook. A timeline of real Discord messages and pull requests from December 4, from a question at 1:26 PM to "AI Engineer is live" at 2:51 PM.
+---
+
+import Callout from '../../components/article/callout.astro';
+import Timeline from '../../components/article/timeline.astro';
+import TimelineItem from '../../components/article/timeline-item.astro';
+import { devTeamsCall } from '../../components/nav-links';
+
+The menu on my own website was bugging me. So I sent my AI assistant a screenshot and one sentence about it. Seventeen minutes later the fix was live, and I hadn't written a line of it.
+
+Here's how that went, with the real times. Everything below happened on December 4, 2026, Pacific time, and the pull requests are public, so you can check my work.
+
+## The gripe
+
+<Timeline>
+<TimelineItem>
+
+### <span>2:25 pm:</span> a screenshot and one sentence
+
+I was looking at the Services dropdown at the top of this site. The links were squeezed into two columns and it looked cramped. I sent a screenshot to my assistant in Discord with this: "I don't like how these are all squished in here. Would be better if each one had its own line."
+
+That's the whole brief. No ticket, no mockup.
+
+</TimelineItem>
+<TimelineItem>
+
+### <span>2:29 pm:</span> a draft pull request, with a preview link
+
+Four minutes later there was a draft pull request, [PR #82](https://github.com/jadeallencook/jadeallencook/pull/82), with me as the reviewer. The assistant had found the menu's code and changed one file: every dropdown is now one column, one item per line, no wrapping.
+
+It also posted a preview link. That's a real copy of my site with the change in it, so I could tap through the actual menu instead of squinting at a picture of it.
+
+</TimelineItem>
+<TimelineItem>
+
+### <span>2:32 pm:</span> I review it, and set a new rule
+
+It looked good. I also noticed it had sent me screenshots on top of the preview link, which I didn't need. So I said so, and it wrote that into the shared notes all my agents read. Now every update comes with the PR link and a preview link, and nothing else.
+
+</TimelineItem>
+<TimelineItem>
+
+### <span>2:34 pm:</span> I merge it
+
+The assistant can open pull requests and update them. It never merges. That part is always me.
+
+</TimelineItem>
+<TimelineItem last>
+
+### <span>2:42 pm:</span> "Live"
+
+The assistant checked the live site, not just the preview, and posted: "Live ✅ every dropdown shows one item per line. Done, you can close this thread."
+
+</TimelineItem>
+</Timeline>
+
+<Callout>
+
+Nine minutes from the screenshot to merged. Seventeen to verified live.
+
+</Callout>
+
+Man, that one still gets me. It's a small fix. But the gap between "this bugs me" and "it's fixed" used to mean a context switch, a branch and a dev server. Now it's a sentence.
+
+## The bigger version
+
+The menu was the quick one. Earlier that same afternoon we did a bigger one.
+
+At 1:26 I asked a question in Discord: is there a name for the kind of work I'm doing now? "Frontend software engineer" felt like it fell short. The assistant came back with options and the tradeoffs of each. I picked **AI Engineer**. Then I said I didn't want to lose the 15+ years of software engineering, the frontend work or the accessibility, because good design is accessible design. The assistant turned that into a four-part story and a plan for the site.
+
+At 1:37 a background agent opened [PR #81](https://github.com/jadeallencook/jadeallencook/pull/81), with copy changes across four pages, accessibility checks and a range of screen widths tested. Another pull request I merged first caused a conflict, and the assistant resolved it and kept both changes. I merged at 2:50. At 2:51: "AI Engineer is live 🎉"
+
+That's about an hour and a half, from a question to a new title on my site.
+
+## The part where it missed something
+
+Here's the honest bit. On a third pull request, [PR #76](https://github.com/jadeallencook/jadeallencook/pull/76), I'd left review comments with three screenshots at 3:02. Then I asked in Discord: "Do you see I left comments on here? Do you have something to watch for comments on pull requests?"
+
+It didn't. It had been watching for merges, not comments. So it said that plainly, built a watcher that wakes it within about 2 minutes of a new PR comment, and fixed all three issues. The fix was pushed at 3:05.
+
+That's the part I care about most. Things get missed. What matters is that the miss gets owned and turned into a system, so it doesn't happen twice.
+
+## How it works
+
+- **I make the calls.** I pick the direction and say what to fix. The assistant does the research, the code, the checks and the follow-up.
+- **Every change is a pull request** with a preview link, so I review the real page.
+- **Nothing merges without me.**
+- **Shared notes** that every agent reads before it acts and updates after, so any agent can pick up where another left off.
+
+## Replay the whole afternoon
+
+The full conversation, message by message, is on its own page, with what happened behind the scenes at each step and links to every pull request.
+
+<strong><a href="/ai-for-dev-teams/real-example" data-umami-event="blog-menufix-replay">Replay the whole afternoon, step by step →</a></strong>
+
+## Want this for your team?
+
+I set this up for software teams too: the chat threads, the shared notes, the agents and the checks, with your people approving every merge. <a href={devTeamsCall.href} data-umami-event="blog-menufix-cta">Book a free 20-minute call</a> and tell me where your team loses the most time.
