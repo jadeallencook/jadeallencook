@@ -1,0 +1,17 @@
+---
+// One NumberedStep: a numbered circle (decorative), a bold lead-in, then text.
+interface Props {
+  n: number;
+  lead: string;
+}
+const { n, lead } = Astro.props;
+---
+
+<li class="m-0 flex gap-4 p-0">
+  <span
+    aria-hidden="true"
+    class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-lg font-bold text-primary-foreground"
+    >{n}</span
+  >
+  <p class="m-0 pt-1.5"><strong>{lead}</strong> <slot /></p>
+</li>

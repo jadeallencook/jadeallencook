@@ -28,6 +28,11 @@ src/
     ...                  → site components, see .claude/components.md
   layouts/
     default-layout.astro → shell + shadcn theme classes
+    article-layout.astro → long-form post layout (blog), wraps default-layout
+  content/
+    blog/*.md|*.mdx      → blog posts; file name = URL slug (/blog/<file-name>). Use .mdx
+                           to use article components (src/components/article/)
+  content.config.ts      → content collections (blog schema: title, description, pubDate?)
   lib/
     utils.ts             → cn() helper (clsx + tailwind-merge)
   styles/
@@ -39,9 +44,11 @@ src/
     games.astro
     community.astro      → Techletariats, Communalists, Fedbook (same cards as games)
     software-engineering.astro
+    blog/index.astro     → /blog, lists posts
+    blog/[...slug].astro → one page per post in src/content/blog/
 og/games.html            → source for the /games link preview image
 og/community.html        → source for the /community link preview image
-og/home.html, og/time-back.html → sources for src/assets/og/{home,time-back}.jpg (share images)
+og/home.html, og/time-back.html, og/ai-assistant-for-real-estate-agents.html → sources for src/assets/og/*.jpg (share images; /blog reuses the article's)
 components.json          → shadcn CLI config
 .claude/
   components.md       → component props and usage
@@ -50,7 +57,13 @@ components.json          → shadcn CLI config
 .prettierrc           → htmlWhitespaceInsensitivity: "strict"
 ```
 
-Stack: Astro + React (`@astrojs/react`, for shadcn's interactive components only) + Tailwind CSS v4 + shadcn/ui. Most components stay plain `.astro`; only components needing real interactivity (e.g. `ExperienceAccordion.tsx`) are React islands.
+Stack: Astro + MDX (`@astrojs/mdx`, blog posts only) + React (`@astrojs/react`, for shadcn's interactive components only) + Tailwind CSS v4 + shadcn/ui. Most components stay plain `.astro`; only components needing real interactivity (e.g. `ExperienceAccordion.tsx`) are React islands.
+
+---
+
+## Animations
+
+Story animations (an animation that acts out something the text says) use `src/components/article/story-animation.astro` with a scene component as its child. Rules: `role="img"` + an `aria-label` with the whole story, inner content `aria-hidden`; plays once when scrolled into view, 5s or less, never loops, a real "Replay animation" button; `prefers-reduced-motion: reduce` and no-JS show the final frame with no motion; no flashing; text ≥ 4.5:1 in light and dark. Details and the scene contract are in `.claude/components.md` ("Story animations"). No animation libraries.
 
 ---
 

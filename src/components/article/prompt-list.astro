@@ -1,0 +1,17 @@
+---
+// Example prompts shown as chat bubbles. Each item is a real <li> of text.
+interface Props {
+  prompts: string[];
+}
+const { prompts } = Astro.props;
+---
+
+<ul role="list" class="m-0 flex list-none flex-col items-end gap-2 p-0 text-base">
+  {
+    prompts.map((p) => (
+      <li class="m-0 max-w-[90%] rounded-2xl rounded-ee-sm bg-primary px-4 py-2.5 text-primary-foreground">
+        “{p}”
+      </li>
+    ))
+  }
+</ul>
