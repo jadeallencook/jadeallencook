@@ -233,6 +233,9 @@ Added for the real estate article layout pass (PR #58, 2026-12-04), after Jade c
 - `part-cards.astro` + `part-card.astro` (`n`, `lead`): two or three parallel parts side by side.
 - `callout.astro`: accent-bordered highlight for one key sentence.
 - `prompt-list.astro` (`prompts`): example requests as chat bubbles.
+- `who-to-call-mock.astro` (`people: { name, reason, icon? }[]`, `day = 'Monday'`, `title = 'Who to call this week'`, `chip = 'Draft ready'`, `footnote?`): ranked "who to call" list mock for the proactive section (2026-12-04). Wrap in `MockFigure`. `<ol>` rows: decorative rank circle (#1 filled), name, reason with an optional icon (`signin`, `mail`, `home`, `clock`), and a `DraftBadge` chip (moves under the text below `sm`). Invent no client data: made-up first names only.
+- `move-cards.astro` + `move-card.astro` (`icon`: `quiet` | `home` | `signin` | `list`, `title`, `description`, `headingLevel = 3`): 2×2 grid (1 column on phones) of parallel "moves", each a card with an icon, a real heading (sized with `!` modifiers so the article's `[&_h3]` rules don't override it), a one-line description and a tiny example in the slot, bottom-aligned.
+- `mini-mock.astro` (`label`, `draft = true`): tiny example `<figure>` for inside a `MoveCard`; its figcaption is the header ("Example: <label>") plus a decorative amber draft dot. Body `<p>`s in the slot.
 
 Props are plain strings, so SmartyPants doesn't run on them: type curly apostrophes (’) in `lead` props yourself.
 

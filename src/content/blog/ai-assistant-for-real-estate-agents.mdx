@@ -23,6 +23,10 @@ import NumberedSteps from '../../components/article/numbered-steps.astro';
 import NumberedStep from '../../components/article/numbered-step.astro';
 import StoryAnimation from '../../components/article/story-animation.astro';
 import LeadAtDinnerScene from '../../components/article/lead-at-dinner-scene.astro';
+import WhoToCallMock from '../../components/article/who-to-call-mock.astro';
+import MoveCards from '../../components/article/move-cards.astro';
+import MoveCard from '../../components/article/move-card.astro';
+import MiniMock from '../../components/article/mini-mock.astro';
 
 A plain-language walkthrough of one week with an assistant and a few simple automations. It drafts the busywork, and you approve everything before it goes out.
 
@@ -162,6 +166,49 @@ It knows your business, so you don't start from scratch each time.
 
 </TimelineItem>
 </Timeline>
+
+## It doesn't just wait for leads
+
+Everything so far starts when someone writes in. But some of your best next conversations are already in your own lists: leads that went quiet, past clients, open house sign-ins. The assistant can work through those too. Same rule: it drafts, you decide.
+
+These examples are made up, like Sam.
+
+<MockFigure caption="your Monday list, with a draft ready for each person.">
+  <WhoToCallMock
+    people={[
+      { name: 'Maya', reason: 'Signed in at Sunday’s open house', icon: 'signin' },
+      { name: 'Daniel', reason: 'Opened your new-listing email twice', icon: 'mail' },
+      { name: 'Rosa', reason: 'Past client · home anniversary Thursday', icon: 'home' },
+      { name: 'Leo', reason: 'Quiet for 3 weeks', icon: 'clock' },
+    ]}
+    footnote="Ranked by who’s warmest this week."
+  />
+</MockFigure>
+
+<MoveCards>
+  <MoveCard icon="quiet" title="Old leads that went quiet" description="Once a week, a list of people who stopped replying, each with a short check-in ready.">
+    <MiniMock label="check-in draft">
+      <p>Hi Leo, just checking in. Are you still looking? I’m happy to send a few new listings that fit.</p>
+    </MiniMock>
+  </MoveCard>
+  <MoveCard icon="home" title="Past clients" description="A note on their home anniversary, and a heads-up when a similar home sells nearby. An easy reason to say hi.">
+    <MiniMock label="anniversary note">
+      <p>Hi Rosa, hard to believe it’s been a year in the new place! I hope you’re loving it.</p>
+    </MiniMock>
+  </MoveCard>
+  <MoveCard icon="signin" title="Open house sign-ins" description="The next day, a follow-up draft for everyone who signed in.">
+    <MiniMock label="follow-up draft">
+      <p>Hi Maya, thanks for coming by Sunday’s open house. Any questions I can answer?</p>
+    </MiniMock>
+  </MoveCard>
+  <MoveCard icon="list" title="A Monday “who to call” list" description="The warmest few people this week, ranked, with the reason for each.">
+    <MiniMock label="Monday text" draft={false}>
+      <p>Your Monday list is ready: 4 people, 4 drafts.</p>
+    </MiniMock>
+  </MoveCard>
+</MoveCards>
+
+It only works from lists you already keep, like your lead sheet, your past clients and your sign-in sheets. It never buys lists or contacts strangers, and nothing goes out until you send it.
 
 ## What it doesn't do
 
