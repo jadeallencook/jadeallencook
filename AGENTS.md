@@ -35,7 +35,9 @@ src/
   content.config.ts      → content collections (blog schema: title, description, pubDate?, updatedDate?, image?, imageAlt?)
   lib/
     utils.ts             → cn() helper (clsx + tailwind-merge)
-    structured-data.ts   → site-level JSON-LD (Person, WebSite), canonicalUrl(), priceNumber()
+    structured-data.ts   → site-level JSON-LD (Person, WebSite), canonicalUrl(), priceNumber(), faqPage()
+    analytics.ts         → track(): guarded umami.track for events a data-umami-event attribute can't express.
+                           Every Umami custom event is listed in documentation/analytics-events.md.
     time-back-math.ts    → /time-back + homepage teaser math
     dev-team-time-math.ts → /ai-for-dev-teams "hours your team gets back" math
   styles/
