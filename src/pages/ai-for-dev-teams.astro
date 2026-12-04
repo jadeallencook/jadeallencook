@@ -219,10 +219,10 @@ const service = {
                 <span class="font-semibold">PR #128 is ready</span>
               </span>
               <span class="grid grid-cols-[3fr_1fr] gap-2">
-                <span class="flex aspect-[16/10] flex-col gap-1.5 rounded-md bg-muted p-2.5">
+                <span class="flex flex-col gap-1.5 rounded-md bg-muted p-2.5">
                   <span class="block h-2 w-2/5 rounded-full bg-muted-foreground/60"></span>
                   <span class="block h-1.5 w-3/4 rounded-full bg-muted-foreground/30"></span>
-                  <span class="mt-auto grid grid-cols-3 gap-1.5">
+                  <span class="mt-2 grid grid-cols-3 gap-1.5">
                     <span class="block h-8 rounded-sm bg-background"></span>
                     <span class="block h-8 rounded-sm bg-background"></span>
                     <span class="block h-8 rounded-sm bg-background"></span>
@@ -310,7 +310,7 @@ const service = {
       <h2 id="hours-back" class={h2Class}>Hours your team gets back</h2>
       <Eyebrow>A conservative estimate, with the math shown</Eyebrow>
     </div>
-    <HoursBackCalculator />
+    <HoursBackCalculator pilotPrice={PILOT_PRICE} />
   </section>
 
   <section aria-labelledby="proof" class:list={[panelClass, 'grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16']}>
