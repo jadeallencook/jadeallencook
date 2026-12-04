@@ -4,16 +4,51 @@
 // document. Markdown body styles live in the class list on <div> below.
 import Layout from './default-layout.astro';
 import { consultingCall } from '../components/nav-links';
+import { canonicalUrl, personId, websiteId } from '../lib/structured-data';
 
 interface Props {
   title: string;
   description: string;
   pubDate?: Date;
+  updatedDate?: Date;
   image?: ImageMetadata;
   imageAlt?: string;
 }
 
-const { title, description, pubDate, image, imageAlt } = Astro.props;
+const { title, description, pubDate, updatedDate, image, imageAlt } =
+  Astro.props;
+
+// BlogPosting for search engines: author, dates and the share image.
+const url = canonicalUrl(Astro.url.pathname);
+const blogPosting = {
+  '@type': 'BlogPosting',
+  '@id': `${url}#article`,
+  headline: title,
+  description,
+  url,
+  mainEntityOfPage: url,
+  inLanguage: 'en-US',
+  ...(image && {
+    image: {
+      '@type': 'ImageObject',
+      url: new URL(image.src, Astro.site).href,
+      width: image.width,
+      height: image.height,
+    },
+  }),
+  author: {
+    '@type': 'Person',
+    '@id': personId,
+    name: 'Jade Allen Cook',
+    url: new URL('/', Astro.site).href,
+  },
+  publisher: { '@id': personId },
+  isPartOf: { '@id': websiteId },
+  ...(pubDate && { datePublished: pubDate.toISOString().slice(0, 10) }),
+  ...((updatedDate ?? pubDate) && {
+    dateModified: (updatedDate ?? pubDate)!.toISOString().slice(0, 10),
+  }),
+};
 
 // Same nav button as the consulting homepage: the free call.
 const navCta = { label: 'Free 15-min call', href: consultingCall.href };
@@ -47,6 +82,9 @@ const bodyClass = [
   showFooterCta={false}
   showRecruiterCta={false}
   navCta={navCta}
+  schema={blogPosting}
+  publishedTime={pubDate}
+  modifiedTime={updatedDate}
 >
   <article
     class="mx-auto w-full max-w-[68ch] pb-16 text-lg leading-relaxed lg:pt-8 lg:pb-24"

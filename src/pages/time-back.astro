@@ -14,6 +14,11 @@ import { LanternLaneDemo } from '../components/lantern-lane-demo';
 import { consultingCall } from '../components/nav-links';
 import { TimeBackCalculator } from '../components/time-back-calculator';
 import Layout from '../layouts/default-layout.astro';
+import {
+  canonicalUrl,
+  personId,
+  priceNumber,
+} from '../lib/structured-data';
 
 // Same layout building blocks as the homepage (src/pages/index.astro), so the
 // two pages share one rhythm: every section spans the max-w-7xl container,
@@ -101,17 +106,74 @@ const steps = [
   },
 ];
 const navCta = { label: 'Free 15-min call', href: consultingCall.href };
+
+// Tells search engines what's offered and for how much. Built from the plans
+// above, so the markup always matches the cards.
+const description =
+  'See how many hours an assistant and a few automations could give back to your business each week. Try the calculator and a demo, then compare plans.';
+const pageUrl = canonicalUrl(Astro.url.pathname);
+const service = {
+  '@type': 'ProfessionalService',
+  '@id': `${pageUrl}#service`,
+  name: 'Get hours back every week',
+  description,
+  url: pageUrl,
+  provider: { '@id': personId },
+  founder: { '@id': personId },
+  // Same contact details and "Based in Oakland" as the rest of the site.
+  telephone: '+1-510-255-5233',
+  email: 'mailto:jadeallencook@protonmail.com',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Oakland',
+    addressRegion: 'CA',
+    addressCountry: 'US',
+  },
+  priceRange: `${plans[0].setup}–${plans[plans.length - 1].setup} setup`,
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Plans',
+    itemListElement: plans.map((plan) => ({
+      '@type': 'Offer',
+      name: plan.name,
+      description: plan.forWho,
+      url: `${pageUrl}#plans`,
+      // A setup fee, then a monthly plan (as on the cards).
+      priceSpecification: [
+        {
+          '@type': 'UnitPriceSpecification',
+          name: 'Setup fee',
+          price: priceNumber(plan.setup),
+          priceCurrency: 'USD',
+        },
+        {
+          '@type': 'UnitPriceSpecification',
+          name: 'Monthly plan',
+          price: priceNumber(plan.monthly),
+          priceCurrency: 'USD',
+          unitCode: 'MON',
+          referenceQuantity: {
+            '@type': 'QuantitativeValue',
+            value: 1,
+            unitCode: 'MON',
+          },
+        },
+      ],
+    })),
+  },
+};
 ---
 
 <Layout
   title="How It Works and What It's Worth"
   fullTitle="Get Hours Back Every Week: How It Works | Jade Allen Cook"
-  description="See how many hours an assistant and a few automations could give back to your business each week. Try the calculator and a demo, then compare plans."
+  description={description}
   image={shareImage}
   imageAlt="What's your time worth? A chart from the calculator: at 10 hours a week of busywork and $75 an hour, your time back passes the plan cost at month 6."
   showFooterCta={false}
   showRecruiterCta={false}
   navCta={navCta}
+  schema={service}
 >
   <header
     class="grid grid-cols-1 items-center gap-10 pb-8 lg:grid-cols-12 lg:gap-16 lg:pt-8 lg:pb-16"

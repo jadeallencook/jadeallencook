@@ -2,6 +2,13 @@
 import Footer from '../components/footer.astro';
 import Navigation from '../components/navigation.astro';
 import type { NavLink } from '../components/nav-links';
+import defaultImage from '../assets/og/home.jpg';
+import {
+  canonicalUrl as toCanonicalUrl,
+  person,
+  website,
+  type SchemaNode,
+} from '../lib/structured-data';
 import '../styles/global.css';
 
 interface Props {
@@ -21,28 +28,47 @@ interface Props {
   navCta?: NavLink;
   /** Open Graph type: "article" for blog posts. */
   ogType?: 'website' | 'article';
+  /** Page-specific JSON-LD nodes, added to the site-level Person + WebSite. */
+  schema?: SchemaNode | SchemaNode[];
+  /** Blog posts: article:published_time / modified_time. */
+  publishedTime?: Date;
+  modifiedTime?: Date;
 }
 
+// Share card used when a page doesn't pass its own image.
+const defaultImageAlt =
+  'Get hours back every week: assistants and simple automations for small businesses, by Jade Allen Cook. A photo of Jade with two assistant notifications: a new lead reply drafted and an appointment booked.';
+
 const {
-  title = 'Software Engineer & Content Creator',
-  description = 'Software engineer with 15+ years building accessible web experiences and educational content for clients including Apple, Google, and PlayStation.',
-  image,
-  imageAlt,
+  title = 'Get Hours Back Every Week',
+  description = 'I set up an assistant and simple automations that handle follow-ups, scheduling and paperwork for your small business, so you get your week back.',
+  image: pageImage,
+  imageAlt: pageImageAlt,
   socialTitle = `${title} | Jade Allen Cook`,
   fullTitle = `${title} | Jade Allen Cook`,
   showFooterCta = true,
   showRecruiterCta = true,
   navCta,
   ogType = 'website',
+  schema,
+  publishedTime,
+  modifiedTime,
 } = Astro.props;
+
+const image = pageImage ?? defaultImage;
+const imageAlt = pageImage ? pageImageAlt : defaultImageAlt;
 
 // Link previews and canonical links need absolute URLs (built from
 // astro.config's `site`, so previews point at production paths; the files
 // exist at the same paths on every deploy).
-const imageUrl = image && new URL(image.src, Astro.site).href;
+const imageUrl = new URL(image.src, Astro.site).href;
 // No trailing slash (except the root), to match the site's own links.
-const canonicalPath = Astro.url.pathname.replace(/(.)\/$/, '$1');
-const canonicalUrl = new URL(canonicalPath, Astro.site).href;
+const canonicalUrl = toCanonicalUrl(Astro.url.pathname);
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [person, website, ...(schema ? [schema].flat() : [])],
+};
 ---
 
 <!doctype html>
@@ -59,17 +85,30 @@ const canonicalUrl = new URL(canonicalPath, Astro.site).href;
     <meta property="og:site_name" content="Jade Allen Cook" />
     <meta property="og:title" content={socialTitle} />
     {description && <meta property="og:description" content={description} />}
-    {imageUrl && <meta property="og:image" content={imageUrl} />}
-    {image && <meta property="og:image:width" content={String(image.width)} />}
-    {image && <meta property="og:image:height" content={String(image.height)} />}
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content={String(image.width)} />
+    <meta property="og:image:height" content={String(image.height)} />
     {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:type" content={ogType} />
-    <meta
-      name="twitter:card"
-      content={image ? 'summary_large_image' : 'summary'}
-    />
-    {imageUrl && <meta name="twitter:image" content={imageUrl} />}
+    {
+      publishedTime && (
+        <meta
+          property="article:published_time"
+          content={publishedTime.toISOString().slice(0, 10)}
+        />
+      )
+    }
+    {
+      modifiedTime && (
+        <meta
+          property="article:modified_time"
+          content={modifiedTime.toISOString().slice(0, 10)}
+        />
+      )
+    }
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={imageUrl} />
     {imageAlt && <meta name="twitter:image:alt" content={imageAlt} />}
     <!-- Analytics (Umami: cookieless). data-domains keeps local dev visits out of the stats. -->
     <script
@@ -78,6 +117,11 @@ const canonicalUrl = new URL(canonicalPath, Astro.site).href;
       src="https://cloud.umami.is/script.js"
       data-website-id="c2c42927-abfe-454d-a0c1-05c2739223c9"
       data-domains="jadeallencook.com,www.jadeallencook.com"></script>
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')}
+    />
     <slot name="head" />
   </head>
   <body class="bg-background text-foreground">

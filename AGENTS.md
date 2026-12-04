@@ -32,9 +32,10 @@ src/
   content/
     blog/*.md|*.mdx      → blog posts; file name = URL slug (/blog/<file-name>). Use .mdx
                            to use article components (src/components/article/)
-  content.config.ts      → content collections (blog schema: title, description, pubDate?)
+  content.config.ts      → content collections (blog schema: title, description, pubDate?, updatedDate?, image?, imageAlt?)
   lib/
     utils.ts             → cn() helper (clsx + tailwind-merge)
+    structured-data.ts   → site-level JSON-LD (Person, WebSite), canonicalUrl(), priceNumber()
   styles/
     global.css           → Tailwind + shadcn theme tokens, dark mode
   pages/
@@ -48,6 +49,10 @@ src/
     software-engineering.astro
     blog/index.astro     → /blog, lists posts
     blog/[...slug].astro → one page per post in src/content/blog/
+    404.astro            → branded not-found page (noindex); Vercel serves dist/404.html with a 404 status
+    sitemap.xml.ts       → /sitemap.xml, built from src/pages + the blog collection at canonical URLs.
+                           New noindex pages go in its `excluded` set too.
+public/robots.txt        → allow all + Sitemap line
 og/games.html            → source for the /games link preview image
 og/community.html        → source for the /community link preview image
 og/home.html, og/time-back.html, og/ai-assistant-for-real-estate-agents.html → sources for src/assets/og/*.jpg (share images; /blog reuses the article's)
