@@ -112,21 +112,23 @@ export function priceNumber(price: string): number {
 }
 
 /**
- * FAQPage built from the same question/answer strings the page renders, so
- * the markup always matches the visible text.
+ * FAQPage node for questions shown on the page. Pass the same array the
+ * page renders so the markup always matches the visible text.
  */
 export function faqPage(
-  pageUrl: string,
-  faqs: Array<{ q: string; a: string }>
+  pathname: string,
+  faqs: ReadonlyArray<{ question: string; answer: string }>,
 ): SchemaNode {
+  const url = canonicalUrl(pathname);
   return {
     '@type': 'FAQPage',
-    '@id': `${pageUrl}#faq`,
-    url: pageUrl,
+    '@id': `${url}#faq`,
+    url,
+    isPartOf: { '@id': websiteId },
     mainEntity: faqs.map((faq) => ({
       '@type': 'Question',
-      name: faq.q,
-      acceptedAnswer: { '@type': 'Answer', text: faq.a },
+      name: faq.question,
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
     })),
   };
 }

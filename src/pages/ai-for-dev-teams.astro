@@ -178,7 +178,13 @@ const service = {
     }),
   },
 };
-const schema = [service, faqPage(pageUrl, faqs)];
+const schema = [
+  service,
+  faqPage(
+    Astro.url.pathname,
+    faqs.map((f) => ({ question: f.q, answer: f.a })),
+  ),
+];
 ---
 
 <Layout

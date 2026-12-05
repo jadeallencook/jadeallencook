@@ -5,7 +5,8 @@ import {
   AccordionTrigger,
 } from './ui/accordion';
 
-const faqs: Array<{ id: string; question: string; answer: string }> = [
+// Exported so the homepage's FAQPage JSON-LD uses the exact same text.
+export const faqs: Array<{ id: string; question: string; answer: string }> = [
   { id: 'techy', question: 'Do I need to be techy?', answer: 'No.' },
   {
     id: 'cost',
@@ -38,7 +39,9 @@ export function FaqAccordion() {
       {faqs.map((faq) => (
         <AccordionItem key={faq.id} value={faq.id}>
           <AccordionTrigger className="text-base">{faq.question}</AccordionTrigger>
-          <AccordionContent className="text-base">
+          {/* Keep answers in the HTML while closed (and findable with
+              Ctrl+F) so they match the FAQPage JSON-LD. */}
+          <AccordionContent className="text-base" hiddenUntilFound>
             <p>{faq.answer}</p>
           </AccordionContent>
         </AccordionItem>
