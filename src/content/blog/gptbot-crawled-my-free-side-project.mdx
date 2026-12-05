@@ -18,7 +18,6 @@ import ScreenshotFigure from '../../components/article/screenshot-figure.astro';
 import CodeSnippet from '../../components/article/code-snippet.astro';
 import CheckList from '../../components/article/check-list.astro';
 import PageWeight from '../../components/article/page-weight.astro';
-import Tk from '../../components/article/tk.astro';
 
 import usage30Days from '../../assets/blog/gptbot/usage-30-days.png';
 import obsCdnRequests from '../../assets/blog/gptbot/observability-cdn-requests.png';
@@ -232,7 +231,7 @@ Within minutes. In GPTBot's last 15 minutes, its requests switched from served (
 
 Blocking one bot treats the symptom. The next crawler will find the same heavy pages.
 
-The real fix is to send each page only the translations it needs, not the whole site's. That cuts every page's weight, for every visitor, bot or human. <Tk note="link the Communalists PR once it's merged, and the new page size" />
+The real fix is to send each page only the translations it needs, not the whole site's. That cuts every page's weight, for every visitor, bot or human. [That change](https://github.com/techletariats/communalists/pull/175) is live now: a dictionary page went from about 253 KB of HTML to about 100 KB.
 
 ## Is this even allowed?
 
@@ -259,17 +258,16 @@ So I'm not mad at anyone. It just pays to know who's visiting, and to have the f
   }}
   after={{
     title: 'After the rule',
-    periodTk: '24 hours, date',
-    pending: true,
+    period: 'Firewall charts, plus the lighter pages',
     stats: [
-      { tk: 'total CDN requests', label: 'CDN requests' },
-      { tk: 'GPTBot requests (should be denied)', label: 'from GPTBot' },
-      { tk: 'Fast Origin Transfer for the day', label: 'Fast Origin Transfer, that day' },
+      { value: '4XX', label: 'what GPTBot gets now' },
+      { value: '0 B', label: 'sent to GPTBot once the rule was on' },
+      { value: '~60%', label: 'lighter pages, for everyone' },
     ],
   }}
 />
 
-<Tk note="one or two sentences on what changed, written once the numbers are in" />
+GPTBot still knocks, but it gets a 4XX and no data. And because every page is lighter now, the next crawler costs far less too.
 
 ## If your free plan spikes
 
