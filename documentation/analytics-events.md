@@ -13,7 +13,7 @@ Umami only records visits on `jadeallencook.com` and `www.jadeallencook.com` (th
 ## Naming
 
 - Lowercase kebab-case: `<page>-<thing>-<action>`.
-- Page prefix: `devteams-` for `/ai-for-dev-teams`, `realex-` for `/ai-for-dev-teams/real-example`, `se-` for `/software-engineering`, `about-` for `/about`.
+- Page prefix: `acey-` for the Acey-Deucey app pages under `/games/acey-deucey/`, `devteams-` for `/ai-for-dev-teams`, `realex-` for `/ai-for-dev-teams/real-example`, `se-` for `/software-engineering`, `about-` for `/about`.
 - Property keys are lowercase single words (`step`, `chapter`, `filter`, `slider`, `question`, `place`, `pr`, `state`).
 
 ## /ai-for-dev-teams
@@ -92,3 +92,14 @@ Other nav links don't send events; add `umamiEvent` to a `NavLink` in `src/compo
 
 - `blog-menufix-replay`: "Replay the whole afternoon, step by step →" (to `/ai-for-dev-teams/real-example`).
 - `blog-menufix-cta`: "Book a free 20-minute call" at the end (`devTeamsCall`).
+
+## Acey-Deucey app pages: /games/acey-deucey/privacy and /games/acey-deucey/support
+
+`place` says where on the page the link is.
+
+- `acey-privacy-games`: "Games" breadcrumb (`place` `breadcrumb`) or "See all games" at the end (`footer`) on the privacy page.
+- `acey-privacy-email`: the email link under "Changes and questions" (mailto, privacy question subject).
+- `acey-privacy-support`: "support page" link on the privacy page.
+- `acey-support-email`: "Email support" (mailto with a prefilled subject and iPhone model / iOS version / what happened). `place` is `hero`, `text` (the address in "Still need help?") or `help` (the button there).
+- `acey-support-privacy`: a link to the privacy policy from the support page. `place` is `hero`, `faq` or `footer`.
+- `acey-support-games`: "Games" breadcrumb (`breadcrumb`) or "See all games" (`footer`) on the support page.
