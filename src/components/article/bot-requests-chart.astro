@@ -1,0 +1,75 @@
+---
+// Horizontal bar chart of requests by bot, built as a real <table> so screen
+// readers (and CSS-off readers) get a plain data table. Bars are
+// aria-hidden; every value is visible text. Linear scale on purpose: the
+// point is how small everyone else is next to the highlighted row.
+interface Row {
+  name: string;
+  requests: number;
+  /** Visible value, e.g. "40,000". */
+  value: string;
+  /** Short muted note under the name, e.g. "Google Search". */
+  note?: string;
+  highlight?: boolean;
+}
+interface Props {
+  rows: Row[];
+  title: string;
+  caption: string;
+  /** Big headline number above the table, e.g. "89%". */
+  stat?: string;
+  statLabel?: string;
+}
+const { rows, title, caption, stat, statLabel } = Astro.props;
+const max = Math.max(...rows.map((r) => r.requests));
+---
+
+<figure class="m-0 flex flex-col gap-5 rounded-2xl border border-border bg-card p-5 text-base shadow-sm sm:p-6">
+  <figcaption class="flex flex-col gap-1">
+    <span class="font-semibold">{title}</span>
+    <span class="text-sm text-muted-foreground">{caption}</span>
+  </figcaption>
+  {
+    stat && (
+      <p class="m-0 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span class="text-5xl font-extrabold leading-none tracking-tight text-(--ui-accent) tabular-nums">{stat}</span>
+        <span class="text-muted-foreground">{statLabel}</span>
+      </p>
+    )
+  }
+  <table class="m-0 w-full border-collapse text-sm sm:text-base">
+    <caption class="sr-only">{title}</caption>
+    <thead class="sr-only">
+      <tr>
+        <th scope="col">Bot</th>
+        <th scope="col">Requests</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((r) => (
+          <tr class:list={['border-t border-border first:border-t-0', r.highlight ? 'font-semibold' : 'font-normal']}>
+            <th scope="row" class="w-[8.5rem] py-2.5 pe-3 text-start align-middle [font-weight:inherit] sm:w-48">
+              <span class="block leading-tight">{r.name}</span>
+              {r.note && <span class="block text-xs font-normal leading-tight text-muted-foreground sm:text-sm">{r.note}</span>}
+            </th>
+            <td class="py-2.5 align-middle">
+              <span class="flex items-center gap-3">
+                <span aria-hidden="true" class="flex h-5 min-w-0 flex-1 items-center">
+                  <span
+                    class:list={[
+                      'block',
+                      r.highlight ? 'h-5 rounded-e-md bg-(--ui-accent)' : 'h-4 rounded-e-[2px] bg-muted-foreground',
+                    ]}
+                    style={`width:max(3px, ${(r.requests / max) * 100}%)`}
+                  />
+                </span>
+                <span class="w-14 shrink-0 text-end tabular-nums sm:w-16">{r.value}</span>
+              </span>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</figure>

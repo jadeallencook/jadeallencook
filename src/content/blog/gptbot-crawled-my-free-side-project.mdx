@@ -1,0 +1,277 @@
+---
+title: GPTBot Crawled My Free Side Project 40,000 Times in 12 Hours
+description: "An AI crawler hit my free Vercel side project 40,000 times in 12 hours. Here's how I found it, the $200 button I skipped, and the free fix."
+pubDate: 2026-12-05
+image: ../../assets/og/gptbot-crawled-my-free-side-project.jpg
+imageAlt: "GPTBot Crawled My Free Side Project, by Jade Allen Cook. Headline: 40,000 requests in 12 hours. A bar chart of requests by bot shows GPTBot at 40K, far above Amazonbot at 2K and Googlebot at 107. A tag says Free fix inside."
+---
+
+import ArticleToc from '../../components/article/article-toc.astro';
+import Callout from '../../components/article/callout.astro';
+import NumberedSteps from '../../components/article/numbered-steps.astro';
+import NumberedStep from '../../components/article/numbered-step.astro';
+import StoryAnimation from '../../components/article/story-animation.astro';
+import FirewallFlipScene from '../../components/article/firewall-flip-scene.astro';
+import BotRequestsChart from '../../components/article/bot-requests-chart.astro';
+import BeforeAfterStats from '../../components/article/before-after-stats.astro';
+import ScreenshotFigure from '../../components/article/screenshot-figure.astro';
+import CodeSnippet from '../../components/article/code-snippet.astro';
+import CheckList from '../../components/article/check-list.astro';
+import PageWeight from '../../components/article/page-weight.astro';
+
+import usage30Days from '../../assets/blog/gptbot/usage-30-days.png';
+import obsCdnRequests from '../../assets/blog/gptbot/observability-cdn-requests.png';
+import obsCompute from '../../assets/blog/gptbot/observability-compute.png';
+import gptbotDetail from '../../assets/blog/gptbot/gptbot-detail.png';
+import priorityUpsell from '../../assets/blog/gptbot/priority-upsell.png';
+import persistentAction from '../../assets/blog/gptbot/persistent-action.png';
+import afterRequests from '../../assets/blog/gptbot/after-requests.png';
+import afterDataTransfer from '../../assets/blog/gptbot/after-data-transfer.png';
+
+How I found out where my free-plan bandwidth was going, the $200 button I almost clicked, and the free fix.
+
+<ArticleToc headings={props.headings} />
+
+## A side project, suddenly busy
+
+[Communalists](https://communalists.com) is a free side project of mine. It's a Next.js site in four languages, running on Vercel's free Hobby plan. Its sitemap lists about 4,060 URLs: 650 organization pages and 282 dictionary words, each in four languages.
+
+It doesn't get much traffic. So when I opened the Vercel Usage page and saw **11.67 GB of Fast Origin Transfer** in 30 days, something was off.
+
+The daily bars told the story. Close to zero until around November 26, then climbing, up to about 4.4 GB on December 4 alone.
+
+<ScreenshotFigure
+  caption="close to zero, then 4.4 GB in a day."
+  images={[
+    {
+      src: usage30Days,
+      name: 'Fast Origin Transfer, last 30 days',
+      alt: 'Vercel Usage page, Fast Origin Transfer for the last 30 days (Nov 4 to Dec 4). The daily bars sit near zero until about Nov 26, then grow: about 2.6 GB on Nov 29, and about 4.4 GB on Dec 4, the tallest bar. Totals: 11.67 GB outgoing, 693.29 MB incoming.',
+    },
+  ]}
+/>
+
+The catch: the free plan's Usage page doesn't break usage down by page. It shows the total, not the culprit.
+
+## Tracking it down at 2 am
+
+It was about 2 am, and I was going back and forth on Discord with my AI assistant. I clicked around the Vercel dashboard and sent screenshots. It read them and told me where to look next.
+
+First stop: Observability, last 12 hours. CDN requests sat near zero, then jumped around 8:15 pm on December 3 to a steady 400 to 600 per interval. Compute rose right alongside. About 45,000 requests total.
+
+<ScreenshotFigure
+  caption="flat, then a wall, starting at 8:15 pm."
+  images={[
+    {
+      src: obsCdnRequests,
+      name: 'CDN Requests',
+      alt: 'Vercel Observability, CDN Requests over the last 12 hours. The line sits near zero for the first half, then jumps to a steady band between about 400 and 700 requests per interval until now.',
+    },
+    {
+      src: obsCompute,
+      name: 'Compute',
+      alt: 'Vercel Observability, Compute over the last 12 hours: 2.09 GB-hours consumed. The line is near zero, then rises at the same moment as the requests and stays up.',
+    },
+  ]}
+/>
+
+A steady, flat line like that doesn't look like people. People come in waves. This looked like something working through a list.
+
+Next: CDN Requests, grouped by bot name.
+
+<BotRequestsChart
+  title="CDN requests by bot, last 12 hours"
+  caption="From Vercel’s Observability, grouped by bot name. Vercel rounds the top two to the nearest thousand. Bars are to scale."
+  stat="89%"
+  statLabel="of all requests came from GPTBot"
+  rows={[
+    { name: 'GPTBot', note: 'OpenAI', requests: 40000, value: '40,000', highlight: true },
+    { name: 'Amazonbot', requests: 2000, value: '2,000' },
+    { name: 'AhrefsBot', requests: 561, value: '561' },
+    { name: 'PetalBot', requests: 117, value: '117' },
+    { name: 'Googlebot', note: 'Google Search', requests: 107, value: '107' },
+    { name: 'DuckAssistBot', requests: 45, value: '45' },
+    { name: 'Bingbot', requests: 10, value: '10' },
+    { name: 'Baiduspider', requests: 6, value: '6' },
+    { name: 'Applebot', requests: 6, value: '6' },
+    { name: 'PerplexityBot', requests: 4, value: '4' },
+  ]}
+/>
+
+There it was. **GPTBot, about 40,000 requests**, roughly 89% of everything. With about 4,060 URLs, that's around 10 visits per page in 12 hours.
+
+GPTBot is OpenAI's crawler. Vercel describes it as one that "crawls web content to improve OpenAI's generative AI models and ChatGPT; respects robots.txt directives."
+
+<ScreenshotFigure
+  caption="GPTBot’s page in Vercel, with its description and user agent."
+  images={[
+    {
+      src: gptbotDetail,
+      name: 'GPTBot details',
+      alt: 'Vercel Bot Management page for gptbot, marked Verified. Description: Crawls web content to improve OpenAI’s generative AI models and ChatGPT; respects robots.txt directives to exclude sites from training data. Below it, one user agent: Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.4; +https://openai.com/gptbot), with 39.9k requests in the past day.',
+    },
+  ]}
+/>
+
+## Why it cost so much
+
+The crawler is only half of it. My pages were heavy: about 280 KB each.
+
+<PageWeight
+  title="What was inside one page"
+  caption="Approximate sizes. Each row is part of the row above it."
+  rows={[
+    { label: 'The whole page', kb: 280, value: 'about 280 KB' },
+    { label: 'Data Next.js sends to make it interactive', kb: 237, value: 'about 237 KB' },
+    { label: 'Translation text for the whole site', kb: 108, value: 'about 108 KB' },
+  ]}
+/>
+
+About 237 KB of each page is the data Next.js sends along to make the page interactive, and about 108 KB of *that* was translation text for the whole site, shipped with every single page.
+
+Heavy pages times 4,060 URLs times 10 visits adds up fast. That one's on me, not the bot.
+
+## Don't click the $200 button
+
+On GPTBot's detail page, Vercel offers Log or Deny. I opened the Deny dropdown and got an upsell for "Priority projects" at **$200 a month, charged immediately**.
+
+<Callout tone="warning">
+
+You don't need to pay to block a bot. The free plan already has the tools.
+
+</Callout>
+
+<ScreenshotFigure
+  caption="the Priority projects upsell behind the bot’s Deny button."
+  maxWidth={560}
+  images={[
+    {
+      src: priorityUpsell,
+      name: 'Priority projects upsell',
+      alt: 'Vercel dialog titled Priority projects, Beta. Bot firewall rules are available for Priority projects. Left: Included, Free, the current plan, with Bot Protection, Automated DDoS Mitigation, Web Application Firewall (custom rules and IP blocking), Attack Challenge Mode and Rate Limiting. Right: Priority, $200 a month, with an Upgrade project to Priority button. The fine print says upgrading adds $200 a month and the card is charged $200 immediately.',
+    },
+  ]}
+/>
+
+You don't need it. The free plan already includes:
+
+<CheckList
+  items={[
+    'Bot Protection (managed rules for AI bots)',
+    'Custom firewall rules',
+    'IP blocking',
+    'DDoS protection',
+    'Attack Challenge Mode',
+    'Rate limiting',
+  ]}
+/>
+
+## The free fix (five minutes)
+
+<NumberedSteps>
+  <NumberedStep n={1} lead="Open Firewall.">In your Vercel project, open **Firewall**.</NumberedStep>
+  <NumberedStep n={2} lead="Add a custom rule.">If **User Agent** contains `GPTBot`, then **Deny**.</NumberedStep>
+  <NumberedStep n={3} lead="Click Publish.">
+    You don't need the "persistent action" option.
+    <ScreenshotFigure
+      slot="after"
+      caption="the Add Persistent Action menu. You can leave this off."
+      maxWidth={240}
+      images={[
+        {
+          src: persistentAction,
+          name: 'Add Persistent Action menu',
+          alt: 'Vercel firewall rule menu, Add Persistent Action, open with options 1 minute, 5 minutes, 15 minutes, 30 minutes and 1 hour.',
+        },
+      ]}
+    />
+  </NumberedStep>
+  <NumberedStep n={4} lead="Update robots.txt.">
+    Add this to your `robots.txt`, so the crawler is asked politely too:
+    <CodeSnippet slot="after" filename="robots.txt" code={'User-agent: GPTBot\nDisallow: /'} />
+  </NumberedStep>
+  <NumberedStep n={5} lead="Check back a day later.">Open Observability and make sure the line dropped.</NumberedStep>
+</NumberedSteps>
+
+<Callout>
+
+Want to stay in ChatGPT search? OpenAI uses a separate crawler for that, called [OAI-SearchBot](https://developers.openai.com/api/docs/bots). Blocking GPTBot doesn't remove your site from ChatGPT search.
+
+</Callout>
+
+## Did it work?
+
+Within minutes. In GPTBot's last 15 minutes, its requests switched from served (2XX) to denied (4XX) the moment the rule went live, and the data sent to it dropped to zero.
+
+<StoryAnimation
+  captionLabel="Illustration:"
+  label="GPTBot’s requests pass through the firewall and the site serves it pages, with data flowing out. Then the custom rule that denies GPTBot turns on: its requests stop at the firewall with a 4XX, and the data sent to it drops to 0 B."
+  caption="what the firewall rule changed, acted out."
+>
+  <FirewallFlipScene />
+</StoryAnimation>
+
+<ScreenshotFigure
+  caption="GPTBot’s last 15 minutes. Blue is served, amber is denied."
+  images={[
+    {
+      src: afterRequests,
+      name: 'Requests',
+      alt: 'Vercel chart of GPTBot requests over the last 15 minutes, 1.7K total. For the first few minutes the requests are 2XX (served, blue). Then they switch to 4XX (denied, amber) at about the same rate, 15 to 20 per interval, until now.',
+    },
+    {
+      src: afterDataTransfer,
+      name: 'Fast Data Transfer',
+      alt: 'Vercel chart of Fast Data Transfer to GPTBot over the same 15 minutes: 17 MB outgoing. It runs around 0.5 to 1.3 MB per interval for the first few minutes, then drops to 0 B and stays flat.',
+    },
+  ]}
+/>
+
+## The lasting fix: lighter pages
+
+Blocking one bot treats the symptom. The next crawler will find the same heavy pages.
+
+The real fix is to send each page only the translations it needs, not the whole site's. That cuts every page's weight, for every visitor, bot or human. [That change](https://github.com/techletariats/communalists/pull/175) is live now: a dictionary page went from about 253 KB of HTML to about 100 KB.
+
+## Is this even allowed?
+
+Short version, and I'm not a lawyer, so this isn't legal advice:
+
+- **Crawling public pages is generally legal in the US.** In [hiQ Labs v. LinkedIn](https://govinfo.gov/content/pkg/USCOURTS-ca9-17-16783/pdf/USCOURTS-ca9-17-16783-1.pdf), a federal appeals court said scraping publicly available pages likely doesn't break the main US anti-hacking law.
+- **Training AI on what's crawled is a separate, open question.** It's being argued in court right now, for example in [The New York Times v. OpenAI](https://axios.com/2026/09/08/nyt-openai-microsoft-copyright-lawsuit).
+- **robots.txt is voluntary.** It's [a request, not a lock](https://www.rfc-editor.org/rfc/rfc9309). GPTBot says it follows it.
+- **No law sets a crawl rate.** How hard a bot hits your site is up to the bot, and to your firewall.
+
+So I'm not mad at anyone. It just pays to know who's visiting, and to have the free tools turned on.
+
+## After
+
+<BeforeAfterStats
+  before={{
+    title: 'Before the rule',
+    period: '12 hours, Dec 3–4',
+    stats: [
+      { value: '~45,000', label: 'CDN requests' },
+      { value: '~40,000', label: 'from GPTBot' },
+      { value: '~4.4 GB', label: 'Fast Origin Transfer, peak day' },
+    ],
+  }}
+  after={{
+    title: 'After the rule',
+    period: 'Firewall charts, plus the lighter pages',
+    stats: [
+      { value: '4XX', label: 'what GPTBot gets now' },
+      { value: '0 B', label: 'sent to GPTBot once the rule was on' },
+      { value: '~60%', label: 'lighter pages, for everyone' },
+    ],
+  }}
+/>
+
+GPTBot still knocks, but it gets a 4XX and no data. And because every page is lighter now, the next crawler costs far less too.
+
+## If your free plan spikes
+
+- Check Observability and group CDN requests by bot name. The answer is often right there.
+- Block what you don't want with a free custom firewall rule, plus robots.txt.
+- Skip the paid upsell unless you truly need it.
+- Then make your pages lighter, because the next bot is already on its way.

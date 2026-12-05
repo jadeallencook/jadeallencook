@@ -85,7 +85,7 @@ src/
 public/robots.txt        → allow all + Sitemap line
 og/games.html            → source for the /games link preview image
 og/community.html        → source for the /community link preview image
-og/home.html, og/time-back.html, og/ai-assistant-for-real-estate-agents.html, og/ai-for-dev-teams.html, og/real-example.html, og/software-engineering.html, og/about.html → sources for src/assets/og/*.jpg (share images; /blog reuses the article's)
+og/home.html, og/time-back.html, og/ai-assistant-for-real-estate-agents.html, og/ai-for-dev-teams.html, og/real-example.html, og/gptbot-crawled-my-free-side-project.html, og/software-engineering.html, og/about.html → sources for src/assets/og/*.jpg (share images; /blog reuses the article's)
 components.json          → shadcn CLI config
 .claude/
   components.md       → component props and usage

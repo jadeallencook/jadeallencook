@@ -1,0 +1,21 @@
+---
+// A short list of things that are included / true, each with a check icon.
+// Pass items as strings; the list keeps <ul> semantics (role="list" so the
+// article's markdown list styles skip it).
+interface Props {
+  items: string[];
+  columns?: boolean;
+}
+const { items, columns = true } = Astro.props;
+---
+
+<ul role="list" class:list={['m-0 grid list-none gap-x-6 gap-y-3 p-0 text-base', columns && 'sm:grid-cols-2']}>
+  {
+    items.map((item) => (
+      <li class="m-0 flex gap-3 p-0">
+        <svg aria-hidden="true" class="mt-0.5 size-5 shrink-0 text-(--ui-accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+        <span>{item}</span>
+      </li>
+    ))
+  }
+</ul>

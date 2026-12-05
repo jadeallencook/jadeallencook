@@ -1,0 +1,68 @@
+---
+// Before/after stat block: two columns of big numbers. A column marked
+// `pending` is still waiting on data: it gets a dashed amber outline and a
+// "TK" tag, and any stat without a value renders as a TK placeholder.
+import Tk from './tk.astro';
+
+interface Stat {
+  /** The number. Leave out while it's TK. */
+  value?: string;
+  label: string;
+  /** What the TK stands for, when value is missing. */
+  tk?: string;
+}
+interface Column {
+  title: string;
+  /** e.g. "12 hours, Dec 3–4". Leave out to show a TK. */
+  period?: string;
+  periodTk?: string;
+  stats: Stat[];
+  pending?: boolean;
+}
+interface Props {
+  before: Column;
+  after: Column;
+}
+const { before, after } = Astro.props;
+const columns = [before, after];
+---
+
+<div class="grid gap-4 text-base sm:grid-cols-2">
+  {
+    columns.map((c, i) => (
+      <section
+        aria-labelledby={`ba-${i}`}
+        class:list={[
+          'flex flex-col gap-5 rounded-2xl p-5 sm:p-6',
+          c.pending
+            ? 'border-2 border-dashed border-amber-600 bg-card dark:border-amber-400'
+            : 'border border-border bg-card shadow-sm',
+        ]}
+      >
+        <div class="flex flex-col gap-1">
+          <h3 id={`ba-${i}`} class="!m-0 flex items-center gap-2 !text-xl !font-semibold">
+            {c.title}
+            {c.pending && (
+              <span class="rounded-sm bg-amber-600 px-1.5 text-xs font-bold text-white dark:bg-amber-400 dark:text-amber-950">
+                TK
+              </span>
+            )}
+          </h3>
+          <p class="!m-0 order-first text-sm text-muted-foreground">
+            {c.period ?? <Tk note={c.periodTk ?? 'date'} />}
+          </p>
+        </div>
+        <dl class="m-0 flex flex-col gap-4">
+          {c.stats.map((s) => (
+            <div class="flex flex-col">
+              <dt class="order-last text-sm text-muted-foreground">{s.label}</dt>
+              <dd class="m-0 text-3xl font-bold leading-tight tracking-tight tabular-nums">
+                {s.value ?? (<span class="text-lg"><Tk note={s.tk} /></span>)}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))
+  }
+</div>

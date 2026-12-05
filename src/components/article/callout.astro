@@ -1,7 +1,38 @@
 ---
 // Highlighted one-liner inside an article (an accent-bordered note).
+// tone="warning" adds an amber border, a warning icon and a bold label
+// ("Heads up" by default) for "don't do this" notes.
+interface Props {
+  tone?: 'default' | 'warning';
+  label?: string;
+}
+const { tone = 'default', label = 'Heads up' } = Astro.props;
 ---
 
-<div class="rounded-e-2xl border-s-4 border-foreground bg-card px-5 py-4 text-xl leading-relaxed [&>p]:m-0">
-  <slot />
-</div>
+{
+  tone === 'warning' ? (
+    <div class="flex gap-4 rounded-e-2xl border-s-4 border-amber-500 bg-card px-5 py-4 text-xl leading-relaxed">
+      <svg
+        aria-hidden="true"
+        class="mt-1 size-6 shrink-0 text-amber-700 dark:text-amber-400"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z" />
+        <path d="M12 9v4M12 17h.01" />
+      </svg>
+      <div class="flex min-w-0 flex-col gap-1 [&>p]:m-0">
+        <p class="!text-base font-semibold text-amber-800 dark:text-amber-300">{label}</p>
+        <slot />
+      </div>
+    </div>
+  ) : (
+    <div class="rounded-e-2xl border-s-4 border-foreground bg-card px-5 py-4 text-xl leading-relaxed [&>p]:m-0">
+      <slot />
+    </div>
+  )
+}
