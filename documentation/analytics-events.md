@@ -13,7 +13,7 @@ Umami only records visits on `jadeallencook.com` and `www.jadeallencook.com` (th
 ## Naming
 
 - Lowercase kebab-case: `<page>-<thing>-<action>`.
-- Page prefix: `acey-` for the Acey-Deucey app pages under `/games/acey-deucey/`, `devteams-` for `/ai-for-dev-teams`, `realex-` for `/ai-for-dev-teams/real-example`, `se-` for `/software-engineering`, `about-` for `/about`, `home-` for `/`.
+- Page prefix: `acey-` for the Acey-Deucey app pages under `/games/acey-deucey/`, `devteams-` for `/ai-for-dev-teams`, `realex-` for `/ai-for-dev-teams/real-example`, `se-` for `/software-engineering`, `about-` for `/about`, `brands-` for `/brand-partnerships`, `startup-` for `/content-creation-for-startups`, `home-` for `/`.
 - Property keys are lowercase single words (`step`, `chapter`, `filter`, `slider`, `question`, `place`, `pr`, `state`).
 
 ## /ai-for-dev-teams
@@ -168,3 +168,24 @@ Other nav links don't send events; add `umamiEvent` to a `NavLink` in `src/compo
 - `acey-support-email`: "Email support" (mailto with a prefilled subject and iPhone model / iOS version / what happened). `place` is `hero`, `text` (the address in "Still need help?") or `help` (the button there).
 - `acey-support-privacy`: a link to the privacy policy from the support page. `place` is `hero`, `faq` or `footer`.
 - `acey-support-games`: "Games" breadcrumb (`breadcrumb`) or "See all games" (`footer`) on the support page.
+
+## /brand-partnerships
+
+- `brands-cta-nav`: "Email me" in the top nav (desktop and mobile menu). Opens a mailto with the subject "Brand partnership".
+- `brands-cta-hero`: "Email me" in the hero (same mailto).
+- `brands-cta-numbers`: "See the numbers" in the hero (jumps to #audience).
+- `brands-clip`: a clip card opened on YouTube. `clip` is the YouTube video ID.
+- `brands-cta-footer`: "Email me" in the closing panel (same mailto).
+
+## /content-creation-for-startups
+
+- `startup-cta-nav`: "Free 30-min chat" in the top nav (desktop and mobile menu). Opens the "Educational content: free 30-minute chat" Calendly event.
+- `startup-cta-hero`: "Book a free 30-minute chat" in the hero (same Calendly).
+- `startup-cta-work`: "See the work" in the hero (jumps to #work).
+- `startup-clip`: a clip card opened on YouTube. `clip` is the YouTube video ID.
+- `startup-media-kit-numbers`: "media kit" link under the "People are watching" numbers (→ /brand-partnerships#audience).
+- `startup-media-kit-faq`: "brand partnerships" link in the sponsored-post FAQ answer.
+- `startup-media-kit-footer`: "media kit" link in the closing panel.
+- `startup-email`: the email address in the closing panel (mailto, subject "Startup video").
+- `startup-cta-footer`: "Book a free 30-minute chat" in the closing panel.
+- `startup-faq-open`: an FAQ item opened (not closed). `question` is the FAQ id (`cost`, `review`, `camera`, `sponsored`).

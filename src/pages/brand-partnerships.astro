@@ -1,0 +1,442 @@
+---
+// /brand-partnerships: the media kit Jade links in email replies to brands
+// that want YouTube or Instagram content. The general version of
+// /content-creation-for-startups (which stays its own page).
+//
+// Jade's decisions (2026-12-05): rates on request, no prices on the page.
+// Won't promote animal products or anything against his values.
+//
+// Numbers: media-library/Context/Social Media Performance.md (YouTube Studio,
+// Instagram Insights and Facebook's Creator Dashboard, read 2026-11-17), plus
+// public YouTube counts read 2026-12-05 (subscribers, clip views). The
+// tutorial total matches /software-engineering. Update NUMBERS_UPDATED and
+// the stats together.
+import { Image } from 'astro:assets';
+import hillsSelfie from '../assets/about/hills-selfie.jpg';
+import shareImage from '../assets/og/brand-partnerships.jpg';
+import ButtonLink from '../components/button-link.astro';
+import Eyebrow from '../components/eyebrow.astro';
+import { navGroups } from '../components/nav-links';
+import Layout from '../layouts/default-layout.astro';
+import {
+  breadcrumbList,
+  canonicalUrl,
+  personId,
+  websiteId,
+} from '../lib/structured-data';
+
+const NUMBERS_UPDATED = 'Updated December 2026';
+
+// The site's one contact address (Contact nav group), with a subject line.
+const emailAddress = navGroups
+  .find((group) => group.label === 'Contact')!
+  .items.find((item) => item.href.startsWith('mailto:'))!
+  .href.replace('mailto:', '');
+const emailHref = `mailto:${emailAddress}?subject=${encodeURIComponent('Brand partnership')}`;
+
+const stats = [
+  {
+    platform: 'YouTube',
+    href: 'https://www.youtube.com/jadeallencook',
+    value: '5.4K',
+    label: 'subscribers',
+    details: [
+      'Mostly Shorts',
+      '99% new viewers in a recent 28 days',
+      'Top Short: 4.1M views',
+    ],
+  },
+  {
+    platform: 'Instagram',
+    href: 'https://www.instagram.com/jadeallencook/',
+    value: '49K',
+    label: 'views in 30 days',
+    details: [
+      '82% of views from non-followers',
+      'About 2K views per reel',
+      '6.5K followers',
+    ],
+  },
+  {
+    platform: 'Facebook',
+    href: 'https://www.facebook.com/jadeallencook',
+    value: '107K',
+    label: 'views in 28 days',
+    details: ['Reels cross-posted from Instagram', '3.3K engagements in 28 days'],
+  },
+  {
+    platform: 'Coding tutorials',
+    href: '/software-engineering#teaching',
+    value: '165K+',
+    label: 'views',
+    details: [
+      'Web development lessons, 2018 to 2020',
+      'Still finding new people',
+    ],
+  },
+];
+
+const clips = [
+  {
+    id: 't2tUVxaaAo8',
+    kind: 'YouTube Short',
+    title: 'My Halloween tradition: covering my car in fake blood',
+    views: '4.1M',
+    body: 'A 22-second Short I posted on Halloween. A month later it’s still picking up views.',
+  },
+  {
+    id: 'd30ZygbmNHo',
+    kind: 'Review',
+    title: 'Reasons why you shouldn’t buy the Segway X260',
+    views: '97K',
+    body: 'A 24-minute review that covers the downsides too. People trust a review that tells them what to watch out for.',
+  },
+  {
+    id: 'CumOCQyjEvM',
+    kind: 'YouTube Short',
+    title: 'Hifi Walker H2 with custom firmware',
+    views: '33K',
+    body: 'A music player I put custom MinUI firmware and a terminal theme on. Gear, plus a little engineering.',
+  },
+  {
+    id: 'NhYMlbKgQzU',
+    kind: 'Tutorial',
+    title: 'Advanced JavaScript',
+    views: '89K',
+    body: 'My first tutorial, from 2018, and still my most watched. I like explaining how things work.',
+  },
+];
+
+const offers = [
+  {
+    title: 'A dedicated Short or reel',
+    body: 'One vertical video built around your product, posted to YouTube Shorts, Instagram and Facebook.',
+  },
+  {
+    title: 'An integration in a video',
+    body: 'A segment inside a longer YouTube video, where your product fits what I’m already making.',
+  },
+  {
+    title: 'Gear, app and tool reviews',
+    body: 'I use it first, then say what worked and what didn’t. That’s why people believe the good parts.',
+  },
+  {
+    title: 'Usage rights (add-on)',
+    body: 'Want to run the video in your own ads or on your site? Add usage rights to any of the above.',
+  },
+];
+
+// Same building blocks as /about and the homepage.
+const sectionClass = 'py-16 lg:py-24';
+const headingGroupClass = 'flex flex-col gap-3';
+const h2Class = 'text-balance text-3xl font-semibold tracking-tight lg:text-4xl';
+const panelClass =
+  'rounded-3xl border border-border bg-card px-6 py-10 sm:px-10 lg:px-14 lg:py-16';
+const bigButtonClass = 'h-12 px-6 text-base me-0 max-sm:mt-0';
+
+const title = 'Brand Partnerships';
+const fullTitle = 'Brand Partnerships and Media Kit | Jade Allen Cook';
+const description =
+  'Media kit for brands: 4.1M views on one Short, 5.4K YouTube subscribers, 49K Instagram views in 30 days. Honest reviews from an engineer. Rates on request.';
+const pageUrl = canonicalUrl(Astro.url.pathname);
+const schema = [
+  {
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#page`,
+    url: pageUrl,
+    name: fullTitle,
+    description,
+    inLanguage: 'en-US',
+    isPartOf: { '@id': websiteId },
+    about: { '@id': `${pageUrl}#service` },
+    breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: new URL(shareImage.src, Astro.site).href,
+    },
+  },
+  {
+    '@type': 'Service',
+    '@id': `${pageUrl}#service`,
+    name: 'Brand partnerships',
+    serviceType: 'Sponsored video content',
+    description,
+    url: pageUrl,
+    provider: { '@id': personId },
+  },
+  breadcrumbList(pageUrl, [{ name: title, url: pageUrl }]),
+];
+---
+
+<Layout
+  title={title}
+  fullTitle={fullTitle}
+  socialTitle="Jade Allen Cook's media kit for brands"
+  description={description}
+  image={shareImage}
+  imageAlt="Media kit for brands, Jade Allen Cook: honest videos from an engineer who tests it first. 4.1M views on one Short, 5.4K YouTube subscribers, 49K Instagram views in 30 days. A selfie of Jade on a hilltop at golden hour."
+  showFooterCta={false}
+  navCta={{ label: 'Email me', href: emailHref, umamiEvent: 'brands-cta-nav' }}
+  schema={schema}
+>
+  <header
+    class="grid grid-cols-1 items-center gap-10 pb-8 lg:grid-cols-12 lg:gap-16 lg:pt-8 lg:pb-16"
+  >
+    <div class="flex flex-col gap-6 lg:col-span-7">
+      <h1
+        class="text-balance text-5xl font-extrabold tracking-tight sm:text-6xl xl:text-[4.5rem] xl:leading-[1.05]"
+      >
+        Honest videos from an engineer who tests the thing first.
+      </h1>
+      <Eyebrow>Media kit for brands</Eyebrow>
+      <p class="max-w-prose text-lg sm:text-xl">
+        I’m Jade, an AI engineer with 15+ years in software (Apple, Google
+        Cloud, PlayStation) and a creator on YouTube and Instagram. My Halloween
+        Short of my car covered in fake blood has 4.1M views.
+      </p>
+      <p class="max-w-prose text-muted-foreground">
+        When I show a product, I use it for real first, then tell people what I
+        found. This page has my numbers, a few clips and what we could make
+        together. Rates are on request.
+      </p>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <ButtonLink
+          href={emailHref}
+          class={bigButtonClass}
+          data-umami-event="brands-cta-hero"
+        >
+          Email me
+        </ButtonLink>
+        <ButtonLink
+          href="#audience"
+          isSecondary
+          class={bigButtonClass}
+          data-umami-event="brands-cta-numbers"
+        >
+          See the numbers
+        </ButtonLink>
+      </div>
+    </div>
+    <figure class="flex flex-col gap-3 lg:col-span-5">
+      <Image
+        src={hillsSelfie}
+        alt="Jade in a backwards cap and a striped sweater, taking a selfie on a hilltop with green valleys and mountains behind him at golden hour."
+        widths={[480, 760, 1000]}
+        sizes="(min-width: 1024px) 40vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="aspect-[4/3] h-auto w-full rounded-3xl border border-border object-cover shadow-sm"
+      />
+      <figcaption class="text-sm text-muted-foreground">
+        Based in Oakland, California.
+      </figcaption>
+    </figure>
+  </header>
+
+  <section
+    aria-labelledby="audience"
+    class:list={[sectionClass, 'flex scroll-mt-6 flex-col gap-10 border-t border-border']}
+  >
+    <div class={headingGroupClass}>
+      <h2 id="audience" class={h2Class}>Who’s watching</h2>
+      <Eyebrow>{NUMBERS_UPDATED}</Eyebrow>
+      <p class="max-w-prose text-lg">
+        Most of my reach comes from Shorts and reels, and most of it is people
+        who’ve never seen me before. That way your product gets in front of new
+        people, not the same few hundred followers.
+      </p>
+    </div>
+    <ul
+      role="list"
+      class="grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6"
+    >
+      {
+        stats.map((stat) => (
+          <li class="flex flex-col gap-4 rounded-2xl border border-border bg-card p-6 shadow-sm">
+            <h3 class="text-lg font-semibold tracking-tight">
+              <a href={stat.href} class="underline underline-offset-4 hover:text-muted-foreground" {...(stat.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                {stat.platform}
+                {stat.href.startsWith('http') && <span class="sr-only"> (opens in a new tab)</span>}
+              </a>
+            </h3>
+            <p class="flex flex-wrap items-baseline gap-x-2">
+              <span class="text-4xl font-extrabold tracking-tight text-(--ui-accent)">{stat.value}</span>
+              <span class="text-muted-foreground">{stat.label}</span>
+            </p>
+            <ul role="list" class="mt-auto flex list-none flex-col gap-1.5 border-t border-border p-0 pt-4 text-sm text-muted-foreground">
+              {stat.details.map((detail) => <li>{detail}</li>)}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="max-w-prose text-sm text-muted-foreground">
+      From YouTube Studio, Instagram Insights and Facebook’s Creator Dashboard,
+      plus public YouTube counts. {NUMBERS_UPDATED}.
+    </p>
+  </section>
+
+  <section
+    aria-labelledby="clips"
+    class:list={[sectionClass, 'flex flex-col gap-10 border-t border-border']}
+  >
+    <div class={headingGroupClass}>
+      <h2 id="clips" class={h2Class}>A few clips</h2>
+      <Eyebrow>View counts as of December 2026</Eyebrow>
+      <p class="max-w-prose text-lg">
+        A viral Short, an honest review, a bit of gear and a tutorial. Each one
+        opens on YouTube.
+      </p>
+    </div>
+    <ul
+      role="list"
+      class="grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-2"
+    >
+      {
+        clips.map((clip) => (
+          <li class="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-[translate,box-shadow,border-color] duration-200 ease-out hover:border-muted-foreground hover:shadow-lg has-[a:focus-visible]:border-foreground has-[a:focus-visible]:shadow-lg motion-safe:hover:-translate-y-1 motion-safe:has-[a:focus-visible]:-translate-y-1 motion-reduce:transition-none">
+            <div class="overflow-hidden border-b border-border bg-black">
+              <Image
+                src={`https://i.ytimg.com/vi/${clip.id}/maxresdefault.jpg`}
+                alt=""
+                width={1280}
+                height={720}
+                widths={[480, 800]}
+                sizes="(min-width: 768px) 45vw, 100vw"
+                loading="lazy"
+                class="aspect-video h-auto w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04] motion-safe:group-has-[a:focus-visible]:scale-[1.04] motion-reduce:transition-none"
+              />
+            </div>
+            <div class="flex flex-1 flex-col gap-2 p-5">
+              <h3 class="text-xl leading-snug font-semibold tracking-tight text-balance">
+                <a
+                  href={`https://www.youtube.com/watch?v=${clip.id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-umami-event="brands-clip"
+                  data-umami-event-clip={clip.id}
+                  class="rounded-sm after:absolute after:inset-0 after:rounded-2xl after:content-['']"
+                >
+                  {clip.title}
+                  <span class="sr-only">, {clip.views} views (opens YouTube in a new tab)</span>
+                </a>
+              </h3>
+              <p class="order-[-1] text-sm font-semibold tracking-wide text-muted-foreground">
+                {clip.kind}
+              </p>
+              <p class="text-muted-foreground">{clip.body}</p>
+              <div class="mt-auto flex items-center justify-between gap-3 border-t border-border pt-4">
+                <span class="font-semibold" aria-hidden="true">{clip.views} views</span>
+                <span
+                  aria-hidden="true"
+                  class="inline-flex shrink-0 items-center gap-1.5 font-semibold text-(--ui-accent)"
+                >
+                  Watch
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.25"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="size-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1 motion-safe:group-has-[a:focus-visible]:translate-x-1 motion-reduce:transition-none"
+                    ><path d="M5 12h14M13 6l6 6-6 6" /></svg
+                  >
+                </span>
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section
+    aria-labelledby="offers"
+    class:list={[sectionClass, 'flex flex-col gap-10 border-t border-border']}
+  >
+    <div class={headingGroupClass}>
+      <h2 id="offers" class={h2Class}>What we could make</h2>
+      <Eyebrow>Four ways to work together</Eyebrow>
+      <p class="max-w-prose text-lg">
+        I think technology should meet people where they are. A good sponsored
+        video does the same thing: a real person using your product in a real
+        place, filmed by someone who knows how it works.
+      </p>
+    </div>
+    <ol
+      role="list"
+      class="grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6"
+    >
+      {
+        offers.map((offer, i) => (
+          <li class="flex flex-col gap-3 rounded-2xl border border-border bg-card p-6 shadow-sm">
+            <span
+              aria-hidden="true"
+              class="flex size-10 items-center justify-center rounded-full bg-(--ui-accent) font-semibold text-background"
+            >
+              {i + 1}
+            </span>
+            <h3 class="text-xl font-semibold tracking-tight text-balance">{offer.title}</h3>
+            <p class="text-muted-foreground">{offer.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section
+    aria-labelledby="values"
+    class:list={[sectionClass, 'grid grid-cols-1 gap-6 border-t border-border lg:grid-cols-12 lg:gap-16']}
+  >
+    <div class:list={[headingGroupClass, 'lg:col-span-4']}>
+      <h2 id="values" class={h2Class}>What I won’t promote</h2>
+      <Eyebrow>Good to know up front</Eyebrow>
+    </div>
+    <div class="flex flex-col gap-4 lg:col-span-8">
+      <p class="max-w-prose text-lg">
+        Animal products (I eat vegan), or anything that works against the
+        people and neighborhoods I care about. Outside of work I build free
+        tools for mutual aid groups with friends, like the ones on my <a href="/community">community page</a>.
+      </p>
+      <p class="max-w-prose text-muted-foreground">
+        If your product makes everyday tech easier or is just plain fun to use,
+        we’ll probably get along.
+      </p>
+    </div>
+  </section>
+
+  <section
+    aria-labelledby="contact"
+    class:list={[
+      panelClass,
+      'mb-16 grid grid-cols-1 items-end gap-8 lg:mb-24 lg:grid-cols-12 lg:gap-16',
+    ]}
+  >
+    <div class="flex flex-col gap-6 lg:col-span-7">
+      <div class={headingGroupClass}>
+        <h2 id="contact" class={h2Class}>Let’s make something.</h2>
+        <Eyebrow>Rates on request</Eyebrow>
+      </div>
+      <p class="max-w-prose text-lg">
+        Send me a few lines about your product and what you have in mind. I’ll
+        reply with ideas and rates.
+      </p>
+      <p class="max-w-prose text-muted-foreground">
+        Working on a startup product video instead? Here’s how I make <a href="/content-creation-for-startups">developer-led product videos for startups</a>.
+      </p>
+    </div>
+    <div class="flex flex-col gap-3 lg:col-span-5">
+      <ButtonLink
+        href={emailHref}
+        class={`${bigButtonClass} lg:w-full`}
+        data-umami-event="brands-cta-footer"
+      >
+        Email me
+      </ButtonLink>
+      <p class="text-center text-sm break-words text-muted-foreground">
+        {emailAddress}
+      </p>
+    </div>
+  </section>
+</Layout>

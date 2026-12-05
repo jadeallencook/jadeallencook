@@ -60,7 +60,14 @@ src/
                            examples, no links), dev-teams call. Story data + sources in
                            src/components/dev-teams/real-example-story.ts; every time/number must match
                            GitHub and Discord. SHOW_NAV_OPENER there toggles the #82 opener.
-    content-creation-for-startups.astro
+    content-creation-for-startups.astro → content creation as a service for startups (redone 2026-12-05):
+                           why an engineer, what I make, work (YouTube link-out cards + numbers), how it
+                           works (4 steps), FAQ, free 30-minute chat (Calendly). No prices. Its numbers
+                           card shares figures with /brand-partnerships: update both together
+    brand-partnerships.astro → media kit for brands (Jade, 2026-12-05): audience stats, 4 clips (link-out
+                           cards, no embeds), offers, "What I won't promote", Email me. Rates on request,
+                           never prices. Numbers + sources at the top of the file (NUMBERS_UPDATED).
+                           Jade links it in email replies to brand pitches. Footer: Other work
     games.astro          → games first (every game's "See all games" links to
                            https://www.jadeallencook.com/games), then the second offer,
                            "Got an idea? Let's build it" (walkthrough, commit chart, free call)
@@ -85,7 +92,7 @@ src/
 public/robots.txt        → allow all + Sitemap line
 og/games.html            → source for the /games link preview image
 og/community.html        → source for the /community link preview image
-og/home.html, og/time-back.html, og/ai-assistant-for-real-estate-agents.html, og/ai-for-dev-teams.html, og/real-example.html, og/gptbot-crawled-my-free-side-project.html, og/software-engineering.html, og/about.html → sources for src/assets/og/*.jpg (share images; /blog reuses the article's)
+og/home.html, og/time-back.html, og/ai-assistant-for-real-estate-agents.html, og/ai-for-dev-teams.html, og/real-example.html, og/brand-partnerships.html, og/content-creation-for-startups.html, og/gptbot-crawled-my-free-side-project.html, og/software-engineering.html, og/about.html → sources for src/assets/og/*.jpg (share images; /blog reuses the article's)
 components.json          → shadcn CLI config
 .claude/
   components.md       → component props and usage

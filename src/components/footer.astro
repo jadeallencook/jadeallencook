@@ -41,6 +41,7 @@ const otherWorkLinks: Array<{ label: string; href: string; umamiEvent?: string }
     label: 'Product videos for startups',
     href: '/content-creation-for-startups',
   },
+  { label: 'Brand partnerships (media kit)', href: '/brand-partnerships' },
   { label: 'Games', href: '/games' },
   { label: 'Community tools', href: '/community' },
 ];
@@ -149,7 +150,6 @@ const resourceLinks = [
   <Separator />
 
   <p class="m-0 text-muted-foreground">
-    &copy; {new Date().getFullYear()} Jade Allen Cook · Oakland, CA · {JOB_TITLE},
-    {SPECIALTY}
+    &copy; {new Date().getFullYear()} Jade Allen Cook · Oakland, CA · {`${JOB_TITLE}, ${SPECIALTY}`}
   </p>
 </footer>
