@@ -59,6 +59,9 @@ export const navGroups: NavGroup[] = [
       { label: 'Get Hours Back: How It Works', href: '/time-back' },
       { label: 'AI Workflows for Dev Teams', href: '/ai-for-dev-teams' },
       { label: 'See a Real Example', href: '/ai-for-dev-teams/real-example', umamiEvent: 'nav-real-example' },
+      // Jade 2026-12-05: "I'm not seeing these pages in the navigation bar".
+      { label: 'Product Videos for Startups', href: '/content-creation-for-startups', umamiEvent: 'nav-startup-videos' },
+      { label: 'Brand Partnerships', href: '/brand-partnerships', umamiEvent: 'nav-brand-partnerships' },
       {
         label: 'Software Engineering',
         href: '/software-engineering',

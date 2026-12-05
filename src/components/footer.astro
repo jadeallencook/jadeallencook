@@ -9,7 +9,7 @@ import {
   resumeLink,
 } from './nav-links';
 import { Separator } from './ui/separator';
-import { JOB_TITLE, SPECIALTY } from '../lib/positioning';
+import { FOOTER_TITLE } from '../lib/positioning';
 
 interface Props {
   /** Hide the CTA block on pages that have their own contact form. */
@@ -150,6 +150,6 @@ const resourceLinks = [
   <Separator />
 
   <p class="m-0 text-muted-foreground">
-    &copy; {new Date().getFullYear()} Jade Allen Cook · Oakland, CA · {`${JOB_TITLE}, ${SPECIALTY}`}
+    &copy; {new Date().getFullYear()} Jade Allen Cook · Oakland, CA · {FOOTER_TITLE}
   </p>
 </footer>

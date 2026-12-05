@@ -34,10 +34,14 @@ src/
   lib/
     utils.ts             → cn() helper (clsx + tailwind-merge)
     structured-data.ts   → site-level JSON-LD (Person, WebSite), canonicalUrl(), breadcrumbList(), priceNumber(), faqPage(), profilePage()
-    positioning.ts       → JOB_TITLE ("AI Engineer"), SPECIALTY, HEADLINE (the LinkedIn
-                           headline, exact), KNOWS_ABOUT. Feeds the site-wide Person schema,
-                           the footer, /about and /software-engineering. Change them here only.
-                           Story order (Jade, 2026-12-04): AI engineer → 15+ years of software
+    positioning.ts       → JOB_TITLE ("Software Engineer"), TITLE_LINE ("Software Engineer |
+                           Agentic Workflows for Software Teams", the Person jobTitle), FOOTER_TITLE,
+                           HEADLINE (the LinkedIn headline, exact), KNOWS_ABOUT. Feeds the site-wide
+                           Person schema, the footer, /about and /software-engineering. Change them
+                           here only. Title (Jade, 2026-12-05): Software Engineer, replacing "AI
+                           Engineer" (PR #81). In sentences: "a software engineer who builds agentic
+                           workflows". Small-business pages keep plain words ("an AI assistant
+                           that..."), no "agentic". Story order: software engineer building agentic workflows → 15+ years of software
                            engineering → deep frontend → accessibility as the through-line
                            ("Good design is accessible design", Jade's own line).
     analytics.ts         → track(): guarded umami.track for events a data-umami-event attribute can't express.
