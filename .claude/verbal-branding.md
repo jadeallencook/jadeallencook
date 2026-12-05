@@ -150,7 +150,7 @@ Copy that lives entirely at the feature level is a spec sheet. Copy at the outco
 
 People don't buy what you do. They buy why you do it. The "what" only confirms a decision already made from something deeper.
 
-Apple doesn't open with computers. They open with a belief: "We believe in challenging the status quo." The computer is just the current expression of that belief. Jade's equivalent is already in the CLAUDE.md core belief: **technology should meet people where they are.** Every service — engineering, auditing, tutoring — is the same belief applied differently.
+Apple doesn't open with computers. They open with a belief: "We believe in challenging the status quo." The computer is just the current expression of that belief. Jade's equivalent is the core belief above: **technology should meet people where they are.** Every service — engineering, auditing, tutoring — is the same belief applied differently.
 
 In practice: resist the urge to front-load credentials or service lists. Open from the belief. The credentials land harder once the reader is already nodding.
 

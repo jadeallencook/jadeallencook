@@ -1,8 +1,6 @@
 # Claude Instructions
 
-## After every prompt
-
-Update this file and any relevant `.claude/` docs with new learnings — components added, conventions discovered, decisions made. Do this without being asked.
+`CLAUDE.md` is a symlink to this file. Keep it and the `.claude/` docs current when components, conventions or decisions change.
 
 ---
 
