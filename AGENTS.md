@@ -66,6 +66,12 @@ src/
     games.astro          → games first (every game's "See all games" links to
                            https://www.jadeallencook.com/games), then the second offer,
                            "Got an idea? Let's build it" (walkthrough, commit chart, free call)
+    games/acey-deucey/privacy.astro → privacy policy for the Acey-Deucey Backgammon iPhone app
+    games/acey-deucey/support.astro → support page (game, FAQ + FAQPage JSON-LD, email help) for the same app.
+                           App Store Connect points at both exact URLs (www.jadeallencook.com/games/acey-deucey/...):
+                           don't move or rename them. Copy matches an audit of the app's code (no data collected,
+                           on-device storage only, iOS share sheet); update the pages first if the app changes.
+                           Contact is the site's only mailto. Don't link the game's GitHub repos (private).
     community.astro      → Techletariats, Communalists, Fedbook (same cards as games)
     software-engineering.astro → résumé/portfolio page for recruiters (experience explorer, skills with
                            proof, "How I check a page" demo, tutorials, recruiter call). Components and

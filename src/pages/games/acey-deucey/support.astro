@@ -1,0 +1,259 @@
+---
+// /games/acey-deucey/support: support page for the Acey-Deucey Backgammon
+// iPhone app. App Store Connect points at this exact URL
+// (https://www.jadeallencook.com/games/acey-deucey/support), so don't move it.
+// Facts match the app's code (apps/mobile, 2026-12-04); privacy details live
+// on ./privacy.astro. Don't link the game's GitHub repos (they're private).
+import { Image } from 'astro:assets';
+import share from '../../../assets/games/share.jpg';
+import jadeCook from '../../../assets/games/acey-deucey-story/jade-cook-avatar.jpg';
+import jayMoney from '../../../assets/games/acey-deucey-story/jay-money-avatar.jpg';
+import minnowMike from '../../../assets/games/acey-deucey-story/minnow-mike-avatar.jpg';
+import minnowPro from '../../../assets/games/acey-deucey-story/minnow-pro-avatar.jpg';
+import ButtonLink from '../../../components/button-link.astro';
+import { navGroups } from '../../../components/nav-links';
+import Layout from '../../../layouts/default-layout.astro';
+import {
+  breadcrumbList,
+  canonicalUrl,
+  faqPage,
+  personId,
+  websiteId,
+} from '../../../lib/structured-data';
+
+const title = 'Acey-Deucey Backgammon Support';
+const description =
+  'Help with Acey-Deucey Backgammon for iPhone: how the game works, answers to common questions, and how to email Jade if something goes wrong.';
+
+const email = navGroups
+  .find((group) => group.label === 'Contact')!
+  .items.find((item) => item.href.startsWith('mailto:'))!;
+const emailAddress = email.href.replace('mailto:', '');
+// Prefilled so people send what's needed to reproduce a problem.
+const emailHref = `${email.href}?subject=${encodeURIComponent(
+  'Acey-Deucey Backgammon support'
+)}&body=${encodeURIComponent('iPhone model:\niOS version:\nWhat happened:\n')}`;
+
+const privacyHref = '/games/acey-deucey/privacy';
+
+const pageUrl = canonicalUrl(Astro.url.pathname);
+const gamesUrl = canonicalUrl('/games');
+
+const tables = [
+  { name: 'Minnow Mike', stake: '$1', place: 'in his garage', avatar: minnowMike },
+  { name: 'Jade', stake: '$10', place: 'in Joshua Tree', avatar: jadeCook },
+  { name: 'Jay Money', stake: '$20', place: 'at his house', avatar: jayMoney },
+  { name: 'Minnow Pro', stake: '$100', place: 'at the casino', avatar: minnowPro },
+];
+
+// Rendered below and fed to the FAQPage JSON-LD, so the two always match.
+// `link` turns the end of an answer into a link on the page.
+const faqs: Array<{ id: string; q: string; a: string; link?: { text: string; href: string } }> = [
+  {
+    id: 'real-money',
+    q: 'Is it real money?',
+    a: "No. Every dollar in the game is pretend. There's no real-money gambling, no in-app purchases and no prizes, and the app is free.",
+  },
+  {
+    id: 'progress',
+    q: "Where's my progress saved?",
+    a: "On your phone, in the app's own storage. Your balance, record, games in progress and settings never leave it. Deleting the app deletes them.",
+  },
+  {
+    id: 'reset',
+    q: "I'm broke. How do I start over?",
+    a: "Tap “Start over with $20” at the bottom of the home screen. That resets your money, record and games. Or pull up a chair at Minnow Mike's $1 table. It's always open, since he runs a tab.",
+  },
+  {
+    id: 'internet',
+    q: 'Does it need the internet?',
+    a: 'No. It plays fully offline, so it works in airplane mode too.',
+  },
+  {
+    id: 'data',
+    q: 'Do you collect my data?',
+    a: 'No. The app collects nothing. The privacy policy has the details.',
+    link: { text: 'The privacy policy has the details.', href: privacyHref },
+  },
+];
+
+const schema = [
+  {
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#page`,
+    url: pageUrl,
+    name: title,
+    description,
+    inLanguage: 'en-US',
+    isPartOf: { '@id': websiteId },
+    author: { '@id': personId },
+    publisher: { '@id': personId },
+    breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+  },
+  breadcrumbList(pageUrl, [
+    { name: 'Games', url: gamesUrl },
+    { name: 'Acey-Deucey support', url: pageUrl },
+  ]),
+  faqPage(
+    pageUrl,
+    faqs.map(({ q, a }) => ({ q, a }))
+  ),
+];
+
+const h2Class = 'text-balance text-2xl font-semibold tracking-tight sm:text-3xl';
+const sectionClass = 'flex flex-col gap-4 border-t border-border pt-8';
+const textLinkClass = 'text-foreground underline underline-offset-4';
+const buttonClass = 'h-12 px-6 text-base me-0 max-sm:mt-0';
+---
+
+<Layout
+  title={title}
+  description={description}
+  socialTitle="Acey-Deucey Backgammon support"
+  image={share}
+  imageAlt="Scenes from Let's Shoot Dice, Acey-Deucey, Thirty-One, and Cup-Tac-Toe above the words Pick Your Next Game. Got an idea? Let's build it."
+  showFooterCta={false}
+  schema={schema}
+>
+  <header class="flex max-w-prose flex-col gap-6 pb-10 lg:pt-4">
+    <nav aria-label="Breadcrumb" class="text-sm">
+      <ol
+        role="list"
+        class="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-muted-foreground"
+      >
+        <li>
+          <a
+            href="/games"
+            class={textLinkClass}
+            data-umami-event="acey-support-games"
+            data-umami-event-place="breadcrumb">Games</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Acey-Deucey support</li>
+      </ol>
+    </nav>
+    <div class="flex flex-col gap-3">
+      <h1 class="text-balance text-4xl font-extrabold tracking-tight lg:text-5xl">
+        Acey-Deucey Backgammon support
+      </h1>
+      <p class="order-[-1] mb-0 font-semibold tracking-wide text-muted-foreground">
+        For the iPhone app
+      </p>
+    </div>
+    <p class="text-lg sm:text-xl">
+      Stuck on a rule, out of pretend money, or found a bug? Most answers are
+      below, and you can always email me.
+    </p>
+    <div class="flex flex-col gap-3 sm:flex-row">
+      <ButtonLink
+        href={emailHref}
+        class={buttonClass}
+        data-umami-event="acey-support-email"
+        data-umami-event-place="hero">Email support</ButtonLink
+      >
+      <ButtonLink
+        href={privacyHref}
+        isSecondary
+        class={buttonClass}
+        data-umami-event="acey-support-privacy"
+        data-umami-event-place="hero">Read the privacy policy</ButtonLink
+      >
+    </div>
+  </header>
+
+  <div class="flex max-w-prose flex-col gap-12 pb-16 text-lg lg:pb-24">
+    <section aria-labelledby="the-game" class={sectionClass}>
+      <h2 id="the-game" class={h2Class}>The game</h2>
+      <p>
+        Acey-deucey is the classic US Navy take on backgammon. Every piece
+        starts off the board, and you bring them in as you roll. In the app you
+        play four computer opponents, each at their own table with their own
+        pretend stakes:
+      </p>
+      <ul role="list" class="grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2">
+        {
+          tables.map((table) => (
+            <li class="flex items-center gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm">
+              <Image
+                src={table.avatar}
+                alt=""
+                width={56}
+                height={56}
+                densities={[1, 2]}
+                class="size-14 shrink-0 rounded-full border-2 border-(--ui-accent) object-cover"
+              />
+              <div class="flex min-w-0 flex-col">
+                <span class="font-semibold">{table.name}</span>
+                <span class="text-base text-muted-foreground">
+                  {table.stake} {table.place}
+                </span>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <p>
+        There's a doubling cube, a “How to play” tutorial to learn the rules,
+        and sound and haptics you can turn on or off. It plays fully offline.
+      </p>
+    </section>
+
+    <section aria-labelledby="questions" class={sectionClass}>
+      <h2 id="questions" class={h2Class}>Common questions</h2>
+      <dl class="m-0 flex flex-col gap-6">
+        {
+          faqs.map((faq) => (
+            <div id={faq.id} class="flex flex-col gap-1.5">
+              <dt class="text-xl font-semibold">{faq.q}</dt>
+              <dd class="m-0">
+                {faq.link ? (
+                  <>{faq.a.replace(faq.link.text, '')}<a href={faq.link.href} class={textLinkClass} data-umami-event="acey-support-privacy" data-umami-event-place="faq">{faq.link.text.replace(/\.$/, '')}</a>.</>
+                ) : (
+                  faq.a
+                )}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section aria-labelledby="get-help" class={sectionClass}>
+      <h2 id="get-help" class={h2Class}>Still need help?</h2>
+      <p>
+        Email me at <a
+          href={emailHref}
+          data-umami-event="acey-support-email"
+          data-umami-event-place="text">{emailAddress}</a
+        > and I'll take a look. It helps to include:
+      </p>
+      <ul role="list" class="flex list-disc flex-col gap-1.5 ps-6 marker:text-muted-foreground">
+        <li>Your iPhone model</li>
+        <li>Your iOS version (Settings › General › About)</li>
+        <li>What happened, and what you were doing when it did</li>
+      </ul>
+      <div>
+        <ButtonLink
+          href={emailHref}
+          class={buttonClass}
+          data-umami-event="acey-support-email"
+          data-umami-event-place="help">Email support</ButtonLink
+        >
+      </div>
+      <p class="pt-4">
+        <a
+          href={privacyHref}
+          data-umami-event="acey-support-privacy"
+          data-umami-event-place="footer">Privacy policy</a
+        >
+        <span aria-hidden="true" class="px-2 text-muted-foreground">·</span>
+        <a
+          href="/games"
+          data-umami-event="acey-support-games"
+          data-umami-event-place="footer">See all games</a
+        >
+      </p>
+    </section>
+  </div>
+</Layout>
