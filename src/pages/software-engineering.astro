@@ -30,7 +30,7 @@ import ExperienceExplorer from '../components/software-engineering/experience-ex
 import { roleById, roles } from '../components/software-engineering/roles';
 import TutorialPlayer from '../components/software-engineering/tutorial-player.astro';
 import Layout from '../layouts/default-layout.astro';
-import { JOB_TITLE } from '../lib/positioning';
+import { TITLE_LINE } from '../lib/positioning';
 import {
   breadcrumbList,
   canonicalUrl,
@@ -190,11 +190,13 @@ const teachingAtWork = [
   { role: 'early-roles', text: 'A scripted, filmed and edited tutorial for every analytics insight at Diib.' },
 ];
 
-const title = `${JOB_TITLE}, Frontend & Accessibility`;
+const title = TITLE_LINE;
+// The <title> drops "for Software Teams" to stay near 60 characters.
+const fullTitle = 'Software Engineer | Agentic Workflows | Jade Allen Cook';
 const description =
-  'AI engineer setting up agentic workflows, on 15+ years of software engineering and accessible frontends for Apple, Google Cloud and PlayStation. Résumé.';
+  'Software engineer who builds agentic workflows for software teams, with 15+ years of accessible frontends for Apple, Google Cloud and PlayStation. Résumé.';
 const imageAlt =
-  'Good design is accessible design. Jade Allen Cook, AI engineer with 15+ years of software engineering: agentic workflows for software teams, built on accessible frontends for Apple, Google Cloud, PlayStation and CLEAR. A timeline of roles from 2009 to today, and four accessibility checks: keyboard only, screen reader, contrast and captions.';
+  'Good design is accessible design. Jade Allen Cook, software engineer with 15+ years in software: agentic workflows for software teams, built on accessible frontends for Apple, Google Cloud, PlayStation and CLEAR. A timeline of roles from 2009 to today, and four accessibility checks: keyboard only, screen reader, contrast and captions.';
 
 // JSON-LD: a ProfilePage about Jade, plus details that merge into the
 // site-level Person by @id, and a breadcrumb. Only facts shown on this page.
@@ -206,7 +208,7 @@ const schema = [
     '@type': 'ProfilePage',
     '@id': `${pageUrl}#page`,
     url: pageUrl,
-    name: `${title} | Jade Allen Cook`,
+    name: `Jade Allen Cook, ${title}`,
     description,
     inLanguage: 'en-US',
     isPartOf: { '@id': websiteId },
@@ -240,6 +242,7 @@ const schema = [
 
 <Layout
   title={title}
+  fullTitle={fullTitle}
   description={description}
   image={shareImage}
   imageAlt={imageAlt}
@@ -253,7 +256,7 @@ const schema = [
       <h1 class="text-balance text-5xl font-extrabold tracking-tight sm:text-6xl xl:text-[4.75rem] xl:leading-[1.05]">
         I build AI workflows and interfaces that work for everyone.
       </h1>
-      <Eyebrow>{JOB_TITLE} · 15+ years of software engineering</Eyebrow>
+      <Eyebrow>Software engineer · Agentic workflows for software teams</Eyebrow>
       <p class="max-w-prose text-lg sm:text-xl">
         I set up agentic workflows across product, design, development and testing, inside a team’s own repo and tools. I’m not new to this: more than fifteen years of React, Angular and TypeScript, building interfaces for teams at Apple, PlayStation, CLEAR and Google Cloud, so I know how real teams ship.
       </p>

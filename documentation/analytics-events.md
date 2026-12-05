@@ -150,6 +150,8 @@ All carry `chapter`, a chapter id from `src/components/about/story-timeline.astr
 
 - `nav-blog`: the "Blog" link (top-level next to About, the phone menu, and the footer's Other work).
 - `nav-real-example`: "See a Real Example" in the Services dropdown (desktop + phone menu) and "A real example, idea to live" in the footer.
+- `nav-startup-videos`: "Product Videos for Startups" in the Services dropdown (desktop + phone menu).
+- `nav-brand-partnerships`: "Brand Partnerships" in the Services dropdown (desktop + phone menu).
 
 Other nav links don't send events; add `umamiEvent` to a `NavLink` in `src/components/nav-links.ts` and the desktop dropdown, phone menu and footer pass it through.
 
