@@ -7,7 +7,7 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from './ui/navigation-menu';
-import { aboutLink, isExternalNavLink, navGroups } from './nav-links';
+import { aboutLink, blogLink, isExternalNavLink, navGroups } from './nav-links';
 
 export function DesktopNavMenu() {
   return (
@@ -24,6 +24,8 @@ export function DesktopNavMenu() {
                     <NavigationMenuLink
                       href={item.href}
                       closeOnClick
+                      data-umami-event={item.umamiEvent}
+                      data-umami-event-place={item.umamiEvent ? 'desktop' : undefined}
                       target={isExternalNavLink(item.href) ? '_blank' : undefined}
                       rel={
                         isExternalNavLink(item.href)
@@ -39,13 +41,23 @@ export function DesktopNavMenu() {
             </NavigationMenuContent>
           </NavigationMenuItem>
         ))}
-        {/* A plain link, not a dropdown: About is one page. */}
+        {/* Plain links, not dropdowns: About and Blog are one page each. */}
         <NavigationMenuItem>
           <NavigationMenuLink
             href={aboutLink.href}
             className={navigationMenuTriggerStyle()}
           >
             {aboutLink.label}
+          </NavigationMenuLink>
+        </NavigationMenuItem>
+        <NavigationMenuItem>
+          <NavigationMenuLink
+            href={blogLink.href}
+            className={navigationMenuTriggerStyle()}
+            data-umami-event={blogLink.umamiEvent}
+            data-umami-event-place="desktop"
+          >
+            {blogLink.label}
           </NavigationMenuLink>
         </NavigationMenuItem>
       </NavigationMenuList>

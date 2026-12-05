@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- Source for src/assets/og/real-example.jpg (link preview for /ai-for-dev-teams/real-example).
+     Real times and PR numbers from the page's replay (December 4, 2026, Pacific).
+     Re-render from the repo root:
+     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --allow-file-access-from-files --screenshot=og/real-example.png "file://$PWD/og/real-example.html" && sips -s format jpeg -s formatOptions 86 og/real-example.png --out src/assets/og/real-example.jpg && rm og/real-example.png -->
+<meta charset="utf-8" />
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #0b0f11; color: #fff; font-family: system-ui, sans-serif; position: relative; }
+  body::before { content: ''; position: absolute; right: -220px; top: -260px; width: 860px; height: 860px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 120, 190, 0.32), rgba(0, 89, 138, 0) 100%); }
+  .text { position: absolute; left: 72px; top: 68px; bottom: 60px; width: 540px; display: flex; flex-direction: column; }
+  h1 { font-size: 72px; line-height: 1.02; font-weight: 800; letter-spacing: -0.035em; }
+  .sub { margin-top: 26px; font-size: 29px; line-height: 1.3; color: #b4bcc4; }
+  .by { margin-top: auto; display: flex; align-items: center; gap: 16px; font-size: 26px; }
+  .by b { font-weight: 700; }
+  .by span { color: #b4bcc4; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: #5b6770; }
+  .tl { position: absolute; right: 64px; top: 52px; width: 500px; display: flex; flex-direction: column; gap: 12px; }
+  .row { display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: center; }
+  .time { font-size: 19px; color: #a9b3ba; text-align: right; font-variant-numeric: tabular-nums; }
+  .card { border-radius: 18px; background: #161d21; border: 1px solid #2a3236; padding: 13px 18px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4); display: flex; flex-direction: column; gap: 6px; }
+  .chip { align-self: flex-start; font-size: 14px; font-weight: 700; color: #38bdf8; border: 1.5px solid #38bdf8; border-radius: 99px; padding: 1px 10px; }
+  .line { font-size: 21px; font-weight: 600; line-height: 1.25; }
+  .card.live { background: #38bdf8; border-color: #38bdf8; }
+  .card.live .chip { color: #0b0f11; border-color: #0b0f11; }
+  .card.live .line { color: #0b0f11; font-weight: 800; }
+</style>
+<div class="text">
+  <h1>A real feature, from idea to live.</h1>
+  <p class="sub">How I work with an AI teammate. Real messages, real pull requests.</p>
+  <p class="by"><b>Jade Allen Cook</b><i class="dot"></i><span>jadeallencook.com</span></p>
+</div>
+<div class="tl">
+  <div class="row"><span class="time">1:26 PM</span><div class="card"><span class="chip">Idea</span><span class="line">“Is there a name for the kind of work I’m doing?”</span></div></div>
+  <div class="row"><span class="time">1:32 PM</span><div class="card"><span class="chip">Spec</span><span class="line">The 4-layer story: AI → software → frontend → accessibility</span></div></div>
+  <div class="row"><span class="time">1:37 PM</span><div class="card"><span class="chip">Draft PR</span><span class="line">PR #81 opened. Reviewer: Jade</span></div></div>
+  <div class="row"><span class="time">2:50 PM</span><div class="card"><span class="chip">Merged</span><span class="line">Merged by Jade</span></div></div>
+  <div class="row"><span class="time">2:51 PM</span><div class="card live"><span class="chip">Live</span><span class="line">AI Engineer is live</span></div></div>
+</div>

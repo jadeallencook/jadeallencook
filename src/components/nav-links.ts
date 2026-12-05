@@ -27,6 +27,13 @@ export const consultingCall: NavLink = {
   href: 'https://calendly.com/jadeallencook/free-15-minute-call-get-time-back',
 };
 
+// The /ai-for-dev-teams free call (its own 20-minute Calendly event, Jade
+// 2026-12-04). Every CTA on that page uses it; other pages keep consultingCall.
+export const devTeamsCall: NavLink = {
+  label: 'Free 20-min call',
+  href: 'https://calendly.com/jadeallencook/free-20-minute-call-ai-workflows-for-your-dev-team',
+};
+
 // Short label for the nav's highlighted top-right button (default on every page).
 export const consultingCallNav: NavLink = {
   label: 'Free 15-min call',
@@ -35,6 +42,10 @@ export const consultingCallNav: NavLink = {
 
 // The /about page: a top-level nav link (desktop + mobile) and the footer.
 export const aboutLink: NavLink = { label: 'About', href: '/about' };
+
+// The blog: a top-level nav link next to About (desktop + mobile) and the
+// footer (Jade, 2026-12-04: he couldn't find the first post).
+export const blogLink: NavLink = { label: 'Blog', href: '/blog', umamiEvent: 'nav-blog' };
 
 export const resumeLink: NavLink = {
   label: 'Download My Resume',
@@ -47,6 +58,7 @@ export const navGroups: NavGroup[] = [
     items: [
       { label: 'Get Hours Back: How It Works', href: '/time-back' },
       { label: 'AI Workflows for Dev Teams', href: '/ai-for-dev-teams' },
+      { label: 'See a Real Example', href: '/ai-for-dev-teams/real-example', umamiEvent: 'nav-real-example' },
       {
         label: 'Software Engineering',
         href: '/software-engineering',

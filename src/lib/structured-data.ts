@@ -5,6 +5,7 @@
 // Only use facts already shown on the site: names, links and prices come
 // from the same data the pages render, so the markup can't drift from them.
 import { navGroups } from '../components/nav-links';
+import { HEADLINE, JOB_TITLE, KNOWS_ABOUT } from './positioning';
 
 export const SITE_URL = 'https://jadeallencook.com';
 
@@ -49,6 +50,10 @@ export const person: SchemaNode = {
   '@id': personId,
   name: 'Jade Allen Cook',
   url: `${SITE_URL}/`,
+  // Title, one-liner and topics: src/lib/positioning.ts.
+  jobTitle: JOB_TITLE,
+  description: HEADLINE,
+  knowsAbout: KNOWS_ABOUT,
   email: 'mailto:jadeallencook@protonmail.com',
   telephone: '+1-510-255-5233',
   // "Based in Oakland" (the /time-back header).

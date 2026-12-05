@@ -41,6 +41,7 @@ import ButtonLink from '../components/button-link.astro';
 import Eyebrow from '../components/eyebrow.astro';
 import { consultingCall, navGroups } from '../components/nav-links';
 import Layout from '../layouts/default-layout.astro';
+import { JOB_TITLE } from '../lib/positioning';
 import { canonicalUrl, profilePage } from '../lib/structured-data';
 
 // Same building blocks as /time-back and the homepage.
@@ -60,7 +61,7 @@ const onThisPage = [
 ];
 
 const quickFacts = [
-  { term: 'On the web', detail: 'Since before MySpace' },
+  { term: 'Work', detail: JOB_TITLE },
   { term: 'Teams', detail: 'Apple, Google, PlayStation' },
   { term: 'Home', detail: 'West Oakland, CA' },
   { term: 'Sidekick', detail: 'Dilla, my dog' },
@@ -70,7 +71,7 @@ const values = [
   {
     icon: HandHeartIcon,
     title: 'Accessibility',
-    body: 'Before I build anything, I picture someone with a different access need than mine and build for them first. Captions made for Deaf viewers also help everyone watching on a quiet train. It tends to work better for everyone.',
+    body: 'Good design is accessible design. Before I build anything, I picture someone with a different access need than mine and build for them first. Captions made for Deaf viewers also help everyone watching on a quiet train. I bring the same care to the AI tools I set up.',
   },
   {
     icon: UsersThreeIcon,
@@ -198,19 +199,13 @@ const schema = profilePage({
   description,
   imageUrl: new URL(shareImage.src, Astro.site).href,
   personDetails: {
-    jobTitle: 'Frontend software engineer',
-    description:
-      'Frontend software engineer and accessibility specialist who helps small businesses get hours back with AI.',
+    // jobTitle, description and the core knowsAbout come from the site-level
+    // Person (src/lib/positioning.ts); these add what this page shows.
     homeLocation: {
       '@type': 'Place',
       name: 'West Oakland, California',
     },
-    knowsAbout: [
-      'Frontend development',
-      'Web accessibility',
-      'AI assistants and automations',
-      'Photography and video',
-    ],
+    knowsAbout: ['AI assistants and automations', 'Photography and video'],
   },
 });
 ---
@@ -238,8 +233,9 @@ const schema = profilePage({
       <Eyebrow>Born in Michigan, now in West Oakland</Eyebrow>
       <p class="max-w-prose text-lg sm:text-xl">
         I was making web pages before MySpace was a thing, and now I build apps
-        you’ve probably used. These days I help small businesses get hours back
-        with AI, and make games and community tools on the side.
+        you’ve probably used. These days I’m an AI engineer: I set up agentic
+        workflows for software teams, help small businesses get hours back, and
+        make games and community tools on the side.
       </p>
       <p class="max-w-prose text-muted-foreground">
         This is the longer version: where I came from, what I care about, and

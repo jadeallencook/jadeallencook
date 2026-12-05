@@ -12,7 +12,7 @@ import Eyebrow from '../components/eyebrow.astro';
 import HoursBackCalculator from '../components/dev-teams/hours-back-calculator.astro';
 import IdeaToPrFlow from '../components/dev-teams/idea-to-pr-flow.astro';
 import WorkflowMenu from '../components/dev-teams/workflow-menu.astro';
-import { consultingCall } from '../components/nav-links';
+import { devTeamsCall } from '../components/nav-links';
 import Layout from '../layouts/default-layout.astro';
 import { canonicalUrl, faqPage, personId, priceNumber } from '../lib/structured-data';
 
@@ -60,7 +60,7 @@ const timeline = [
   {
     when: 'Week 0',
     title: 'Baseline',
-    body: 'A free 15-minute call, then a 60-minute discovery session. We measure cycle time and review wait, and list where the team loses time.',
+    body: 'A free 20-minute call, then a 60-minute discovery session. We measure cycle time and review wait, and list where the team loses time.',
   },
   {
     when: 'Week 1',
@@ -139,7 +139,7 @@ const panelClass = 'rounded-3xl border border-border bg-card px-6 py-10 sm:px-10
 const bigButtonClass = 'h-12 px-6 text-base me-0 max-sm:mt-0';
 const check = 'M5 12.5l4.5 4.5L19 7.5';
 // Umami event names on this page: see documentation/analytics-events.md.
-const navCta = { label: 'Free 15-min call', href: consultingCall.href, umamiEvent: 'devteams-cta-nav' };
+const navCta = { label: devTeamsCall.label, href: devTeamsCall.href, umamiEvent: 'devteams-cta-nav' };
 
 const jumpLinks = [
   { href: '#follow-an-idea', label: 'Idea to PR' },
@@ -207,10 +207,10 @@ const schema = [
         Someone types an idea in Slack. A few minutes later there’s a draft pull request with screenshots and a preview link, and a person approves it from their phone. I set that up in your repo: the chat bots, the living docs agents read, the MCP connections to your tools, and the review checks that make the output trustworthy.
       </p>
       <p class="max-w-prose text-muted-foreground">
-        I’m a frontend engineer with 15+ years building for Apple, Google and PlayStation, and I run my own business this way every day.
+        I’m an AI engineer with 15+ years of software engineering behind me, most of it building interfaces for Apple, Google Cloud and PlayStation. I work forward-deployed, inside your repo and your tools, and I run my own business this way every day.
       </p>
       <div class="flex flex-col gap-3 sm:flex-row">
-        <ButtonLink href={consultingCall.href} external class={bigButtonClass} data-umami-event="devteams-cta-hero">{consultingCall.label}</ButtonLink>
+        <ButtonLink href={devTeamsCall.href} external class={bigButtonClass} data-umami-event="devteams-cta-hero">Book a free 20-minute call</ButtonLink>
         <ButtonLink href="#follow-an-idea" isSecondary class={bigButtonClass} data-umami-event="devteams-cta-follow-idea">Follow an idea to a PR</ButtonLink>
       </div>
     </div>
@@ -313,6 +313,10 @@ const schema = [
       </p>
     </div>
     <IdeaToPrFlow />
+    <p class="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-border pt-6 text-lg">
+      <span>That’s the shape of it.</span>
+      <a href="/ai-for-dev-teams/real-example" class="font-semibold text-foreground underline underline-offset-4" data-umami-event="devteams-real-example" data-umami-event-place="follow-idea">See a real one, message by message →</a>
+    </p>
   </section>
 
   <section aria-labelledby="workflows" class:list={[sectionClass, 'flex flex-col gap-10 scroll-mt-6']}>
@@ -349,6 +353,9 @@ const schema = [
       <p class="max-w-prose text-lg">
         I send ideas from my phone. Agents read the living docs, do the work in parallel, and open draft pull requests with screenshots and a preview link. I look, then approve or ask for changes. Nothing merges without me.
       </p>
+      <p class="max-w-prose text-lg">
+        <a href="/ai-for-dev-teams/real-example" data-umami-event="devteams-real-example" data-umami-event-place="proof">See a real one: an afternoon of real messages and pull requests, from idea to live</a>.
+      </p>
     </div>
     <div class="flex flex-col gap-6 lg:col-span-6">
       <ul role="list" class="m-0 grid list-none grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border p-0">
@@ -368,8 +375,8 @@ const schema = [
           {[
             'Led the frontend of an internal AI assistant (built on LangChain) used by thousands of employees at a major enterprise software company.',
             'Built ML data-labeling tools for Google Cloud, used to prepare machine-learning training data.',
-            'Hands-on with agentic workflows, context engineering, evals (LangSmith) and persistent context docs.',
-            '15+ years of frontend work for Apple, Google and PlayStation.',
+            'Context engineering every day: persistent context docs, MCP servers and evals (LangSmith) behind agentic workflows that span product, design, development and testing.',
+            '15+ years of software engineering, most of it frontend work for Apple, Google and PlayStation, with accessibility built in from the start.',
           ].map((item) => (
             <li class="flex gap-3">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 size-5 shrink-0 text-(--ui-accent)"><path d={check} /></svg>
@@ -448,7 +455,7 @@ const schema = [
             </li>
           ))}
         </ul>
-        <ButtonLink href={consultingCall.href} external data-umami-event="devteams-cta-pricing" class="h-12 w-full px-6 text-base me-0 max-sm:mt-0 sm:w-fit">Start with a free call</ButtonLink>
+        <ButtonLink href={devTeamsCall.href} external data-umami-event="devteams-cta-pricing" class="h-12 w-full px-6 text-base me-0 max-sm:mt-0 sm:w-fit">Start with a free call</ButtonLink>
       </div>
       <div class="flex flex-col gap-4 lg:col-span-5">
         <div class="flex flex-1 flex-col gap-4 rounded-3xl border border-border p-6 sm:p-8">
@@ -527,7 +534,7 @@ const schema = [
   <section aria-labelledby="book-a-call" class:list={[panelClass, 'mb-16 grid grid-cols-1 items-end gap-8 lg:mb-24 lg:grid-cols-12 lg:gap-16']}>
     <div class="flex flex-col gap-6 lg:col-span-7">
       <div class={headingGroupClass}>
-        <h2 id="book-a-call" class={h2Class}>See if it fits in 15 minutes</h2>
+        <h2 id="book-a-call" class={h2Class}>See if it fits in 20 minutes</h2>
         <Eyebrow>Free call, no pitch deck</Eyebrow>
       </div>
       <p class="max-w-prose text-lg">
@@ -535,7 +542,7 @@ const schema = [
       </p>
     </div>
     <div class="flex flex-col gap-3 lg:col-span-5">
-      <ButtonLink href={consultingCall.href} external class={`${bigButtonClass} lg:w-full`} data-umami-event="devteams-cta-footer">{consultingCall.label}</ButtonLink>
+      <ButtonLink href={devTeamsCall.href} external class={`${bigButtonClass} lg:w-full`} data-umami-event="devteams-cta-footer">Book a free 20-minute call</ButtonLink>
     </div>
   </section>
 </Layout>
