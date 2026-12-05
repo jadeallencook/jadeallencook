@@ -3,8 +3,11 @@
 // iPhone app. App Store Connect points at this exact URL
 // (https://www.jadeallencook.com/games/acey-deucey/privacy), so don't move it.
 // Every claim matches an audit of the app's code (apps/mobile, 2026-12-04):
-// no accounts, analytics, ads, crash SDKs, Firebase, tracking IDs, online
-// play or network requests; only on-device storage and the iOS share sheet.
+// no accounts, analytics SDKs, ads, Firebase, tracking IDs or online play;
+// only on-device storage, the iOS share sheet, and the expo-updates launch
+// check to u.expo.dev. That check sends the platform, runtime version,
+// channel, update IDs, a random install ID (EAS-Client-ID) and, after a
+// fatal JS crash, the error message (expo-updates FileDownloader.swift).
 // If the app changes, update this page (and the effective date) first.
 import share from '../../../assets/games/share.jpg';
 import { navGroups } from '../../../components/nav-links';
@@ -16,7 +19,7 @@ const EFFECTIVE_ISO = '2026-12-04';
 
 const title = 'Acey-Deucey Backgammon Privacy Policy';
 const description =
-  'The Acey-Deucey Backgammon iPhone app collects no data. No accounts, ads, analytics or tracking. Your money, record and games stay on your phone.';
+  'The Acey-Deucey Backgammon iPhone app collects no personal data. No accounts, ads, analytics SDKs or tracking. Your games stay on your phone. The only thing it sends is a check for game updates.';
 
 const email = navGroups
   .find((group) => group.label === 'Contact')!
@@ -50,10 +53,10 @@ const schema = [
 const notInTheApp = [
   'Accounts or sign-in',
   'Ads',
-  'Analytics or crash-reporting tools, Firebase included',
+  'Analytics or ad SDKs, Firebase included',
   'Tracking or advertising IDs',
   'Online or multiplayer play',
-  'Network requests of any kind',
+  'Any network request other than the update check below',
 ];
 
 const onYourPhone = [
@@ -71,7 +74,7 @@ const textLinkClass = 'text-foreground underline underline-offset-4';
 <Layout
   title={title}
   description={description}
-  socialTitle="Acey-Deucey Backgammon privacy policy: the app collects nothing"
+  socialTitle="Acey-Deucey Backgammon privacy policy: no accounts, ads or tracking"
   image={share}
   imageAlt="Scenes from Let's Shoot Dice, Acey-Deucey, Thirty-One, and Cup-Tac-Toe above the words Pick Your Next Game. Got an idea? Let's build it."
   showFooterCta={false}
@@ -104,8 +107,9 @@ const textLinkClass = 'text-foreground underline underline-offset-4';
       </p>
     </div>
     <p class="text-lg sm:text-xl">
-      The short version: the app collects nothing. No accounts, no ads, no
-      analytics, no tracking. Everything it remembers stays on your phone.
+      The short version: no accounts, no ads, no analytics, no tracking.
+      Everything the app remembers stays on your phone. The only thing it
+      sends is a quick check for game updates, with no personal info in it.
     </p>
     <p class="text-muted-foreground">
       Effective <time datetime={EFFECTIVE_ISO}>{EFFECTIVE}</time>
@@ -116,14 +120,50 @@ const textLinkClass = 'text-foreground underline underline-offset-4';
     <section aria-labelledby="collects" class={sectionClass}>
       <h2 id="collects" class={h2Class}>What the app collects</h2>
       <p>
-        Nothing. Acey-Deucey Backgammon doesn't collect, store or send any
-        personal information. It never makes a network request, so it works
-        the same in airplane mode as anywhere else.
+        No personal information. Acey-Deucey Backgammon doesn't ask for,
+        store or send your name, email, contacts, location or anything about
+        your games. It plays fully offline, so it works the same in airplane
+        mode as anywhere else. The one exception is the update check, below.
       </p>
       <p>Here's what's not in the app:</p>
       <ul role="list" class={listClass}>
         {notInTheApp.map((item) => <li>{item}</li>)}
       </ul>
+    </section>
+
+    <section aria-labelledby="updates" class={sectionClass}>
+      <h2 id="updates" class={h2Class}>Checking for game updates</h2>
+      <p>
+        When you open the app and you're online, it asks Expo, the service I
+        use to send out bug fixes, whether there's a newer version of the
+        game's code. If there is, it downloads in the background and kicks in
+        the next time you open the app. The app never waits on this check.
+        With no connection, it's skipped.
+      </p>
+      <p>The check sends:</p>
+      <ul role="list" class={listClass}>
+        <li>Your platform (iOS) and the app's version</li>
+        <li>The IDs of the game updates already on your phone</li>
+        <li>
+          A random ID the app makes when it's installed. It isn't tied to you,
+          your Apple ID or any advertising ID, and it's gone if you delete
+          the app.
+        </li>
+        <li>
+          If the app crashed last time, the error message, so a bad update
+          can be spotted and rolled back
+        </li>
+      </ul>
+      <p>
+        It doesn't send anything about you or your games: no name, email,
+        Apple ID, contacts, location, scores, record or settings. Like any
+        internet request, it also reaches Expo from your IP address. Expo uses
+        this to deliver updates and to show me totals like how many installs
+        got an update and how many crashed. I don't use it to identify or
+        track anyone. Expo handles it under <a
+          href="https://expo.dev/privacy">Expo's privacy policy</a
+        >.
+      </p>
     </section>
 
     <section aria-labelledby="on-your-phone" class={sectionClass}>
@@ -174,7 +214,10 @@ const textLinkClass = 'text-foreground underline underline-offset-4';
 
     <section aria-labelledby="kids" class={sectionClass}>
       <h2 id="kids" class={h2Class}>Kids</h2>
-      <p>The app doesn't collect anything from anyone, kids included.</p>
+      <p>
+        The app doesn't collect personal information from anyone, kids
+        included. The update check works the same way for everyone.
+      </p>
     </section>
 
     <section aria-labelledby="website" class={sectionClass}>
