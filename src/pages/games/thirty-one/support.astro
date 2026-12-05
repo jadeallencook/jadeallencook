@@ -1,0 +1,253 @@
+---
+// /games/thirty-one/support: support page for the Thirty-One
+// iPhone app. App Store Connect points at this exact URL
+// (https://www.jadeallencook.com/games/thirty-one/support), so don't move it.
+// Facts match the app's code (apps/mobile, 2026-12-05) and documentation/app-store-plan.md; privacy details live
+// on ./privacy.astro. Don't link the game's GitHub repos (they're private).
+import share from '../../../assets/games/share.jpg';
+import ButtonLink from '../../../components/button-link.astro';
+import { navGroups } from '../../../components/nav-links';
+import Layout from '../../../layouts/default-layout.astro';
+import {
+  breadcrumbList,
+  canonicalUrl,
+  faqPage,
+  personId,
+  websiteId,
+} from '../../../lib/structured-data';
+
+const title = 'Thirty-One Support';
+const description =
+  'Help with Thirty-One for iPhone and iPad: how to play, the computer opponents, saves, starting over, VoiceOver, and how to email Jade if something goes wrong.';
+
+const email = navGroups
+  .find((group) => group.label === 'Contact')!
+  .items.find((item) => item.href.startsWith('mailto:'))!;
+const emailAddress = email.href.replace('mailto:', '');
+// Prefilled so people send what's needed to reproduce a problem.
+const emailHref = `${email.href}?subject=${encodeURIComponent(
+  'Thirty-One support'
+)}&body=${encodeURIComponent('iPhone model:\niOS version:\nWhat happened:\n')}`;
+
+const privacyHref = '/games/thirty-one/privacy';
+
+const pageUrl = canonicalUrl(Astro.url.pathname);
+const gamesUrl = canonicalUrl('/games');
+
+const opponents = [
+  { name: 'Rosie', style: 'Cautious', note: 'plays it safe' },
+  { name: 'Duke', style: 'Aggressive', note: 'goes all in' },
+  { name: 'Jinx', style: 'Bluffer', note: 'bluffs, and may knock early' },
+];
+
+// Rendered below and fed to the FAQPage JSON-LD, so the two always match.
+// `link` turns the end of an answer into a link on the page.
+const faqs: Array<{ id: string; q: string; a: string; link?: { text: string; href: string } }> = [
+  {
+    id: 'how-to-play',
+    q: 'How do I play?',
+    a: "You're dealt three cards. Get as close to 31 as you can using cards of a single suit (aces count 11, face cards and tens 10). On your turn, draw from the deck or take the face-up card, then throw one back. Like your hand? Knock, and everyone else gets one last turn. Hit 31 and you win the round on the spot. The lowest hand folds a corner of their card. Tap “How to play” on the home screen or in Options for the full rules.",
+  },
+  {
+    id: 'opponents',
+    q: 'Who am I playing against?',
+    a: 'Three computer players, each with their own style: careful Rosie, all-in Duke and Jinx, who bluffs. There is no online play. In Options you can set the computer speed to Relaxed, Normal or Fast.',
+  },
+  {
+    id: 'saves',
+    q: "Where's my game saved?",
+    a: "On your device, in the app's own storage. Your settings, table theme and the game in progress never leave it. Close the app and it picks up right where you left off. Deleting the app deletes them.",
+  },
+  {
+    id: 'reset',
+    q: 'How do I start over?',
+    a: 'Tap the Options button during a game and choose “New game”. That clears the game in progress and deals a fresh one. Your settings and table theme stay as they are.',
+  },
+  {
+    id: 'voiceover',
+    q: 'Does it work with VoiceOver?',
+    a: 'Yes. Buttons, cards, switches and the table theme and speed pickers are labeled, so VoiceOver can read your hand and whose turn it is. If something is missing or confusing, please email me and I will fix it.',
+  },
+  {
+    id: 'internet',
+    q: 'Does it need the internet?',
+    a: "No. It plays fully offline, so it works in airplane mode too. When you're online, it quietly checks for game updates in the background.",
+  },
+  {
+    id: 'data',
+    q: 'Do you collect my data?',
+    a: 'No personal data, no accounts, no ads and no analytics. Your games stay on your device. The only thing the app sends is a check for game updates, with no personal info in it. The privacy policy has the details.',
+    link: { text: 'The privacy policy has the details.', href: privacyHref },
+  },
+];
+
+const schema = [
+  {
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#page`,
+    url: pageUrl,
+    name: title,
+    description,
+    inLanguage: 'en-US',
+    isPartOf: { '@id': websiteId },
+    author: { '@id': personId },
+    publisher: { '@id': personId },
+    breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+  },
+  breadcrumbList(pageUrl, [
+    { name: 'Games', url: gamesUrl },
+    { name: 'Thirty-One support', url: pageUrl },
+  ]),
+  faqPage(
+    pageUrl,
+    faqs.map(({ q, a }) => ({ q, a }))
+  ),
+];
+
+const h2Class = 'text-balance text-2xl font-semibold tracking-tight sm:text-3xl';
+const sectionClass = 'flex flex-col gap-4 border-t border-border pt-8';
+const textLinkClass = 'text-foreground underline underline-offset-4';
+const buttonClass = 'h-12 px-6 text-base me-0 max-sm:mt-0';
+---
+
+<Layout
+  title={title}
+  description={description}
+  socialTitle="Thirty-One support"
+  image={share}
+  imageAlt="Scenes from Let's Shoot Dice, Acey-Deucey, Thirty-One, and Cup-Tac-Toe above the words Pick Your Next Game. Got an idea? Let's build it."
+  showFooterCta={false}
+  schema={schema}
+>
+  <header class="flex max-w-prose flex-col gap-6 pb-10 lg:pt-4">
+    <nav aria-label="Breadcrumb" class="text-sm">
+      <ol
+        role="list"
+        class="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-muted-foreground"
+      >
+        <li>
+          <a
+            href="/games"
+            class={textLinkClass}
+            data-umami-event="t31-support-games"
+            data-umami-event-place="breadcrumb">Games</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Thirty-One support</li>
+      </ol>
+    </nav>
+    <div class="flex flex-col gap-3">
+      <h1 class="text-balance text-4xl font-extrabold tracking-tight lg:text-5xl">
+        Thirty-One support
+      </h1>
+      <p class="order-[-1] mb-0 font-semibold tracking-wide text-muted-foreground">
+        For the iPhone and iPad app
+      </p>
+    </div>
+    <p class="text-lg sm:text-xl">
+      Stuck on a rule, curious about saves, or found a bug? Most answers are
+      below, and you can always email me.
+    </p>
+    <div class="flex flex-col gap-3 sm:flex-row">
+      <ButtonLink
+        href={emailHref}
+        class={buttonClass}
+        data-umami-event="t31-support-email"
+        data-umami-event-place="hero">Email support</ButtonLink
+      >
+      <ButtonLink
+        href={privacyHref}
+        isSecondary
+        class={buttonClass}
+        data-umami-event="t31-support-privacy"
+        data-umami-event-place="hero">Read the privacy policy</ButtonLink
+      >
+    </div>
+  </header>
+
+  <div class="flex max-w-prose flex-col gap-12 pb-16 text-lg lg:pb-24">
+    <section aria-labelledby="the-game" class={sectionClass}>
+      <h2 id="the-game" class={h2Class}>The game</h2>
+      <p>
+        Thirty-One is the classic card game of getting as close to 31 as you
+        can in one suit. In the app you play three computer opponents, each
+        with their own style:
+      </p>
+      <ul role="list" class="grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-3">
+        {
+          opponents.map((opponent) => (
+            <li class="flex flex-col rounded-2xl border border-border bg-card p-4 shadow-sm">
+              <span class="font-semibold">{opponent.name}</span>
+              <span class="text-base text-muted-foreground">
+                {opponent.style}: {opponent.note}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+      <p>
+        There's a “How to play” guide for the rules, house rules including
+        Drop, five table themes, and sound and haptics you can turn on or
+        off. It plays fully offline.
+      </p>
+    </section>
+
+    <section aria-labelledby="questions" class={sectionClass}>
+      <h2 id="questions" class={h2Class}>Common questions</h2>
+      <dl class="m-0 flex flex-col gap-6">
+        {
+          faqs.map((faq) => (
+            <div id={faq.id} class="flex flex-col gap-1.5">
+              <dt class="text-xl font-semibold">{faq.q}</dt>
+              <dd class="m-0">
+                {faq.link ? (
+                  <>{faq.a.replace(faq.link.text, '')}<a href={faq.link.href} class={textLinkClass} data-umami-event="t31-support-privacy" data-umami-event-place="faq">{faq.link.text.replace(/\.$/, '')}</a>.</>
+                ) : (
+                  faq.a
+                )}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section aria-labelledby="get-help" class={sectionClass}>
+      <h2 id="get-help" class={h2Class}>Still need help?</h2>
+      <p>
+        Email me at <a
+          href={emailHref}
+          data-umami-event="t31-support-email"
+          data-umami-event-place="text">{emailAddress}</a
+        > and I'll take a look. It helps to include:
+      </p>
+      <ul role="list" class="flex list-disc flex-col gap-1.5 ps-6 marker:text-muted-foreground">
+        <li>Your iPhone or iPad model</li>
+        <li>Your iOS version (Settings › General › About)</li>
+        <li>What happened, and what you were doing when it did</li>
+      </ul>
+      <div>
+        <ButtonLink
+          href={emailHref}
+          class={buttonClass}
+          data-umami-event="t31-support-email"
+          data-umami-event-place="help">Email support</ButtonLink
+        >
+      </div>
+      <p class="pt-4">
+        <a
+          href={privacyHref}
+          data-umami-event="t31-support-privacy"
+          data-umami-event-place="footer">Privacy policy</a
+        >
+        <span aria-hidden="true" class="px-2 text-muted-foreground">·</span>
+        <a
+          href="/games"
+          data-umami-event="t31-support-games"
+          data-umami-event-place="footer">See all games</a
+        >
+      </p>
+    </section>
+  </div>
+</Layout>
