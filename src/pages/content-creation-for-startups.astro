@@ -166,15 +166,16 @@ const panelClass =
 const bigButtonClass = 'h-12 px-6 text-base me-0 max-sm:mt-0';
 
 const title = 'Content Creation for Startups';
+const fullTitle = 'Startup Product Videos by an Engineer | Jade Allen Cook';
 const description =
-  'Product walkthroughs, honest reviews, team stories and short clips for startups, made by an engineer with 15+ years in software who uses your product first.';
+  'Walkthroughs, honest reviews, team stories and short clips for your startup, made by an engineer with 15+ years in software who uses your product first.';
 const pageUrl = canonicalUrl(Astro.url.pathname);
 const schema = [
   {
     '@type': 'WebPage',
     '@id': `${pageUrl}#page`,
     url: pageUrl,
-    name: `${title} | Jade Allen Cook`,
+    name: fullTitle,
     description,
     inLanguage: 'en-US',
     isPartOf: { '@id': websiteId },
@@ -204,10 +205,11 @@ const schema = [
 
 <Layout
   title={title}
-  socialTitle="Content creation for startups, by Jade Allen Cook"
+  fullTitle={fullTitle}
+  socialTitle="Product videos for startups, by an engineer who's shipped code"
   description={description}
   image={shareImage}
-  imageAlt="Content creation for startups, by Jade Allen Cook. Product videos made by someone who's shipped code: walkthroughs, honest reviews, team stories and short clips. A camera on a tripod recording two people laughing in a small studio."
+  imageAlt="Content creation for startups, Jade Allen Cook: product videos by someone who's shipped code. 15+ years building software, 97K views on one product review, 4.1M views on one Short. Jade grinning behind a Canon camera."
   showFooterCta={false}
   navCta={{
     label: 'Free 30-min chat',

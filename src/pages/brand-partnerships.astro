@@ -135,24 +135,34 @@ const panelClass =
 const bigButtonClass = 'h-12 px-6 text-base me-0 max-sm:mt-0';
 
 const title = 'Brand Partnerships';
+const fullTitle = 'Brand Partnerships and Media Kit | Jade Allen Cook';
 const description =
-  'Media kit for brands: YouTube Shorts, Instagram reels and honest reviews from an engineer and creator. Audience numbers, best clips, rates on request.';
+  'Media kit for brands: 4.1M views on one Short, 5.4K YouTube subscribers, 49K Instagram views in 30 days. Honest reviews from an engineer. Rates on request.';
 const pageUrl = canonicalUrl(Astro.url.pathname);
 const schema = [
   {
     '@type': 'WebPage',
     '@id': `${pageUrl}#page`,
     url: pageUrl,
-    name: `${title} | Jade Allen Cook`,
+    name: fullTitle,
     description,
     inLanguage: 'en-US',
     isPartOf: { '@id': websiteId },
-    about: { '@id': personId },
+    about: { '@id': `${pageUrl}#service` },
     breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
     primaryImageOfPage: {
       '@type': 'ImageObject',
       url: new URL(shareImage.src, Astro.site).href,
     },
+  },
+  {
+    '@type': 'Service',
+    '@id': `${pageUrl}#service`,
+    name: 'Brand partnerships',
+    serviceType: 'Sponsored video content',
+    description,
+    url: pageUrl,
+    provider: { '@id': personId },
   },
   breadcrumbList(pageUrl, [{ name: title, url: pageUrl }]),
 ];
@@ -160,10 +170,11 @@ const schema = [
 
 <Layout
   title={title}
-  socialTitle="Brand partnerships with Jade Allen Cook"
+  fullTitle={fullTitle}
+  socialTitle="Jade Allen Cook's media kit for brands"
   description={description}
   image={shareImage}
-  imageAlt="Brand partnerships with Jade Allen Cook. Honest videos from an engineer who tests the thing first. 4.1M views on one Short, 5.4K YouTube subscribers, 49K Instagram views in 30 days. A selfie of Jade on a hilltop at golden hour."
+  imageAlt="Media kit for brands, Jade Allen Cook: honest videos from an engineer who tests it first. 4.1M views on one Short, 5.4K YouTube subscribers, 49K Instagram views in 30 days. A selfie of Jade on a hilltop at golden hour."
   showFooterCta={false}
   navCta={{ label: 'Email me', href: emailHref, umamiEvent: 'brands-cta-nav' }}
   schema={schema}
