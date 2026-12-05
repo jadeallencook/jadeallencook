@@ -10,7 +10,7 @@
 //   wrap, Home/End. Back/Next keep focus and announce the step through a
 //   polite live region, only after the visitor acts; tab changes don't
 //   (the tab's own name is read). Back is aria-disabled on step 1, never
-//   disabled; Next becomes "Start over" on step 4 and moves focus to the
+//   disabled; Next becomes "Start over" ("Restart" under 360px) on step 4 and moves focus to the
 //   step 1 heading.
 // - Without JS every step renders in order as plain headings and text, and
 //   the tab strip and buttons stay hidden. The inline script below marks the
@@ -40,10 +40,10 @@ const steps = [
   },
 ];
 const visualCard =
-  'flex flex-col gap-4 rounded-2xl border border-border bg-background p-5 md:h-full text-sm shadow-sm sm:p-6';
+  '@container flex flex-col gap-4 rounded-2xl border border-border bg-background p-5 md:h-full text-sm shadow-sm sm:p-6';
 const check = 'M5 12.5l4.5 4.5L19 7.5';
 const buttonBase =
-  'inline-flex h-11 shrink-0 whitespace-nowrap items-center justify-center gap-1.5 rounded-lg border px-5 text-base font-medium transition-colors motion-reduce:transition-none';
+  'inline-flex h-11 w-full max-w-28 whitespace-nowrap items-center justify-center gap-1.5 rounded-lg border px-3 text-base font-medium transition-colors motion-reduce:transition-none sm:px-5';
 ---
 
 <div class="steps mt-10 flex flex-col gap-6 lg:mt-12" data-steps>
@@ -64,7 +64,7 @@ const buttonBase =
           aria-controls={`hiw-panel-${i}`}
           aria-selected={i === 0 ? 'true' : 'false'}
           tabindex={i === 0 ? '0' : '-1'}
-          class="group flex items-start gap-3 rounded-xl border border-border p-3 text-start transition-colors hover:border-muted-foreground hover:bg-background/60 aria-selected:border-(--ui-accent) aria-selected:bg-background aria-selected:shadow-sm aria-selected:ring-1 aria-selected:ring-(--ui-accent) aria-selected:ring-inset motion-reduce:transition-none lg:p-4"
+          class="group flex min-w-0 items-start gap-2.5 rounded-xl border border-border p-3 text-start transition-colors hover:border-muted-foreground hover:bg-background/60 aria-selected:border-(--ui-accent) aria-selected:bg-background aria-selected:shadow-sm aria-selected:ring-1 aria-selected:ring-(--ui-accent) aria-selected:ring-inset motion-reduce:transition-none lg:p-4"
         >
           <span
             aria-hidden="true"
@@ -83,7 +83,7 @@ const buttonBase =
               <path d={check} />
             </svg>
           </span>
-          <span class="pt-1 text-sm leading-snug font-semibold text-foreground sm:text-base sm:leading-snug">
+          <span class="min-w-0 flex-1 pt-1 text-sm leading-snug font-semibold text-pretty wrap-break-word text-foreground sm:text-base sm:leading-snug">
             <span class="sr-only">Step {i + 1}: </span>
             {(s.tab ?? s.title).replace('-', '\u2011')}
             <span class="sr-only" data-done-text />
@@ -114,11 +114,13 @@ const buttonBase =
           <div aria-hidden="true" class="md:col-span-6 lg:col-span-7">
             {i === 0 && (
               <div class={visualCard}>
-                <div class="flex items-center gap-3">
+                {/* Narrow card (phones under ~375px): title drops to its own line under
+                    the icon and timer, so it never squeezes to "Free / 15-minute / call". */}
+                <div class="flex flex-wrap items-center gap-3">
                   <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg>
                   </span>
-                  <span class="flex min-w-0 flex-col leading-tight">
+                  <span class="flex min-w-0 flex-1 flex-col leading-tight @max-[15rem]:order-last @max-[15rem]:basis-full">
                     <span class="font-semibold text-balance text-foreground">Free 15&#8209;minute call</span>
                     <span class="text-muted-foreground">You and Jade</span>
                   </span>
@@ -247,24 +249,24 @@ const buttonBase =
     }
   </div>
 
-  <div class="steps-nav items-center justify-between gap-3 border-t border-border pt-5">
+  <div class="steps-nav grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 border-t border-border pt-5 sm:gap-3">
     <button
       type="button"
       data-back
       aria-disabled="true"
       aria-controls="hiw-panel-0"
-      class={`${buttonBase} cursor-not-allowed border-border bg-background text-muted-foreground aria-[disabled=false]:cursor-pointer aria-[disabled=false]:text-foreground aria-[disabled=false]:hover:bg-muted`}
+      class={`${buttonBase} justify-self-start cursor-not-allowed border-muted-foreground bg-background text-muted-foreground aria-[disabled=false]:cursor-pointer aria-[disabled=false]:text-foreground aria-[disabled=false]:hover:bg-muted`}
     >
       Back
     </button>
-    <p aria-hidden="true" class="whitespace-nowrap max-[24rem]:hidden text-sm text-muted-foreground tabular-nums" data-count>
+    <p aria-hidden="true" class="whitespace-nowrap text-center text-sm text-muted-foreground tabular-nums" data-count>
       1 of {steps.length}
     </p>
     <button
       type="button"
       data-next
       aria-controls="hiw-panel-0"
-      class={`${buttonBase} border-transparent bg-primary text-primary-foreground hover:bg-primary/85`}
+      class={`${buttonBase} justify-self-end border-transparent bg-primary text-primary-foreground hover:bg-primary/85`}
     >
       Next
     </button>
@@ -288,7 +290,7 @@ const buttonBase =
     display: grid;
   }
   [data-enhanced] .steps-nav {
-    display: flex;
+    display: grid;
   }
   /* Phones: only the active step takes space. From md up, all panels
      share one grid cell so the box is as tall as the tallest step and the
@@ -359,7 +361,15 @@ const buttonBase =
       back.setAttribute('aria-disabled', String(index === 0));
       back.setAttribute('aria-controls', panels[index].id);
       next.setAttribute('aria-controls', panels[index].id);
-      next.textContent = index === last ? 'Start over' : 'Next';
+      // Under 360px "Start over" can't fit beside Back and the counter, so
+      // the last step says "Restart" there. Hidden spans aren't part of the
+      // button's name, so it's always read as one label.
+      if (index === last) {
+        next.innerHTML =
+          '<span class="min-[22.5rem]:hidden">Restart</span><span class="max-[22.5rem]:hidden">Start over</span>';
+      } else {
+        next.textContent = 'Next';
+      }
       count.textContent = `${index + 1} of ${tabs.length}`;
     }
 
