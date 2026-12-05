@@ -1,89 +1,576 @@
 ---
+// /content-creation-for-startups: video as a service for startups. Jade makes
+// walkthroughs, reviews, team stories and short clips for or about a
+// startup's product. Its sibling /brand-partnerships is the media kit for
+// sponsored posts on Jade's own channels: link there, don't repeat it.
+//
+// Redone 2026-12-05 (Jade: "Feel free to totally redo it").
+// Sources: the services are the ones this page already offered. The process
+// steps and timing come from Jade's own video "Why Your Business Content
+// Isn't Working" (YouTube pZBSGKYQQ5Y, Aug 2026). Diib is on
+// /software-engineering. The chat is the "Educational content: free
+// 30-minute chat" Calendly event (Google Meet). No prices on the page.
+//
+// Numbers: the same figures as /brand-partnerships (update both together).
+// Clip view counts are public YouTube counts read 2026-12-05.
+import { Image } from 'astro:assets';
 import randyLeeShoot from '../assets/randy-lee-shoot.jpeg';
+import shareImage from '../assets/og/content-creation-for-startups.jpg';
 import ButtonLink from '../components/button-link.astro';
-import Header from '../components/header.astro';
-import { primaryCtas } from '../components/nav-links';
-import SectionSpacer from '../components/section-spacer.astro';
-import Section from '../components/section.astro';
-import YouTubeVideo from '../components/youtube-video.astro';
+import Eyebrow from '../components/eyebrow.astro';
+import { navGroups, primaryCtas } from '../components/nav-links';
 import Layout from '../layouts/default-layout.astro';
+import {
+  breadcrumbList,
+  canonicalUrl,
+  faqPage,
+  personId,
+  websiteId,
+} from '../lib/structured-data';
+
+const NUMBERS_UPDATED = 'December 2026';
+
+const chatHref = primaryCtas.contentShoot.href;
+const chatLabel = 'Book a free 30-minute chat';
+
+// The site's one contact address (Contact nav group), with a subject line.
+const emailAddress = navGroups
+  .find((group) => group.label === 'Contact')!
+  .items.find((item) => item.href.startsWith('mailto:'))!
+  .href.replace('mailto:', '');
+const emailHref = `mailto:${emailAddress}?subject=${encodeURIComponent('Startup video')}`;
+
+const services = [
+  {
+    title: 'Walkthroughs and explainers',
+    body: 'Onboarding videos, feature walkthroughs and technical explainers you can put in your docs, your product and on search. A user who gets stuck usually doesn’t email support. They just stop using it.',
+  },
+  {
+    title: 'Honest reviews on my channel',
+    body: 'I use your product as a developer, then publish a hands-on review where your future users are already watching. I say what worked and what didn’t, so people believe the good parts.',
+  },
+  {
+    title: 'Founder and team stories',
+    body: 'I bring camera, audio and lights to your space and film the people building it. Good for your site, a launch or the next investor update.',
+  },
+  {
+    title: 'Short clips for your channels',
+    body: 'Vertical cuts from the shoot for YouTube Shorts, Instagram, TikTok and LinkedIn. That way one shoot keeps your channels going for weeks.',
+  },
+];
+
+const clips: {
+  id: string;
+  kind: string;
+  title: string;
+  views?: string;
+  body: string;
+}[] = [
+  {
+    id: 'd30ZygbmNHo',
+    kind: 'Review',
+    title: 'Reasons why you shouldn’t buy the Segway X260',
+    views: '97K',
+    body: 'A 24-minute review that covers the downsides too. People still find it when they search before they buy.',
+  },
+  {
+    id: 'lRyf97bTJ7c',
+    kind: 'Team spotlight',
+    title: 'The iOS engineer building open source smart glasses at Mentra',
+    views: '1K',
+    body: 'Matthew Fosse on building wearables at the software level. I can ask the follow-up questions because I’ve done the job.',
+  },
+  {
+    id: 'gFkrGLILj5Y',
+    kind: 'Tutorial',
+    title: 'Advanced JavaScript (ES6+)',
+    views: '9.9K',
+    body: 'From my web development series. Same idea as a good walkthrough: one feature at a time, in the order you’d use it.',
+  },
+  {
+    id: 'I6ak21kV46U',
+    kind: 'Client video',
+    title: 'Hi, I’m Randy Lee',
+    body: 'A one-minute intro for an East Bay real estate agent. I film his videos on an ongoing basis.',
+  },
+];
+
+const stats = [
+  { value: '4.1M', label: 'views on one YouTube Short' },
+  { value: '5.4K', label: 'YouTube subscribers' },
+  { value: '49K', label: 'Instagram views in 30 days' },
+  { value: '165K+', label: 'views on my coding tutorials' },
+];
+
+const steps = [
+  {
+    title: 'Free 30-minute chat',
+    body: 'On Google Meet. Show me the product and tell me who it’s for. I’ll share examples and what a shoot looks like.',
+  },
+  {
+    title: 'Questions first',
+    body: 'I send you a list of questions people already ask about your product and your space. Your answers become the outline, so nobody has to memorize a script.',
+  },
+  {
+    title: 'The shoot',
+    body: 'About two weeks later I come by with the gear for a couple of hours. For a review, I use the product on my own time instead.',
+  },
+  {
+    title: 'Edited videos',
+    body: 'About two weeks after that, you get the finished videos, plus short vertical cuts if you want them.',
+  },
+];
+
+// Plain-text answers (FAQPage JSON-LD uses these exact strings). `link`
+// adds an inline link after the answer on the page only.
+const faqs: {
+  id: string;
+  q: string;
+  a: string;
+  link?: { before: string; label: string; href: string; event: string };
+}[] = [
+  {
+    id: 'cost',
+    q: 'What does it cost?',
+    a: 'It depends on what we make and how many videos. After a free 30-minute chat, I’ll send you a quote.',
+  },
+  {
+    id: 'review',
+    q: 'Will a review of my product be positive?',
+    a: 'Only if I like it. I use it first, then say what worked and what didn’t. That’s why people trust the review. If you paid for it, the video says so.',
+  },
+  {
+    id: 'camera',
+    q: 'Our team doesn’t love being on camera. Is that a problem?',
+    a: 'No. Most people I film don’t. I ask questions like it’s a conversation instead of handing over a script, and I bring a teleprompter when it helps.',
+  },
+  {
+    id: 'sponsored',
+    q: 'I just want a sponsored Short or reel. Is this the right page?',
+    a: 'My media kit is the better place to start. It has my audience numbers, a few clips and the ways I work with brands.',
+    link: {
+      before: 'See it here:',
+      label: 'brand partnerships',
+      href: '/brand-partnerships',
+      event: 'startup-media-kit-faq',
+    },
+  },
+];
+
+// Same building blocks as /brand-partnerships, /about and the homepage.
+const sectionClass = 'py-16 lg:py-24';
+const headingGroupClass = 'flex flex-col gap-3';
+const h2Class = 'text-balance text-3xl font-semibold tracking-tight lg:text-4xl';
+const panelClass =
+  'rounded-3xl border border-border bg-card px-6 py-10 sm:px-10 lg:px-14 lg:py-16';
+const bigButtonClass = 'h-12 px-6 text-base me-0 max-sm:mt-0';
+
+const title = 'Content Creation for Startups';
+const description =
+  'Product walkthroughs, honest reviews, team stories and short clips for startups, made by an engineer with 15+ years in software who uses your product first.';
+const pageUrl = canonicalUrl(Astro.url.pathname);
+const schema = [
+  {
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#page`,
+    url: pageUrl,
+    name: `${title} | Jade Allen Cook`,
+    description,
+    inLanguage: 'en-US',
+    isPartOf: { '@id': websiteId },
+    about: { '@id': `${pageUrl}#service` },
+    breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: new URL(shareImage.src, Astro.site).href,
+    },
+  },
+  {
+    '@type': 'Service',
+    '@id': `${pageUrl}#service`,
+    name: 'Content creation for startups',
+    serviceType: 'Video production',
+    description,
+    url: pageUrl,
+    provider: { '@id': personId },
+  },
+  breadcrumbList(pageUrl, [{ name: title, url: pageUrl }]),
+  faqPage(
+    Astro.url.pathname,
+    faqs.map((f) => ({ question: f.q, answer: f.a })),
+  ),
+];
 ---
 
 <Layout
-  title="Content Creation For Startups"
-  description="Software engineer and content creator making developer-led product videos, onboarding tutorials, and founder stories for fast-moving startups."
-  image={randyLeeShoot}
+  title={title}
+  socialTitle="Content creation for startups, by Jade Allen Cook"
+  description={description}
+  image={shareImage}
+  imageAlt="Content creation for startups, by Jade Allen Cook. Product videos made by someone who's shipped code: walkthroughs, honest reviews, team stories and short clips. A camera on a tripod recording two people laughing in a small studio."
+  showFooterCta={false}
+  navCta={{
+    label: 'Free 30-min chat',
+    href: chatHref,
+    umamiEvent: 'startup-cta-nav',
+  }}
+  schema={schema}
 >
-  <Header
-    heading="Developer-Led Product Videos for Fast-Moving Startups"
-    eyebrow="Your product is brilliant. Your users aren't sure yet."
-    image={randyLeeShoot}
+  <header
+    class="grid grid-cols-1 items-center gap-10 pb-8 lg:grid-cols-12 lg:gap-16 lg:pt-8 lg:pb-16"
   >
-    <p>
-      Most product videos are made by people who've never shipped code. They
-      film the UI and call it a walkthrough. Your users — engineers, technical
-      buyers, builders — can tell immediately. I'm a software engineer and
-      content creator. When I explain your product, I explain it in a language
-      your users actually trust.
-    </p>
-    <p class="text-muted-foreground">
-      People are watching, too: 5.4K YouTube subscribers, 49K Instagram views
-      in the last 30 days, and one Short past 4.1M views (updated December
-      2026). The full numbers and best clips are on my <a href="/brand-partnerships">brand partnerships page</a>.
-    </p>
-    <ButtonLink href={primaryCtas.contentShoot.href} external
-      >Talk about a video project</ButtonLink
+    <div class="flex flex-col gap-6 lg:col-span-7">
+      <h1
+        class="text-balance text-5xl font-extrabold tracking-tight sm:text-6xl xl:text-[4.5rem] xl:leading-[1.05]"
+      >
+        Product videos made by someone who’s shipped code.
+      </h1>
+      <Eyebrow>Content creation for startups</Eyebrow>
+      <p class="max-w-prose text-lg sm:text-xl">
+        I’m Jade, an AI engineer with 15+ years in software (Apple, Google
+        Cloud, PlayStation). I’ve also been making videos since I was eight.
+        When I explain your product, I explain it the way your users would.
+      </p>
+      <p class="max-w-prose text-muted-foreground">
+        Walkthroughs, honest reviews, stories about your team and short clips
+        for your channels. I learn the product first, then film it.
+      </p>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <ButtonLink
+          href={chatHref}
+          external
+          class={bigButtonClass}
+          data-umami-event="startup-cta-hero"
+        >
+          {chatLabel}
+        </ButtonLink>
+        <ButtonLink
+          href="#work"
+          isSecondary
+          class={bigButtonClass}
+          data-umami-event="startup-cta-work"
+        >
+          See the work
+        </ButtonLink>
+      </div>
+    </div>
+    <figure class="flex flex-col gap-3 lg:col-span-5">
+      <Image
+        src={randyLeeShoot}
+        alt="A camera on a tripod records two people laughing over coffee mugs in a small studio. Its flip screen shows the shot, and a wireless mic receiver sits on top."
+        widths={[480, 760, 1000]}
+        sizes="(min-width: 1024px) 40vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="aspect-[4/3] h-auto w-full rounded-3xl border border-border object-cover shadow-sm"
+      />
+      <figcaption class="text-sm text-muted-foreground">
+        On set at a client interview, March 2026.
+      </figcaption>
+    </figure>
+  </header>
+
+  <section
+    aria-labelledby="why"
+    class:list={[
+      sectionClass,
+      'grid grid-cols-1 gap-6 border-t border-border lg:grid-cols-12 lg:gap-16',
+    ]}
+  >
+    <div class:list={[headingGroupClass, 'lg:col-span-4']}>
+      <h2 id="why" class={h2Class}>Why an engineer behind the camera</h2>
+      <Eyebrow>Who this is for</Eyebrow>
+    </div>
+    <div class="flex flex-col gap-5 lg:col-span-8">
+      <p class="max-w-prose text-lg">
+        If your users are developers, technical buyers or anyone who builds
+        things, they notice when the person on camera doesn’t know why the
+        product works. A lot of product videos just film the screen and call
+        it a walkthrough.
+      </p>
+      <p class="max-w-prose text-lg">
+        I set your product up and use it first, like I’m going to build on it.
+        That way I know where people get stuck, and the video spends its time
+        there.
+      </p>
+      <p class="max-w-prose text-muted-foreground">
+        I’ve done this inside a startup too. At Diib, an analytics startup in
+        Salt Lake City, I scripted, filmed and edited a tutorial for every
+        insight in the product. More on that on my <a href="/software-engineering#experience">software engineering page</a>.
+      </p>
+    </div>
+  </section>
+
+  <section
+    aria-labelledby="services"
+    class:list={[sectionClass, 'flex flex-col gap-10 border-t border-border']}
+  >
+    <div class={headingGroupClass}>
+      <h2 id="services" class={h2Class}>What I make</h2>
+      <Eyebrow>Pick one or mix them</Eyebrow>
+      <p class="max-w-prose text-lg">
+        I think technology should meet people where they are. A good product
+        video does the same: it answers the question your user has right now,
+        in plain words.
+      </p>
+    </div>
+    <ul
+      role="list"
+      class="grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:gap-6"
     >
-  </Header>
-  <SectionSpacer />
-  <Section
-    id="onboarding"
-    heading="Product Onboarding & Feature Walkthroughs"
-    eyebrow="A confused user doesn't email support. They cancel."
+      {
+        services.map((service) => (
+          <li class="flex flex-col gap-3 rounded-2xl border border-border bg-card p-6 shadow-sm lg:p-8">
+            <h3 class="text-xl font-semibold tracking-tight text-balance">
+              {service.title}
+            </h3>
+            <p class="text-muted-foreground">{service.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section
+    aria-labelledby="work"
+    class:list={[
+      sectionClass,
+      'flex scroll-mt-6 flex-col gap-10 border-t border-border',
+    ]}
   >
-    <p>
-      I create onboarding tutorials, feature walkthroughs, and technical
-      explainers that turn "I don't get it" into "I need to show this to my
-      team." These aren't documentation videos — they're retention assets. Embed
-      them in your product, publish them to search, and let them work while you
-      sleep.
-    </p>
-    <YouTubeVideo
-      id="gFkrGLILj5Y"
-      title="JavaScript ES6 tutorial to show off technical features"
-    />
-  </Section>
-  <SectionSpacer />
-  <Section
-    id="reviews"
-    heading="Unbiased Tech Reviews for Built-In Social Proof"
-    eyebrow="The most trusted sales call your product will ever have."
+    <div class={headingGroupClass}>
+      <h2 id="work" class={h2Class}>Work you can watch</h2>
+      <Eyebrow>View counts as of {NUMBERS_UPDATED}</Eyebrow>
+      <p class="max-w-prose text-lg">
+        A review, a team spotlight, a tutorial and a client video. Each one
+        opens on YouTube.
+      </p>
+    </div>
+    <ul role="list" class="grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-2">
+      {
+        clips.map((clip) => (
+          <li class="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-[translate,box-shadow,border-color] duration-200 ease-out hover:border-muted-foreground hover:shadow-lg has-[a:focus-visible]:border-foreground has-[a:focus-visible]:shadow-lg motion-safe:hover:-translate-y-1 motion-safe:has-[a:focus-visible]:-translate-y-1 motion-reduce:transition-none">
+            <div class="overflow-hidden border-b border-border bg-black">
+              <Image
+                src={`https://i.ytimg.com/vi/${clip.id}/maxresdefault.jpg`}
+                alt=""
+                width={1280}
+                height={720}
+                widths={[480, 800]}
+                sizes="(min-width: 768px) 45vw, 100vw"
+                loading="lazy"
+                class="aspect-video h-auto w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04] motion-safe:group-has-[a:focus-visible]:scale-[1.04] motion-reduce:transition-none"
+              />
+            </div>
+            <div class="flex flex-1 flex-col gap-2 p-5">
+              <h3 class="text-xl leading-snug font-semibold tracking-tight text-balance">
+                <a
+                  href={`https://www.youtube.com/watch?v=${clip.id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-umami-event="startup-clip"
+                  data-umami-event-clip={clip.id}
+                  class="rounded-sm after:absolute after:inset-0 after:rounded-2xl after:content-['']"
+                >
+                  {clip.title}
+                  <span class="sr-only">
+                    {clip.views ? `, ${clip.views} views` : ''} (opens YouTube
+                    in a new tab)
+                  </span>
+                </a>
+              </h3>
+              <p class="order-[-1] text-sm font-semibold tracking-wide text-muted-foreground">
+                {clip.kind}
+              </p>
+              <p class="text-muted-foreground">{clip.body}</p>
+              <div class="mt-auto flex items-center justify-between gap-3 border-t border-border pt-4">
+                <span class="font-semibold" aria-hidden="true">
+                  {clip.views ? `${clip.views} views` : 'Client work'}
+                </span>
+                <span
+                  aria-hidden="true"
+                  class="inline-flex shrink-0 items-center gap-1.5 font-semibold text-(--ui-accent)"
+                >
+                  Watch
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.25"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="size-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1 motion-safe:group-has-[a:focus-visible]:translate-x-1 motion-reduce:transition-none"
+                  >
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <div
+      class="flex flex-col gap-6 rounded-2xl border border-border bg-card p-6 shadow-sm lg:p-8"
+    >
+      <h3 class="text-xl font-semibold tracking-tight">People are watching</h3>
+      <ul
+        role="list"
+        class="grid list-none grid-cols-2 gap-x-4 gap-y-6 p-0 lg:grid-cols-4"
+      >
+        {
+          stats.map((stat) => (
+            <li class="flex min-w-0 flex-col gap-1">
+              <span class="text-3xl font-extrabold tracking-tight text-(--ui-accent) sm:text-4xl">
+                {stat.value}
+              </span>
+              <span class="text-sm text-muted-foreground sm:text-base">
+                {stat.label}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="border-t border-border pt-4 text-muted-foreground">
+        Updated {NUMBERS_UPDATED}. The full breakdown is in my <a
+          href="/brand-partnerships#audience"
+          data-umami-event="startup-media-kit-numbers">media kit</a
+        >.
+      </p>
+    </div>
+  </section>
+
+  <section
+    aria-labelledby="how-it-works"
+    class:list={[sectionClass, 'flex flex-col gap-10 border-t border-border']}
   >
-    <p>
-      Third-party credibility is the hardest thing to manufacture — so I don't
-      manufacture it. I test your product as a developer, then publish an
-      honest, hands-on review to my channel, where your future customers are
-      already watching. They find you through search. They arrive already sold.
-    </p>
-    <YouTubeVideo
-      id="l98_k1Djtsg"
-      title="Review of the In Motion V11 electric unicycle"
-    />
-  </Section>
-  <SectionSpacer />
-  <Section
-    id="founder-stories"
-    heading="Founder Stories & On-Site Team Spotlights"
-    eyebrow="Investors fund people. Show them yours."
+    <div class={headingGroupClass}>
+      <h2 id="how-it-works" class={h2Class}>How it works</h2>
+      <Eyebrow>About a month from chat to finished videos</Eyebrow>
+    </div>
+    <ol
+      role="list"
+      class="grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6"
+    >
+      {
+        steps.map((step, i) => (
+          <li class="flex flex-col gap-3 rounded-2xl border border-border bg-card p-6 shadow-sm">
+            <span
+              aria-hidden="true"
+              class="flex size-10 items-center justify-center rounded-full bg-(--ui-accent) font-semibold text-background"
+            >
+              {i + 1}
+            </span>
+            <h3 class="text-xl font-semibold tracking-tight text-balance">
+              <span class="sr-only">Step {i + 1}: </span>
+              {step.title}
+            </h3>
+            <p class="text-muted-foreground">{step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section
+    aria-labelledby="faq"
+    class:list={[
+      sectionClass,
+      'grid grid-cols-1 gap-6 border-t border-border lg:grid-cols-12 lg:gap-16',
+    ]}
   >
-    <p>
-      I bring professional camera, audio, and lighting equipment on-site to film
-      your founders and team — in the space where your product actually gets
-      built. Not a polished brand video. Something rarer: proof that the right
-      people are behind this idea, captured in a way that sticks with the people
-      you're trying to convince.
-    </p>
-    <YouTubeVideo id="I6ak21kV46U" title="Real estate agent spotlight" />
-  </Section>
-  <SectionSpacer />
+    <div class:list={[headingGroupClass, 'lg:col-span-4']}>
+      <h2 id="faq" class={h2Class}>Questions founders ask</h2>
+      <Eyebrow>FAQ</Eyebrow>
+    </div>
+    <div class="flex flex-col border-t border-border lg:col-span-8">
+      {
+        faqs.map((f) => (
+          <details class="group border-b border-border" data-faq-id={f.id}>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+              {f.q}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="size-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none"
+              >
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </summary>
+            <p class="max-w-prose pb-5 text-lg text-muted-foreground">
+              {f.a}
+              {f.link && (
+                <>
+                  {' '}
+                  {f.link.before}{' '}
+                  <a href={f.link.href} data-umami-event={f.link.event}>
+                    {f.link.label}
+                  </a>
+                  .
+                </>
+              )}
+            </p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <section
+    aria-labelledby="contact"
+    class:list={[
+      panelClass,
+      'mb-16 grid grid-cols-1 items-end gap-8 lg:mb-24 lg:grid-cols-12 lg:gap-16',
+    ]}
+  >
+    <div class="flex flex-col gap-6 lg:col-span-7">
+      <div class={headingGroupClass}>
+        <h2 id="contact" class={h2Class}>Tell me about your product.</h2>
+        <Eyebrow>Free 30-minute chat</Eyebrow>
+      </div>
+      <p class="max-w-prose text-lg">
+        Bring what you have in mind, even if it’s rough. I’ll share examples
+        and tell you what I’d make first.
+      </p>
+      <p class="max-w-prose text-muted-foreground">
+        Rather write? Email me at <a
+          href={emailHref}
+          class="break-words"
+          data-umami-event="startup-email">{emailAddress}</a
+        >. Just want a sponsored post on my channels? See my <a
+          href="/brand-partnerships"
+          data-umami-event="startup-media-kit-footer">media kit</a
+        >.
+      </p>
+    </div>
+    <div class="flex flex-col gap-3 lg:col-span-5">
+      <ButtonLink
+        href={chatHref}
+        external
+        class={`${bigButtonClass} lg:w-full`}
+        data-umami-event="startup-cta-footer"
+      >
+        {chatLabel}
+      </ButtonLink>
+    </div>
+  </section>
 </Layout>
+
+<script>
+  import { track } from '../lib/analytics';
+
+  // startup-faq-open: only on open, not on close.
+  document
+    .querySelectorAll<HTMLDetailsElement>('details[data-faq-id]')
+    .forEach((details) => {
+      details.addEventListener('toggle', () => {
+        if (details.open)
+          track('startup-faq-open', { question: details.dataset.faqId! });
+      });
+    });
+</script>
