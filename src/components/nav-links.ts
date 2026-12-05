@@ -1,6 +1,8 @@
 export interface NavLink {
   label: string;
   href: string;
+  /** Umami event name for clicks (data-umami-event). See documentation/analytics-events.md. */
+  umamiEvent?: string;
 }
 
 export interface NavGroup {
@@ -19,11 +21,31 @@ export const primaryCtas = {
   },
 };
 
-// Free 15-minute consulting call, used by the homepage and /time-back.
+// Free 15-minute consulting call: the main CTA across the site.
 export const consultingCall: NavLink = {
   label: 'Book a free 15-minute call',
   href: 'https://calendly.com/jadeallencook/free-15-minute-call-get-time-back',
 };
+
+// The /ai-for-dev-teams free call (its own 20-minute Calendly event, Jade
+// 2026-12-04). Every CTA on that page uses it; other pages keep consultingCall.
+export const devTeamsCall: NavLink = {
+  label: 'Free 20-min call',
+  href: 'https://calendly.com/jadeallencook/free-20-minute-call-ai-workflows-for-your-dev-team',
+};
+
+// Short label for the nav's highlighted top-right button (default on every page).
+export const consultingCallNav: NavLink = {
+  label: 'Free 15-min call',
+  href: consultingCall.href,
+};
+
+// The /about page: a top-level nav link (desktop + mobile) and the footer.
+export const aboutLink: NavLink = { label: 'About', href: '/about' };
+
+// The blog: a top-level nav link next to About (desktop + mobile) and the
+// footer (Jade, 2026-12-04: he couldn't find the first post).
+export const blogLink: NavLink = { label: 'Blog', href: '/blog', umamiEvent: 'nav-blog' };
 
 export const resumeLink: NavLink = {
   label: 'Download My Resume',
@@ -35,17 +57,11 @@ export const navGroups: NavGroup[] = [
     label: 'Services',
     items: [
       { label: 'Get Hours Back: How It Works', href: '/time-back' },
-      {
-        label: 'Content Creation for Startups',
-        href: '/content-creation-for-startups',
-      },
+      { label: 'AI Workflows for Dev Teams', href: '/ai-for-dev-teams' },
+      { label: 'See a Real Example', href: '/ai-for-dev-teams/real-example', umamiEvent: 'nav-real-example' },
       {
         label: 'Software Engineering',
         href: '/software-engineering',
-      },
-      {
-        label: 'Book a Content Shoot',
-        href: 'https://calendly.com/jadeallencook/educational-content-consultation',
       },
     ],
   },

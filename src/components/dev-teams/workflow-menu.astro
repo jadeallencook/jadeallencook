@@ -1,0 +1,252 @@
+---
+// /ai-for-dev-teams offer menu: every workflow a pilot can pick from, with a
+// filter. Source: second-brain offer-ai-workflows-for-software-teams.md,
+// section 3 (plus Jade's 2026-12-04 additions: chat bots, persistent context
+// docs, MCP servers and the idea-to-PR flow).
+//
+// Accessibility: the filter is a group of toggle buttons (aria-pressed),
+// one pressed at a time. Without JS the filter is hidden and every card
+// shows. The result count is announced politely, only after a click.
+// Cards are not links and don't look like them (no hover lift).
+type Category = 'chat' | 'review' | 'ops';
+interface Workflow {
+  title: string;
+  category: Category;
+  badge?: string;
+  problem: string;
+  get: string;
+  measure: string;
+  icon: string;
+}
+
+const categories: Record<Category, string> = {
+  chat: 'Chat and context',
+  review: 'Review and quality',
+  ops: 'Ops and docs',
+};
+
+const workflows: Workflow[] = [
+  {
+    title: 'Idea to pull request',
+    category: 'chat',
+    badge: 'The whole flow',
+    problem: 'Good ideas die in chat because turning one into a PR takes an afternoon.',
+    get: 'Ask in chat, “Draft a pull request for me,” and agents open a draft PR with screenshots and a preview link, posted back to the thread for a person to approve.',
+    measure: 'Time from idea to a PR someone can review.',
+    icon: 'M7 10h10M7 14h6M21 12a9 9 0 0 1-13.6 7.7L3 21l1.3-4.4A9 9 0 1 1 21 12z',
+  },
+  {
+    title: 'Team chat bot',
+    category: 'chat',
+    problem: 'Requests for engineering get lost between Slack threads, tickets and DMs.',
+    get: 'A Slack or Discord bot that takes requests in plain words, starts the right agent and reports back in the same thread, so everyone sees progress.',
+    measure: 'Requests picked up the same day; follow-up pings.',
+    icon: 'M12 8V4H8M4 8h16v12H4zM2 14h2M20 14h2M15 13v2M9 13v2',
+  },
+  {
+    title: 'Living docs and context files',
+    category: 'chat',
+    badge: 'In every pilot',
+    problem: 'Agents guess wrong because they don’t know your rules, and docs go stale.',
+    get: 'CLAUDE.md and AGENTS.md, agent definitions and a documentation folder agents keep current as they work, with a check that flags stale docs.',
+    measure: 'Agent PRs that need rework; the same question asked twice.',
+    icon: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5M8 7h8M8 11h6',
+  },
+  {
+    title: 'MCP server setup',
+    category: 'chat',
+    problem: 'Agents can only see the code, not the tickets, designs and docs around it.',
+    get: 'MCP servers that connect your agents to GitHub, your issue tracker, design files and docs, each with scoped, read-first permissions.',
+    measure: 'Context pasted in by hand; tools agents can use safely.',
+    icon: 'M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4',
+  },
+  {
+    title: 'Onboarding',
+    category: 'chat',
+    problem: 'New hires take weeks to ship their first PR.',
+    get: 'An “ask the codebase” agent loaded with the living docs, a first-week checklist and a starter-issue path.',
+    measure: 'Days to first merged PR.',
+    icon: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6',
+  },
+  {
+    title: 'PR review bot',
+    category: 'review',
+    problem: 'Reviews pile up, and seniors spend hours on style and obvious bugs.',
+    get: 'A first-pass AI review tuned to your team’s rules, a PR template and size limits. Risky changes get flagged for a closer human look.',
+    measure: 'Time to first review; PR cycle time.',
+    icon: 'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  },
+  {
+    title: 'Screenshot and preview bot',
+    category: 'review',
+    badge: 'I run this daily',
+    problem: 'Reviewers pull the branch to see UI changes, so visual bugs slip through.',
+    get: 'Every UI PR gets desktop and phone screenshots, a preview link and an accessibility scan, posted as a comment.',
+    measure: 'Visual and accessibility bugs after merge; reviewer minutes per UI PR.',
+    icon: 'M3 5h18v12H3zM8 21h8M12 17v4',
+  },
+  {
+    title: 'Tests',
+    category: 'review',
+    problem: 'Coverage is low, and AI code arrives without tests.',
+    get: 'Agents write tests first, a coverage gate on changed lines, and a nightly agent that drafts tests for untested hot spots.',
+    measure: 'Coverage on changed lines; bugs after merge.',
+    icon: 'M9 2h6M10 2v6L4.5 18A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.8-3L14 8V2M7 15h10',
+  },
+  {
+    title: 'Evals',
+    category: 'review',
+    problem: '“The AI got worse,” and nobody can prove it.',
+    get: 'A small set of real tasks with pass/fail checks in CI, and a score over time, for your AI features and your agent setup.',
+    measure: 'Eval score per change; regressions caught before release.',
+    icon: 'M3 3v18h18M7 15l4-4 3 3 6-6',
+  },
+  {
+    title: 'Issue triage and repro',
+    category: 'ops',
+    problem: 'The bug backlog rots with no repro and no owner.',
+    get: 'An agent that labels new issues, asks for missing details, tries a repro, links likely files and drafts fixes for small bugs.',
+    measure: 'Time to triage; issues with a repro.',
+    icon: 'M8 2l1.9 1.9M14.1 3.9L16 2M9 7.1V6a3 3 0 0 1 6 0v1.1M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6zM12 20v-9M6 13H2M22 13h-4',
+  },
+  {
+    title: 'CI agents',
+    category: 'ops',
+    problem: 'Flaky tests and red builds block everyone.',
+    get: 'An agent that reads failing CI logs, posts a likely cause, and opens a fix PR or retries a known-flaky test.',
+    measure: 'Time to green; flaky-test count.',
+    icon: 'M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5',
+  },
+  {
+    title: 'Release notes',
+    category: 'ops',
+    badge: 'Quick win',
+    problem: 'Release notes are written late, by hand, or not at all.',
+    get: 'Plain-language notes drafted from merged PRs on every release, for engineers and for customers. A person edits and publishes.',
+    measure: 'Minutes per release; notes shipped on time.',
+    icon: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5',
+  },
+  {
+    title: 'On-call runbooks',
+    category: 'ops',
+    problem: '2 a.m. alerts and knowledge that lives in one person’s head.',
+    get: 'Runbooks agents can read, plus an agent that gathers logs, recent deploys and similar past incidents into the alert thread. It drafts, never acts.',
+    measure: 'Time to first useful response.',
+    icon: 'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0',
+  },
+];
+
+const filters: Array<{ id: 'all' | Category; label: string }> = [
+  { id: 'all', label: 'All' },
+  ...(Object.keys(categories) as Category[]).map((id) => ({ id, label: categories[id] })),
+];
+const count = (id: 'all' | Category) =>
+  id === 'all' ? workflows.length : workflows.filter((w) => w.category === id).length;
+---
+
+<div class="flex flex-col gap-8" data-menu>
+  <script is:inline>
+    document.currentScript.parentElement.setAttribute('data-enhanced', '');
+  </script>
+  <div role="group" aria-label="Filter workflows" class="menu-filter flex-wrap gap-2">
+    {
+      filters.map((f, i) => (
+        <button
+          type="button"
+          data-filter={f.id}
+          data-umami-event="devteams-menu-filter"
+          data-umami-event-filter={f.id}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          class="inline-flex h-11 items-center gap-2 rounded-full border border-border bg-background px-4 text-base font-medium transition-colors hover:border-muted-foreground aria-pressed:border-(--ui-accent) aria-pressed:bg-(--ui-accent) aria-pressed:text-background motion-reduce:transition-none"
+        >
+          {f.label}
+          <span class="text-sm tabular-nums" aria-hidden="true">{count(f.id)}</span>
+        </button>
+      ))
+    }
+  </div>
+  <p class="sr-only" aria-live="polite" data-menu-live></p>
+
+  <ul role="list" class="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+    {
+      workflows.map((w, i) => (
+        <li
+          data-category={w.category}
+          class:list={[
+            'flex flex-col gap-5 rounded-2xl border bg-card p-6 shadow-sm',
+            i === 0 ? 'border-(--ui-accent) ring-1 ring-(--ui-accent) ring-inset md:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-2 lg:gap-x-12 lg:p-8' : 'border-border',
+          ]}
+        >
+          <div class="flex items-start justify-between gap-3">
+            <span aria-hidden="true" class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-muted text-(--ui-accent)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path d={w.icon} /></svg>
+            </span>
+            <span class="flex flex-wrap justify-end gap-2 text-sm">
+              {w.badge && (
+                <span class="rounded-full bg-(--ui-accent) px-2.5 py-0.5 font-semibold text-background">{w.badge}</span>
+              )}
+              <span class="rounded-full border border-border px-2.5 py-0.5 text-muted-foreground">{categories[w.category]}</span>
+            </span>
+          </div>
+          <div class="flex flex-col gap-2">
+            <h3 class="text-xl font-semibold tracking-tight">{w.title}</h3>
+            <p class="text-muted-foreground">{w.problem}</p>
+          </div>
+          {i === 0 && (
+            <ol aria-hidden="true" class="m-0 grid list-none grid-cols-2 gap-2 p-0 text-sm sm:grid-cols-4 lg:grid-cols-2">
+              {['Idea in chat', 'Agents in parallel', 'Draft PR + screenshots', 'You approve'].map((label, n) => (
+                <li class="relative flex items-center gap-2 rounded-xl border border-border bg-background px-3 py-2.5 font-medium">
+                  <span class:list={['flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-bold', n === 3 ? 'bg-(--ui-accent) text-background' : 'border-2 border-(--ui-accent) text-(--ui-accent)']}>
+                    {n + 1}
+                  </span>
+                  {label}
+                </li>
+              ))}
+            </ol>
+          )}
+          <dl class:list={['m-0 mt-auto grid gap-4 border-t border-border pt-5', i === 0 && 'lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mt-0 lg:content-center lg:border-t-0 lg:border-s lg:ps-12 lg:pt-0']}>
+            <div class="flex flex-col gap-1">
+              <dt class="text-sm font-semibold">What you get</dt>
+              <dd class="m-0">{w.get}</dd>
+            </div>
+            <div class="flex flex-col gap-1">
+              <dt class="text-sm font-semibold">What we measure</dt>
+              <dd class="m-0 text-muted-foreground">{w.measure}</dd>
+            </div>
+          </dl>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .menu-filter {
+    display: none;
+  }
+  [data-enhanced] .menu-filter {
+    display: flex;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-menu]').forEach((root) => {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-category]')];
+    const live = root.querySelector<HTMLElement>('[data-menu-live]')!;
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        let shown = 0;
+        cards.forEach((card) => {
+          const show = filter === 'all' || card.dataset.category === filter;
+          card.hidden = !show;
+          if (show) shown += 1;
+        });
+        live.textContent = `Showing ${shown} workflow${shown === 1 ? '' : 's'}.`;
+      });
+    });
+  });
+</script>

@@ -1,0 +1,393 @@
+---
+// /software-engineering "How I check a page": four checks I run before
+// anything ships (keyboard, screen reader, contrast, captions). Each has a
+// small mock with a "Show the fix" toggle, so a recruiter or engineering lead
+// can see the before and after. Same tab pattern as experience-explorer.astro
+// and the homepage's how-it-works-steps.astro.
+//
+// Accessibility:
+// - WAI-ARIA APG tabs, automatic activation: roving tabindex, Left/Right
+//   wrap, Home/End.
+// - "Show the fix" is a toggle button (aria-pressed). It changes only the
+//   decorative mock; the panel text already describes both states, so it
+//   announces nothing extra.
+// - The mocks are aria-hidden. The "before" contrast sample is drawn in SVG,
+//   so it never trips a real contrast check; every piece of real text on the
+//   page stays at 4.5:1 or better in light and dark.
+// - Without JS every check renders in order with its fixed mock, and the
+//   tabs and toggles stay hidden.
+// - Motion: the mock eases between states only under
+//   prefers-reduced-motion: no-preference. Nothing plays on its own.
+const checks = [
+  {
+    id: 'keyboard',
+    tab: 'Keyboard only',
+    title: 'Put the mouse away',
+    doing: 'I tab through the whole page, then use Enter, Space and the arrow keys on every control.',
+    finding: 'Focus that disappears, jumps around the page, or gets stuck in a menu. Custom controls that only listen for clicks.',
+    helps: 'People who can’t use a mouse, people using switch devices, and every power user who lives on the keyboard.',
+  },
+  {
+    id: 'screen-reader',
+    tab: 'Screen reader',
+    title: 'Listen to it',
+    doing: 'I turn on VoiceOver or NVDA and move through the page by headings, landmarks and controls.',
+    finding: 'Icon buttons with no name, so all you hear is “button.” Headings that skip levels. Changes nobody announces.',
+    helps: 'Blind and low-vision people, and voice-control users, who say a button’s name out loud to press it.',
+  },
+  {
+    id: 'contrast',
+    tab: 'Contrast',
+    title: 'Check every color pair',
+    doing: 'I measure text and UI colors against their backgrounds in light and dark mode, and zoom the page to 200%.',
+    finding: 'Light gray text that looks elegant in a mockup and disappears on a real screen.',
+    helps: 'Low-vision people, aging eyes, and anyone reading their phone outside in the sun.',
+  },
+  {
+    id: 'captions',
+    tab: 'Captions',
+    title: 'Watch it on mute',
+    doing: 'I play every video and animation with the sound off, and check that anything that moves can be paused.',
+    finding: 'Videos with no captions, or auto-generated ones nobody read.',
+    helps: 'Deaf and hard-of-hearing people, and anyone watching without sound on a quiet train.',
+  },
+];
+
+const check = 'M5 12.5l4.5 4.5L19 7.5';
+const mockCard =
+  'relative flex h-full flex-col gap-4 overflow-hidden rounded-2xl border border-border bg-background p-4 text-sm shadow-sm sm:p-6';
+---
+
+<div class="a11y-demo flex flex-col gap-6" data-a11y-demo>
+  <script is:inline>
+    document.currentScript.parentElement.setAttribute('data-enhanced', '');
+  </script>
+
+  <div role="tablist" aria-label="How I check a page" class="a11y-tablist grid-cols-2 gap-3 lg:grid-cols-4">
+    {
+      checks.map((c, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`a11y-tab-${c.id}`}
+          aria-controls={`a11y-panel-${c.id}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? '0' : '-1'}
+          data-umami-event="se-a11y-tab"
+          data-umami-event-check={c.id}
+          class="group flex items-center gap-2 rounded-xl border border-border bg-background p-2.5 text-start sm:gap-3 sm:p-3 transition-colors hover:border-muted-foreground aria-selected:border-(--ui-accent) aria-selected:shadow-sm aria-selected:ring-1 aria-selected:ring-(--ui-accent) aria-selected:ring-inset motion-reduce:transition-none lg:p-4"
+        >
+          <span aria-hidden="true" class="flex size-7 shrink-0 items-center justify-center rounded-full border-2 sm:size-8 border-muted-foreground text-sm font-bold text-muted-foreground tabular-nums group-aria-selected:border-(--ui-accent) group-aria-selected:bg-(--ui-accent) group-aria-selected:text-background">
+            {i + 1}
+          </span>
+          <span class="text-sm leading-snug font-semibold sm:text-base sm:leading-snug">{c.tab}</span>
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="a11y-panels">
+    {
+      checks.map((c, i) => (
+        <div
+          id={`a11y-panel-${c.id}`}
+          data-panel
+          data-check={c.id}
+          data-active={i === 0 ? '' : undefined}
+          class="a11y-panel grid grid-cols-1 content-start gap-6 md:grid-cols-12 md:gap-10"
+        >
+          <div class="flex flex-col gap-5 md:col-span-5">
+            <div class="flex flex-col gap-2">
+              <h3 class="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">{c.title}</h3>
+              <p class="order-first text-sm font-semibold text-muted-foreground">
+                Check {i + 1} of {checks.length}: {c.tab}
+              </p>
+            </div>
+            <dl class="m-0 flex flex-col gap-4">
+              <div class="flex flex-col gap-1">
+                <dt class="font-semibold">What I do</dt>
+                <dd class="m-0 text-muted-foreground">{c.doing}</dd>
+              </div>
+              <div class="flex flex-col gap-1">
+                <dt class="font-semibold">What I usually find</dt>
+                <dd class="m-0 text-muted-foreground">{c.finding}</dd>
+              </div>
+              <div class="flex flex-col gap-1 border-s-4 border-(--ui-accent) ps-4">
+                <dt class="font-semibold">Who else it helps</dt>
+                <dd class="m-0 text-muted-foreground">{c.helps}</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="flex flex-col gap-3 md:col-span-7">
+            <div aria-hidden="true" class="mock group/mock" data-mock data-fixed="">
+              {c.id === 'keyboard' && (
+                <div class={mockCard}>
+                  <div class="flex items-center justify-between">
+                    <span class="font-semibold">Get the newsletter</span>
+                    <span class="mock-state rounded-full border border-border px-2 py-0.5 text-xs font-medium" />
+                  </div>
+                  <div class="relative flex flex-col gap-1.5">
+                    <span class="text-xs text-muted-foreground">Email</span>
+                    <span class="flex h-10 items-center rounded-md border-2 border-border px-3 text-muted-foreground">you@example.com</span>
+                    <span class="kb-badge" style="--x:0">1</span>
+                  </div>
+                  <div class="relative flex flex-wrap items-center gap-4">
+                    <span class="relative">
+                      <span class="kb-ring absolute -inset-1.5 rounded-lg border-3 border-(--ui-accent)" />
+                      <span class="relative flex h-10 items-center rounded-md bg-foreground px-4 font-semibold text-background">Subscribe</span>
+                      <span class="kb-badge">
+                        <span class="group-data-fixed/mock:hidden">3</span>
+                        <span class="hidden group-data-fixed/mock:inline">2</span>
+                      </span>
+                    </span>
+                    <span class="relative me-4 underline underline-offset-4">
+                      Privacy policy
+                      <span class="kb-badge">
+                        <span class="group-data-fixed/mock:hidden">2</span>
+                        <span class="hidden group-data-fixed/mock:inline">3</span>
+                      </span>
+                    </span>
+                  </div>
+                  <div class="mt-auto flex items-center gap-3 border-t border-border pt-3">
+                    <span class="rounded-md border border-b-4 border-border px-2.5 py-1 font-mono text-xs font-semibold">Tab</span>
+                    <span class="text-muted-foreground">
+                      <span class="group-data-fixed/mock:hidden">Focus skips the button, and you can’t see where it is.</span>
+                      <span class="hidden group-data-fixed/mock:inline">Focus follows the page in order, with a ring you can see.</span>
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {c.id === 'screen-reader' && (
+                <div class={mockCard}>
+                  <div class="flex items-center justify-between">
+                    <span class="font-semibold">Video player</span>
+                    <span class="mock-state rounded-full border border-border px-2 py-0.5 text-xs font-medium" />
+                  </div>
+                  <div class="relative flex aspect-[16/7] items-center justify-center rounded-lg bg-neutral-900">
+                    <span class="flex size-12 items-center justify-center rounded-full bg-white/95 text-neutral-900">
+                      <svg viewBox="0 0 24 24" fill="currentColor" class="ms-0.5 size-5"><path d="M7 5l12 7-12 7z" /></svg>
+                    </span>
+                  </div>
+                  <div class="flex items-start gap-3">
+                    <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-muted">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" /></svg>
+                    </span>
+                    <span class="rounded-xl rounded-tl-sm border border-border px-3 py-2 text-base font-medium">
+                      <span class="group-data-fixed/mock:hidden">“Button.”</span>
+                      <span class="hidden group-data-fixed/mock:inline">“Play video: Advanced JavaScript, button.”</span>
+                    </span>
+                  </div>
+                  <pre class="mt-auto overflow-x-auto rounded-lg bg-muted p-3 font-mono text-xs leading-relaxed"><code class="group-data-fixed/mock:hidden">&lt;div class="play" onclick="play()"&gt;
+  &lt;svg&gt;…&lt;/svg&gt;
+&lt;/div&gt;</code><code class="hidden group-data-fixed/mock:block">&lt;button aria-label="Play video: Advanced JavaScript"&gt;
+  &lt;svg aria-hidden="true"&gt;…&lt;/svg&gt;
+&lt;/button&gt;</code></pre>
+                </div>
+              )}
+
+              {c.id === 'contrast' && (
+                <div class={mockCard}>
+                  <div class="flex items-center justify-between">
+                    <span class="font-semibold">Sign-up card</span>
+                    <span class="mock-state rounded-full border border-border px-2 py-0.5 text-xs font-medium" />
+                  </div>
+                  <div class="flex flex-1 flex-col justify-center gap-4 rounded-lg border border-neutral-200 bg-white p-5">
+                    <svg viewBox="0 0 320 56" class="w-full max-w-sm" role="presentation">
+                      <text x="0" y="22" font-size="20" font-weight="700" class="contrast-sample" font-family="system-ui, sans-serif">Save your spot</text>
+                      <text x="0" y="48" font-size="15" class="contrast-sample" font-family="system-ui, sans-serif">We’ll email you a reminder the day before.</text>
+                    </svg>
+                    <span class="flex h-9 w-fit items-center rounded-md bg-neutral-900 px-4 font-semibold text-white">Remind me</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <span class="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-border px-3 py-1 font-semibold tabular-nums">
+                      <span class="group-data-fixed/mock:hidden">2.3:1</span>
+                      <span class="hidden group-data-fixed/mock:inline">10.3:1</span>
+                    </span>
+                    <span class="text-muted-foreground">
+                      <span class="group-data-fixed/mock:hidden">Fails WCAG AA, which needs 4.5:1 for body text.</span>
+                      <span class="hidden group-data-fixed/mock:inline">Passes WCAG AA and AAA.</span>
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {c.id === 'captions' && (
+                <div class={mockCard}>
+                  <div class="flex items-center justify-between">
+                    <span class="font-semibold">Tutorial video, sound off</span>
+                    <span class="mock-state rounded-full border border-border px-2 py-0.5 text-xs font-medium" />
+                  </div>
+                  <div class="relative flex aspect-video flex-col justify-end overflow-hidden rounded-lg bg-neutral-900 p-3">
+                    <svg viewBox="0 0 160 90" class="absolute inset-0 size-full" preserveAspectRatio="xMidYMax slice">
+                      <rect x="0" y="0" width="160" height="90" fill="#1f2a30" />
+                      <rect x="92" y="12" width="56" height="36" rx="3" fill="#2f3d45" />
+                      <circle cx="58" cy="44" r="13" fill="#4b5b64" />
+                      <path d="M30 90c2-20 14-30 28-30s26 10 28 30z" fill="#4b5b64" />
+                    </svg>
+                    <span class="relative flex items-center gap-2 self-start rounded bg-black/70 px-2 py-1 text-xs text-white group-data-fixed/mock:hidden">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d="M11 5L6 9H2v6h4l5 4zM22 9l-6 6M16 9l6 6" /></svg>
+                      Muted. No captions.
+                    </span>
+                    <span class="relative mx-auto hidden max-w-[90%] rounded bg-black/80 px-3 py-1.5 text-center text-sm leading-snug text-white group-data-fixed/mock:block sm:text-base">
+                      Start with a real button element. You get the keyboard for free.
+                    </span>
+                  </div>
+                  <div class="mt-auto flex flex-wrap gap-2">
+                    <span class="flex items-center gap-1.5 rounded-md border border-border px-2 py-1 text-xs font-semibold">
+                      CC
+                      <span class="text-muted-foreground group-data-fixed/mock:hidden">Off</span>
+                      <span class="hidden text-(--ui-accent) group-data-fixed/mock:inline">On</span>
+                    </span>
+                    <span class="rounded-md border border-border px-2 py-1 text-xs font-semibold">Pause</span>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <button
+              type="button"
+              data-fix
+              aria-pressed="true"
+              data-umami-event="se-a11y-fix"
+              data-umami-event-check={c.id}
+              data-umami-event-shown="off"
+              class="a11y-fix h-11 w-full items-center justify-between gap-3 rounded-lg border border-border bg-background px-4 text-base font-medium hover:bg-muted sm:w-fit sm:justify-start"
+            >
+              Show the fix
+              <span aria-hidden="true" class="relative inline-flex h-6 w-10 shrink-0 items-center rounded-full bg-muted-foreground/60 transition-colors motion-reduce:transition-none [[aria-pressed=true]_&]:bg-(--ui-accent)">
+                <span class="absolute start-0.5 size-5 rounded-full bg-background shadow transition-transform motion-reduce:transition-none [[aria-pressed=true]_&]:translate-x-4" />
+              </span>
+            </button>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  /* Without JS: every check in order, no tabs or toggles. */
+  .a11y-tablist,
+  .a11y-fix {
+    display: none;
+  }
+  .a11y-panels {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+  [data-enhanced] .a11y-tablist {
+    display: grid;
+  }
+  [data-enhanced] .a11y-fix {
+    display: inline-flex;
+  }
+  [data-enhanced] .a11y-panel:not([data-active]) {
+    display: none;
+  }
+  .mock-state::before {
+    content: 'Before';
+  }
+  [data-fixed] .mock-state::before {
+    content: 'Fixed';
+  }
+
+  .kb-badge {
+    position: absolute;
+    top: -0.75rem;
+    inset-inline-end: -1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 999px;
+    background: var(--ui-accent);
+    color: var(--background);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .kb-ring {
+    clip-path: inset(50%);
+  }
+  [data-fixed] .kb-ring {
+    clip-path: inset(0 round 0.5rem);
+  }
+
+  /* "Before" sample: #aaaaaa on white is 2.3:1. "After": #374151, 10.3:1. */
+  .contrast-sample {
+    fill: #aaaaaa;
+  }
+  [data-fixed] .contrast-sample {
+    fill: #374151;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .contrast-sample {
+      transition: fill 300ms ease;
+    }
+    .kb-ring {
+      transition: clip-path 300ms ease;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-a11y-demo]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+    const last = tabs.length - 1;
+    let index = 0;
+
+    panels.forEach((panel, i) => {
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tabs[i].id);
+      panel.tabIndex = 0;
+
+      // Each check opens on "before", so the toggle shows something.
+      const mock = panel.querySelector<HTMLElement>('[data-mock]')!;
+      const fix = panel.querySelector<HTMLButtonElement>('[data-fix]')!;
+      const set = (fixed: boolean) => {
+        mock.toggleAttribute('data-fixed', fixed);
+        fix.setAttribute('aria-pressed', String(fixed));
+        // Umami reads this on click, before the toggle: the state it turns to.
+        fix.dataset.umamiEventShown = fixed ? 'off' : 'on';
+      };
+      set(false);
+      fix.addEventListener('click', () => set(fix.getAttribute('aria-pressed') !== 'true'));
+    });
+
+    function select(i: number, focusTab = false) {
+      index = i;
+      tabs.forEach((tab, t) => {
+        const selected = t === index;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+      panels.forEach((panel, p) => {
+        panel.toggleAttribute('data-active', p === index);
+        panel.inert = p !== index;
+      });
+      if (focusTab) tabs[i].focus();
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', (event) => {
+        const keys: Record<string, number> = {
+          ArrowRight: index === last ? 0 : index + 1,
+          ArrowLeft: index === 0 ? last : index - 1,
+          Home: 0,
+          End: last,
+        };
+        if (!(event.key in keys)) return;
+        event.preventDefault();
+        select(keys[event.key], true);
+      });
+    });
+
+    select(0);
+  });
+</script>

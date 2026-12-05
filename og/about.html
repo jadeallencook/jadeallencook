@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- Source for src/assets/og/about.jpg (link preview for /about).
+     Re-render from the repo root after changing it or the photo:
+     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --allow-file-access-from-files --screenshot=og/about.png "file://$PWD/og/about.html" && sips -s format jpeg -s formatOptions 86 og/about.png --out src/assets/og/about.jpg && rm og/about.png -->
+<meta charset="utf-8" />
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #0b0f11; color: #fff; font-family: system-ui, sans-serif; position: relative; }
+  /* Soft brand-blue glow behind the photo. */
+  body::before { content: ''; position: absolute; left: -200px; top: -220px; width: 760px; height: 760px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 120, 190, 0.32), rgba(0, 89, 138, 0) 100%); }
+  .photo { position: absolute; left: 64px; top: 56px; width: 400px; height: 518px; border-radius: 32px; border: 1px solid #2a3236; background: url(../src/assets/jade-allen-cook-selfie-joshua-tree-desert.png) -226px -20px / auto 560px no-repeat; }
+  .text { position: absolute; left: 528px; right: 64px; top: 72px; bottom: 64px; display: flex; flex-direction: column; }
+  h1 { font-size: 92px; line-height: 0.98; font-weight: 800; letter-spacing: -0.035em; }
+  .sub { margin-top: 24px; font-size: 30px; line-height: 1.3; color: #b4bcc4; }
+  /* The route: Michigan to West Oakland. */
+  .route { margin-top: 48px; position: relative; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .route::before { content: ''; position: absolute; left: 12.5%; right: 12.5%; top: 9px; height: 3px; background: linear-gradient(90deg, #3a4650, #38a8e8); border-radius: 2px; }
+  .stop { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+  .stop i { width: 21px; height: 21px; border-radius: 50%; background: #0b0f11; border: 3px solid #8a98a3; }
+  .stop:last-child i { background: #38a8e8; border-color: #38a8e8; box-shadow: 0 0 0 6px rgba(56, 168, 232, 0.25); }
+  .stop b { font-size: 22px; font-weight: 700; }
+  .stop small { font-size: 18px; color: #a9b3ba; }
+  .by { margin-top: auto; display: flex; align-items: center; gap: 16px; font-size: 26px; }
+  .by b { font-weight: 700; }
+  .by span { color: #b4bcc4; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: #5b6770; }
+</style>
+<div class="photo"></div>
+<div class="text">
+  <h1>Hi, I’m Jade.</h1>
+  <p class="sub">Building for the web since before MySpace. Here’s the longer story.</p>
+  <div class="route">
+    <p class="stop"><i></i><b>Michigan</b><small>Before MySpace</small></p>
+    <p class="stop"><i></i><b>Utah</b><small>2015</small></p>
+    <p class="stop"><i></i><b>San Jose</b><small>2019</small></p>
+    <p class="stop"><i></i><b>West Oakland</b><small>2025</small></p>
+  </div>
+  <p class="by"><b>Jade Allen Cook</b><i class="dot"></i><span>jadeallencook.com/about</span></p>
+</div>

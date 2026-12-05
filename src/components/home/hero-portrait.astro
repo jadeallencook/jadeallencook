@@ -1,0 +1,64 @@
+---
+// Hero portrait with two assistant notifications over it, the same motif as
+// the homepage share image (og/home.html). The notifications are decoration
+// (aria-hidden): the hero copy already says what the assistant does.
+//
+// Layout: the notification stack is absolutely positioned inside a box whose
+// size never changes, so there is no layout shift. Below lg the stack hangs
+// off the photo's bottom edge into reserved padding (pb-10); at lg it hangs
+// off the photo's left edge into the column gap.
+//
+// Motion: each card rises in once on load (~1.3s total), only under
+// prefers-reduced-motion: no-preference. Reduced motion and no-JS both show
+// the final state; there is no JS at all.
+import { Image } from 'astro:assets';
+import jadeSelfie from '../../assets/jade-allen-cook-selfie-san-jose-fountain.png';
+import AssistantNotification from './assistant-notification.astro';
+---
+
+<div class="relative pb-10 lg:pb-0">
+  <Image
+    src={jadeSelfie}
+    alt="Jade Allen Cook smiling in a selfie in front of the San Jose fountain."
+    width={1000}
+    widths={[480, 760, 1000]}
+    sizes="(min-width: 1024px) 920px, calc(100vw - 2rem)"
+    loading="eager"
+    fetchpriority="high"
+    class="aspect-[4/3] h-auto w-full rounded-3xl border border-border object-cover shadow-sm lg:aspect-[4/5]"
+  />
+  <div
+    aria-hidden="true"
+    class="absolute start-3 bottom-0 flex flex-col items-start gap-3 sm:start-6 lg:-start-10 lg:bottom-[9%]"
+  >
+    <AssistantNotification
+      icon="chat"
+      label="Text from your assistant"
+      title="New lead reply drafted"
+      class="hero-note"
+    />
+    <AssistantNotification
+      icon="calendar"
+      label="Thursday, 4:00 pm"
+      title="Appointment booked"
+      class="hero-note hero-note-2 ms-6 max-sm:hidden lg:ms-10"
+    />
+  </div>
+</div>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.hero-note) {
+      animation: hero-note-in 520ms cubic-bezier(0.2, 0.8, 0.2, 1) 350ms both;
+    }
+    :global(.hero-note-2) {
+      animation-delay: 800ms;
+    }
+  }
+  @keyframes hero-note-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.97);
+    }
+  }
+</style>

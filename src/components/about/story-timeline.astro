@@ -1,0 +1,668 @@
+---
+// /about "My story": eight chapters from before MySpace to today, along the
+// route Michigan → Utah → San Jose → West Oakland. Plain Astro plus a small
+// vanilla script (no React island, so no hydration gap for keyboard users).
+//
+// Same pattern as the homepage's how-it-works-steps.astro:
+// - WAI-ARIA APG tabs with automatic activation: roving tabindex, Left/Right
+//   wrap, Home/End. Back/Next keep focus and announce the chapter through a
+//   polite live region, only after the visitor acts. Back is aria-disabled
+//   on chapter 1 (never disabled); Next becomes "Start over" on the last
+//   chapter and moves focus to chapter 1's heading.
+// - Without JS every chapter renders in order as a heading and text, with no
+//   tabs, route or buttons. The inline script marks the root as enhanced
+//   during parse, so there's no flash or layout shift.
+// - From md up all panels share one grid cell, so the box is as tall as the
+//   longest chapter and the buttons never jump. Inactive panels are
+//   visibility:hidden + inert. On phones only the active chapter takes space.
+// - The route line's fill and the panel fade only move under
+//   prefers-reduced-motion: no-preference.
+// - Visuals are decorative (aria-hidden) unless they hold real content
+//   (photos keep their alt text; the "Today" links are real links).
+//
+// Facts come from the site (/software-engineering, experience-accordion.tsx),
+// Jade's résumé (job years) and Jade's answers in second-brain
+// content-about-page.md.
+import { Image } from 'astro:assets';
+import mliveArticle from '../../assets/jade-allen-cook-mlive-article.png';
+import googleCloud from '../../assets/google-cloud.png';
+import advancedJavaScript from '../../assets/youtube-advanced-javascript.jpg';
+import campingWithDilla from '../../assets/jade-allen-cook-selfie-camping-tent.png';
+
+type Place = 'Michigan' | 'Utah' | 'San Jose' | 'West Oakland';
+
+interface Chapter {
+  id: string;
+  place: Place;
+  when: string;
+  /** Short label under the dot on wide screens. */
+  short: string;
+  title: string;
+  paragraphs: string[];
+  link?: { label: string; href: string };
+  visual:
+    | 'terminal'
+    | 'profile-code'
+    | 'mlive'
+    | 'award'
+    | 'youtube'
+    | 'google'
+    | 'dilla'
+    | 'today';
+}
+
+const chapters: Chapter[] = [
+  {
+    id: 'cursor',
+    place: 'Michigan',
+    when: 'Before MySpace',
+    short: 'Blinking cursor',
+    title: 'The blinking cursor',
+    paragraphs: [
+      'One afternoon my mom was on the phone with tech support, and they asked her to open the command prompt. That black window with its blinking cursor hooked me.',
+      'Soon I was writing little BATCH programs, including one that let my friends and me pass messages during class. It was fun until it got me in trouble. I was making web pages a couple of years before MySpace showed up.',
+    ],
+    visual: 'terminal',
+  },
+  {
+    id: 'first-clients',
+    place: 'Michigan',
+    when: '2009',
+    short: 'First clients',
+    title: 'My first clients',
+    paragraphs: [
+      'Customizing MySpace and Tumblr profiles taught me a lot more HTML and CSS. In high school I started walking into restaurants and shops around Bay City and offering to build their websites.',
+      'While my friends worked after-school jobs, I ran a small freelance business, and I took web and design classes at the career center on the side.',
+    ],
+    visual: 'profile-code',
+  },
+  {
+    id: 'neighbor',
+    place: 'Michigan',
+    when: '2010',
+    short: 'Meet your neighbor',
+    title: '“Meet your neighbor”',
+    paragraphs: [
+      'At 18, the local paper ran a story on me as a filmmaker and website designer. I’d been making videos since I was eight.',
+      'After high school I learned on the job: client sites at a small marketing company in Detroit, a role at Wysong, then Peacock Park Design, where I flew around the country filming a TV pilot and built websites between trips.',
+    ],
+    link: {
+      label: 'Read the MLive article',
+      href: 'https://www.mlive.com/living/bay-city/2010/12/meet_your_neighbor_jade_cook_b.html',
+    },
+    visual: 'mlive',
+  },
+  {
+    id: 'utah',
+    place: 'Utah',
+    when: '2015',
+    short: 'Salt Lake City',
+    title: 'Salt Lake City',
+    paragraphs: [
+      'I wanted a bigger city, so I moved to Salt Lake City. I built interactive tools for orthodontists at WaveOrtho, then joined the Deseret News, where I turned articles into interactive pieces.',
+      'One, about every homicide victim in Utah, tripled the time people spent with the article and won a regional award.',
+    ],
+    visual: 'award',
+  },
+  {
+    id: 'teaching',
+    place: 'Utah',
+    when: '2018',
+    short: 'Teaching',
+    title: 'Teaching, and seeing who gets left out',
+    paragraphs: [
+      'I started posting web development tutorials on YouTube. Advanced JavaScript is past 90,000 views now, and people still find it.',
+      'That year my partner started a music therapy business working with disabled people. Watching her help people find their own voice showed me how often spaces get built without everyone in mind. Accessibility stopped being a checklist for me.',
+    ],
+    visual: 'youtube',
+  },
+  {
+    id: 'california',
+    place: 'San Jose',
+    when: '2019',
+    short: 'California',
+    title: 'California',
+    paragraphs: [
+      'A Google recruiter found my Angular work, and I moved from Utah to California to build ML data-labeling tools for Google Cloud, years before the AI boom. CLEAR, Apple and PlayStation came after.',
+      'Most recently I led the frontend of an internal AI assistant, built on LangChain, used by thousands of employees at a major enterprise software company.',
+    ],
+    visual: 'google',
+  },
+  {
+    id: 'oakland',
+    place: 'West Oakland',
+    when: 'Nov 2025',
+    short: 'West Oakland',
+    title: 'West Oakland',
+    paragraphs: [
+      'We moved from San Jose to West Oakland to be closer to San Francisco, where more is happening in the things we’re into. My partner rehearses in the city, and I go to meet people and get involved.',
+      'Some of my favorite hours are walks around the neighborhood with my dog, Dilla.',
+    ],
+    visual: 'dilla',
+  },
+  {
+    id: 'today',
+    place: 'West Oakland',
+    when: 'Today',
+    short: 'Now',
+    title: 'Today',
+    paragraphs: [
+      'I work with an AI partner now, and it feels like having a small team. I use it to help small businesses get hours back every week, to turn old house rules into games, and to keep community tools going.',
+    ],
+    visual: 'today',
+  },
+];
+
+// The route bands above the dots: each place spans its chapters.
+const places: { name: Place; span: number }[] = [];
+for (const chapter of chapters) {
+  const last = places[places.length - 1];
+  if (last?.name === chapter.place) last.span += 1;
+  else places.push({ name: chapter.place, span: 1 });
+}
+
+const todayLinks = [
+  {
+    label: 'Get hours back',
+    detail: 'Assistants and automations for small businesses',
+    href: '/time-back',
+  },
+  { label: 'Games', detail: 'Four games built from house rules', href: '/games' },
+  {
+    label: 'Community tools',
+    detail: 'Techletariats, Communalists, Fedbook',
+    href: '/community',
+  },
+];
+
+const visualCard =
+  'flex flex-col gap-4 rounded-2xl border border-border bg-background p-5 text-sm shadow-sm sm:p-6';
+const photoClass =
+  'aspect-[4/3] h-auto w-full rounded-2xl border border-border object-cover shadow-sm';
+const buttonBase =
+  'inline-flex h-11 items-center justify-center gap-1.5 rounded-lg border px-5 text-base font-medium transition-colors motion-reduce:transition-none';
+---
+
+<div class="story flex flex-col gap-6" data-story-timeline>
+  <script is:inline>
+    document.currentScript.parentElement.setAttribute('data-enhanced', '');
+  </script>
+
+  <div class="story-route flex-col gap-2">
+    <!-- Where each chapter happened. Decorative: every panel names its place. -->
+    <div
+      aria-hidden="true"
+      class="grid gap-x-1.5"
+      style={`grid-template-columns: repeat(${chapters.length}, minmax(0, 1fr))`}
+    >
+      {
+        places.map((place) => (
+          <div
+            data-place={place.name}
+            class="place-band flex flex-col gap-1.5"
+            style={`grid-column: span ${place.span}`}
+          >
+            <span class="hidden truncate text-sm font-semibold text-muted-foreground sm:block">
+              {place.name}
+            </span>
+            <span class="place-bar block h-1.5 rounded-full bg-muted" />
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="relative">
+      <!-- The road between the dots, filled up to the current chapter. -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute top-[1.375rem] h-0.5 bg-border"
+        style={`inset-inline: calc(100% / ${chapters.length * 2})`}
+      >
+        <span
+          class="story-progress block h-full bg-(--ui-accent)"
+          data-progress
+          style="width: 0%"></span>
+      </div>
+      <div
+        role="tablist"
+        aria-label="My story, chapter by chapter"
+        class="relative grid"
+        style={`grid-template-columns: repeat(${chapters.length}, minmax(0, 1fr))`}
+      >
+        {
+          chapters.map((chapter, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`story-tab-${chapter.id}`}
+              aria-controls={`story-panel-${chapter.id}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? '0' : '-1'}
+              data-umami-event="about-timeline-tab"
+              data-umami-event-chapter={chapter.id}
+              class="group flex min-h-11 flex-col items-center gap-2 rounded-lg px-0.5 pt-3 pb-1 text-center"
+            >
+              <span
+                aria-hidden="true"
+                class="flex size-5 items-center justify-center rounded-full border-2 border-muted-foreground bg-background transition-transform group-hover:scale-110 group-aria-selected:scale-125 group-aria-selected:border-(--ui-accent) group-aria-selected:bg-(--ui-accent) group-data-done:border-(--ui-accent) motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              >
+                <span class="block size-1.5 rounded-full bg-transparent group-aria-selected:bg-background group-data-done:bg-(--ui-accent)" />
+              </span>
+              <span class="hidden text-sm leading-tight font-semibold text-muted-foreground group-hover:text-foreground group-aria-selected:text-foreground sm:block">
+                <span class="sr-only">Chapter {i + 1}: </span>
+                {chapter.when}
+                <span class="sr-only">, {chapter.title}, {chapter.place}</span>
+              </span>
+              <span class="hidden text-xs leading-snug text-muted-foreground lg:block" aria-hidden="true">
+                {chapter.short}
+              </span>
+              <span class="sr-only sm:hidden">
+                Chapter {i + 1}: {chapter.when}, {chapter.title}, {chapter.place}
+              </span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="story-panels">
+    {
+      chapters.map((chapter, i) => (
+        <div
+          id={`story-panel-${chapter.id}`}
+          data-panel
+          data-chapter={chapter.id}
+          data-active={i === 0 ? '' : undefined}
+          class="story-panel grid grid-cols-1 content-start gap-6 rounded-lg md:grid-cols-12 md:gap-10"
+        >
+          <div class="flex flex-col gap-3 md:col-span-7 lg:pt-2">
+            <h3
+              tabindex="-1"
+              class="rounded-sm text-2xl font-semibold tracking-tight text-balance sm:text-3xl"
+            >
+              {chapter.title}
+            </h3>
+            {/* Shows above the heading, read after it (eyebrow pattern). */}
+            <p data-meta class="order-first text-sm font-semibold text-muted-foreground">
+              {chapter.when} · {chapter.place}
+            </p>
+            {chapter.paragraphs.map((text) => (
+              <p class="max-w-prose text-lg">{text}</p>
+            ))}
+            {chapter.link && (
+              <p>
+                <a
+                  href={chapter.link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-umami-event="about-timeline-link"
+                  data-umami-event-chapter={chapter.id}
+                  class="font-medium text-foreground underline underline-offset-4"
+                >
+                  {chapter.link.label}
+                  <span class="sr-only"> (opens in a new tab)</span>
+                </a>
+              </p>
+            )}
+          </div>
+
+          <div class="md:col-span-5">
+            {chapter.visual === 'terminal' && (
+              <div
+                aria-hidden="true"
+                class="overflow-hidden rounded-2xl border border-white/15 bg-[#0c0c0c] font-mono text-sm text-[#e6e6e6] shadow-sm"
+              >
+                <div class="flex items-center gap-2 border-b border-white/15 bg-[#1f1f1f] px-4 py-2 text-xs text-[#c8c8c8]">
+                  <span class="inline-block size-3 rounded-sm border border-[#c8c8c8]" />
+                  C:\WINDOWS\system32\cmd.exe
+                </div>
+                <div class="flex flex-col gap-1.5 p-5 leading-relaxed">
+                  <span>C:\&gt; net view</span>
+                  <span class="text-[#b5b5b5]">\\LAB-PC-07 \\LAB-PC-12 \\LAB-PC-19</span>
+                  <span>C:\&gt; net send LAB-PC-12 "lunch?"</span>
+                  <span class="text-[#b5b5b5]">The message was successfully sent.</span>
+                  <span>
+                    C:\&gt; <span class="story-cursor inline-block h-4 w-2 translate-y-0.5 bg-[#e6e6e6]" />
+                  </span>
+                </div>
+              </div>
+            )}
+            {chapter.visual === 'profile-code' && (
+              <div aria-hidden="true" class={visualCard}>
+                <div class="flex items-center justify-between gap-3">
+                  <span class="font-semibold">Edit profile</span>
+                  <span class="text-muted-foreground">About me</span>
+                </div>
+                <pre class="overflow-hidden rounded-xl bg-muted p-4 font-mono text-[0.8125rem] leading-relaxed whitespace-pre-wrap text-foreground">&lt;style&gt;
+  body {'{'} background: url(stars.gif); {'}'}
+  .profile {'{'} color: #ff33cc; {'}'}
+&lt;/style&gt;
+&lt;marquee&gt;thanks 4 the add!&lt;/marquee&gt;</pre>
+                <div class="flex items-center gap-3 border-t border-border pt-4">
+                  <span class="flex size-10 items-center justify-center rounded-xl bg-primary font-bold text-primary-foreground">
+                    $
+                  </span>
+                  <span class="flex flex-col leading-tight">
+                    <span class="font-semibold text-foreground">New client: a local restaurant</span>
+                    <span class="text-muted-foreground">Website, menu and specials</span>
+                  </span>
+                </div>
+              </div>
+            )}
+            {chapter.visual === 'mlive' && (
+              <Image
+                src={mliveArticle}
+                alt="The 2010 newspaper clipping: Meet your neighbor. Meet 18-year-old Jade Cook of Bay City, a filmmaker and website designer."
+                widths={[480, 800]}
+                sizes="(min-width: 1280px) 480px, (min-width: 768px) 40vw, 100vw"
+                class={photoClass}
+              />
+            )}
+            {chapter.visual === 'award' && (
+              <div aria-hidden="true" class={visualCard}>
+                <span class="font-semibold">Faces of Homicide · Deseret News</span>
+                <div class="flex items-end gap-4 border-t border-border pt-4">
+                  <span class="text-6xl leading-none font-bold tracking-tight text-(--ui-accent) tabular-nums">
+                    3×
+                  </span>
+                  <span class="pb-1 text-muted-foreground">
+                    the average time people spent with the article
+                  </span>
+                </div>
+                <div class="grid grid-cols-[auto_1fr] items-center gap-3 border-t border-border pt-4">
+                  <span class="flex size-10 items-center justify-center rounded-full border-2 border-(--ui-accent) font-bold text-(--ui-accent)">
+                    2nd
+                  </span>
+                  <span class="flex flex-col leading-tight">
+                    <span class="font-semibold text-foreground">Online Special Package</span>
+                    <span class="text-muted-foreground">Regional AP awards, 2019</span>
+                  </span>
+                </div>
+              </div>
+            )}
+            {chapter.visual === 'youtube' && (
+              <div aria-hidden="true" class={visualCard}>
+                <Image
+                  src={advancedJavaScript}
+                  alt=""
+                  widths={[480, 800]}
+                  sizes="(min-width: 1280px) 480px, (min-width: 768px) 40vw, 100vw"
+                  class="aspect-video h-auto w-full rounded-xl object-cover"
+                />
+                <div class="flex flex-col gap-1">
+                  <span class="font-semibold text-foreground">Advanced JavaScript</span>
+                  <span class="text-muted-foreground">90K+ views · 2018</span>
+                </div>
+              </div>
+            )}
+            {chapter.visual === 'google' && (
+              <Image
+                src={googleCloud}
+                alt="Jade standing with two other software engineers behind a Google Cloud sign outside the office."
+                widths={[480, 800]}
+                sizes="(min-width: 1280px) 480px, (min-width: 768px) 40vw, 100vw"
+                class={photoClass}
+              />
+            )}
+            {chapter.visual === 'dilla' && (
+              <Image
+                src={campingWithDilla}
+                alt="Jade lying in a sleeping bag in a tent, with his dog Dilla resting on his chest."
+                widths={[480, 800]}
+                sizes="(min-width: 1280px) 480px, (min-width: 768px) 40vw, 100vw"
+                class={photoClass}
+              />
+            )}
+            {chapter.visual === 'today' && (
+              <ul role="list" class="flex list-none flex-col gap-3 p-0">
+                {todayLinks.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      data-umami-event="about-timeline-link"
+                      data-umami-event-chapter={`today-${link.href.slice(1)}`}
+                      class="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-background p-4 shadow-sm transition-colors hover:border-muted-foreground motion-reduce:transition-none sm:p-5"
+                    >
+                      <span class="flex flex-col gap-0.5">
+                        <span class="font-semibold text-foreground underline underline-offset-4">
+                          {link.label}
+                        </span>
+                        <span class="text-sm text-muted-foreground">{link.detail}</span>
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+                      >
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                      </svg>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="story-nav items-center justify-between gap-3 border-t border-border pt-5">
+    <button
+      type="button"
+      data-back
+      aria-disabled="true"
+      aria-controls={`story-panel-${chapters[0].id}`}
+      data-umami-event="about-timeline-back"
+      data-umami-event-chapter={chapters[0].id}
+      class={`${buttonBase} cursor-not-allowed border-border bg-background text-muted-foreground aria-[disabled=false]:cursor-pointer aria-[disabled=false]:text-foreground aria-[disabled=false]:hover:bg-muted`}
+    >
+      Back
+    </button>
+    <p aria-hidden="true" class="text-sm text-muted-foreground tabular-nums" data-count>
+      1 of {chapters.length}
+    </p>
+    <button
+      type="button"
+      data-next
+      aria-controls={`story-panel-${chapters[0].id}`}
+      data-umami-event="about-timeline-next"
+      data-umami-event-chapter={chapters[0].id}
+      class={`${buttonBase} border-transparent bg-primary text-primary-foreground hover:bg-primary/85`}
+    >
+      Next
+    </button>
+  </div>
+  <p class="sr-only" aria-live="polite" aria-atomic="true" data-live></p>
+</div>
+
+<style>
+  /* Without JS: every chapter in order, no route, tabs or buttons. */
+  .story-route,
+  .story-nav {
+    display: none;
+  }
+  .story-panels {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+  .story-panel + .story-panel {
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    padding-top: 3rem;
+  }
+  [data-enhanced] .story-route {
+    display: flex;
+  }
+  [data-enhanced] .story-nav {
+    display: flex;
+  }
+  [data-enhanced] .story-panel + .story-panel {
+    border-top: 0;
+    padding-top: 0;
+  }
+  [data-enhanced] .story-panel:not([data-active]) {
+    display: none;
+  }
+  @media (min-width: 48rem) {
+    [data-enhanced] .story-panels {
+      display: grid;
+    }
+    [data-enhanced] .story-panel {
+      grid-area: 1 / 1;
+    }
+    [data-enhanced] .story-panel:not([data-active]) {
+      display: grid;
+      visibility: hidden;
+    }
+  }
+  /* The place you're in gets the accent. */
+  [data-enhanced] .place-band[data-current] .place-bar {
+    background: var(--ui-accent);
+  }
+  [data-enhanced] .place-band[data-current] span:first-child {
+    color: var(--foreground);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .story-progress {
+      transition: width 450ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .place-bar {
+      transition: background-color 300ms ease;
+    }
+    [data-enhanced] .story-panel[data-fade] {
+      animation: story-fade 300ms ease-out;
+    }
+    /* The cursor blinks three times, then stays put (never loops). */
+    [data-active] .story-cursor {
+      animation: story-blink 1s steps(1) 3;
+    }
+  }
+  @keyframes story-fade {
+    from {
+      transform: translateY(6px);
+    }
+  }
+  @keyframes story-blink {
+    50% {
+      background: transparent;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-story-timeline]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+    const bands = [...root.querySelectorAll<HTMLElement>('[data-place]')];
+    const back = root.querySelector<HTMLButtonElement>('[data-back]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const live = root.querySelector<HTMLElement>('[data-live]')!;
+    const progress = root.querySelector<HTMLElement>('[data-progress]')!;
+    const last = tabs.length - 1;
+    let index = 0;
+
+    panels.forEach((panel, i) => {
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tabs[i].id);
+      panel.tabIndex = 0;
+    });
+
+    function placeOf(i: number) {
+      // "2010 · Michigan" → "Michigan"
+      const line = panels[i].querySelector('[data-meta]')?.textContent ?? '';
+      return line.split('·').pop()?.trim() ?? '';
+    }
+
+    function render(fade: boolean) {
+      tabs.forEach((tab, i) => {
+        const selected = i === index;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        tab.toggleAttribute('data-done', i < index);
+      });
+      panels.forEach((panel, i) => {
+        const active = i === index;
+        panel.toggleAttribute('data-active', active);
+        panel.inert = !active;
+        panel.removeAttribute('data-fade');
+        if (active && fade) {
+          void panel.offsetWidth;
+          panel.setAttribute('data-fade', '');
+        }
+      });
+      const place = placeOf(index);
+      bands.forEach((band) => band.toggleAttribute('data-current', band.dataset.place === place));
+      progress.style.width = `${(index / last) * 100}%`;
+
+      const chapter = panels[index].dataset.chapter ?? '';
+      back.setAttribute('aria-disabled', String(index === 0));
+      back.setAttribute('aria-controls', panels[index].id);
+      back.dataset.umamiEventChapter = chapter;
+      next.setAttribute('aria-controls', panels[index].id);
+      next.dataset.umamiEventChapter = chapter;
+      next.dataset.umamiEvent = index === last ? 'about-timeline-restart' : 'about-timeline-next';
+      next.textContent = index === last ? 'Start over' : 'Next';
+      count.textContent = `${index + 1} of ${tabs.length}`;
+    }
+
+    function chapterSentence(i: number) {
+      const panel = panels[i];
+      const when = panel.querySelector('[data-meta]')?.textContent?.trim() ?? '';
+      const title = panel.querySelector('h3')?.textContent?.trim() ?? '';
+      return `Chapter ${i + 1} of ${tabs.length}: ${title}. ${when}.`;
+    }
+
+    function select(i: number, focusTab = false) {
+      index = i;
+      live.textContent = '';
+      render(true);
+      if (focusTab) tabs[i].focus();
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', (event) => {
+        const keys: Record<string, number> = {
+          ArrowRight: index === last ? 0 : index + 1,
+          ArrowLeft: index === 0 ? last : index - 1,
+          Home: 0,
+          End: last,
+        };
+        if (!(event.key in keys)) return;
+        event.preventDefault();
+        select(keys[event.key], true);
+      });
+    });
+
+    back.addEventListener('click', () => {
+      if (index === 0) return;
+      index -= 1;
+      render(true);
+      live.textContent = chapterSentence(index);
+    });
+
+    next.addEventListener('click', () => {
+      if (index === last) {
+        index = 0;
+        live.textContent = '';
+        render(true);
+        requestAnimationFrame(() => panels[0].querySelector<HTMLElement>('h3')?.focus());
+        return;
+      }
+      index += 1;
+      render(true);
+      live.textContent = chapterSentence(index);
+    });
+
+    render(false);
+  });
+</script>

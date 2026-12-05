@@ -1,22 +1,38 @@
 ---
 import ButtonLink from './button-link.astro';
-import { navGroups, primaryCtas, resumeLink } from './nav-links';
+import {
+  aboutLink,
+  blogLink,
+  consultingCall,
+  navGroups,
+  primaryCtas,
+  resumeLink,
+} from './nav-links';
 import { Separator } from './ui/separator';
+import { JOB_TITLE, SPECIALTY } from '../lib/positioning';
 
 interface Props {
   /** Hide the CTA block on pages that have their own contact form. */
   showCta?: boolean;
+  /** Add the recruiter call (CTA block + Resources). Only /software-engineering. */
+  showRecruiterCta?: boolean;
 }
 
-const { showCta = true } = Astro.props;
+const { showCta = true, showRecruiterCta = false } = Astro.props;
 
-const contactLinks = navGroups.find(
-  (group) => group.label === 'Contact'
-)!.items;
+// "About me" leads the Contact column: the /about page is where people get
+// to know Jade before reaching out.
+const contactLinks = [
+  { label: 'About me', href: aboutLink.href },
+  ...navGroups.find((group) => group.label === 'Contact')!.items,
+];
 const socialLinks = navGroups.find((group) => group.label === 'Connect')!.items;
 
 // The older offers, moved off the homepage but still reachable.
-const otherWorkLinks = [
+const otherWorkLinks: Array<{ label: string; href: string; umamiEvent?: string }> = [
+  { label: 'AI workflows for software teams', href: '/ai-for-dev-teams' },
+  { label: 'A real example, idea to live', href: '/ai-for-dev-teams/real-example', umamiEvent: 'nav-real-example' },
+  { label: blogLink.label, href: blogLink.href, umamiEvent: blogLink.umamiEvent },
   {
     label: 'Software engineering (portfolio + resume)',
     href: '/software-engineering',
@@ -31,8 +47,8 @@ const otherWorkLinks = [
 
 const resourceLinks = [
   resumeLink,
-  primaryCtas.contentShoot,
-  primaryCtas.recruiterCall,
+  consultingCall,
+  ...(showRecruiterCta ? [primaryCtas.recruiterCall] : []),
 ];
 ---
 
@@ -49,12 +65,14 @@ const resourceLinks = [
       through, I'm happy to chat.
     </p>
     <div>
-      <ButtonLink href={primaryCtas.contentShoot.href} external>
-        {primaryCtas.contentShoot.label}
+      <ButtonLink href={consultingCall.href} external>
+        {consultingCall.label}
       </ButtonLink>
-      <ButtonLink href={primaryCtas.recruiterCall.href} external isSecondary>
-        {primaryCtas.recruiterCall.label}
-      </ButtonLink>
+      {showRecruiterCta && (
+        <ButtonLink href={primaryCtas.recruiterCall.href} external isSecondary>
+          {primaryCtas.recruiterCall.label}
+        </ButtonLink>
+      )}
     </div>
   </div>
     )
@@ -71,7 +89,7 @@ const resourceLinks = [
         {
           otherWorkLinks.map((link) => (
             <li>
-              <a href={link.href}>{link.label}</a>
+              <a href={link.href} data-umami-event={link.umamiEvent} data-umami-event-place={link.umamiEvent && 'footer'}>{link.label}</a>
             </li>
           ))
         }
@@ -131,7 +149,7 @@ const resourceLinks = [
   <Separator />
 
   <p class="m-0 text-muted-foreground">
-    &copy; {new Date().getFullYear()} Jade Allen Cook · Oakland, CA · Frontend
-    engineer & accessibility specialist
+    &copy; {new Date().getFullYear()} Jade Allen Cook · Oakland, CA · {JOB_TITLE},
+    {SPECIALTY}
   </p>
 </footer>

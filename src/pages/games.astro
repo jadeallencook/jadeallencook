@@ -1,53 +1,141 @@
 ---
+// /games: the games first (players arrive here from every game's "See all
+// games" link, https://www.jadeallencook.com/games), then the second offer,
+// "I build your product idea", below them. Jade approved 2026-12-04.
+// No public build prices: quote after the free call.
+// Facts on this page come from the game repos' public git history; see the
+// comments in idea-to-game-walkthrough.tsx and games-commit-chart.astro.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import aceyDeucey from '../assets/games/acey-deucey.jpg';
 import cupTacToe from '../assets/games/cup-tac-toe.png';
 import letsShootDice from '../assets/games/lets-shoot-dice.jpg';
 import share from '../assets/games/share.jpg';
 import thirtyOne from '../assets/games/thirty-one.jpg';
+import cartoonMike from '../assets/games/acey-deucey-story/cartoon-mike.png';
+import firstPlayable from '../assets/games/acey-deucey-story/first-playable.jpg';
+import garage from '../assets/games/acey-deucey-story/garage-background.jpg';
+import jadeCook from '../assets/games/acey-deucey-story/jade-cook-avatar.jpg';
+import jayMoney from '../assets/games/acey-deucey-story/jay-money-avatar.jpg';
+import liveHome from '../assets/games/acey-deucey-story/live-home.jpg';
+import minnowMike from '../assets/games/acey-deucey-story/minnow-mike-avatar.jpg';
+import minnowPro from '../assets/games/acey-deucey-story/minnow-pro-avatar.jpg';
 import ButtonLink from '../components/button-link.astro';
+import Eyebrow from '../components/eyebrow.astro';
 import GameCard from '../components/game-card.astro';
-import Header from '../components/header.astro';
-import { navGroups } from '../components/nav-links';
-import SectionSpacer from '../components/section-spacer.astro';
-import Section from '../components/section.astro';
+import GamesCommitChart from '../components/games-commit-chart.astro';
+import { IdeaToGameWalkthrough } from '../components/idea-to-game-walkthrough';
+import { consultingCall, navGroups } from '../components/nav-links';
 import Layout from '../layouts/default-layout.astro';
+import { canonicalUrl, personId } from '../lib/structured-data';
 
 const email = navGroups
   .find((group) => group.label === 'Contact')!
   .items.find((item) => item.href.startsWith('mailto:'))!;
 
-const steps = [
-  {
-    name: 'You tell me the idea',
-    detail:
-      "A napkin sketch, a voice memo, half a thought. We'll talk it through in plain English and decide what to build first.",
-  },
-  {
-    name: 'I build it',
-    detail:
-      "How it looks, how it works, and everything running behind the scenes. You'll try it on your own phone as it comes together.",
-  },
-  {
-    name: 'We get it to people',
-    detail:
-      "I put it online, help people find it, and show you how they're using it, so you know what to do next.",
-  },
-];
+// Same building blocks as / and /time-back.
+const sectionClass = 'py-16 lg:py-24';
+const headingGroupClass = 'flex flex-col gap-3';
+const h2Class = 'text-balance text-3xl font-semibold tracking-tight lg:text-4xl';
+const panelClass =
+  'rounded-3xl border border-border bg-card px-6 py-10 sm:px-10 lg:px-14 lg:py-16';
+const bigButtonClass = 'h-12 px-6 text-base me-0 max-sm:mt-0';
+const navCta = { label: 'Free 15-min call', href: consultingCall.href };
 
 const games = [
-  { name: "Let's Shoot Dice", url: 'https://www.letsshootdice.com/' },
-  { name: 'Acey-Deucey', url: 'https://www.aceydeuceybackgammon.com/' },
-  { name: 'Thirty-One', url: 'https://www.thirtyonecardgame.com/' },
-  { name: 'Cup-Tac-Toe', url: 'https://www.cuptactoe.com/' },
+  {
+    name: "Let's Shoot Dice",
+    url: 'https://www.letsshootdice.com/',
+    image: letsShootDice,
+    tag: 'Dice game',
+    blurb:
+      "Street dice on an Oakland sidewalk. Start with Lil Dad for a dollar and work your way up to Yona's $100 table.",
+  },
+  {
+    name: 'Acey-Deucey',
+    url: 'https://www.aceydeuceybackgammon.com/',
+    image: aceyDeucey,
+    tag: 'Board game',
+    blurb:
+      "Backgammon where every piece starts off the board. Pull up a chair in Minnow Mike's garage and play for a buck.",
+  },
+  {
+    name: 'Thirty-One',
+    url: 'https://www.thirtyonecardgame.com/',
+    image: thirtyOne,
+    tag: 'Card game',
+    blurb:
+      'Draw, knock, and chase 31 in one suit. Rosie plays it safe, Duke comes right at you, and Jinx is probably bluffing.',
+  },
+  {
+    name: 'Cup-Tac-Toe',
+    url: 'https://www.cuptactoe.com/',
+    image: cupTacToe,
+    tag: 'Strategy game',
+    blurb:
+      'Tic-tac-toe where bigger cups cover smaller ones. Send a friend a link to play live, or take on the computer.',
+  },
 ];
 
-// Tells search engines this page is a list of games. Keep in step with the cards below.
+const ideas = [
+  {
+    title: "The game from your family's card night",
+    body: 'The one with house rules nobody else plays by. Acey-Deucey started as a page of house rules.',
+    icon: 'M7 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM16 6l3.5 1a2 2 0 0 1 1.4 2.4l-2.6 9.7M10.5 9.5l-1.5 2.5 1.5 2.5 1.5-2.5z',
+  },
+  {
+    title: 'An app for your club or team',
+    body: 'Sign-ups, schedules and scores in one place everyone can open on their phone.',
+    icon: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',
+  },
+  {
+    title: 'A tool for your business',
+    body: "The spreadsheet you've outgrown, a booking page, a quote calculator, made to fit how you work.",
+    icon: 'M3 7h18v13H3zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18',
+  },
+  {
+    title: 'The thing you keep saying someone should build',
+    body: "Start with the napkin version. We'll find the smallest piece worth building first.",
+    icon: 'M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z',
+  },
+];
+
+const steps = [
+  {
+    title: 'Tell me the idea',
+    body: "On a free 15-minute call, in plain English. A sketch, a voice memo or half a thought is plenty.",
+  },
+  {
+    title: 'Get a quote',
+    body: "We pick what to build first, and you get a price once we both know what you're building.",
+  },
+  {
+    title: 'Try it as it comes together',
+    body: "You play with it on your own phone along the way, and it goes live on its own site.",
+  },
+];
+
+// Optimized images for the React walkthrough (React can't use <Image>).
+const img = async (src: ImageMetadata, width: number) =>
+  (await getImage({ src, width, format: 'webp' })).src;
+const walkthroughImages = {
+  firstPlayable: await img(firstPlayable, 480),
+  live: await img(liveHome, 480),
+  cartoonMike: await img(cartoonMike, 192),
+  minnowMike: await img(minnowMike, 192),
+  jadeCook: await img(jadeCook, 96),
+  jayMoney: await img(jayMoney, 96),
+  minnowPro: await img(minnowPro, 96),
+  garage: await img(garage, 800),
+};
+
+// Tells search engines this page is a list of games. Keep in step with the cards.
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: 'Free games by Jade Allen Cook',
-  url: Astro.url.href,
-  author: { '@type': 'Person', name: 'Jade Allen Cook' },
+  url: canonicalUrl(Astro.url.pathname),
+  author: { '@type': 'Person', '@id': personId, name: 'Jade Allen Cook' },
   mainEntity: {
     '@type': 'ItemList',
     itemListElement: games.map(({ name, url }, index) => ({
@@ -60,11 +148,15 @@ const structuredData = {
 ---
 
 <Layout
-  title="Free Dice, Card & Board Games to Play Online"
+  title="Free Dice, Card & Board Games"
+  fullTitle="Free Dice, Card & Board Games. Got an Idea? Let's Build It"
   socialTitle="Pick your next game, or bring me your idea"
-  description="Play free dice, card, and board games in your browser, made by Jade Allen Cook. Have an idea of your own? Let's build it."
+  description="Play free dice, card and board games on your phone, each on its own site. Got an idea for a game, app or tool of your own? Let's build it."
   image={share}
   imageAlt="Scenes from Let's Shoot Dice, Acey-Deucey, Thirty-One, and Cup-Tac-Toe above the words Pick Your Next Game. Got an idea? Let's build it."
+  showFooterCta={false}
+  showRecruiterCta={false}
+  navCta={navCta}
 >
   <Fragment slot="head">
     <script
@@ -73,87 +165,186 @@ const structuredData = {
       set:html={JSON.stringify(structuredData)}
     />
   </Fragment>
-  <Header
-    heading="Pick Your Next Game"
-    eyebrow="Ideas I turned into something you can play. Yours could be next."
-  />
+
+  <!-- Games first: players land here from every game's "See all games". -->
+  <header
+    class="flex flex-col gap-4 pb-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:pt-4 lg:pb-8"
+  >
+    <div class="flex flex-col gap-3">
+      <h1
+        class="text-balance text-4xl font-extrabold tracking-tight sm:text-5xl xl:text-6xl"
+      >
+        Pick your next game
+      </h1>
+      <Eyebrow>Free to play on your phone, no app to download</Eyebrow>
+    </div>
+    <p class="max-w-md text-lg lg:text-end">
+      Ideas I turned into games you can play right now. Yours could be next. <a
+        href="#build"
+        class="font-semibold whitespace-nowrap text-foreground underline underline-offset-4"
+        >Let's build it<span aria-hidden="true"> ↓</span></a
+      >
+    </p>
+  </header>
 
   <ul
-    class="mt-8 grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-2"
+    role="list"
+    aria-label="Games"
+    class="grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-2 lg:grid-cols-4"
   >
-    <GameCard
-      name="Let's Shoot Dice"
-      href="https://www.letsshootdice.com/"
-      image={letsShootDice}
-    >
-      Street dice on an Oakland sidewalk. Start with Lil Dad for a dollar and
-      work your way up to Yona's $100 table.
-    </GameCard>
-    <GameCard
-      name="Acey-Deucey"
-      href="https://www.aceydeuceybackgammon.com/"
-      image={aceyDeucey}
-    >
-      Backgammon where every piece starts off the board. Pull up a chair in
-      Minnow Mike's garage and play for a buck.
-    </GameCard>
-    <GameCard
-      name="Thirty-One"
-      href="https://www.thirtyonecardgame.com/"
-      image={thirtyOne}
-    >
-      Draw, knock, and chase 31 in one suit. Rosie plays it safe, Duke comes
-      right at you, and Jinx is probably bluffing.
-    </GameCard>
-    <GameCard
-      name="Cup-Tac-Toe"
-      href="https://www.cuptactoe.com/"
-      image={cupTacToe}
-    >
-      Tic-tac-toe where bigger cups cover smaller ones. Send a friend a link to
-      play live, or take on the computer.
-    </GameCard>
+    {
+      games.map((game) => (
+        <GameCard
+          name={game.name}
+          href={game.url}
+          image={game.image}
+          tag={game.tag}
+          compact
+        >
+          {game.blurb}
+        </GameCard>
+      ))
+    }
   </ul>
 
-  <SectionSpacer />
-
-  <Section
-    id="build"
-    heading="Got an Idea? Let's Build It."
-    eyebrow="You don't need to know how to code, or even where to start."
+  <!-- The second offer, below the games. -->
+  <section
+    aria-labelledby="build"
+    class:list={[sectionClass, 'mt-12 flex flex-col gap-10 border-t border-border lg:mt-16 lg:pt-20']}
   >
-    <p>
-      Every game on this page used to be just an idea. Now each one has its own
-      website, and you can play it right now on your phone. Yours could be an
-      app, a tool for your business, or a game you grew up playing with your
-      family. Tell me about it the way you'd tell a friend.
-    </p>
-    <ol class="grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-3">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-16">
+      <div class:list={[headingGroupClass, 'lg:col-span-5']}>
+        <h2 id="build" class="text-balance text-4xl font-extrabold tracking-tight sm:text-5xl">
+          Got an idea? Let's build it.
+        </h2>
+        <Eyebrow>You don't need to know how to code, or where to start</Eyebrow>
+      </div>
+      <div class="flex flex-col gap-4 lg:col-span-7 lg:pt-2">
+        <p class="max-w-prose text-lg sm:text-xl">
+          AI has made it quicker to turn an idea into something real. Every game
+          above started as an idea, and now each one has its own website. I'm
+          down to help you build yours.
+        </p>
+        <p class="max-w-prose text-muted-foreground">
+          I've been building for the web since 2008, for teams at Apple, Google
+          and PlayStation. Now I build with an AI partner, and you get one
+          person from the first call to launch day.
+        </p>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-5">
+      <h3 class="text-xl font-semibold">What you could build</h3>
+      <ul role="list" class="grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 xl:grid-cols-4">
+        {
+          ideas.map((idea, i) => (
+            <li class="flex gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm sm:flex-col sm:p-6">
+              <span
+                aria-hidden="true"
+                class:list={[
+                  'flex size-12 shrink-0 items-center justify-center rounded-xl',
+                  i === 0
+                    ? 'bg-(--ui-accent) text-background'
+                    : 'border-2 border-(--ui-accent) text-(--ui-accent)',
+                ]}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="size-6"><path d={idea.icon} /></svg
+                >
+              </span>
+              <div class="flex flex-col gap-1.5">
+                <h4 class="text-lg leading-snug font-semibold text-balance">{idea.title}</h4>
+                <p class="text-muted-foreground">{idea.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section
+    aria-labelledby="how-it-got-built"
+    class:list={[sectionClass, 'flex flex-col gap-10 border-t border-border']}
+  >
+    <div class={headingGroupClass}>
+      <h2 id="how-it-got-built" class={h2Class}>From idea to live: Acey-Deucey</h2>
+      <Eyebrow>A real build, step by step, from the game's commit history</Eyebrow>
+      <p class="max-w-prose text-lg">
+        Click through four moments from the day it started. The times, commit
+        messages and screenshots are real, from the game’s commit history.
+      </p>
+    </div>
+    <IdeaToGameWalkthrough client:idle images={walkthroughImages} />
+  </section>
+
+  <section
+    aria-labelledby="five-days"
+    class:list={[sectionClass, 'grid grid-cols-1 gap-10 border-t border-border lg:grid-cols-12 lg:gap-16']}
+  >
+    <div class:list={[headingGroupClass, 'lg:col-span-4']}>
+      <h2 id="five-days" class={h2Class}>Five days, four games</h2>
+      <Eyebrow>What building with AI looks like</Eyebrow>
+      <p class="max-w-prose text-lg">
+        All four games got their 2026 builds between Nov 28 and Dec 2. Every
+        one of those commits was co-written with Claude, an AI model. I make
+        the calls; AI does a lot of the typing.
+      </p>
+    </div>
+    <div class="lg:col-span-8">
+      <GamesCommitChart />
+    </div>
+  </section>
+
+  <section
+    aria-labelledby="tell-me"
+    class:list={[panelClass, 'mb-16 flex flex-col gap-10 lg:mb-24']}
+  >
+    <div class="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-16">
+      <div class="flex flex-col gap-6 lg:col-span-7">
+        <div class={headingGroupClass}>
+          <h2 id="tell-me" class={h2Class}>Tell me your idea</h2>
+          <Eyebrow>Start with a free 15-minute call</Eyebrow>
+        </div>
+        <p class="max-w-prose text-lg">
+          Tell me about it the way you'd tell a friend. If it's not something I
+          can build well, I'll say so.
+        </p>
+      </div>
+      <div class="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:flex-col lg:items-stretch">
+        <ButtonLink href={consultingCall.href} external class={`${bigButtonClass} lg:w-full`}>
+          {consultingCall.label}
+        </ButtonLink>
+        <ButtonLink
+          href={`${email.href}?subject=I%20have%20an%20idea`}
+          isSecondary
+          class={`${bigButtonClass} lg:w-full`}>Or email me your idea</ButtonLink
+        >
+      </div>
+    </div>
+    <ol class="grid list-none grid-cols-1 gap-8 border-t border-border p-0 pt-10 lg:grid-cols-3">
       {
-        steps.map(({ name, detail }, index) => (
-          <li class="rounded-xl border border-border bg-card p-6 shadow-sm">
-            <h3 class="mb-2 text-xl font-semibold tracking-tight">
-              {index + 1}. {name}
-            </h3>
-            <p class="text-muted-foreground">{detail}</p>
+        steps.map((step, i) => (
+          <li class="grid grid-cols-[2.5rem_1fr] content-start gap-x-4">
+            <span
+              aria-hidden="true"
+              class="flex size-10 items-center justify-center rounded-full bg-(--ui-accent) text-lg font-bold text-background"
+            >
+              {i + 1}
+            </span>
+            <div class="flex flex-col gap-1.5 pt-1.5">
+              <h3 class="text-lg font-semibold">{step.title}</h3>
+              <p class="text-muted-foreground">{step.body}</p>
+            </div>
           </li>
         ))
       }
     </ol>
-    <p>
-      I've been building for the web for more than fifteen years, including work
-      at Apple, Google, and PlayStation. You get that experience, and one person
-      to call from the first conversation to launch day.
-    </p>
-    <div>
-      <ButtonLink href={`${email.href}?subject=I%20have%20an%20idea`}>
-        Tell Me Your Idea
-      </ButtonLink>
-      <ButtonLink href="/software-engineering" isSecondary>
-        See My Past Work
-      </ButtonLink>
-    </div>
-  </Section>
-
-  <SectionSpacer />
+  </section>
 </Layout>

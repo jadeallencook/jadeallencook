@@ -1,4 +1,17 @@
 ---
+// /software-engineering: the résumé and portfolio page for recruiters and
+// engineering leads. The only page with the recruiter call (Jade,
+// 2026-12-03). The life story lives on /about (#story); this page keeps to
+// engineering: experience, skills with proof, how Jade checks accessibility,
+// teaching, and the call.
+//
+// Facts come from Jade's résumé (the Google Doc behind the download button),
+// the page's earlier copy, and second-brain offer-ai-workflows-for-software-
+// teams.md "Safe claims". Wording rules: the enterprise AI assistant's company
+// stays unnamed; Google is "ML data-labeling tools for Google Cloud".
+// Role data: src/components/software-engineering/roles.ts.
+// Umami events (se-*): documentation/analytics-events.md.
+import { Image } from 'astro:assets';
 import googleCloud from '../assets/google-cloud.png';
 import rooftopPool from '../assets/jade-allen-cook-mai-abe-utah-snow-rooftop-pool.png';
 import mliveArticle from '../assets/jade-allen-cook-mlive-article.png';
@@ -8,581 +21,504 @@ import deseretNewsLogo from '../assets/logos/deseret-news.png';
 import googleLogo from '../assets/logos/google.png';
 import playstationLogo from '../assets/logos/playstation.png';
 import waveorthoLogo from '../assets/logos/waveortho.png';
+import shareImage from '../assets/og/software-engineering.jpg';
 import ButtonLink from '../components/button-link.astro';
-import { ExperienceAccordion } from '../components/experience-accordion';
-import Header from '../components/header.astro';
-import LogoList from '../components/logo-list.astro';
-import { primaryCtas, resumeLink } from '../components/nav-links';
-import SectionSpacer from '../components/section-spacer.astro';
-import Section from '../components/section.astro';
-import { VideoPlayer } from '../components/video-player';
+import Eyebrow from '../components/eyebrow.astro';
+import { consultingCall, primaryCtas, resumeLink } from '../components/nav-links';
+import A11yCheckDemo from '../components/software-engineering/a11y-check-demo.astro';
+import ExperienceExplorer from '../components/software-engineering/experience-explorer.astro';
+import { roleById, roles } from '../components/software-engineering/roles';
+import TutorialPlayer from '../components/software-engineering/tutorial-player.astro';
 import Layout from '../layouts/default-layout.astro';
+import { JOB_TITLE } from '../lib/positioning';
+import {
+  breadcrumbList,
+  canonicalUrl,
+  personId,
+  websiteId,
+} from '../lib/structured-data';
+
+const sectionClass = 'py-16 lg:py-24';
+const headingGroupClass = 'flex flex-col gap-3';
+const h2Class = 'text-balance text-3xl font-semibold tracking-tight lg:text-4xl';
+const panelClass =
+  'rounded-3xl border border-border bg-card px-6 py-10 sm:px-10 lg:px-14 lg:py-16';
+const bigButtonClass = 'h-12 px-6 text-base me-0 max-sm:mt-0';
+const check = 'M5 12.5l4.5 4.5L19 7.5';
+
+// The résumé is a public Google Doc; this downloads it as a PDF.
+const resumePdf = `${resumeLink.href}/export?format=pdf`;
+const recruiterCall = primaryCtas.recruiterCall;
+const navCta = {
+  label: recruiterCall.label,
+  href: recruiterCall.href,
+  umamiEvent: 'se-cta-nav',
+};
+
+const jumpLinks = [
+  { href: '#experience', label: 'Experience' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#accessibility', label: 'Accessibility' },
+  { href: '#teaching', label: 'Teaching' },
+  { href: '#get-in-touch', label: 'Get in touch' },
+];
+
+const heroFacts = [
+  { value: '15+', label: 'years of software engineering' },
+  { value: 'WCAG 2.2', label: 'led accessibility on PlayStation’s website' },
+  { value: '1,000s', label: 'of employees used the AI assistant I led the frontend of' },
+  { value: '3×', label: 'engagement time on an award-winning interactive' },
+];
+
+const logos = [
+  { name: 'Apple', src: appleLogo },
+  { name: 'Google', src: googleLogo },
+  { name: 'PlayStation', src: playstationLogo },
+  { name: 'CLEAR', src: clearLogo },
+  { name: 'Deseret News', src: deseretNewsLogo },
+  { name: 'WaveOrtho', src: waveorthoLogo },
+];
+
+// Skills with proof: every group names where Jade used it (links open that
+// role in the experience explorer). `id` is the Umami `skill` property.
+const skills: {
+  id: string;
+  title: string;
+  proof: string;
+  items: string[];
+  where: string[];
+  featured?: boolean;
+  more?: { label: string; href: string };
+}[] = [
+  {
+    id: 'frontend',
+    title: 'Frontend',
+    proof: 'Moved PlayStation’s site from jQuery to Next.js, and Apple’s codebase to functional components and hooks.',
+    items: ['React', 'Next.js', 'TypeScript', 'JavaScript (ES6+)', 'Angular', 'Redux', 'RxJS', 'HTML', 'CSS', 'SCSS'],
+    where: ['playstation', 'apple', 'google-cloud'],
+  },
+  {
+    id: 'accessibility',
+    title: 'Accessibility',
+    proof: 'Led accessibility on PlayStation’s website to WCAG 2.2, and audited every interactive I shipped at the Deseret News before it went live.',
+    items: ['WCAG 2.1 / 2.2 AA', 'Semantic HTML & ARIA', 'Screen reader testing', 'Keyboard navigation', 'Inclusive design collaboration'],
+    where: ['playstation', 'deseret-news'],
+    featured: true,
+    more: { label: 'How I check a page', href: '#accessibility' },
+  },
+  {
+    id: 'design-systems',
+    title: 'Design systems',
+    proof: 'Led the Storybook for Precor’s treadmill UI and set up Storybook at PlayStation.',
+    items: ['Storybook', 'Design tokens', 'Tailwind CSS', 'Emotion', 'Styled Components', 'Bootstrap'],
+    where: ['precor', 'playstation', 'google-cloud'],
+  },
+  {
+    id: 'apis',
+    title: 'APIs and data',
+    proof: 'Designed CLEAR’s web services with OpenAPI, and built a Stripe payment portal at WaveOrtho.',
+    items: ['REST & GraphQL APIs', 'OpenAPI', 'Protocol Buffers', 'Node.js', 'Firebase', 'Postgres', 'Stripe API', 'FileMaker integration'],
+    where: ['clear', 'waveortho', 'precor'],
+  },
+  {
+    id: 'testing',
+    title: 'Testing and delivery',
+    proof: 'Test-driven development at Google Cloud. Jest, Cypress and CI/CD on AWS at CLEAR.',
+    items: ['Test-driven development', 'Jest & Cypress', 'GitHub Actions & AWS', 'CI/CD pipelines', 'Feature flags & A/B testing', 'Webpack'],
+    where: ['google-cloud', 'clear', 'deseret-news'],
+  },
+  {
+    id: 'ai',
+    title: 'AI and agents',
+    proof: 'Led the frontend of an internal AI assistant, and I run my own work with agentic workflows every day.',
+    items: ['Agentic workflows', 'Context engineering', 'Claude Code', 'Custom skills & subagents', 'MCP integrations', 'Persistent context docs', 'LangChain', 'LangSmith evals'],
+    where: ['ai-assistant'],
+    more: { label: 'AI workflows for dev teams', href: '/ai-for-dev-teams' },
+  },
+  {
+    id: 'practices',
+    title: 'How I work on a team',
+    proof: 'Wrote the coding guidelines for my team at Apple, and interviewed engineers for Google Cloud.',
+    items: ['Agile & code review', 'Coding standards & architecture', 'Technical interviewing', 'Onboarding videos'],
+    where: ['apple', 'google-cloud'],
+  },
+  {
+    id: 'earlier',
+    title: 'Where I started',
+    proof: 'Sites for local restaurants and shops, then WordPress client sites in PHP and jQuery.',
+    items: ['PHP', 'SQL', 'Symfony', 'jQuery', 'WordPress'],
+    where: ['early-roles'],
+  },
+];
+
+const videos = [
+  {
+    id: 'NhYMlbKgQzU',
+    title: 'Advanced JavaScript',
+    views: '89K',
+    releaseYear: 2018,
+    blurb: 'My first tutorial, from 2018, and still my most watched.',
+  },
+  {
+    id: 'iWfz2RnTTaU',
+    title: 'Instagram Automation',
+    views: '43K',
+    releaseYear: 2019,
+    blurb: 'Automating Instagram with a little JavaScript.',
+  },
+  {
+    id: 'Opu7kA4N8es',
+    title: 'Practice HTML & CSS',
+    views: '24K',
+    releaseYear: 2020,
+    blurb: 'Hands-on practice for people learning HTML and CSS.',
+  },
+  {
+    id: 'gFkrGLILj5Y',
+    title: 'Advanced ES6 JavaScript',
+    views: '9.8K',
+    releaseYear: 2020,
+    blurb: 'The follow-up to Advanced JavaScript, on modern JavaScript from ES6 on.',
+  },
+];
+// "165K+": the four videos above, added up (89 + 43 + 24 + 9.8).
+const tutorialViews = '165K+';
+
+const teachingAtWork = [
+  { role: 'apple', text: 'Video tutorials so short-term contractors at Apple could get started faster.' },
+  { role: 'playstation', text: 'Short videos teaching accessibility across teams at PlayStation.' },
+  { role: 'early-roles', text: 'A scripted, filmed and edited tutorial for every analytics insight at Diib.' },
+];
+
+const title = `${JOB_TITLE}, Frontend & Accessibility`;
+const description =
+  'AI engineer setting up agentic workflows, on 15+ years of software engineering and accessible frontends for Apple, Google Cloud and PlayStation. Résumé.';
+const imageAlt =
+  'Good design is accessible design. Jade Allen Cook, AI engineer with 15+ years of software engineering: agentic workflows for software teams, built on accessible frontends for Apple, Google Cloud, PlayStation and CLEAR. A timeline of roles from 2009 to today, and four accessibility checks: keyboard only, screen reader, contrast and captions.';
+
+// JSON-LD: a ProfilePage about Jade, plus details that merge into the
+// site-level Person by @id, and a breadcrumb. Only facts shown on this page.
+const pageUrl = canonicalUrl(Astro.url.pathname);
+const shareImageUrl = new URL(shareImage.src, Astro.site).href;
+const organizations = [...new Set(roles.flatMap((r) => (r.organization ? [r.organization] : [])))];
+const schema = [
+  {
+    '@type': 'ProfilePage',
+    '@id': `${pageUrl}#page`,
+    url: pageUrl,
+    name: `${title} | Jade Allen Cook`,
+    description,
+    inLanguage: 'en-US',
+    isPartOf: { '@id': websiteId },
+    about: { '@id': personId },
+    mainEntity: { '@id': personId },
+    primaryImageOfPage: { '@type': 'ImageObject', url: shareImageUrl },
+    breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+  },
+  {
+    '@id': personId,
+    // jobTitle and the core knowsAbout come from the site-level Person
+    // (src/lib/positioning.ts); these add the skills this page shows.
+    knowsAbout: [
+      'WCAG 2.2',
+      'Screen reader testing',
+      'React',
+      'Next.js',
+      'TypeScript',
+      'Angular',
+      'Storybook',
+      'Design systems',
+      'GraphQL',
+      'Test-driven development',
+      'Video tutorials',
+    ],
+    alumniOf: organizations.map((name) => ({ '@type': 'Organization', name })),
+  },
+  breadcrumbList(pageUrl, [{ name: 'Software Engineering', url: pageUrl }]),
+];
 ---
 
 <Layout
-  title="Frontend Software Engineer & Web Accessibility Specialist"
-  description="Frontend software engineer and web accessibility specialist with 15+ years building for companies including Apple, Google, and PlayStation."
-  image={googleCloud}
+  title={title}
+  description={description}
+  image={shareImage}
+  imageAlt={imageAlt}
+  showFooterCta={false}
+  showRecruiterCta={false}
+  navCta={navCta}
+  schema={schema}
 >
-  <Header
-    heading="Frontend Software Engineer & Web Accessibility Specialist"
-    eyebrow="More than fifteen years building frontend interfaces for companies like Apple, Google, and PlayStation."
-    image={googleCloud}
-    imageAlt="Jade Allen Cook standing with a couple other software engineers in front of the Google Cloud office in Mountain View, California."
-  >
-    <p>
-      I've spent more than fifteen years building frontend user interfaces,
-      across freelance clients, startups, and teams at Apple, Google, and
-      PlayStation. Somewhere along the way, accessibility stopped being a line
-      item and became the lens I build everything through. Before I ship
-      anything, I try to look at it through someone else's access need, whatever
-      that calls for, like a screen reader, keyboard-only navigation, or
-      captions. Design for that, and it tends to work better for everyone, not
-      just the person you had in mind. This page is the fuller picture of that
-      work: where I've been, what I've built, and how I think about
-      accessibility and collaboration along the way.
-    </p>
-    <div>
-      <ButtonLink href={primaryCtas.recruiterCall.href} external>
-        {primaryCtas.recruiterCall.label}
-      </ButtonLink>
-      <ButtonLink href={resumeLink.href} external isSecondary>
-        {resumeLink.label}
-      </ButtonLink>
-    </div>
-  </Header>
-
-  <SectionSpacer />
-
-  <Section
-    id="about"
-    heading="About Me"
-    eyebrow="Passion taught me the code. Perspective taught me the rest."
-  >
-    <p>
-      Everything is connected. The way I write code is shaped by how I move
-      through the world. Years of building for the web have sharpened my skills
-      as an engineer, but it's my relationship with <a
-        href="https://www.youtube.com/watch?v=cKsPuNUkVzI"
-        target="_blank"
-        rel="noopener noreferrer">nature</a
-      >, <a
-        href="https://www.communalists.org/"
-        target="_blank"
-        rel="noopener noreferrer">community</a
-      >, and the <a
-        href="https://www.youtube.com/watch?v=zMqSCpWyHaw"
-        target="_blank"
-        rel="noopener noreferrer">spiritual</a
-      > that has taught me patience, perspective, and empathy. Crafting accessible
-      digital experiences is one extension of that. These values influence how I approach
-      code, collaboration, and design. My aim is to create spaces that are welcoming,
-      clear, and grounded in respect for others. The work is technical, but it is
-      also deeply human.
-    </p>
-  </Section>
-
-  <SectionSpacer />
-
-  <Section
-    id="skills"
-    heading="Skills & Tech Stack"
-    eyebrow="Every tool here earned its place on something real."
-  >
-    <p>
-      It started with the basic web languages, picked up out of passion, not
-      because a class required it. Every tool since came the same way. A project
-      needed something I didn't know, so I learned it. New teams almost always
-      use something I haven't touched before, and doing that over and over has
-      made picking up new technology one of the things I do best.
-    </p>
-    <dl class="m-0 divide-y divide-border border-y border-border">
-      <div
-        class="grid grid-cols-1 gap-x-6 gap-y-2 py-4 sm:grid-cols-[200px_1fr] sm:items-start"
-      >
-        <dt class="m-0 font-semibold text-foreground">Languages</dt>
-        <dd class="m-0">
-          <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              JavaScript (ES6+)
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              TypeScript
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              HTML
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              CSS
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              SCSS
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              PHP
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              SQL
-            </li>
-          </ul>
-        </dd>
-      </div>
-      <div
-        class="grid grid-cols-1 gap-x-6 gap-y-2 py-4 sm:grid-cols-[200px_1fr] sm:items-start"
-      >
-        <dt class="m-0 font-semibold text-foreground">Accessibility</dt>
-        <dd class="m-0">
-          <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              WCAG 2.1/2.2 AA compliance
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              Semantic HTML & ARIA
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              Screen reader testing
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              Keyboard navigation
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              Inclusive design collaboration
-            </li>
-          </ul>
-        </dd>
-      </div>
-      <div
-        class="grid grid-cols-1 gap-x-6 gap-y-2 py-4 sm:grid-cols-[200px_1fr] sm:items-start"
-      >
-        <dt class="m-0 font-semibold text-foreground">
-          Frameworks & Libraries
-        </dt>
-        <dd class="m-0">
-          <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              React
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              Next.js
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              Angular
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              Redux
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              RxJS
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              Tailwind CSS
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              Emotion
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              Styled Components
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              Bootstrap
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              Symfony
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              jQuery
-            </li>
-          </ul>
-        </dd>
-      </div>
-      <div
-        class="grid grid-cols-1 gap-x-6 gap-y-2 py-4 sm:grid-cols-[200px_1fr] sm:items-start"
-      >
-        <dt class="m-0 font-semibold text-foreground">
-          Tooling & Infrastructure
-        </dt>
-        <dd class="m-0">
-          <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              Node.js
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              Storybook
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              Webpack
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              REST & GraphQL APIs
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              OpenAPI
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              Protocol Buffers
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              Firebase
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              Postgres
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              WordPress
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              Stripe API
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              GitHub Actions & AWS
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              Jest & Cypress
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              FileMaker integration
-            </li>
-          </ul>
-        </dd>
-      </div>
-      <div
-        class="grid grid-cols-1 gap-x-6 gap-y-2 py-4 sm:grid-cols-[200px_1fr] sm:items-start"
-      >
-        <dt class="m-0 font-semibold text-foreground">AI</dt>
-        <dd class="m-0">
-          <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              Claude Code
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              Custom skills & subagents
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              MCP integrations
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              Persistent context docs
-            </li>
-          </ul>
-        </dd>
-      </div>
-      <div
-        class="grid grid-cols-1 gap-x-6 gap-y-2 py-4 sm:grid-cols-[200px_1fr] sm:items-start"
-      >
-        <dt class="m-0 font-semibold text-foreground">Practices</dt>
-        <dd class="m-0">
-          <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              Test-driven development
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              Agile & code review
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              Feature flagging & A/B testing
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              CI/CD pipelines
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              Technical interviewing
-            </li>
-            <li
-              class="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-            >
-              Coding standards & architecture
-            </li>
-          </ul>
-        </dd>
-      </div>
-    </dl>
-  </Section>
-
-  <SectionSpacer />
-
-  <Section
-    id="origin"
-    heading="How I Got Started"
-    eyebrow="I was running batch scripts to message friends in class before most developers touched their first IDE."
-    image={mliveArticle}
-    imageAlt="M-Live newspaper article featuring a photo of Jade Allen Cook and a headline that says 'Meet 18-Year-Old Jade Cook, a filmmaker and website designer'."
-  >
-    <p>
-      Growing up through the rise of the internet meant always having something
-      new to explore. One afternoon my mother was on the phone with technical
-      support and they asked her to open the command prompt. Watching the black
-      window appear with its blinking cursor was strangely fascinating.
-    </p>
-    <p>
-      Questions turned into instructions, and before long I had found resources
-      to learn basic commands. Those commands became little BATCH programs,
-      small games, and tools to automate tasks. One of them used the net
-      commands in Windows to list computers on the network, prompt for a
-      message, and send it to whoever you chose. I copied it to my friends'
-      thumb drives at school and we would pass messages during class. It was fun
-      until it got me in trouble, but by then I was hooked.
-    </p>
-    <p>
-      MySpace and Tumblr brought new possibilities. Customizing profiles led to
-      learning HTML and CSS, which led to making my own web pages. Soon I was
-      approaching local businesses and offering to build their sites. While
-      friends worked after school jobs, I was running a small freelance
-      business, creating and maintaining websites for local restaurants and
-      shops, even helping them with marketing. By the time high school ended, I
-      had a portfolio strong enough to land my first professional role. From
-      there, one project led to another and the path carried me to the work I do
-      today.
-    </p>
-    <ButtonLink
-      href="https://www.mlive.com/living/bay-city/2010/12/meet_your_neighbor_jade_cook_b.html"
-      external
-      isSecondary={true}
-    >
-      Read the MLive article
-    </ButtonLink>
-  </Section>
-
-  <SectionSpacer />
-
-  <Section
-    id="companies"
-    heading="Companies I've Worked With"
-    eyebrow="From local restaurants in Michigan to Apple, Google, and PlayStation."
-  >
-    <p>
-      Over the years I've collaborated with a wide range of companies — from
-      global tech leaders to innovative startups — building products, design
-      systems, and accessible experiences at scale. These partnerships reflect
-      both the depth of my engineering background and the trust placed in my
-      ability to deliver thoughtful, high-quality work across different teams
-      and industries.
-    </p>
-    <LogoList
-      logos={[
-        { name: 'Apple', src: appleLogo },
-        { name: 'Google', src: googleLogo },
-        { name: 'PlayStation', src: playstationLogo },
-        { name: 'CLEAR', src: clearLogo },
-        { name: 'Deseret News', src: deseretNewsLogo },
-        { name: 'WaveOrtho', src: waveorthoLogo },
-      ]}
-    />
-  </Section>
-
-  <SectionSpacer />
-
-  <Section
-    id="experience"
-    heading="Work Experience"
-    eyebrow="From freelancing at sixteen to building AI infrastructure at Google."
-  >
-    <p>
-      Each role has shaped the engineer I am today, from early freelance
-      projects to leading accessibility efforts on large-scale platforms. Along
-      the way I've worked across every stage of development — planning, design,
-      implementation, and launch — gaining a deep understanding of how products
-      are built and how teams succeed. This section highlights the projects,
-      skills, and lessons that continue to guide my approach to software and
-      collaboration.
-    </p>
-    <ExperienceAccordion client:visible />
-  </Section>
-
-  <SectionSpacer />
-
-  <Section
-    id="youtube-series"
-    heading="YouTube Web Development Series"
-    eyebrow="I started making videos at eight years old. Some of those tutorials are still finding new people."
-  >
-    <p>
-      Content creation has been a passion of mine since childhood — I began
-      making videos at eight years old and never stopped. Over the years that
-      early interest evolved into a way to teach, document, and share what I
-      learn. Some of the videos in this series are nearly a decade old and have
-      drawn close to 100k views, including lessons where I was teaching advanced
-      JavaScript early into my professional career. This blend of engineering
-      expertise and video storytelling is a unique skill I bring to every team,
-      allowing me to create custom video documentation, explain complex
-      concepts, and make development more approachable for others.
-    </p>
-    <VideoPlayer
-      client:visible
-      videos={[
-        {
-          id: 'gFkrGLILj5Y',
-          title: 'Advanced ES6 JavaScript',
-          views: '9.8K',
-          releaseYear: 2020,
-        },
-        {
-          id: 'NhYMlbKgQzU',
-          title: 'Advanced JavaScript',
-          views: '89K',
-          releaseYear: 2018,
-        },
-        {
-          id: 'iWfz2RnTTaU',
-          title: 'Instagram Automation',
-          views: '43K',
-          releaseYear: 2019,
-        },
-        {
-          id: 'Opu7kA4N8es',
-          title: 'Practice HTML & CSS',
-          views: '24K',
-          releaseYear: 2020,
-        },
-      ]}
-    />
-  </Section>
-
-  <SectionSpacer />
-
-  <!-- <Section
-    id="testimonials"
-    heading="What People I've Worked With Say"
-    eyebrow="A few words from people who've managed and collaborated with me directly."
-  >
-    <blockquote class="m-0 border-l-2 border-border pl-4">
-      <p class="text-lg text-foreground">
-        "Delivered what was asked for every time and even better, on schedule!
-        Jade's enthusiasm is always a great addition to any team's roster."
+  <header class="grid grid-cols-1 items-center gap-10 pb-10 lg:grid-cols-12 lg:gap-16 lg:pt-8 lg:pb-14">
+    <div class="flex flex-col gap-6 lg:col-span-7">
+      <h1 class="text-balance text-5xl font-extrabold tracking-tight sm:text-6xl xl:text-[4.75rem] xl:leading-[1.05]">
+        I build AI workflows and interfaces that work for everyone.
+      </h1>
+      <Eyebrow>{JOB_TITLE} · 15+ years of software engineering</Eyebrow>
+      <p class="max-w-prose text-lg sm:text-xl">
+        I set up agentic workflows across product, design, development and testing, inside a team’s own repo and tools. I’m not new to this: more than fifteen years of React, Angular and TypeScript, building interfaces for teams at Apple, PlayStation, CLEAR and Google Cloud, so I know how real teams ship.
       </p>
-      <footer class="mt-2 text-muted-foreground">
-        — Chase Noel, Director of Software Engineering at Deseret News
-      </footer>
-    </blockquote>
-  </Section>
+      <p class="max-w-prose text-lg">
+        <strong class="font-semibold">Good design is accessible design.</strong> Before I ship anything, I picture someone with a different access need than mine, like a screen reader or a keyboard instead of a mouse, and build for them first. I bring that same care to AI tools. People are the point.
+      </p>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <ButtonLink href={recruiterCall.href} external class={bigButtonClass} data-umami-event="se-cta-hero">
+          Book a recruiter call
+        </ButtonLink>
+        <ButtonLink href={resumePdf} external isSecondary class={bigButtonClass} data-umami-event="se-resume-download" data-umami-event-location="hero">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+          Download my résumé<span class="sr-only"> (PDF)</span>
+        </ButtonLink>
+      </div>
+    </div>
 
-  <SectionSpacer /> -->
+    <figure class="m-0 flex flex-col gap-3 lg:col-span-5">
+      <Image
+        src={googleCloud}
+        alt="Jade Allen Cook standing with a couple of other software engineers in front of the Google Cloud office in Mountain View, California."
+        width={920}
+        widths={[480, 760, 920]}
+        sizes="(min-width: 1024px) 40vw, calc(100vw - 2rem)"
+        loading="eager"
+        fetchpriority="high"
+        class="aspect-[4/3] h-auto w-full rounded-3xl border border-border object-cover shadow-sm"
+      />
+      <figcaption class="text-sm text-muted-foreground">With teammates outside Google Cloud.</figcaption>
+    </figure>
+  </header>
 
-  <Section
-    id="accessibility"
-    heading="Why Accessibility Matters To Me"
-    eyebrow="Watching my partner connect with people through music taught me something code couldn't."
-    image={rooftopPool}
-    imageAlt="Jade Allen Cook and Mai Abe sitting at a rooftop pool with snow-covered mountains in the background."
-  >
-    <p>
-      My partner began running a <a
-        href="https://www.creativevibesmt.com/"
-        target="_blank"
-        rel="noopener noreferrer">music therapy business</a
-      > and working with disabled people in 2018. Watching her connect through music
-      and help people find their own voice opened my heart and shifted the way I saw
-      the world. It revealed how often spaces are created without considering everyone
-      who might step into them.
-    </p>
-    <p>
-      In 2020 I began learning about <a
-        href="https://www.youtube.com/watch?v=9Yhz_k5dt5w"
-        target="_blank"
-        rel="noopener noreferrer">critical race theory</a
-      > and the systemic hurdles marginalized communities face. The more I learned,
-      the more I saw privileges in my own life that I had once taken for granted.
-      It made me question the systems I had assumed were neutral and showed me how
-      uneven the ground can be for people from different backgrounds.
-    </p>
-    <p>
-      These experiences changed the way I see my work. Accessibility is not a
-      checklist or a box to be ticked. It is a way of meeting people where they
-      are, building spaces that respect their presence, and removing obstacles
-      that never should have been there in the first place. It is a commitment
-      to creating something that allows more people to participate fully, with
-      dignity and without compromise.
-    </p>
-  </Section>
+  <ul role="list" class="m-0 grid list-none grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border p-0 lg:grid-cols-4">
+    {
+      heroFacts.map((f) => (
+        <li class="flex flex-col gap-1 bg-background p-5 sm:p-6">
+          <span class="whitespace-nowrap text-2xl font-extrabold tracking-tight tabular-nums min-[400px]:text-3xl sm:text-4xl">{f.value}</span>
+          <span class="text-sm text-muted-foreground sm:text-base">{f.label}</span>
+        </li>
+      ))
+    }
+  </ul>
 
-  <SectionSpacer />
+  <section aria-labelledby="teams" class="flex flex-col gap-5 py-12">
+    <h2 id="teams" class="text-center text-sm font-semibold text-muted-foreground">Teams I’ve built for</h2>
+    <ul role="list" class="m-0 grid list-none grid-cols-3 items-center gap-x-6 gap-y-8 p-0 sm:grid-cols-6">
+      {
+        logos.map((l) => (
+          <li class="flex justify-center">
+            <Image src={l.src} alt={l.name} width={160} class="h-8 w-auto max-w-28 object-contain opacity-100 dark:invert sm:h-9" />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <nav aria-label="On this page" class="flex flex-wrap items-center gap-x-2 gap-y-2 border-y border-border py-4">
+    <span class="me-2 text-sm font-semibold text-muted-foreground">On this page</span>
+    {
+      jumpLinks.map((link) => (
+        <a href={link.href} class="rounded-full border border-border px-3.5 py-1.5 text-sm font-medium underline-offset-4 hover:border-muted-foreground hover:underline">
+          {link.label}
+        </a>
+      ))
+    }
+  </nav>
+
+  <section aria-labelledby="experience" class:list={[sectionClass, 'flex scroll-mt-6 flex-col gap-10']}>
+    <div class:list={[headingGroupClass, 'max-w-3xl']}>
+      <h2 id="experience" class={h2Class}>Where I’ve built things</h2>
+      <Eyebrow>Experience, newest first</Eyebrow>
+      <p class="max-w-prose text-lg">
+        Pick a role to see what I built, the stack, and the story behind it. Every bar sits on the same timeline, from my first freelance clients in 2009 to today.
+      </p>
+    </div>
+    <ExperienceExplorer />
+  </section>
+
+  <section aria-labelledby="skills" class:list={[sectionClass, 'flex scroll-mt-6 flex-col gap-10 border-t border-border']}>
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-16">
+      <div class:list={[headingGroupClass, 'lg:col-span-5']}>
+        <h2 id="skills" class={h2Class}>Skills, and where I used them</h2>
+        <Eyebrow>Every tool here earned its place on something real</Eyebrow>
+      </div>
+      <p class="max-w-prose text-lg lg:col-span-7 lg:pt-2">
+        It started with the basic web languages, picked up out of passion, not because a class required it. Every tool since came the same way: a project needed something I didn’t know, so I learned it. New teams almost always use something I haven’t touched, and picking it up fast has become one of the things I do best.
+      </p>
+    </div>
+
+    <ul role="list" class="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+      {
+        skills.map((s) => (
+          <li
+            class:list={[
+              'flex flex-col gap-4 rounded-2xl border bg-card p-6',
+              s.featured ? 'border-(--ui-accent) ring-1 ring-(--ui-accent) ring-inset lg:col-span-2' : 'border-border',
+            ]}
+          >
+            <h3 class="text-xl font-semibold">{s.title}</h3>
+            <p class:list={['font-medium', s.featured ? 'text-lg' : '']}>{s.proof}</p>
+            <ul role="list" class="m-0 flex list-none flex-wrap gap-1.5 p-0">
+              {s.items.map((item) => (
+                <li class="rounded-md bg-muted px-2 py-0.5 text-sm">{item}</li>
+              ))}
+            </ul>
+            <p class="mt-auto flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-border pt-4 text-sm">
+              <span class="text-muted-foreground">Used at</span>
+              {s.where.map((id) => (
+                <a
+                  href={`#role-${id}`}
+                  data-umami-event="se-skill-evidence"
+                  data-umami-event-skill={s.id}
+                  data-umami-event-role={id}
+                  class="font-medium underline underline-offset-4"
+                >
+                  {roleById[id].name}
+                </a>
+              ))}
+              {s.more && (
+                <a href={s.more.href} class="font-medium underline underline-offset-4">
+                  {s.more.label}
+                </a>
+              )}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="accessibility" class:list={[panelClass, 'flex scroll-mt-6 flex-col gap-10 max-sm:px-4']}>
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16">
+      <div class="flex flex-col gap-5 lg:col-span-7">
+        <div class={headingGroupClass}>
+          <h2 id="accessibility" class={h2Class}>How I check a page</h2>
+          <Eyebrow>Accessibility is how I build, not a step at the end</Eyebrow>
+        </div>
+        <p class="max-w-prose text-lg">
+          I start from a specific person with a specific barrier, then build around it from the first commit. The tools change with the barrier. These four checks catch most of what blocks people, and each fix helps far more people than the one I had in mind.
+        </p>
+      </div>
+      <aside aria-labelledby="why-it-matters" class="flex flex-col gap-4 rounded-2xl border border-border bg-background p-5 sm:flex-row lg:col-span-5 lg:flex-col">
+        <Image
+          src={rooftopPool}
+          alt="Jade Allen Cook and his partner sitting at a rooftop pool with snow-covered mountains in the background."
+          width={600}
+          widths={[320, 600]}
+          sizes="(min-width: 1024px) 30vw, (min-width: 640px) 40vw, calc(100vw - 4rem)"
+          class="aspect-[3/2] h-auto w-full rounded-xl object-cover sm:w-2/5 lg:w-full"
+        />
+        <div class="flex flex-col gap-2">
+          <h3 id="why-it-matters" class="text-lg font-semibold">Why it matters to me</h3>
+          <p class="text-muted-foreground">
+            In 2018 my partner started a <a href="https://www.creativevibesmt.com/" target="_blank" rel="noopener noreferrer">music therapy business<span class="sr-only"> (opens in a new tab)</span></a> working with disabled people. Watching her help people find their own voice showed me how often spaces get built without everyone in mind. The more I learned about the hurdles some communities face, the more I noticed the privileges I’d taken for granted. Accessibility isn’t a checklist. It’s meeting people where they are.
+          </p>
+        </div>
+      </aside>
+    </div>
+    <A11yCheckDemo />
+  </section>
+
+  <section aria-labelledby="teaching" class:list={[sectionClass, 'flex scroll-mt-6 flex-col gap-10']}>
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16">
+      <div class="flex flex-col gap-5 lg:col-span-7">
+        <div class={headingGroupClass}>
+          <h2 id="teaching" class={h2Class}>I teach what I build</h2>
+          <Eyebrow>I started making videos at eight years old</Eyebrow>
+        </div>
+        <p class="max-w-prose text-lg">
+          Some of my web development tutorials are years old and still finding new people, including lessons on advanced JavaScript I made early in my career. On a team, that turns into onboarding videos and walkthroughs that explain hard things plainly.
+        </p>
+        <ul role="list" class="m-0 flex list-none flex-col gap-2.5 p-0">
+          {
+            teachingAtWork.map((t) => (
+              <li class="flex gap-3">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-1 size-4.5 shrink-0 text-(--ui-accent)"><path d={check} /></svg>
+                <span>{t.text}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <ul role="list" class="m-0 grid list-none grid-cols-2 content-start gap-px self-start overflow-hidden rounded-2xl border border-border bg-border p-0 lg:col-span-5">
+        <li class="flex flex-col gap-1 bg-background p-5">
+          <span class="text-4xl font-extrabold tracking-tight tabular-nums">89K</span>
+          <span class="text-sm text-muted-foreground">views on Advanced JavaScript</span>
+        </li>
+        <li class="flex flex-col gap-1 bg-background p-5">
+          <span class="text-4xl font-extrabold tracking-tight tabular-nums">{tutorialViews}</span>
+          <span class="text-sm text-muted-foreground">views across these four tutorials</span>
+        </li>
+      </ul>
+    </div>
+    <TutorialPlayer videos={videos} />
+  </section>
+
+  <section aria-labelledby="before-the-resume" class:list={[sectionClass, 'flex flex-col gap-10 border-t border-border']}>
+    <div class={headingGroupClass}>
+      <h2 id="before-the-resume" class={h2Class}>Before the résumé</h2>
+      <Eyebrow>How I got started</Eyebrow>
+    </div>
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <article aria-labelledby="first-code" class="flex flex-col gap-5 rounded-2xl border border-border bg-card p-6 sm:flex-row sm:p-8 lg:flex-col xl:flex-row">
+        <Image
+          src={mliveArticle}
+          alt="MLive newspaper article with a photo of Jade Allen Cook and the headline “Meet 18-Year-Old Jade Cook, a filmmaker and website designer.”"
+          width={480}
+          widths={[320, 480]}
+          sizes="(min-width: 640px) 240px, calc(100vw - 5rem)"
+          class="aspect-[4/3] h-auto w-full shrink-0 rounded-xl border border-border object-cover sm:w-56"
+        />
+        <div class="flex flex-col gap-3">
+          <h3 id="first-code" class="text-xl font-semibold">BATCH scripts, then MySpace, then clients</h3>
+          <p class="text-muted-foreground">
+            I was writing little BATCH programs to pass messages to friends in class before most developers opened their first IDE. Customizing MySpace and Tumblr taught me HTML and CSS, and by high school I was building sites for local restaurants and shops. At 18, the local paper ran a story on me.
+          </p>
+          <p class="mt-auto flex flex-wrap gap-x-5 gap-y-2">
+            <a href="/about#story" data-umami-event="se-story-link" class="font-medium underline underline-offset-4">The whole story, on my About page</a>
+            <a href="https://www.mlive.com/living/bay-city/2010/12/meet_your_neighbor_jade_cook_b.html" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-4">The MLive article<span class="sr-only"> (opens in a new tab)</span></a>
+          </p>
+        </div>
+      </article>
+      <article aria-labelledby="perspective" class="flex flex-col gap-3 rounded-2xl border border-border bg-card p-6 sm:p-8">
+        <h3 id="perspective" class="text-xl font-semibold">Passion taught me the code. Perspective taught me the rest.</h3>
+        <p class="text-muted-foreground">
+          Years of building for the web sharpened my skills, but my relationship with <a href="https://www.youtube.com/watch?v=cKsPuNUkVzI" target="_blank" rel="noopener noreferrer">nature<span class="sr-only"> (video, opens in a new tab)</span></a>, <a href="https://communalists.com/" target="_blank" rel="noopener noreferrer">community<span class="sr-only"> (Communalists, opens in a new tab)</span></a> and the <a href="https://www.youtube.com/watch?v=zMqSCpWyHaw" target="_blank" rel="noopener noreferrer">spiritual<span class="sr-only"> (video, opens in a new tab)</span></a> taught me patience, perspective and empathy. Those shape how I approach code, collaboration and design. The work is technical, but it’s also deeply human.
+        </p>
+        <p class="mt-auto border-t border-border pt-4 text-muted-foreground">
+          Alongside client work, I lead development of <a href="/community">Communalists</a>, a platform that helps mutual aid groups organize.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="get-in-touch" class:list={[panelClass, 'mb-16 grid scroll-mt-6 grid-cols-1 gap-10 lg:mb-24 lg:grid-cols-12 lg:gap-16']}>
+    <div class="flex flex-col gap-6 lg:col-span-7">
+      <div class={headingGroupClass}>
+        <h2 id="get-in-touch" class={h2Class}>Hiring for AI, frontend or accessibility?</h2>
+        <Eyebrow>Recruiters and engineering leads</Eyebrow>
+      </div>
+      <p class="max-w-prose text-lg">
+        Tell me about the role and the team. I’m happy to walk through any of the work on this page, or talk through a hard accessibility problem you’re stuck on.
+      </p>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <ButtonLink href={recruiterCall.href} external class={bigButtonClass} data-umami-event="se-cta-footer">
+          Book a recruiter call
+        </ButtonLink>
+        <ButtonLink href={resumePdf} external isSecondary class={bigButtonClass} data-umami-event="se-resume-download" data-umami-event-location="footer">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+          Download my résumé<span class="sr-only"> (PDF)</span>
+        </ButtonLink>
+      </div>
+    </div>
+    <div class="flex flex-col gap-4 rounded-2xl border border-border bg-background p-6 sm:p-8 lg:col-span-5">
+      <h3 class="text-xl font-semibold">Need a contractor or consultant instead?</h3>
+      <p class="text-muted-foreground">
+        I also set up AI workflows for software teams and small businesses. A free 15-minute call is the easiest way to see if it fits.
+      </p>
+      <ButtonLink href={consultingCall.href} external isSecondary class={`${bigButtonClass} w-full sm:w-fit`} data-umami-event="se-cta-free-call">
+        {consultingCall.label}
+      </ButtonLink>
+      <p class="mt-auto flex flex-wrap gap-x-5 gap-y-2 border-t border-border pt-4">
+        <a href="https://www.linkedin.com/in/jadeallencook/" target="_blank" rel="noopener noreferrer" data-umami-event="se-profile-link" data-umami-event-site="linkedin" class="font-medium underline underline-offset-4">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="https://github.com/jadeallencook" target="_blank" rel="noopener noreferrer" data-umami-event="se-profile-link" data-umami-event-site="github" class="font-medium underline underline-offset-4">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+      </p>
+    </div>
+  </section>
 </Layout>

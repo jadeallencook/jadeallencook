@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- Source for src/assets/og/ai-for-dev-teams.jpg (link preview for /ai-for-dev-teams).
+     Same flow as the page's "Follow an idea to a pull request" diagram.
+     Re-render from the repo root:
+     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --allow-file-access-from-files --screenshot=og/ai-for-dev-teams.png "file://$PWD/og/ai-for-dev-teams.html" && sips -s format jpeg -s formatOptions 86 og/ai-for-dev-teams.png --out src/assets/og/ai-for-dev-teams.jpg && rm og/ai-for-dev-teams.png -->
+<meta charset="utf-8" />
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #0b0f11; color: #fff; font-family: system-ui, sans-serif; position: relative; }
+  body::before { content: ''; position: absolute; right: -220px; top: -260px; width: 860px; height: 860px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 120, 190, 0.32), rgba(0, 89, 138, 0) 100%); }
+  .text { position: absolute; left: 72px; top: 68px; bottom: 60px; width: 520px; display: flex; flex-direction: column; }
+  h1 { font-size: 76px; line-height: 1.0; font-weight: 800; letter-spacing: -0.035em; }
+  .sub { margin-top: 26px; font-size: 29px; line-height: 1.3; color: #b4bcc4; }
+  .by { margin-top: auto; display: flex; align-items: center; gap: 16px; font-size: 26px; }
+  .by b { font-weight: 700; }
+  .by span { color: #b4bcc4; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: #5b6770; }
+  .flow { position: absolute; right: 64px; top: 56px; width: 520px; display: flex; flex-direction: column; gap: 14px; }
+  .card { border-radius: 22px; background: #161d21; border: 1px solid #2a3236; padding: 18px 22px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); }
+  .label { font-size: 16px; color: #a9b3ba; margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .msg { display: flex; gap: 12px; align-items: center; }
+  .av { width: 40px; height: 40px; border-radius: 10px; background: #2a3236; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 19px; flex-shrink: 0; }
+  .bubble { background: #232c31; border-radius: 14px 14px 14px 4px; padding: 10px 16px; font-size: 23px; font-weight: 600; }
+  .agents { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; }
+  .agent { display: flex; flex-direction: column; gap: 6px; font-size: 17px; color: #c7ced4; }
+  .bar { height: 8px; border-radius: 4px; background: #38bdf8; }
+  .pr { display: flex; gap: 14px; align-items: stretch; }
+  .shot { border-radius: 8px; background: #232c31; padding: 10px; display: flex; flex-direction: column; gap: 7px; }
+  .shot b { display: block; height: 7px; border-radius: 4px; background: #3a454b; }
+  .shot b.h { width: 55%; height: 9px; background: #5b6770; }
+  .shot b.a { background: #38bdf8; width: 40%; margin-top: auto; }
+  .checks { display: flex; flex-direction: column; gap: 6px; font-size: 18px; color: #c7ced4; justify-content: center; }
+  .checks i { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: #38bdf8; margin-right: 8px; vertical-align: -2px; }
+  .draft { font-size: 14px; font-weight: 700; border: 1.5px solid #8b97a0; border-radius: 99px; padding: 2px 10px; margin-right: 10px; color: #fff; }
+  .approve { align-self: flex-end; display: flex; align-items: center; gap: 10px; background: #38bdf8; color: #0b0f11; font-weight: 800; font-size: 22px; border-radius: 999px; padding: 12px 22px; }
+  .arrow { align-self: center; width: 2px; height: 10px; background: #3a454b; margin: -6px 0; }
+</style>
+<div class="text">
+  <h1>From an idea in chat to a draft pull request.</h1>
+  <p class="sub">AI agent workflows for software teams, with a person approving every merge.</p>
+  <p class="by"><b>Jade Allen Cook</b><i class="dot"></i><span>jadeallencook.com</span></p>
+</div>
+<div class="flow">
+  <div class="card">
+    <p class="label"><span># product-ideas</span><span>Slack</span></p>
+    <div class="msg"><span class="av">J</span><span class="bubble">Draft a pull request for me.</span></div>
+  </div>
+  <div class="arrow"></div>
+  <div class="card">
+    <p class="label"><span>4 agents, working at once</span><span>branch: pricing-faq</span></p>
+    <div class="agents">
+      <div class="agent">Context docs<span class="bar"></span></div>
+      <div class="agent">Builder<span class="bar"></span></div>
+      <div class="agent">Tests<span class="bar"></span></div>
+      <div class="agent">Accessibility<span class="bar"></span></div>
+    </div>
+  </div>
+  <div class="arrow"></div>
+  <div class="card">
+    <p class="label" style="color:#fff;font-size:19px;font-weight:700;justify-content:flex-start"><span class="draft">Draft</span>PR #128 · Add a FAQ to pricing</p>
+    <div class="pr">
+      <span class="shot" style="width:150px;height:92px"><b class="h"></b><b></b><b style="width:75%"></b><b class="a"></b></span>
+      <span class="shot" style="width:50px;height:92px;padding:7px;gap:5px"><b class="h" style="width:80%"></b><b></b><b></b><b class="a" style="width:70%"></b></span>
+      <span class="checks"><span><i></i>Tests pass</span><span><i></i>0 a11y issues</span><span><i></i>Preview link ready</span></span>
+    </div>
+  </div>
+  <div class="approve">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b0f11" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+    Approved from my phone
+  </div>
+</div>

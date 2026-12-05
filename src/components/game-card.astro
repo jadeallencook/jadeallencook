@@ -1,36 +1,117 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import ButtonLink from './button-link.astro';
 
 interface Props {
   name: string;
   href: string;
   image: ImageMetadata;
-  /** The button's verb, before the name: "Play Cup-Tac-Toe", "Visit Fedbook". */
+  /** The verb on the card's "Play →" affordance. /community uses "Visit". */
   action?: string;
+  /** Short label shown above the name, e.g. "Dice game". */
+  tag?: string;
+  /**
+   * Phones only: a one-row card (small art, name, "Play →") with no blurb or
+   * domain, so every game fits above the fold. /games uses it; from sm up the
+   * card is the same either way.
+   */
+  compact?: boolean;
 }
 
-const { name, href, image, action = 'Play' } = Astro.props;
+const { name, href, image, action = 'Play', tag, compact = false } = Astro.props;
+// The game's own domain, shown at the bottom of the card ("letsshootdice.com").
+const domain = new URL(href).hostname.replace(/^www\./, '');
 ---
 
+<!--
+  The whole card is one link: the heading's <a> stretches over the card with
+  ::after, so a screen reader hears one link named after the game, not the
+  whole card. "Play →" is decorative (aria-hidden). Hover and keyboard focus
+  both lift the card and zoom the art; motion only with no-preference.
+-->
 <li
-  class="relative flex flex-col gap-4 rounded-xl border border-border bg-card p-2 shadow-sm transition-shadow hover:shadow-md"
+  class:list={[
+    compact
+      ? 'grid grid-cols-[8.5rem_minmax(0,1fr)] items-center sm:flex sm:flex-col sm:items-stretch'
+      : 'flex flex-col',
+    'group relative overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-[translate,box-shadow,border-color] duration-200 ease-out hover:border-muted-foreground hover:shadow-lg has-[a:focus-visible]:border-foreground has-[a:focus-visible]:shadow-lg motion-safe:hover:-translate-y-1 motion-safe:has-[a:focus-visible]:-translate-y-1 motion-reduce:transition-none',
+  ]}
 >
-  <Image
-    src={image}
-    alt=""
-    width={800}
-    class="h-auto w-full rounded-lg"
-  />
-  <div class="flex flex-1 flex-col gap-2 px-2 pb-2">
-    <h2 class="text-xl font-semibold tracking-tight">{name}</h2>
-    <p class="text-muted-foreground"><slot /></p>
-    <ButtonLink
-      href={href}
-      class="me-0 mt-auto h-11 w-full max-sm:mt-2 active:not-aria-[haspopup]:translate-none after:absolute after:inset-0 after:rounded-xl"
+  <div
+    class:list={[
+      'overflow-hidden',
+      compact
+        ? 'm-2 rounded-lg sm:m-0 sm:rounded-none sm:border-b sm:border-border'
+        : 'border-b border-border',
+    ]}
+  >
+    <Image
+      src={image}
+      alt=""
+      width={800}
+      class="aspect-[1200/630] h-auto w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04] motion-safe:group-has-[a:focus-visible]:scale-[1.04] motion-reduce:transition-none"
+    />
+  </div>
+  <div
+    class:list={[
+      'flex flex-1 flex-col',
+      compact ? 'gap-1 py-3 pe-4 ps-2 sm:gap-2 sm:p-5' : 'gap-2 p-5',
+    ]}
+  >
+    <h2
+      class:list={[
+        'leading-snug font-semibold tracking-tight text-balance',
+        compact ? 'text-lg sm:text-xl' : 'text-xl',
+      ]}
     >
-      {`${action} ${name}`}
-    </ButtonLink>
+      <a
+        href={href}
+        class="rounded-sm after:absolute after:inset-0 after:rounded-2xl after:content-['']"
+        >{name}</a
+      >
+    </h2>
+    {
+      tag && (
+        <p class="order-[-1] text-sm font-semibold tracking-wide text-muted-foreground">
+          {tag}
+        </p>
+      )
+    }
+    <p class:list={['text-muted-foreground', compact && 'hidden sm:block']}><slot /></p>
+    <div
+      class:list={[
+        'flex items-center justify-between gap-3',
+        compact
+          ? 'sm:mt-auto sm:border-t sm:border-border sm:pt-4'
+          : 'mt-auto border-t border-border pt-4',
+      ]}
+    >
+      <span
+        class:list={[
+          'min-w-0 truncate text-sm text-muted-foreground',
+          compact && 'hidden sm:block lg:hidden',
+        ]}
+        >{domain}</span
+      >
+      <span
+        aria-hidden="true"
+        class:list={[
+          'inline-flex shrink-0 items-center gap-1.5 font-semibold text-(--ui-accent)',
+          compact ? 'sm:ms-auto' : 'ms-auto',
+        ]}
+      >
+        {action}
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.25"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="size-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1 motion-safe:group-has-[a:focus-visible]:translate-x-1 motion-reduce:transition-none"
+          ><path d="M5 12h14M13 6l6 6-6 6"></path></svg
+        >
+      </span>
+    </div>
   </div>
 </li>

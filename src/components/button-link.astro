@@ -1,8 +1,10 @@
 ---
+import type { HTMLAttributes } from 'astro/types';
 import { buttonVariants } from './ui/button';
 import { cn } from '../lib/utils';
 
-interface Props {
+// Any other attribute (e.g. data-umami-event) passes through to the <a>.
+interface Props extends Omit<HTMLAttributes<'a'>, 'href' | 'class'> {
   href: string;
   external?: boolean;
   isSecondary?: boolean;
@@ -14,6 +16,7 @@ const {
   external = false,
   isSecondary = false,
   class: className,
+  ...rest
 } = Astro.props;
 const externalProps = external
   ? { target: '_blank', rel: 'noopener noreferrer' }
@@ -22,6 +25,7 @@ const externalProps = external
 
 <a
   href={href}
+  {...rest}
   {...externalProps}
   class={cn(
     buttonVariants({ variant: isSecondary ? 'outline' : 'default' }),

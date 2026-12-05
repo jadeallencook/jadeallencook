@@ -4,10 +4,11 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from './ui/accordion';
-import { isExternalNavLink, navGroups } from './nav-links';
+import { aboutLink, blogLink, isExternalNavLink, navGroups } from './nav-links';
 
 export function MobileNavAccordion() {
   return (
+    <>
     <Accordion>
       {navGroups.map((group) => (
         <AccordionItem key={group.label} value={group.label}>
@@ -25,6 +26,8 @@ export function MobileNavAccordion() {
                         : undefined
                     }
                     className="text-sm text-foreground"
+                    data-umami-event={item.umamiEvent}
+                    data-umami-event-place={item.umamiEvent ? 'mobile' : undefined}
                   >
                     {item.label}
                   </a>
@@ -35,5 +38,21 @@ export function MobileNavAccordion() {
         </AccordionItem>
       ))}
     </Accordion>
+    {/* About and Blog are one page each, so they're plain links styled like group rows. */}
+    <a
+      href={aboutLink.href}
+      className="flex items-center border-t border-border py-4 text-sm font-medium text-foreground hover:underline"
+    >
+      {aboutLink.label}
+    </a>
+    <a
+      href={blogLink.href}
+      data-umami-event={blogLink.umamiEvent}
+      data-umami-event-place="mobile"
+      className="flex items-center border-t border-border py-4 text-sm font-medium text-foreground hover:underline"
+    >
+      {blogLink.label}
+    </a>
+    </>
   );
 }
