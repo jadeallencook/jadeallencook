@@ -1,0 +1,207 @@
+---
+// /games/lets-shoot-dice/privacy: privacy policy for the Let's Shoot Dice
+// iPhone app. App Store Connect points at this exact URL
+// (https://www.jadeallencook.com/games/lets-shoot-dice/privacy), so don't move it.
+// Every claim matches the app's code (apps/mobile in jadeallencook/lets-shoot-dice,
+// 2026-12-06): no accounts, analytics SDKs, ads, Firebase, tracking IDs, online play
+// or in-app purchases, and no network requests at all (no expo-updates, so no update
+// check). Only on-device storage (AsyncStorage) and Apple's own crash-report sharing.
+// If the app changes, update this page (and the effective date) first.
+import share from '../../../assets/games/share.jpg';
+import { navGroups } from '../../../components/nav-links';
+import Layout from '../../../layouts/default-layout.astro';
+import { breadcrumbList, canonicalUrl, personId, websiteId } from '../../../lib/structured-data';
+
+const EFFECTIVE = 'December 6, 2026';
+const EFFECTIVE_ISO = '2026-12-06';
+
+const title = "Let's Shoot Dice Privacy Policy";
+const description =
+  "The Let's Shoot Dice iPhone app collects no personal data. No accounts, ads, analytics or tracking, and it never goes online. Your money and settings stay on your phone.";
+
+const email = navGroups
+  .find((group) => group.label === 'Contact')!
+  .items.find((item) => item.href.startsWith('mailto:'))!;
+const emailAddress = email.href.replace('mailto:', '');
+const emailHref = `${email.href}?subject=${encodeURIComponent("Let's Shoot Dice privacy question")}`;
+
+const pageUrl = canonicalUrl(Astro.url.pathname);
+const gamesUrl = canonicalUrl('/games');
+
+const schema = [
+  {
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#page`,
+    url: pageUrl,
+    name: title,
+    description,
+    inLanguage: 'en-US',
+    datePublished: EFFECTIVE_ISO,
+    isPartOf: { '@id': websiteId },
+    author: { '@id': personId },
+    publisher: { '@id': personId },
+    breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+  },
+  breadcrumbList(pageUrl, [
+    { name: 'Games', url: gamesUrl },
+    { name: "Let's Shoot Dice privacy policy", url: pageUrl },
+  ]),
+];
+
+const notInTheApp = [
+  'Accounts or sign-in',
+  'Ads',
+  'Analytics or ad SDKs, Firebase included',
+  'Tracking or advertising IDs',
+  'Online or multiplayer play',
+  'In-app purchases',
+  'Any network request at all',
+];
+
+const onYourPhone = [
+  'Your settings: sound effects, haptics, and side bets on or off',
+  'Your money and your all-time record',
+  "Each table's game in progress, so a fade with money on the ground waits for you",
+];
+
+const h2Class = 'text-balance text-2xl font-semibold tracking-tight';
+const sectionClass = 'flex flex-col gap-3 border-t border-border pt-8';
+const listClass = 'flex list-disc flex-col gap-1.5 ps-6 marker:text-muted-foreground';
+const textLinkClass = 'text-foreground underline underline-offset-4';
+---
+
+<Layout
+  title={title}
+  description={description}
+  socialTitle="Let's Shoot Dice privacy policy: no accounts, ads or tracking"
+  image={share}
+  imageAlt="Scenes from Let's Shoot Dice, Acey-Deucey, Thirty-One, and Cup-Tac-Toe above the words Pick Your Next Game. Got an idea? Let's build it."
+  showFooterCta={false}
+  schema={schema}
+>
+  <header class="flex max-w-prose flex-col gap-6 pb-10 lg:pt-4">
+    <nav aria-label="Breadcrumb" class="text-sm">
+      <ol
+        role="list"
+        class="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-muted-foreground"
+      >
+        <li>
+          <a
+            href="/games"
+            class={textLinkClass}
+            data-umami-event="dice-privacy-games"
+            data-umami-event-place="breadcrumb">Games</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Let's Shoot Dice privacy policy</li>
+      </ol>
+    </nav>
+    <div class="flex flex-col gap-3">
+      <h1 class="text-balance text-4xl font-extrabold tracking-tight lg:text-5xl">
+        Let's Shoot Dice privacy policy
+      </h1>
+      <p class="order-[-1] mb-0 font-semibold tracking-wide text-muted-foreground">
+        For the iPhone app
+      </p>
+    </div>
+    <p class="text-lg sm:text-xl">
+      The short version: no accounts, no ads, no analytics, no tracking.
+      Everything the app remembers stays on your phone, and the app never
+      sends anything anywhere.
+    </p>
+    <p class="text-muted-foreground">
+      Effective <time datetime={EFFECTIVE_ISO}>{EFFECTIVE}</time>
+    </p>
+  </header>
+
+  <div class="flex max-w-prose flex-col gap-10 pb-16 text-lg lg:pb-24">
+    <section aria-labelledby="collects" class={sectionClass}>
+      <h2 id="collects" class={h2Class}>What the app collects</h2>
+      <p>
+        No personal information. Let's Shoot Dice doesn't ask for, store or
+        send your name, email, contacts, location or anything about your
+        games. It never goes online, so it works the same in airplane mode as
+        anywhere else.
+      </p>
+      <p>Here's what's not in the app:</p>
+      <ul role="list" class={listClass}>
+        {notInTheApp.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
+
+    <section aria-labelledby="on-your-phone" class={sectionClass}>
+      <h2 id="on-your-phone" class={h2Class}>What stays on your phone</h2>
+      <p>
+        So you can pick up where you left off, the app saves a few things in
+        its own storage on your iPhone:
+      </p>
+      <ul role="list" class={listClass}>
+        {onYourPhone.map((item) => <li>{item}</li>)}
+      </ul>
+      <p>
+        None of it leaves your phone. Delete the app and it's gone. To start
+        over without deleting anything, choose “Start over with $20” at the
+        bottom of the home screen (it shows once you've played) or in the
+        table menu. It asks first, then puts you back at $20 with a clean
+        record and fresh tables. Your settings stay. All the money in the app
+        is pretend.
+      </p>
+    </section>
+
+    <section aria-labelledby="apple" class={sectionClass}>
+      <h2 id="apple" class={h2Class}>Crash reports from Apple</h2>
+      <p>
+        If you've turned on Share With App Developers (Settings › Privacy &
+        Security › Analytics & Improvements), Apple may share crash reports
+        and usage stats with developers. Apple handles that under <a
+          href="https://www.apple.com/legal/privacy/"
+          >Apple's privacy policy</a
+        >, and you can turn it off there anytime.
+      </p>
+    </section>
+
+    <section aria-labelledby="kids" class={sectionClass}>
+      <h2 id="kids" class={h2Class}>Kids</h2>
+      <p>
+        The app doesn't collect personal information from anyone, kids
+        included. It's a street dice game played for pretend money, rated for
+        adults in the App Store, and not made for kids.
+      </p>
+    </section>
+
+    <section aria-labelledby="website" class={sectionClass}>
+      <h2 id="website" class={h2Class}>The website version</h2>
+      <p>
+        This policy covers the iPhone app. The web version at
+        letsshootdice.com is separate. It counts visits anonymously
+        with Umami, which uses no cookies.
+      </p>
+    </section>
+
+    <section aria-labelledby="changes" class={sectionClass}>
+      <h2 id="changes" class={h2Class}>Changes and questions</h2>
+      <p>
+        Let's Shoot Dice is made by me, Jade Allen Cook. If this policy
+        changes, I'll post the new version on this page with a new effective
+        date.
+      </p>
+      <p>
+        Questions? Email me at <a
+          href={emailHref}
+          data-umami-event="dice-privacy-email">{emailAddress}</a
+        >. For help with the game itself, see the <a
+          href="/games/lets-shoot-dice/support"
+          data-umami-event="dice-privacy-support">support page</a
+        >.
+      </p>
+      <p>
+        <a
+          href="/games"
+          data-umami-event="dice-privacy-games"
+          data-umami-event-place="footer">See all games</a
+        >
+      </p>
+    </section>
+  </div>
+</Layout>
