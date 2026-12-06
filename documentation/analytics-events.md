@@ -62,7 +62,7 @@ Page prefix: `home-`. The homepage is a hub about Jade (2026-12-05); most events
 - `home-skill-link`: a link on a What I do card. `skill` is `analytics`, `products`, `branding`, `accessibility`, `shipping` or `agentic`.
 - `home-path-link`: a Ways to work together card. `path` is `dev-teams`, `small-business`, `software-engineering`, `startups` or `brands`.
 - `home-career-link`: "See my experience and résumé" (to `/software-engineering`).
-- `home-project-link`: a game or community project (its own site). `project` is `lets-shoot-dice`, `acey-deucey`, `thirty-one`, `cup-tac-toe`, `techletariats`, `communalists` or `fedbook`.
+- `home-project-link`: a game or community project (its own site). `project` is `lets-shoot-dice`, `acey-deucey`, `thirty-one`, `cup-tac-toe`, `techletariats`, `communalists`, `fedbook`, `yogi-fm`, `gdoc` (gdoc.dev) or `gdoc-github` (the gdoc.js card's GitHub link).
 - `home-projects-more`: "See all games" or "See the community tools". `group` is `games` or `community`.
 - `home-blog-post`: a blog post card. `post` is the post's slug.
 - `home-blog-all`: "All posts" (to `/blog`).

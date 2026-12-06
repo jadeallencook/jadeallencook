@@ -36,6 +36,7 @@ import hillsSelfie from '../assets/about/hills-selfie.jpg';
 import communalistsImage from '../assets/community/communalists.jpg';
 import fedbookImage from '../assets/community/fedbook.jpg';
 import techletariatsImage from '../assets/community/techletariats.jpg';
+import gdocImage from '../assets/community/gdoc.jpg';
 import yogiFmImage from '../assets/community/yogi-fm.jpg';
 import aceyDeuceyImage from '../assets/games/acey-deucey.jpg';
 import cupTacToeImage from '../assets/games/cup-tac-toe.png';
@@ -67,6 +68,32 @@ const panelClass =
   'rounded-3xl border border-border bg-card px-6 py-10 sm:px-10 lg:px-14 lg:py-16';
 const bigButtonClass = 'h-12 px-6 text-base me-0 max-sm:mt-0';
 const textLinkClass = 'font-semibold text-foreground underline underline-offset-4';
+
+// "Just for fun" cards in Projects and community. Facts for gdoc.js: launched
+// as gDoc.js on May 28, 2016, JavaScript Weekly #286 (June 2016), 422 GitHub
+// stars as of 2026-12-06. gdoc.dev is an early prototype: don't claim more.
+// Image source: second-brain documentation/gdoc.js/og/gdoc-og.html.
+const funProjects = [
+  {
+    id: 'yogi-fm',
+    name: 'Yogi FM',
+    href: 'https://yogifm.com/',
+    image: yogiFmImage,
+    body: 'A side project I’ve kept going since 2018. Press play on lectures from Alan Watts, Ram Dass, Krishnamurti and more, over background music you pick: jazz, lofi, sitar, ambient.',
+  },
+  {
+    id: 'gdoc',
+    name: 'gdoc.js',
+    href: 'https://gdoc.dev',
+    image: gdocImage,
+    body: 'I built gDoc.js in 2016 so a Google Sheet could run a website’s content. It got featured in JavaScript Weekly and picked up 422 stars on GitHub. Now I’m bringing it back as a free dashboard.',
+    secondary: {
+      id: 'gdoc-github',
+      label: 'GitHub',
+      href: 'https://github.com/jadeallencook/gdoc-js',
+    },
+  },
+];
 
 const onThisPage = [
   { label: 'Who I am', href: '#who-i-am' },
@@ -629,33 +656,51 @@ const schema = {
         ))
       }
     </div>
-    <!-- Yogi FM stands on its own: a personal project, not part of the
-         Techletariats umbrella (Jade, 2026-12-05). -->
-    <div class="group relative grid grid-cols-1 items-center gap-6 rounded-3xl border border-border bg-card p-6 shadow-sm transition-colors hover:border-muted-foreground has-[a:focus-visible]:border-foreground motion-reduce:transition-none sm:p-8 lg:grid-cols-12 lg:gap-10">
-      <Image
-        src={yogiFmImage}
-        alt=""
-        width={760}
-        class="aspect-[1200/630] h-auto w-full rounded-xl border border-border object-cover lg:col-span-5"
-      />
-      <div class="flex flex-col gap-3 lg:col-span-7">
-        <p class="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Just for fun</p>
-        <h3 class="text-2xl font-semibold tracking-tight">
-          <a
-            href="https://yogifm.com/"
-            data-umami-event="home-project-link"
-            data-umami-event-project="yogi-fm"
-            class="text-foreground underline underline-offset-4 after:absolute after:inset-0 after:rounded-3xl after:content-['']"
-          >
-            Yogi FM
-          </a>
-        </h3>
-        <p class="max-w-prose text-muted-foreground">
-          A side project I’ve kept going since 2018. Press play on lectures from
-          Alan Watts, Ram Dass, Krishnamurti and more, over background music you
-          pick: jazz, lofi, sitar, ambient.
-        </p>
-      </div>
+    <!-- Yogi FM and gdoc.js stand on their own: personal projects, not part
+         of the Techletariats umbrella (Jade, 2026-12-05). Two equal cards
+         under one "Just for fun" label. Each title link stretches over its
+         card. Secondary links sit above that overlay (relative z-10). -->
+    <div class="flex flex-col gap-4">
+      <h3 id="just-for-fun" class="text-sm font-semibold tracking-wide text-muted-foreground">Just for fun</h3>
+      <ul role="list" aria-labelledby="just-for-fun" class="grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-2">
+        {
+          funProjects.map((project) => (
+            <li class="group relative flex flex-col gap-5 rounded-3xl border border-border bg-card p-5 shadow-sm transition-colors hover:border-muted-foreground has-[a:focus-visible]:border-foreground motion-reduce:transition-none sm:p-6">
+              <Image
+                src={project.image}
+                alt=""
+                width={760}
+                class="aspect-[1200/630] h-auto w-full rounded-xl border border-border object-cover"
+              />
+              <div class="flex flex-1 flex-col gap-2">
+                <h4 class="text-2xl font-semibold tracking-tight">
+                  <a
+                    href={project.href}
+                    data-umami-event="home-project-link"
+                    data-umami-event-project={project.id}
+                    class="text-foreground underline underline-offset-4 after:absolute after:inset-0 after:rounded-3xl after:content-['']"
+                  >
+                    {project.name}
+                  </a>
+                </h4>
+                <p class="max-w-prose text-muted-foreground">{project.body}</p>
+                {project.secondary && (
+                  <p class="mt-auto pt-2">
+                    <a
+                      href={project.secondary.href}
+                      data-umami-event="home-project-link"
+                      data-umami-event-project={project.secondary.id}
+                      class:list={[textLinkClass, 'relative z-10']}
+                    >
+                      {project.secondary.label}
+                    </a>
+                  </p>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 
