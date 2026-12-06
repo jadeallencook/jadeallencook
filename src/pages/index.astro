@@ -46,8 +46,17 @@ import shareImage from '../assets/og/home.jpg';
 import ButtonLink from '../components/button-link.astro';
 import Eyebrow from '../components/eyebrow.astro';
 import { consultingCall, consultingCallNav, navGroups } from '../components/nav-links';
+import { buttonVariants } from '../components/ui/button';
 import Layout from '../layouts/default-layout.astro';
 import { canonicalUrl, personId, websiteId } from '../lib/structured-data';
+
+// Contact form (FormSubmit, same inbox as /time-back). Jade 2026-12-05: a form
+// on the homepage too, so people from social can write without booking a call.
+const formAction = 'https://formsubmit.co/jadeallencook.assistant@gmail.com';
+const thanksUrl = new URL('/thanks', Astro.site).href;
+const fieldClass =
+  'w-full rounded-lg border border-muted-foreground bg-background px-3 py-2.5 text-base text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+const labelClass = 'font-semibold';
 
 // Same building blocks as /about, /time-back and /software-engineering.
 const sectionClass = 'py-16 lg:py-24';
@@ -704,17 +713,37 @@ const schema = {
 
   <section
     aria-labelledby="get-in-touch"
-    class:list={[panelClass, 'mb-16 grid scroll-mt-6 grid-cols-1 gap-10 lg:mb-24 lg:grid-cols-12 lg:items-end lg:gap-16']}
+    class:list={[panelClass, 'mb-16 grid scroll-mt-6 grid-cols-1 gap-10 lg:mb-24 lg:grid-cols-12 lg:gap-16']}
   >
-    <div class="flex flex-col gap-6 lg:col-span-7">
+    <div class="flex flex-col gap-6 lg:col-span-5">
       <div class={headingGroupClass}>
         <h2 id="get-in-touch" class={h2Class}>Let’s talk.</h2>
-        <Eyebrow>The first call is free</Eyebrow>
+        <Eyebrow>I read every message myself</Eyebrow>
       </div>
       <p class="max-w-prose text-lg">
-        Hiring, building something, or just curious? I’d like to hear about it.
-        It takes 15 minutes, and there’s no pitch deck.
+        Hiring, building something, or just curious? Send me a note and I’ll
+        reply within one business day. Prefer to talk? The first 15-minute call
+        is free, and there’s no pitch deck.
       </p>
+      <div class="flex flex-col gap-3 sm:flex-row lg:flex-col">
+        <ButtonLink
+          href={consultingCall.href}
+          external
+          isSecondary
+          class={`${bigButtonClass} me-0 max-sm:mt-0 lg:w-full`}
+          data-umami-event="home-cta-footer"
+        >
+          {consultingCall.label}
+        </ButtonLink>
+        <ButtonLink
+          href={emailLink.href}
+          isSecondary
+          class={`${bigButtonClass} me-0 max-sm:mt-0 lg:w-full`}
+          data-umami-event="home-cta-email"
+        >
+          Or send me an email
+        </ButtonLink>
+      </div>
       <div class="flex flex-col gap-3">
         <h3 class="font-semibold">Find me online</h3>
         <ul role="list" class="flex list-none flex-wrap gap-2 p-0">
@@ -739,23 +768,60 @@ const schema = {
         </ul>
       </div>
     </div>
-    <div class="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:flex-col lg:items-stretch">
-      <ButtonLink
-        href={consultingCall.href}
-        external
-        class={`${bigButtonClass} lg:w-full`}
-        data-umami-event="home-cta-footer"
-      >
-        {consultingCall.label}
-      </ButtonLink>
-      <ButtonLink
-        href={emailLink.href}
-        isSecondary
-        class={`${bigButtonClass} lg:w-full`}
-        data-umami-event="home-cta-email"
-      >
-        Or send me an email
-      </ButtonLink>
-    </div>
+    <form
+      action={formAction}
+      method="POST"
+      class="flex flex-col gap-5 lg:col-span-7"
+    >
+      <input type="hidden" name="_subject" value="New message from jadeallencook.com" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_next" value={thanksUrl} />
+      <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" />
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div class="flex flex-col gap-2">
+          <label for="home-contact-name" class={labelClass}>Name</label>
+          <input id="home-contact-name" name="name" type="text" autocomplete="name" required class={fieldClass} />
+        </div>
+        <div class="flex flex-col gap-2">
+          <label for="home-contact-email" class={labelClass}>Email</label>
+          <input id="home-contact-email" name="email" type="email" autocomplete="email" required class={fieldClass} />
+        </div>
+      </div>
+      <div class="flex flex-col gap-2">
+        <label for="home-contact-topic" class={labelClass}>What’s it about?</label>
+        <div class="relative">
+          <select
+            id="home-contact-topic"
+            name="topic"
+            required
+            class:list={[fieldClass, 'appearance-none pe-12']}
+          >
+            <option value="">Choose one</option>
+            <option value="dev-team-workflows">AI workflows for my dev team</option>
+            <option value="small-business">An assistant for my small business</option>
+            <option value="hiring">Hiring or a role</option>
+            <option value="startup-video">Product videos for my startup</option>
+            <option value="brand-partnership">A brand partnership</option>
+            <option value="other">Something else</option>
+          </select>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none absolute end-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"><path d="m6 9 6 6 6-6" /></svg>
+        </div>
+      </div>
+      <div class="flex flex-col gap-2">
+        <label for="home-contact-message" class={labelClass}>Message</label>
+        <textarea id="home-contact-message" name="message" rows="5" required class={fieldClass}></textarea>
+      </div>
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-sm text-muted-foreground">All fields are required.</p>
+        <button
+          type="submit"
+          data-umami-event="home-contact-submit"
+          class={buttonVariants({ size: 'lg', className: 'h-12 px-10 text-base' })}
+        >
+          Send
+        </button>
+      </div>
+    </form>
   </section>
 </Layout>

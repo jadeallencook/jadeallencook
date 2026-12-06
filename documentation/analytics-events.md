@@ -70,6 +70,7 @@ Page prefix: `home-`. The homepage is a hub about Jade (2026-12-05); most events
 - `home-social`: a social link in "Let's talk." `network` is the Follow label, lowercased (`linkedin`, `github`, ...).
 - `home-cta-footer`: "Book a free 15-minute call" in the closing panel.
 - `home-cta-email`: "Or send me an email" in the closing panel (mailto).
+- `home-contact-submit`: "Send" on the homepage contact form (closing panel; FormSubmit, then /thanks).
 
 ## /time-back
 
