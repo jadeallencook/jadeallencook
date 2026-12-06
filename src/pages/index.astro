@@ -47,7 +47,6 @@ import ButtonLink from '../components/button-link.astro';
 import Eyebrow from '../components/eyebrow.astro';
 import { consultingCall, consultingCallNav, navGroups } from '../components/nav-links';
 import Layout from '../layouts/default-layout.astro';
-import { TITLE_LINE } from '../lib/positioning';
 import { canonicalUrl, personId, websiteId } from '../lib/structured-data';
 
 // Same building blocks as /about, /time-back and /software-engineering.
@@ -284,22 +283,19 @@ const schema = {
     class="grid grid-cols-1 items-center gap-10 pb-8 lg:grid-cols-12 lg:gap-16 lg:pt-8 lg:pb-16"
   >
     <div class="flex flex-col gap-6 lg:col-span-7">
-      <div class="flex flex-col gap-4">
-        <h1
-          class="text-balance text-5xl font-extrabold tracking-tight sm:text-6xl xl:text-[5rem] xl:leading-[1.05]"
-        >
-          Jade Allen Cook
-        </h1>
-        <Eyebrow>Software engineer since 2008 · West Oakland, CA</Eyebrow>
-        <p class="text-balance text-xl font-semibold tracking-tight sm:text-2xl">
-          {TITLE_LINE}
-        </p>
-      </div>
+      <h1
+        class="text-balance text-4xl font-extrabold tracking-tight sm:text-5xl xl:text-[4rem] xl:leading-[1.08]"
+      >
+        I build software that looks good, works well, and helps people get where
+        they’re going.
+      </h1>
+      <Eyebrow>Hi, I’m Jade</Eyebrow>
       <p class="max-w-prose text-lg sm:text-xl">
-        I build products and ship features, with an eye for branding,
-        accessibility and analytics. Agentic workflows for software teams are
-        the newest piece. This page is the overview, so you can jump to
-        whatever brought you here.
+        I’ve been doing this since 2008, with teams at Apple, Google Cloud and
+        PlayStation. Years of building tell me what to build, how to build it,
+        and which tools to reach for. These days that includes AI workflows that
+        help software teams ship. Have a look around and find what brought you
+        here.
       </p>
       <div class="flex flex-col gap-3 sm:flex-row">
         <ButtonLink
@@ -319,10 +315,6 @@ const schema = {
           Ways to work together
         </ButtonLink>
       </div>
-      <p class="max-w-prose text-muted-foreground">
-        15+ years of software engineering, with teams at Apple, Google Cloud
-        and PlayStation.
-      </p>
     </div>
     <figure class="flex flex-col gap-3 lg:col-span-5">
       <Image
