@@ -56,7 +56,7 @@ src/
                            accessibility, shipping, agentic workflows as ONE piece; throughline: taste and
                            judgment from 15+ years, "from analytics down to code I write by hand"), Ways to
                            work together (cards to every offer page), career panel ("Software engineer
-                           since 2008", Jade's wording, never 2009), projects + community (incl. Yogi FM), latest 3 blog
+                           since 2008", Jade's wording, never 2009), projects + community (Yogi FM is its own "Just for fun" card, not under Techletariats), latest 3 blog
                            posts + YouTube, Let's talk (call/email/socials + FormSubmit form → /thanks). Facts only from other pages. Umami home-*
     time-back.astro      → small-business offer: hero, Sound familiar (lead-at-dinner animation), calculator,
                            demo, by business type, plans, how it works (home/how-it-works-steps.astro), ground

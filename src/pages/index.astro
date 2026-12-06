@@ -199,8 +199,6 @@ const community = [
   { id: 'techletariats', name: 'Techletariats', tag: 'A collective of technologists, creators and neighbors', href: 'https://techletariats.com/', image: techletariatsImage },
   { id: 'communalists', name: 'Communalists', tag: 'Tools for mutual aid networks, in four languages', href: 'https://communalists.com/', image: communalistsImage },
   { id: 'fedbook', name: 'Fedbook', tag: 'An accountability index with every source linked', href: 'https://www.fedbook.org/', image: fedbookImage },
-  // A fun project of Jade's that shows more of who he is (Jade, 2026-12-05).
-  { id: 'yogi-fm', name: 'Yogi FM', tag: 'Lectures from Alan Watts, Ram Dass and more, over music you pick', href: 'https://yogifm.com/', image: yogiFmImage },
 ];
 const projectGroups = [
   {
@@ -212,8 +210,8 @@ const projectGroups = [
   },
   {
     id: 'community',
-    title: 'Community and side projects',
-    body: 'Free, open-source tools for mutual aid and accountability, built with friends, plus Yogi FM, a fun one of my own.',
+    title: 'Community tools',
+    body: 'Free, open-source tools for mutual aid and accountability, built with friends.',
     items: community,
     more: { label: 'See the community tools', href: '/community' },
   },
@@ -630,6 +628,34 @@ const schema = {
           </div>
         ))
       }
+    </div>
+    <!-- Yogi FM stands on its own: a personal project, not part of the
+         Techletariats umbrella (Jade, 2026-12-05). -->
+    <div class="group relative grid grid-cols-1 items-center gap-6 rounded-3xl border border-border bg-card p-6 shadow-sm transition-colors hover:border-muted-foreground has-[a:focus-visible]:border-foreground motion-reduce:transition-none sm:p-8 lg:grid-cols-12 lg:gap-10">
+      <Image
+        src={yogiFmImage}
+        alt=""
+        width={760}
+        class="aspect-[1200/630] h-auto w-full rounded-xl border border-border object-cover lg:col-span-5"
+      />
+      <div class="flex flex-col gap-3 lg:col-span-7">
+        <p class="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Just for fun</p>
+        <h3 class="text-2xl font-semibold tracking-tight">
+          <a
+            href="https://yogifm.com/"
+            data-umami-event="home-project-link"
+            data-umami-event-project="yogi-fm"
+            class="text-foreground underline underline-offset-4 after:absolute after:inset-0 after:rounded-3xl after:content-['']"
+          >
+            Yogi FM
+          </a>
+        </h3>
+        <p class="max-w-prose text-muted-foreground">
+          A side project I’ve kept going since 2018. Press play on lectures from
+          Alan Watts, Ram Dass, Krishnamurti and more, over background music you
+          pick: jazz, lofi, sitar, ambient.
+        </p>
+      </div>
     </div>
   </section>
 
