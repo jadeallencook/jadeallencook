@@ -1,0 +1,246 @@
+---
+// /games/cup-tac-toe/privacy: privacy policy for the Cup-Tac-Toe
+// iPhone and iPad app. App Store Connect points at this exact URL
+// (https://www.jadeallencook.com/games/cup-tac-toe/privacy), so don't move it.
+// Every claim matches the app's code (apps/mobile, 2026-12-06) and documentation/app-store-plan.md:
+// no accounts, analytics SDKs, ads, Firebase, tracking IDs, purchases, web
+// links or online play; only on-device storage and the expo-updates launch
+// check to u.expo.dev. That check sends the platform, runtime version,
+// channel, update IDs, a random install ID (EAS-Client-ID) and, after a
+// fatal JS crash, the error message (expo-updates FileDownloader.swift).
+// If the app changes, update this page (and the effective date) first.
+import share from '../../../assets/games/share.jpg';
+import { navGroups } from '../../../components/nav-links';
+import Layout from '../../../layouts/default-layout.astro';
+import { breadcrumbList, canonicalUrl, personId, websiteId } from '../../../lib/structured-data';
+
+const EFFECTIVE = 'December 6, 2026';
+const EFFECTIVE_ISO = '2026-12-06';
+
+const title = 'Cup-Tac-Toe Privacy Policy';
+const description =
+  'The Cup-Tac-Toe iPhone app collects no personal data. No accounts, ads, analytics or tracking. Your games and progress stay on your phone. The only thing it sends is a check for game updates.';
+
+const email = navGroups
+  .find((group) => group.label === 'Contact')!
+  .items.find((item) => item.href.startsWith('mailto:'))!;
+const emailAddress = email.href.replace('mailto:', '');
+const emailHref = `${email.href}?subject=${encodeURIComponent('Cup-Tac-Toe privacy question')}`;
+
+const pageUrl = canonicalUrl(Astro.url.pathname);
+const gamesUrl = canonicalUrl('/games');
+
+const schema = [
+  {
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#page`,
+    url: pageUrl,
+    name: title,
+    description,
+    inLanguage: 'en-US',
+    datePublished: EFFECTIVE_ISO,
+    isPartOf: { '@id': websiteId },
+    author: { '@id': personId },
+    publisher: { '@id': personId },
+    breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+  },
+  breadcrumbList(pageUrl, [
+    { name: 'Games', url: gamesUrl },
+    { name: 'Cup-Tac-Toe privacy policy', url: pageUrl },
+  ]),
+];
+
+const notInTheApp = [
+  'Accounts or sign-in',
+  'Ads',
+  'Analytics or ad SDKs, Firebase included',
+  'Tracking or advertising IDs',
+  'Online or multiplayer play',
+  'Purchases',
+  'Web links',
+  'Any network request other than the update check below',
+];
+
+const onYourPhone = [
+  'Your sound, haptics and theme settings',
+  "Your computer level progress: current level, best level and whether you're the champion",
+  'The game in progress, so you can pick up where you left off',
+  "Whether you've played before, so the first-game hints only show once",
+];
+
+const h2Class = 'text-balance text-2xl font-semibold tracking-tight';
+const sectionClass = 'flex flex-col gap-3 border-t border-border pt-8';
+const listClass = 'flex list-disc flex-col gap-1.5 ps-6 marker:text-muted-foreground';
+const textLinkClass = 'text-foreground underline underline-offset-4';
+---
+
+<Layout
+  title={title}
+  description={description}
+  socialTitle="Cup-Tac-Toe privacy policy: no accounts, ads or tracking"
+  image={share}
+  imageAlt="Scenes from Let's Shoot Dice, Acey-Deucey, Thirty-One, and Cup-Tac-Toe above the words Pick Your Next Game. Got an idea? Let's build it."
+  showFooterCta={false}
+  schema={schema}
+>
+  <header class="flex max-w-prose flex-col gap-6 pb-10 lg:pt-4">
+    <nav aria-label="Breadcrumb" class="text-sm">
+      <ol
+        role="list"
+        class="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-muted-foreground"
+      >
+        <li>
+          <a
+            href="/games"
+            class={textLinkClass}
+            data-umami-event="ctt-privacy-games"
+            data-umami-event-place="breadcrumb">Games</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Cup-Tac-Toe privacy policy</li>
+      </ol>
+    </nav>
+    <div class="flex flex-col gap-3">
+      <h1 class="text-balance text-4xl font-extrabold tracking-tight lg:text-5xl">
+        Cup-Tac-Toe privacy policy
+      </h1>
+      <p class="order-[-1] mb-0 font-semibold tracking-wide text-muted-foreground">
+        For the iPhone and iPad app
+      </p>
+    </div>
+    <p class="text-lg sm:text-xl">
+      The short version: no accounts, no ads, no analytics, no tracking.
+      Everything the app remembers stays on your phone. The only thing it
+      sends is a quick check for game updates, with no personal info in it.
+    </p>
+    <p class="text-muted-foreground">
+      Effective <time datetime={EFFECTIVE_ISO}>{EFFECTIVE}</time>
+    </p>
+  </header>
+
+  <div class="flex max-w-prose flex-col gap-10 pb-16 text-lg lg:pb-24">
+    <section aria-labelledby="collects" class={sectionClass}>
+      <h2 id="collects" class={h2Class}>What the app collects</h2>
+      <p>
+        No personal information. Cup-Tac-Toe doesn't ask for,
+        store or send your name, email, contacts, location or anything about
+        your games. It plays fully offline, so it works the same in airplane
+        mode as anywhere else. The one exception is the update check, below.
+      </p>
+      <p>Here's what's not in the app:</p>
+      <ul role="list" class={listClass}>
+        {notInTheApp.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
+
+    <section aria-labelledby="updates" class={sectionClass}>
+      <h2 id="updates" class={h2Class}>Checking for game updates</h2>
+      <p>
+        When you open the app and you're online, it asks Expo, the service I
+        use to send out bug fixes, whether there's a newer version of the
+        game's code. If there is, it downloads in the background and kicks in
+        the next time you open the app. The app never waits on this check.
+        With no connection, it's skipped.
+      </p>
+      <p>The check sends:</p>
+      <ul role="list" class={listClass}>
+        <li>Your platform (iOS) and the app's version</li>
+        <li>The IDs of the game updates already on your phone</li>
+        <li>
+          A random ID the app makes when it's installed. It isn't tied to you,
+          your Apple ID or any advertising ID, and it's gone if you delete
+          the app.
+        </li>
+        <li>
+          If the app crashed last time, the error message, so a bad update
+          can be spotted and rolled back
+        </li>
+      </ul>
+      <p>
+        It doesn't send anything about you or your games: no name, email,
+        Apple ID, contacts, location, scores, record or settings. Like any
+        internet request, it also reaches Expo from your IP address. Expo uses
+        this to deliver updates and to show me totals like how many installs
+        got an update and how many crashed. I don't use it to identify or
+        track anyone. Expo handles it under <a
+          href="https://expo.dev/privacy">Expo's privacy policy</a
+        >.
+      </p>
+    </section>
+
+    <section aria-labelledby="on-your-phone" class={sectionClass}>
+      <h2 id="on-your-phone" class={h2Class}>What stays on your phone</h2>
+      <p>
+        So you can pick up where you left off, the app saves a few things in
+        its own storage on your iPhone:
+      </p>
+      <ul role="list" class={listClass}>
+        {onYourPhone.map((item) => <li>{item}</li>)}
+      </ul>
+      <p>
+        None of it leaves your phone. Delete the app and it's gone. To clear
+        a game in progress without deleting anything, choose “Start over at level 1” or “New game” in
+        the app's settings. Either one sends you back to level 1.
+      </p>
+    </section>
+
+    <section aria-labelledby="apple" class={sectionClass}>
+      <h2 id="apple" class={h2Class}>Crash reports from Apple</h2>
+      <p>
+        If you've turned on Share With App Developers (Settings › Privacy &
+        Security › Analytics & Improvements), Apple may share crash reports
+        and usage stats with developers. Apple handles that under <a
+          href="https://www.apple.com/legal/privacy/"
+          >Apple's privacy policy</a
+        >, and you can turn it off there anytime.
+      </p>
+    </section>
+
+    <section aria-labelledby="kids" class={sectionClass}>
+      <h2 id="kids" class={h2Class}>Kids</h2>
+      <p>
+        The app doesn't collect personal information from anyone, kids
+        included. The update check works the same way for everyone.
+      </p>
+    </section>
+
+    <section aria-labelledby="website" class={sectionClass}>
+      <h2 id="website" class={h2Class}>The website version</h2>
+      <p>
+        This policy covers the iPhone and iPad app. The website at
+        cuptactoe.com is separate. It counts visits anonymously with
+        Umami, which uses no cookies. Its online “play a friend” mode,
+        which isn't in the app, signs you in anonymously with Firebase and
+        stores that game and the display name you type for it. If an online
+        action fails, the site also sends a small problem report with no
+        name or sign-in token in it.
+      </p>
+    </section>
+
+    <section aria-labelledby="changes" class={sectionClass}>
+      <h2 id="changes" class={h2Class}>Changes and questions</h2>
+      <p>
+        Cup-Tac-Toe is made by me, Jade Allen Cook. If this policy
+        changes, I'll post the new version on this page with a new effective
+        date.
+      </p>
+      <p>
+        Questions? Email me at <a
+          href={emailHref}
+          data-umami-event="ctt-privacy-email">{emailAddress}</a
+        >. For help with the game itself, see the <a
+          href="/games/cup-tac-toe/support"
+          data-umami-event="ctt-privacy-support">support page</a
+        >.
+      </p>
+      <p>
+        <a
+          href="/games"
+          data-umami-event="ctt-privacy-games"
+          data-umami-event-place="footer">See all games</a
+        >
+      </p>
+    </section>
+  </div>
+</Layout>
