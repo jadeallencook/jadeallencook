@@ -28,8 +28,9 @@ const contactLinks = [
 ];
 const socialLinks = navGroups.find((group) => group.label === 'Connect')!.items;
 
-// The older offers, moved off the homepage but still reachable.
+// Every offer and project page, so each is one click from anywhere.
 const otherWorkLinks: Array<{ label: string; href: string; umamiEvent?: string }> = [
+  { label: 'Get hours back (small businesses)', href: '/time-back' },
   { label: 'AI workflows for software teams', href: '/ai-for-dev-teams' },
   { label: 'A real example, idea to live', href: '/ai-for-dev-teams/real-example', umamiEvent: 'nav-real-example' },
   { label: blogLink.label, href: blogLink.href, umamiEvent: blogLink.umamiEvent },

@@ -13,7 +13,7 @@ Umami only records visits on `jadeallencook.com` and `www.jadeallencook.com` (th
 ## Naming
 
 - Lowercase kebab-case: `<page>-<thing>-<action>`.
-- Page prefix: `acey-` for the Acey-Deucey app pages under `/games/acey-deucey/`, `devteams-` for `/ai-for-dev-teams`, `realex-` for `/ai-for-dev-teams/real-example`, `se-` for `/software-engineering`, `about-` for `/about`, `brands-` for `/brand-partnerships`, `startup-` for `/content-creation-for-startups`, `home-` for `/`.
+- Page prefix: `acey-` for the Acey-Deucey app pages under `/games/acey-deucey/`, `devteams-` for `/ai-for-dev-teams`, `realex-` for `/ai-for-dev-teams/real-example`, `se-` for `/software-engineering`, `about-` for `/about`, `brands-` for `/brand-partnerships`, `startup-` for `/content-creation-for-startups`, `home-` for `/`, `timeback-` for `/time-back`.
 - Property keys are lowercase single words (`step`, `chapter`, `filter`, `slider`, `question`, `place`, `pr`, `state`).
 
 ## /ai-for-dev-teams
@@ -54,9 +54,28 @@ All carry `step` (1 to 4).
 
 ## / (homepage)
 
-Page prefix: `home-`.
+Page prefix: `home-`. The homepage is a hub about Jade (2026-12-05); most events are links out to other pages.
 
-- `home-devteams-link`: "AI workflows for dev teams" in the Why me card (links to `/ai-for-dev-teams`).
+- `home-cta-nav`: "Free 15-min call" in the top nav (desktop and mobile menu).
+- `home-about-link`: a link to `/about`. `place` is `hero` ("Get to know me") or `who-i-am` ("The longer story, on my About page").
+- `home-cta-work`: "Ways to work together" in the hero (jumps to `#work-with-me`).
+- `home-skill-link`: a link on a What I do card. `skill` is `analytics`, `products`, `branding`, `accessibility`, `shipping` or `agentic`.
+- `home-path-link`: a Ways to work together card. `path` is `dev-teams`, `small-business`, `software-engineering`, `startups` or `brands`.
+- `home-career-link`: "See my experience and résumé" (to `/software-engineering`).
+- `home-project-link`: a game or community project (its own site). `project` is `lets-shoot-dice`, `acey-deucey`, `thirty-one`, `cup-tac-toe`, `techletariats`, `communalists` or `fedbook`.
+- `home-projects-more`: "See all games" or "See the community tools". `group` is `games` or `community`.
+- `home-blog-post`: a blog post card. `post` is the post's slug.
+- `home-blog-all`: "All posts" (to `/blog`).
+- `home-youtube`: the "600+ videos on YouTube" card.
+- `home-social`: a social link in "Let's talk." `network` is the Follow label, lowercased (`linkedin`, `github`, ...).
+- `home-cta-footer`: "Book a free 15-minute call" in the closing panel.
+- `home-cta-email`: "Or send me an email" in the closing panel (mailto).
+
+## /time-back
+
+Page prefix: `timeback-`.
+
+- `timeback-devteams-link`: "AI workflows for dev teams" in the Why me card (links to `/ai-for-dev-teams`). Was `home-devteams-link` while this card was on the homepage (until 2026-12-05).
 
 ## /software-engineering
 
