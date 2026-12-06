@@ -1,5 +1,6 @@
 <!doctype html>
-<!-- Source for src/assets/og/home.jpg (link preview for the homepage).
+<!-- Source for src/assets/og/home.jpg (link preview for the homepage, and the
+     fallback share card for pages without their own). Same style as og/about.html.
      Re-render from the repo root after changing it or the photo:
      '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --allow-file-access-from-files --screenshot=og/home.png "file://$PWD/og/home.html" && sips -s format jpeg -s formatOptions 86 og/home.png --out src/assets/og/home.jpg && rm og/home.png -->
 <meta charset="utf-8" />
@@ -7,35 +8,32 @@
   * { margin: 0; box-sizing: border-box; }
   body { width: 1200px; height: 630px; overflow: hidden; background: #0b0f11; color: #fff; font-family: system-ui, sans-serif; position: relative; }
   /* Soft brand-blue glow behind the photo. */
-  body::before { content: ''; position: absolute; right: -160px; top: -200px; width: 760px; height: 760px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 120, 190, 0.35), rgba(0, 89, 138, 0) 100%); }
-  .text { position: absolute; left: 72px; top: 72px; bottom: 64px; width: 620px; display: flex; flex-direction: column; }
-  h1 { font-size: 96px; line-height: 0.98; font-weight: 800; letter-spacing: -0.035em; }
-  .sub { margin-top: 28px; font-size: 32px; line-height: 1.3; color: #b4bcc4; max-width: 560px; }
-  .by { margin-top: auto; display: flex; align-items: center; gap: 16px; font-size: 26px; }
+  body::before { content: ''; position: absolute; left: -200px; top: -220px; width: 760px; height: 760px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 120, 190, 0.32), rgba(0, 89, 138, 0) 100%); }
+  .photo { position: absolute; left: 64px; top: 56px; width: 400px; height: 518px; border-radius: 32px; border: 1px solid #2a3236; background: url(../src/assets/about/hills-selfie.jpg) -150px -10px / auto 560px no-repeat; }
+  .text { position: absolute; left: 528px; right: 56px; top: 64px; bottom: 64px; display: flex; flex-direction: column; }
+  h1 { font-size: 84px; line-height: 0.98; font-weight: 800; letter-spacing: -0.035em; }
+  .sub { margin-top: 22px; font-size: 29px; line-height: 1.3; color: #b4bcc4; }
+  .sub b { color: #fff; font-weight: 700; }
+  /* What I do: six equal chips, agentic workflows is one of them. */
+  .chips { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .chips span { font-size: 22px; font-weight: 600; padding: 10px 18px; border-radius: 999px; border: 1px solid #33404a; background: #182024; }
+  .chips span::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 10px; border-radius: 50%; background: #38a8e8; vertical-align: middle; position: relative; top: -2px; }
+  .by { margin-top: auto; display: flex; align-items: center; gap: 16px; font-size: 25px; }
   .by b { font-weight: 700; }
   .by span { color: #b4bcc4; }
   .dot { width: 6px; height: 6px; border-radius: 50%; background: #5b6770; }
-  .photo { position: absolute; right: 72px; top: 56px; width: 380px; height: 518px; border-radius: 32px; border: 1px solid #2a3236; background: url(../src/assets/jade-allen-cook-selfie-san-jose-fountain.png) -197px -40px / auto 600px no-repeat; }
-  .note { position: absolute; left: 630px; white-space: nowrap; display: flex; gap: 16px; align-items: center; padding: 18px 22px; border-radius: 22px; background: #182024; border: 1px solid #33404a; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); }
-  .note.one { top: 330px; }
-  .note.two { top: 444px; left: 672px; }
-  .icon { flex: none; width: 52px; height: 52px; border-radius: 14px; background: #00598a; display: flex; align-items: center; justify-content: center; }
-  .icon svg { width: 28px; height: 28px; }
-  .note p { display: flex; flex-direction: column; gap: 2px; }
-  .note small { font-size: 19px; color: #a9b3ba; }
-  .note strong { font-size: 24px; font-weight: 600; }
 </style>
 <div class="photo"></div>
 <div class="text">
-  <h1>Get hours back every week.</h1>
-  <p class="sub">Assistants and simple automations for small businesses</p>
-  <p class="by"><b>Jade Allen Cook</b><i class="dot"></i><span>jadeallencook.com</span></p>
-</div>
-<div class="note one">
-  <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>
-  <p><small>Text from your assistant</small><strong>New lead reply drafted</strong></p>
-</div>
-<div class="note two">
-  <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4"></path></svg></span>
-  <p><small>Thursday, 4:00 pm</small><strong>Appointment booked</strong></p>
+  <h1>Jade Allen Cook</h1>
+  <p class="sub"><b>Software Engineer</b> | Agentic Workflows for Software Teams</p>
+  <div class="chips">
+    <span>Building products</span>
+    <span>Shipping features</span>
+    <span>Branding</span>
+    <span>Accessibility</span>
+    <span>Analytics</span>
+    <span>Agentic workflows</span>
+  </div>
+  <p class="by"><b>Software engineer since 2008</b><i class="dot"></i><span>jadeallencook.com</span></p>
 </div>

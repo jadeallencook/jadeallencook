@@ -46,13 +46,22 @@ src/
                            ("Good design is accessible design", Jade's own line).
     analytics.ts         → track(): guarded umami.track for events a data-umami-event attribute can't express.
                            Every Umami custom event is listed in documentation/analytics-events.md.
-    time-back-math.ts    → /time-back + homepage teaser math
+    time-back-math.ts    → /time-back calculator math
     dev-team-time-math.ts → /ai-for-dev-teams "hours your team gets back" math
   styles/
     global.css           → Tailwind + shadcn theme tokens, dark mode
   pages/
-    index.astro          → consulting-first homepage (sections built from src/components/home/)
-    time-back.astro      → DRAFT "how it works + what it's worth" page (calculator, demo, plans)
+    index.astro          → homepage: a hub about Jade as a person (Jade, 2026-12-05). Hero (name, TITLE_LINE,
+                           photo), Who I am (→ /about), What I do (analytics, products, branding,
+                           accessibility, shipping, agentic workflows as ONE piece; throughline: taste and
+                           judgment from 15+ years, "from analytics down to code I write by hand"), Ways to
+                           work together (cards to every offer page), career panel ("Software engineer
+                           since 2008", Jade's wording, never 2009), projects + community, latest 3 blog
+                           posts + YouTube, Let's talk. Facts only from other pages. Umami home-*
+    time-back.astro      → small-business offer: hero, Sound familiar (lead-at-dinner animation), calculator,
+                           demo, by business type, plans, how it works (home/how-it-works-steps.astro), ground
+                           rules, Why me, FAQ (+ FAQPage JSON-LD), FormSubmit contact form (#contact, → /thanks).
+                           All moved here from the old homepage 2026-12-05
     ai-for-dev-teams.astro → DRAFT second offer: AI agent workflows for software teams (idea-to-PR
                            diagram, workflow menu, hours-back calculator, pilot). Pending decisions
                            are constants at the top of the page. Components in src/components/dev-teams/
@@ -96,7 +105,7 @@ src/
 public/robots.txt        → allow all + Sitemap line
 og/games.html            → source for the /games link preview image
 og/community.html        → source for the /community link preview image
-og/home.html, og/time-back.html, og/ai-assistant-for-real-estate-agents.html, og/ai-for-dev-teams.html, og/real-example.html, og/brand-partnerships.html, og/content-creation-for-startups.html, og/gptbot-crawled-my-free-side-project.html, og/software-engineering.html, og/about.html → sources for src/assets/og/*.jpg (share images; /blog reuses the article's)
+og/home.html (the hub card, also the layout's fallback), og/time-back.html, og/ai-assistant-for-real-estate-agents.html, og/ai-for-dev-teams.html, og/real-example.html, og/brand-partnerships.html, og/content-creation-for-startups.html, og/gptbot-crawled-my-free-side-project.html, og/software-engineering.html, og/about.html → sources for src/assets/og/*.jpg (share images; /blog reuses the article's)
 components.json          → shadcn CLI config
 .claude/
   components.md       → component props and usage

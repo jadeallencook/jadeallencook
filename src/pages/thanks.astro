@@ -1,18 +1,18 @@
 ---
-// Thank-you page after the homepage contact form. FormSubmit redirects here
+// Thank-you page after the /time-back contact form. FormSubmit redirects here
 // (the form's `_next` field). Kept out of search results.
 import ButtonLink from '../components/button-link.astro';
 import Header from '../components/header.astro';
 import SectionSpacer from '../components/section-spacer.astro';
 import Layout from '../layouts/default-layout.astro';
-import shareImage from '../assets/og/home.jpg';
+import shareImage from '../assets/og/time-back.jpg';
 ---
 
 <Layout
   title="Thanks"
   description="Thanks for getting in touch. I'll reply personally within one business day."
   image={shareImage}
-  imageAlt="Get hours back every week: assistants and simple automations for small businesses, by Jade Allen Cook. A photo of Jade with two assistant notifications: a new lead reply drafted and an appointment booked."
+  imageAlt="What's your time worth? A chart from the calculator: at 10 hours a week of busywork and $75 an hour, your time back passes the plan cost at month 6."
   showFooterCta={false}
   showRecruiterCta={false}
 >
@@ -22,7 +22,8 @@ import shareImage from '../assets/og/home.jpg';
       I'll reply personally within one business day.
     </p>
     <div>
-      <ButtonLink href="/">Back to home</ButtonLink>
+      <ButtonLink href="/time-back">Back to how it works</ButtonLink>
+      <ButtonLink href="/" isSecondary>Home</ButtonLink>
     </div>
   </Header>
   <SectionSpacer />
