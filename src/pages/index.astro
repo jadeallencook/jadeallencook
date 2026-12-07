@@ -32,7 +32,7 @@ import {
   XLogoIcon,
   YoutubeLogoIcon,
 } from '@phosphor-icons/react/dist/ssr';
-import hillsSelfie from '../assets/about/hills-selfie.jpg';
+import desertSelfie from '../assets/jade-allen-cook-selfie-joshua-tree-desert.png';
 import communalistsImage from '../assets/community/communalists.jpg';
 import fedbookImage from '../assets/community/fedbook.jpg';
 import techletariatsImage from '../assets/community/techletariats.jpg';
@@ -286,7 +286,7 @@ const fullTitle = 'Jade Allen Cook | Software Engineer, Agentic Workflows';
 const description =
   'Software engineer since 2008. I build products and ship features, with an eye for branding, accessibility and analytics. Agentic workflows are one piece.';
 const imageAlt =
-  'Jade Allen Cook. Software Engineer, Agentic Workflows for Software Teams. A selfie of Jade on a hilltop at golden hour, beside the things he works on: building products, shipping features, branding, accessibility, analytics and agentic workflows. Software engineer since 2008.';
+  'Jade Allen Cook. Software Engineer, Agentic Workflows for Software Teams. A selfie of Jade in a cream sweater in the desert at dusk, beside the things he works on: building products, shipping features, branding, accessibility, analytics and agentic workflows. Software engineer since 2008.';
 const pageUrl = canonicalUrl(Astro.url.pathname);
 const schema = {
   '@type': 'WebPage',
@@ -355,15 +355,15 @@ const schema = {
     </div>
     <figure class="flex flex-col gap-3 lg:col-span-5">
       <Image
-        src={hillsSelfie}
-        alt="Jade in a backwards cap and a striped sweater, taking a selfie on a hilltop with green valleys and mountains behind him at golden hour."
+        src={desertSelfie}
+        alt="Jade in a cream cable-knit sweater, taking a selfie in the desert at dusk, with a gravel lot, a small white house and a palm tree behind him."
         widths={[480, 760, 1000]}
         sizes="(min-width: 1024px) 40vw, 100vw"
         loading="eager"
         fetchpriority="high"
-        class="aspect-[4/3] h-auto w-full rounded-3xl border border-border object-cover shadow-sm lg:aspect-[4/5]"
+        class="aspect-[4/3] h-auto w-full rounded-3xl border border-border object-cover object-[45%_50%] shadow-sm lg:aspect-[4/5]"
       />
-      <figcaption class="text-sm text-muted-foreground">Up in the hills, at golden hour.</figcaption>
+      <figcaption class="text-sm text-muted-foreground">Out in the Joshua Tree desert.</figcaption>
     </figure>
   </header>
 

@@ -33,7 +33,7 @@ import {
   XLogoIcon,
   YoutubeLogoIcon,
 } from '@phosphor-icons/react/dist/ssr';
-import desertSelfie from '../assets/jade-allen-cook-selfie-joshua-tree-desert.png';
+import hillsSelfie from '../assets/about/hills-selfie.jpg';
 import shareImage from '../assets/og/about.jpg';
 import { outsidePhotos, photoImage } from '../components/about/outside-photos';
 import StoryTimeline from '../components/about/story-timeline.astro';
@@ -215,7 +215,7 @@ const schema = profilePage({
   fullTitle={title}
   description={description}
   image={shareImage}
-  imageAlt="Hi, I'm Jade. Building for the web since before MySpace. A selfie of Jade in a cream sweater in the desert at dusk, beside a route from Michigan (before MySpace) to Utah (2015), San Jose (2019) and West Oakland (2025)."
+  imageAlt="Hi, I'm Jade. Building for the web since before MySpace. A selfie of Jade on a hilltop at golden hour, beside a route from Michigan (before MySpace) to Utah (2015), San Jose (2019) and West Oakland (2025)."
   showFooterCta={false}
   showRecruiterCta={false}
   navCta={navCta}
@@ -272,16 +272,16 @@ const schema = profilePage({
     </div>
     <figure class="flex flex-col gap-3 lg:col-span-5">
       <Image
-        src={desertSelfie}
-        alt="Jade in a cream cable-knit sweater, taking a selfie in the desert at dusk, with a gravel lot, a small white house and a palm tree behind him."
+        src={hillsSelfie}
+        alt="Jade in a backwards cap and a striped sweater, taking a selfie on a hilltop with green valleys and mountains behind him at golden hour."
         widths={[480, 760, 1000]}
         sizes="(min-width: 1024px) 40vw, 100vw"
         loading="eager"
         fetchpriority="high"
-        class="aspect-[4/3] h-auto w-full rounded-3xl border border-border object-cover object-[45%_50%] shadow-sm lg:aspect-[4/5]"
+        class="aspect-[4/3] h-auto w-full rounded-3xl border border-border object-cover shadow-sm lg:aspect-[4/5]"
       />
       <figcaption class="text-sm text-muted-foreground">
-        Out in the Joshua Tree desert.
+        Up in the hills, at golden hour.
       </figcaption>
     </figure>
   </header>
