@@ -8,7 +8,8 @@
 //
 // Numbers: media-library/Context/Social Media Performance.md (YouTube Studio,
 // Instagram Insights and Facebook's Creator Dashboard, read 2026-11-17), plus
-// public YouTube counts read 2026-12-05 (subscribers, clip views). The
+// public YouTube counts read 2026-12-05 (subscribers). The 12-month YouTube
+// totals in the hero come from YouTube Studio's export read 2026-12-06. The
 // tutorial total matches /software-engineering. Update NUMBERS_UPDATED and
 // the stats together.
 import { Image } from 'astro:assets';
@@ -43,7 +44,7 @@ const stats = [
     details: [
       'Mostly Shorts',
       '99% new viewers in a recent 28 days',
-      'Top Short: 4.1M views',
+      '4.6M views in the last 12 months',
     ],
   },
   {
@@ -76,14 +77,34 @@ const stats = [
   },
 ];
 
-const clips = [
+// Picked from YouTube Studio's last-12-months export (Content tab, read
+// 2026-12-06) by views, skipping personal or off-brand ones. View counts on
+// the cards are public lifetime counts read the same day. Shorts are the ones
+// YouTube serves at /shorts/ (the Alcatraz one is 61 seconds).
+const shorts = [
   {
     id: 't2tUVxaaAo8',
-    kind: 'YouTube Short',
     title: 'My Halloween tradition: covering my car in fake blood',
-    views: '4.1M',
-    body: 'A 22-second Short I posted on Halloween. A month later it’s still picking up views.',
+    views: '4.3M',
   },
+  {
+    id: 'MDrP6syivO4',
+    title: 'A tour of Alcatraz Island prison in San Francisco',
+    views: '372K',
+  },
+  {
+    id: 'CumOCQyjEvM',
+    title: 'Hifi Walker H2 with custom MinUI firmware and a terminal theme',
+    views: '33K',
+  },
+  {
+    id: 'I2Cu3Z02dhs',
+    title: 'We’ve got a full size boy: Dilla two years later',
+    views: '21K',
+  },
+];
+
+const videos = [
   {
     id: 'd30ZygbmNHo',
     kind: 'Review',
@@ -92,18 +113,25 @@ const clips = [
     body: 'A 24-minute review that covers the downsides too. People trust a review that tells them what to watch out for.',
   },
   {
-    id: 'CumOCQyjEvM',
-    kind: 'YouTube Short',
-    title: 'Hifi Walker H2 with custom firmware',
-    views: '33K',
-    body: 'A music player I put custom MinUI firmware and a terminal theme on. Gear, plus a little engineering.',
-  },
-  {
     id: 'NhYMlbKgQzU',
     kind: 'Tutorial',
     title: 'Advanced JavaScript',
     views: '89K',
     body: 'My first tutorial, from 2018, and still my most watched. I like explaining how things work.',
+  },
+  {
+    id: 'XMryHQDNvuw',
+    kind: 'How-to',
+    title: 'How to play Acey-Deucey backgammon, step by step',
+    views: '47K',
+    body: 'A 30-minute walkthrough of the rules, one step at a time. People still find it years later when they look up how to play.',
+  },
+  {
+    id: 'i9t84rfdWWU',
+    kind: 'Product review',
+    title: 'First time using the Hismile V34 color corrector',
+    views: '15K',
+    body: 'A product TikTok told me to buy. I tried it on camera and said what I actually saw.',
   },
 ];
 
@@ -137,7 +165,7 @@ const bigButtonClass = 'h-12 px-6 text-base me-0 max-sm:mt-0';
 const title = 'Brand Partnerships';
 const fullTitle = 'Brand Partnerships and Media Kit | Jade Allen Cook';
 const description =
-  'Media kit for brands: 4.1M views on one Short, 5.4K YouTube subscribers, 49K Instagram views in 30 days. Honest reviews from an engineer. Rates on request.';
+  'Media kit for brands: 4.6M YouTube views in the last 12 months, 5.4K subscribers, 49K Instagram views in 30 days. Honest reviews from an engineer. Rates on request.';
 const pageUrl = canonicalUrl(Astro.url.pathname);
 const schema = [
   {
@@ -191,12 +219,14 @@ const schema = [
       <Eyebrow>Media kit for brands</Eyebrow>
       <p class="max-w-prose text-lg sm:text-xl">
         I’m Jade, a software engineer with 15+ years of experience (Apple, Google
-        Cloud, PlayStation) and a creator on YouTube and Instagram. My Halloween
-        Short of my car covered in fake blood has 4.1M views.
+        Cloud, PlayStation) and a creator on YouTube and Instagram. In the last 12 months, my YouTube
+        videos got 4.6M views and 17,000+ hours of watch time. The standout is
+        a 22-second Halloween Short of my car covered in fake blood, now at
+        4.3M views.
       </p>
       <p class="max-w-prose text-muted-foreground">
         When I show a product, I use it for real first, then tell people what I
-        found. This page has my numbers, a few clips and what we could make
+        found. This page has my numbers, my most watched videos and what we could make
         together. Rates are on request.
       </p>
       <div class="flex flex-col gap-3 sm:flex-row">
@@ -277,78 +307,127 @@ const schema = [
   </section>
 
   <section
-    aria-labelledby="clips"
+    aria-labelledby="popular"
     class:list={[sectionClass, 'flex flex-col gap-10 border-t border-border']}
   >
     <div class={headingGroupClass}>
-      <h2 id="clips" class={h2Class}>A few clips</h2>
+      <h2 id="popular" class={h2Class}>Most watched on YouTube</h2>
       <Eyebrow>View counts as of December 2026</Eyebrow>
       <p class="max-w-prose text-lg">
-        A viral Short, an honest review, a bit of gear and a tutorial. Each one
-        opens on YouTube.
+        Short vertical videos bring in most of the views. The longer ones keep
+        getting found for years. Each one opens on YouTube.
       </p>
     </div>
-    <ul
-      role="list"
-      class="grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-2"
-    >
-      {
-        clips.map((clip) => (
-          <li class="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-[translate,box-shadow,border-color] duration-200 ease-out hover:border-muted-foreground hover:shadow-lg has-[a:focus-visible]:border-foreground has-[a:focus-visible]:shadow-lg motion-safe:hover:-translate-y-1 motion-safe:has-[a:focus-visible]:-translate-y-1 motion-reduce:transition-none">
-            <div class="overflow-hidden border-b border-border bg-black">
-              <Image
-                src={`https://i.ytimg.com/vi/${clip.id}/maxresdefault.jpg`}
-                alt=""
-                width={1280}
-                height={720}
-                widths={[480, 800]}
-                sizes="(min-width: 768px) 45vw, 100vw"
-                loading="lazy"
-                class="aspect-video h-auto w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04] motion-safe:group-has-[a:focus-visible]:scale-[1.04] motion-reduce:transition-none"
-              />
-            </div>
-            <div class="flex flex-1 flex-col gap-2 p-5">
-              <h3 class="text-xl leading-snug font-semibold tracking-tight text-balance">
-                <a
-                  href={`https://www.youtube.com/watch?v=${clip.id}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-umami-event="brands-clip"
-                  data-umami-event-clip={clip.id}
-                  class="rounded-sm after:absolute after:inset-0 after:rounded-2xl after:content-['']"
-                >
-                  {clip.title}
-                  <span class="sr-only">, {clip.views} views (opens YouTube in a new tab)</span>
-                </a>
-              </h3>
-              <p class="order-[-1] text-sm font-semibold tracking-wide text-muted-foreground">
-                {clip.kind}
-              </p>
-              <p class="text-muted-foreground">{clip.body}</p>
-              <div class="mt-auto flex items-center justify-between gap-3 border-t border-border pt-4">
-                <span class="font-semibold" aria-hidden="true">{clip.views} views</span>
-                <span
-                  aria-hidden="true"
-                  class="inline-flex shrink-0 items-center gap-1.5 font-semibold text-(--ui-accent)"
-                >
-                  Watch
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.25"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="size-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1 motion-safe:group-has-[a:focus-visible]:translate-x-1 motion-reduce:transition-none"
-                    ><path d="M5 12h14M13 6l6 6-6 6" /></svg
-                  >
-                </span>
+
+    <div class="flex flex-col gap-6">
+      <h3 id="shorts" class="text-2xl font-semibold tracking-tight">Shorts</h3>
+      <ul
+        role="list"
+        aria-labelledby="shorts"
+        class="grid list-none grid-cols-2 gap-4 p-0 lg:grid-cols-4 lg:gap-6"
+      >
+        {
+          shorts.map((short) => (
+            <li class="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-[translate,box-shadow,border-color] duration-200 ease-out hover:border-muted-foreground hover:shadow-lg has-[a:focus-visible]:border-foreground has-[a:focus-visible]:shadow-lg motion-safe:hover:-translate-y-1 motion-safe:has-[a:focus-visible]:-translate-y-1 motion-reduce:transition-none">
+              <div class="overflow-hidden border-b border-border bg-black">
+                <Image
+                  src={`https://i.ytimg.com/vi/${short.id}/hqdefault.jpg`}
+                  alt=""
+                  width={480}
+                  height={360}
+                  loading="lazy"
+                  class="aspect-[9/16] h-auto w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04] motion-safe:group-has-[a:focus-visible]:scale-[1.04] motion-reduce:transition-none"
+                />
               </div>
-            </div>
-          </li>
-        ))
-      }
-    </ul>
+              <div class="flex flex-1 flex-col gap-3 p-4 sm:p-5">
+                <h4 class="text-base leading-snug font-semibold tracking-tight text-balance sm:text-lg">
+                  <a
+                    href={`https://youtube.com/shorts/${short.id}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-umami-event="brands-short"
+                    data-umami-event-short={short.id}
+                    class="rounded-sm after:absolute after:inset-0 after:rounded-2xl after:content-['']"
+                  >
+                    {short.title}
+                    <span class="sr-only">, {short.views} views (opens YouTube in a new tab)</span>
+                  </a>
+                </h4>
+                <p class="mt-auto border-t border-border pt-3 font-semibold" aria-hidden="true">
+                  {short.views} views
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="flex flex-col gap-6">
+      <h3 id="videos" class="text-2xl font-semibold tracking-tight">Videos</h3>
+      <ul
+        role="list"
+        aria-labelledby="videos"
+        class="grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-2"
+      >
+        {
+          videos.map((video) => (
+  <li class="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-[translate,box-shadow,border-color] duration-200 ease-out hover:border-muted-foreground hover:shadow-lg has-[a:focus-visible]:border-foreground has-[a:focus-visible]:shadow-lg motion-safe:hover:-translate-y-1 motion-safe:has-[a:focus-visible]:-translate-y-1 motion-reduce:transition-none">
+              <div class="overflow-hidden border-b border-border bg-black">
+                <Image
+                  src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+                  alt=""
+                  width={480}
+                  height={360}
+                  widths={[480, 800]}
+                  sizes="(min-width: 768px) 45vw, 100vw"
+                  loading="lazy"
+                  class="aspect-video h-auto w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04] motion-safe:group-has-[a:focus-visible]:scale-[1.04] motion-reduce:transition-none"
+                />
+              </div>
+              <div class="flex flex-1 flex-col gap-2 p-5">
+                <h4 class="text-xl leading-snug font-semibold tracking-tight text-balance">
+                  <a
+                    href={`https://youtu.be/${video.id}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-umami-event="brands-video"
+                    data-umami-event-video={video.id}
+                    class="rounded-sm after:absolute after:inset-0 after:rounded-2xl after:content-['']"
+                  >
+                    {video.title}
+                    <span class="sr-only">, {video.views} views (opens YouTube in a new tab)</span>
+                  </a>
+                </h4>
+                <p class="order-[-1] text-sm font-semibold tracking-wide text-muted-foreground">
+                  {video.kind}
+                </p>
+                <p class="text-muted-foreground">{video.body}</p>
+                <div class="mt-auto flex items-center justify-between gap-3 border-t border-border pt-4">
+                  <span class="font-semibold" aria-hidden="true">{video.views} views</span>
+                  <span
+                    aria-hidden="true"
+                    class="inline-flex shrink-0 items-center gap-1.5 font-semibold text-(--ui-accent)"
+                  >
+                    Watch
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.25"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="size-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1 motion-safe:group-has-[a:focus-visible]:translate-x-1 motion-reduce:transition-none"
+                      ><path d="M5 12h14M13 6l6 6-6 6" /></svg
+                    >
+                  </span>
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </section>
 
   <section
