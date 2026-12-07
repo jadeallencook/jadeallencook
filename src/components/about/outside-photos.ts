@@ -17,9 +17,9 @@ export interface OutsidePhoto {
 
 export const outsidePhotos: OutsidePhoto[] = [
   {
-    file: 'about/hills-selfie.jpg',
-    alt: 'Jade in a backwards cap and a striped sweater, taking a selfie on a hilltop with green valleys and mountains behind him at golden hour.',
-    caption: 'Up in the hills',
+    file: 'jade-allen-cook-selfie-joshua-tree-desert.png',
+    alt: 'Jade in a cream cable-knit sweater, taking a selfie in the desert at dusk, with a gravel lot, a small white house and a palm tree behind him.',
+    caption: 'Joshua Tree at dusk',
   },
   {
     file: 'about/dilla-running-desert.jpg',
