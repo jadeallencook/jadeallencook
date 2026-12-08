@@ -289,6 +289,23 @@ Added for the GPTBot article (`gptbot-crawled-my-free-side-project.mdx`, 2026-12
 
 Props are plain strings, so SmartyPants doesn't run on them: type curly apostrophes (’) in `lead` props yourself.
 
+### Focus ring (global.css, Jade 2026-12-08)
+
+One global `:focus-visible` rule (unlayered, zero specificity, beats shadcn `ring-*`/`outline-none`): 2px `--foreground` outline, 2px offset (3:1+ in light and dark), follows border-radius. On arrival it settles in via `@keyframes focus-settle` (offset 6px to 2px, color from transparent, 200ms ease-out, once). Leaving focus is instant. `prefers-reduced-motion: reduce`: no animation and `transition: none` on focused controls (shadcn's `transition-all` would otherwise ease the outline), so the ring appears instantly. `forced-colors: active`: solid CanvasText outline, no animation. Soft glow (same rule): `box-shadow` of a faint 4px foreground halo plus a 16px blurred `--ui-accent` bloom, outside the outline; while focused, `@keyframes focus-glow` (8s, 3 times then rests, motion-safe only) drifts the bloom's offset around a 3px circle and gently swells/fades it (the halo and outline stay still); enhancement only, dropped in forced colors, static (no animation) under reduced motion. Focus sheen (all focusable elements except `select` and checkbox/radio/range/color/file inputs; Jade 2026-12-08): a soft 105deg `background-image` band tinted with `currentColor` (5%/12%/5%, wide falloff) so it shows on light and dark surfaces, `background-size: 300%`, animated by `focus-sheen` (first sweep 1.2s after focus, ~2.6s ease-in-out sweep, 3 sweeps, 6.5s apart, then stops (also stops on blur); very wide flat band, peaks at 5% currentColor). Uses background layers, not `::before/::after`, so it is clipped to border-radius and cannot collide with stretched-link `::after`. Only under `prefers-reduced-motion: no-preference` (reduce kills all animation, forced-colors also drops glow and sheen). Cards with stretched links ring the link box and also switch the card border via `has-[a:focus-visible]`.
+
+### Homepage motion (`src/pages/index.astro`, Jade 2026-12-08)
+
+"Subtle animations, meditative and zen, off if the user prefers no motion." CSS-first, no dependencies; the rules live in a `<style is:global>` block at the bottom of the page. Only soft fades with a 10px upward drift, gentle ease-out `cubic-bezier(0.22, 0.61, 0.36, 1)`. No bounce, spin, parallax or hover additions.
+
+- Hero (`data-hero`, `--i` 0..3): eyebrow, headline, intro, buttons fade up over 900ms, 110ms stagger (+100ms start). Photo (`data-hero-photo`): 1200ms fade with scale 1.02 to 1; caption fades up at 700ms.
+- Ambient: `.hm-hero-glow::before`, a faint accent radial glow behind the hero (10% tint) that fades in once over 4.5s and rests. No loops anywhere (Jade 2026-12-08); under 5s so WCAG 2.2.2 needs no pause control. Focus effects are interaction-triggered and stop after 3 cycles.
+- Scroll reveals (`data-reveal`): nav, Who I am, What I do heading and cards, Projects heading, group cards, Just for fun, See all projects, Let's talk. 1000ms fade up, `--i` x 120ms stagger. A small inline script adds `.is-in` once via IntersectionObserver (threshold .08) and unobserves; it also reveals anything already above the viewport, so anchor jumps (#projects) never leave content hidden.
+- Animations use `backwards` fill, not `both`, so existing hover translates on cards still work.
+- Reduced motion: every rule is inside `@media (prefers-reduced-motion: no-preference)`, so with `reduce` nothing is hidden, animated or looping.
+- No-JS: the hidden state is `.hm-js [data-reveal]:not(.is-in)`; `hm-js` is added to `<html>` by an inline script, so without JS nothing is hidden (hero animations are pure CSS and always end visible). No IntersectionObserver also reveals everything.
+- Print: `@media print` forces opacity 1, no animation, no glow. Crawlers see full content (opacity only, nothing `display:none`).
+- No layout shift: only `opacity`, `translate` and `scale` change.
+
 ### Story animations (`story-animation.astro` + a scene)
 
 Added 2026-12-04 (PR #58) so the "9 pm lead at dinner" story could play out next to its paragraph. Reusable for any article or site section where a short animation helps tell a story the prose already tells. Don't use one for information that isn't also in the text.
