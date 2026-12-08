@@ -1,0 +1,454 @@
+---
+// The interactive "What a month looks like for a flower shop" example on
+// /content-for-small-businesses. A made-up business: no results, views,
+// sales or quotes. Everything here only illustrates the process.
+//
+// Two controls:
+// - Steps (WAI-ARIA tabs): Week 0 questions, Week 1 shoot, Week 2 edit and
+//   deliver. Week 2 ends with "Repeat next month", which goes back to Week 0
+//   and moves the month control forward.
+// - Month (aria-pressed buttons): Month 1, 3 or 6. Changes the owner's
+//   comfort on camera, the size of the B-roll library and the edit style.
+//
+// Without JS: the step panels stack (Week 0, 1, 2) and the month state shows
+// Month 1. The script marks the root `data-enhanced`, which shows the
+// controls (Tailwind's Preflight can't un-hide a server-rendered `hidden`).
+// Umami: sbcontent-example-step, sbcontent-example-month,
+// sbcontent-example-repeat (documentation/analytics-events.md).
+
+const questions = [
+  'How do I make grocery store flowers last longer?',
+  'What do different flower colors mean?',
+  'What’s in season right now, and what should I pick?',
+  'What flowers should I bring on a first date?',
+  'What goes into a wedding order?',
+];
+
+const shots = [
+  {
+    title: 'An arrangement at the counter',
+    body: 'Close-ups of hands trimming stems and building a bouquet.',
+  },
+  {
+    title: 'The cooler',
+    body: 'Slow pans across the buckets. It’s the most colorful spot in the shop.',
+  },
+  {
+    title: 'Prepping a big order',
+    body: 'Boxes, ribbon and a full table of arrangements.',
+  },
+];
+
+const posts = [
+  { title: 'Make grocery store flowers last longer', broll: 'Cut with trimming stems at the counter' },
+  { title: 'What the colors mean', broll: 'Cut with the cooler' },
+  { title: 'What to bring on a first date', broll: 'Cut with a bouquet getting wrapped' },
+  { title: 'What’s in season right now', broll: 'Cut with the cooler and the counter' },
+  { title: 'Behind a wedding order', broll: 'Cut with the big order coming together' },
+];
+
+const steps = [
+  { week: 'Week 0', tab: 'Questions', title: 'I send the questions' },
+  { week: 'Week 1', tab: 'Shoot', title: 'I come shoot' },
+  { week: 'Week 2', tab: 'Edit', title: 'I edit and deliver' },
+];
+
+const months = [
+  {
+    n: 1,
+    level: 1,
+    confidence: 'A few retakes. I direct closely and help with wording.',
+    edit: 'Mostly the owner talking, with a few cutaways to the counter and the cooler.',
+  },
+  {
+    n: 3,
+    level: 2,
+    confidence: 'Fewer retakes. The answers start to flow.',
+    edit: 'Cutaways every few seconds, pulled from three shoots of footage.',
+  },
+  {
+    n: 6,
+    level: 3,
+    confidence: 'Most answers land in one take.',
+    edit: 'Cutaways every few seconds, with seasonal shots and past orders woven in. It looks like a bigger production.',
+  },
+];
+
+// The B-roll library. `month` is when a clip joins it: 4 clips in month 1,
+// 12 by month 3, 24 by month 6.
+const clips = [
+  ...['Counter arrangement', 'The cooler', 'Big order prep', 'Wrapping a bouquet'].map(
+    (label) => ({ label, month: 1 }),
+  ),
+  ...[
+    'Trimming stems',
+    'Morning delivery',
+    'Spring tulips',
+    'Ribbon and paper',
+    'Window display',
+    'Watering the buckets',
+    'Writing a card',
+    'Closing up',
+  ].map((label) => ({ label, month: 3 })),
+  ...[
+    'Summer sunflowers',
+    'Fall dahlias',
+    'Wedding arch',
+    'Bridal bouquet',
+    'Boutonnieres',
+    'Holiday wreaths',
+    'Valentine’s rush',
+    'Mother’s Day orders',
+    'Past order: anniversary',
+    'Past order: sympathy',
+    'Dried flowers',
+    'The shop at night',
+  ].map((label) => ({ label, month: 6 })),
+];
+const clipCount = (n: number) => clips.filter((c) => c.month <= n).length;
+
+const card = 'rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6 lg:p-8';
+const label = 'text-sm font-semibold tracking-wide text-(--ui-accent)';
+const listItem = 'border-b border-border pb-3 last:border-b-0 last:pb-0';
+const controlButton =
+  'min-h-11 rounded-lg border border-border px-3 text-base font-semibold transition-colors hover:border-muted-foreground motion-reduce:transition-none';
+---
+
+<div data-flower-month class="group/fs grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-6">
+  <script is:inline>
+    document.currentScript.parentElement.setAttribute('data-enhanced', '');
+  </script>
+
+  <div class:list={[card, 'flex min-w-0 flex-col gap-6 lg:col-span-7']}>
+    <div
+      role="tablist"
+      aria-label="The flower shop’s month, step by step"
+      class="hidden grid-cols-3 gap-2 group-data-[enhanced]/fs:grid sm:gap-3"
+    >
+      {
+        steps.map((s, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`fs-tab-${i}`}
+            aria-controls={`fs-panel-${i}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? '0' : '-1'}
+            data-umami-event="sbcontent-example-step"
+            data-umami-event-step={String(i)}
+            class="flex min-h-11 min-w-0 flex-col items-start gap-0.5 rounded-xl border border-border bg-background px-2.5 py-2.5 text-start transition-colors hover:border-muted-foreground aria-selected:border-(--ui-accent) aria-selected:ring-1 aria-selected:ring-(--ui-accent) aria-selected:ring-inset motion-reduce:transition-none sm:px-4"
+          >
+            <span class="text-sm font-semibold text-(--ui-accent)">{s.week}</span>
+            <span class="text-base leading-snug font-semibold">{s.tab}</span>
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="flex flex-col gap-8">
+      <div id="fs-panel-0" data-panel class="fs-panel flex flex-col gap-4">
+        <div class="flex flex-col gap-1">
+          <h3 class="text-xl font-semibold tracking-tight sm:text-2xl">{steps[0].title}</h3>
+          <p class:list={[label, 'order-[-1]']}>Week 0</p>
+        </div>
+        <p class="text-muted-foreground">
+          5 of the 20 questions, researched from what people already ask
+          florists. The owner gets them before the shoot, so there’s time to
+          think them over.
+        </p>
+        <ul role="list" class="flex list-none flex-col gap-3 p-0">
+          {questions.map((q) => <li class={listItem}>{q}</li>)}
+        </ul>
+      </div>
+
+      <div id="fs-panel-1" data-panel class="fs-panel flex flex-col gap-4">
+        <div class="flex flex-col gap-1">
+          <h3 class="text-xl font-semibold tracking-tight sm:text-2xl">{steps[1].title}</h3>
+          <p class:list={[label, 'order-[-1]']}>Week 1</p>
+        </div>
+        <p class="text-muted-foreground">
+          The owner answers the questions on camera by the workbench while I
+          direct. I use the extra time to shoot B-roll:
+        </p>
+        <ul role="list" class="flex list-none flex-col gap-3 p-0">
+          {
+            shots.map((shot) => (
+              <li class:list={[listItem, 'flex flex-col gap-0.5']}>
+                <span class="font-semibold">{shot.title}</span>
+                <span class="text-muted-foreground">{shot.body}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div id="fs-panel-2" data-panel class="fs-panel flex flex-col gap-4">
+        <div class="flex flex-col gap-1">
+          <h3 class="text-xl font-semibold tracking-tight sm:text-2xl">{steps[2].title}</h3>
+          <p class:list={[label, 'order-[-1]']}>Week 2</p>
+        </div>
+        <p class="text-muted-foreground">
+          I edit the answers into posts, each one cut with B-roll from the
+          shop, and deliver them ready to post.
+        </p>
+        <ul role="list" class="flex list-none flex-col gap-3 p-0">
+          {
+            posts.map((post) => (
+              <li class:list={[listItem, 'flex flex-col gap-0.5']}>
+                <span class="font-semibold">{post.title}</span>
+                <span class="text-muted-foreground">{post.broll}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="hidden flex-col gap-3 border-t border-border pt-5 group-data-[enhanced]/fs:flex sm:flex-row sm:items-center sm:justify-between">
+          <p class="text-muted-foreground">Then it starts over.</p>
+          <button
+            type="button"
+            data-repeat
+            data-umami-event="sbcontent-example-repeat"
+            class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-(--ui-accent) px-5 font-semibold text-background transition-[filter] hover:brightness-110 motion-reduce:transition-none"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.25"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="size-4"
+            >
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" />
+            </svg>
+            <span data-repeat-label>Repeat next month</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class:list={[card, 'flex min-w-0 flex-col gap-6 lg:col-span-5']}>
+    <div class="flex flex-col gap-3">
+      <h3 id="fs-month-heading" class="text-xl font-semibold tracking-tight sm:text-2xl">
+        <span class="group-data-[enhanced]/fs:hidden">Month 1</span>
+        <span class="hidden group-data-[enhanced]/fs:inline">How it grows</span>
+      </h3>
+      <div
+        role="group"
+        aria-labelledby="fs-month-heading"
+        class="hidden grid-cols-3 gap-2 group-data-[enhanced]/fs:grid"
+      >
+        {
+          months.map((m, i) => (
+            <button
+              type="button"
+              data-month={String(m.n)}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              data-umami-event="sbcontent-example-month"
+              data-umami-event-month={String(m.n)}
+              class:list={[
+                controlButton,
+                'bg-background aria-pressed:border-(--ui-accent) aria-pressed:bg-(--ui-accent) aria-pressed:text-background',
+              ]}
+            >
+              Month {m.n}
+            </button>
+          ))
+        }
+      </div>
+      <p data-live aria-live="polite" class="sr-only"></p>
+    </div>
+
+    <div class="flex flex-col gap-3 border-t border-border pt-5">
+      <h4 class="font-semibold">On camera</h4>
+      <div aria-hidden="true" class="grid grid-cols-3 gap-1.5">
+        {
+          [1, 2, 3].map((bar) => (
+            <span
+              data-bar={String(bar)}
+              class:list={[
+                'h-2 rounded-full transition-colors duration-300 motion-reduce:transition-none',
+                bar === 1 ? 'bg-(--ui-accent)' : 'bg-border',
+              ]}
+            />
+          ))
+        }
+      </div>
+      {
+        months.map((m, i) => (
+          <p data-for-month={String(m.n)} hidden={i !== 0} class="text-muted-foreground">
+            {m.confidence}
+          </p>
+        ))
+      }
+    </div>
+
+    <div class="flex flex-col gap-3 border-t border-border pt-5">
+      <h4 class="font-semibold">
+        B-roll library: <span data-clip-count>{clipCount(1)}</span> clips
+      </h4>
+      <ul role="list" class="flex list-none flex-wrap gap-1.5 p-0">
+        {
+          clips.map((clip) => (
+            <li
+              data-clip-month={String(clip.month)}
+              hidden={clip.month !== 1}
+              class="fs-clip rounded-md border border-border bg-background px-2 py-1 text-sm data-[new]:border-(--ui-accent)"
+            >
+              {clip.label}
+            </li>
+          ))
+        }
+      </ul>
+      <p class="hidden text-sm text-muted-foreground group-data-[enhanced]/fs:block" data-new-note hidden>
+        Blue outline: <span data-new-since>new since month 1</span>.
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-3 border-t border-border pt-5">
+      <h4 class="font-semibold">The edit</h4>
+      {
+        months.map((m, i) => (
+          <p data-for-month={String(m.n)} hidden={i !== 0} class="text-muted-foreground">
+            {m.edit}
+          </p>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .fs-panel[data-fade] {
+      animation: fs-rise 240ms ease-out;
+    }
+    .fs-clip[data-new] {
+      animation: fs-rise 240ms ease-out;
+    }
+  }
+  @keyframes fs-rise {
+    from {
+      transform: translateY(4px);
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-flower-month]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+    const monthButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-month]')];
+    const repeat = root.querySelector<HTMLButtonElement>('[data-repeat]')!;
+    const repeatLabel = root.querySelector<HTMLElement>('[data-repeat-label]')!;
+    const live = root.querySelector<HTMLElement>('[data-live]')!;
+    const clipCount = root.querySelector<HTMLElement>('[data-clip-count]')!;
+    const newNote = root.querySelector<HTMLElement>('[data-new-note]')!;
+    const newSince = root.querySelector<HTMLElement>('[data-new-since]')!;
+    const clips = [...root.querySelectorAll<HTMLElement>('[data-clip-month]')];
+    const months = monthButtons.map((b) => Number(b.dataset.month));
+    const last = tabs.length - 1;
+    let step = 0;
+    let month = months[0];
+
+    panels.forEach((panel, i) => {
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tabs[i].id);
+      panel.tabIndex = 0;
+    });
+
+    function renderStep(fade: boolean) {
+      tabs.forEach((tab, i) => {
+        const selected = i === step;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+      panels.forEach((panel, i) => {
+        panel.hidden = i !== step;
+        panel.removeAttribute('data-fade');
+        if (i === step && fade) {
+          void panel.offsetWidth;
+          panel.setAttribute('data-fade', '');
+        }
+      });
+    }
+
+    function renderMonth(previous: number | null) {
+      monthButtons.forEach((b) =>
+        b.setAttribute('aria-pressed', String(Number(b.dataset.month) === month)),
+      );
+      root.querySelectorAll<HTMLElement>('[data-for-month]').forEach((el) => {
+        el.hidden = Number(el.dataset.forMonth) !== month;
+      });
+      const level = months.indexOf(month) + 1;
+      root.querySelectorAll<HTMLElement>('[data-bar]').forEach((bar) => {
+        const on = Number(bar.dataset.bar) <= level;
+        bar.classList.toggle('bg-(--ui-accent)', on);
+        bar.classList.toggle('bg-border', !on);
+      });
+      let shown = 0;
+      let added = 0;
+      clips.forEach((clip) => {
+        const m = Number(clip.dataset.clipMonth);
+        const visible = m <= month;
+        const isNew = visible && previous !== null && m > previous;
+        clip.hidden = !visible;
+        clip.toggleAttribute('data-new', isNew);
+        if (visible) shown += 1;
+        if (isNew) added += 1;
+      });
+      clipCount.textContent = String(shown);
+      newNote.hidden = added === 0;
+      if (previous !== null) newSince.textContent = `new since month ${previous}`;
+      const next = months[months.indexOf(month) + 1];
+      repeatLabel.textContent = next ? `Repeat for month ${next}` : 'Repeat next month';
+    }
+
+    function setMonth(m: number, announce: boolean) {
+      const previous = month;
+      month = m;
+      renderMonth(previous === m ? null : previous);
+      if (announce) {
+        const confidence = root.querySelector<HTMLElement>(
+          `[data-for-month="${m}"]:not([hidden])`,
+        )?.textContent?.trim();
+        live.textContent = `Month ${m}. ${clipCount.textContent} clips in the B-roll library. ${confidence ?? ''}`;
+      }
+    }
+
+    function selectStep(i: number, focusTab = false) {
+      step = i;
+      renderStep(true);
+      if (focusTab) tabs[i].focus();
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => selectStep(i));
+      tab.addEventListener('keydown', (event) => {
+        const keys: Record<string, number> = {
+          ArrowRight: step === last ? 0 : step + 1,
+          ArrowLeft: step === 0 ? last : step - 1,
+          Home: 0,
+          End: last,
+        };
+        if (!(event.key in keys)) return;
+        event.preventDefault();
+        selectStep(keys[event.key], true);
+      });
+    });
+
+    monthButtons.forEach((b) =>
+      b.addEventListener('click', () => setMonth(Number(b.dataset.month), true)),
+    );
+
+    repeat.addEventListener('click', () => {
+      const next = months[months.indexOf(month) + 1];
+      if (next) setMonth(next, true);
+      selectStep(0, true);
+    });
+
+    renderStep(false);
+    renderMonth(null);
+  });
+</script>

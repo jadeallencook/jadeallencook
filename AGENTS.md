@@ -77,6 +77,14 @@ src/
                            why an engineer, what I make, work (YouTube link-out cards + numbers), how it
                            works (4 steps), FAQ, free 30-minute chat (Calendly). No prices. Its numbers
                            card shares figures with /brand-partnerships: update both together
+    content-for-small-businesses.astro → educational video service for small businesses (2026-12-07):
+                           the page Jade sends shop owners. Hero hook, why educational (pitch video
+                           embed), what works (4 of Jade's videos + what doesn't), client work (2015 reel
+                           embed + a featured East Bay real estate video + 6 client videos from his playlist, named with Jade’s OK), how a month works
+                           (week 0 questions, week 1 shoot, week 2 edit and deliver, repeats monthly), on camera, two styles, pricing ($100/hour, 5-hour minimum,
+                           no-risk guarantee), a made-up flower shop example (interactive: week tabs + month 1/3/6, components in
+                           src/components/small-business-content/; no name, no results), FAQ,
+                           free 30-minute call. Stats shared with /brand-partnerships. Umami sbcontent-*
     brand-partnerships.astro → media kit for brands (Jade, 2026-12-05): audience stats, 4 clips (link-out
                            cards, no embeds), offers, "What I won't promote", Email me. Rates on request,
                            never prices. Numbers + sources at the top of the file (NUMBERS_UPDATED).
@@ -105,7 +113,7 @@ src/
 public/robots.txt        → allow all + Sitemap line
 og/games.html            → source for the /games link preview image
 og/community.html        → source for the /community link preview image
-og/home.html (the hub card, also the layout's fallback), og/time-back.html, og/ai-assistant-for-real-estate-agents.html, og/ai-for-dev-teams.html, og/real-example.html, og/brand-partnerships.html, og/content-creation-for-startups.html, og/gptbot-crawled-my-free-side-project.html, og/software-engineering.html, og/about.html → sources for src/assets/og/*.jpg (share images; /blog reuses the article's)
+og/home.html (the hub card, also the layout's fallback), og/time-back.html, og/ai-assistant-for-real-estate-agents.html, og/ai-for-dev-teams.html, og/real-example.html, og/brand-partnerships.html, og/content-creation-for-startups.html, og/content-for-small-businesses.html, og/gptbot-crawled-my-free-side-project.html, og/software-engineering.html, og/about.html → sources for src/assets/og/*.jpg (share images; /blog reuses the article's)
 components.json          → shadcn CLI config
 .claude/
   components.md       → component props and usage

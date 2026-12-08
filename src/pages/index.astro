@@ -184,6 +184,13 @@ const paths = [
     href: '/software-engineering',
   },
   {
+    id: 'smallbiz-content',
+    audience: 'For small businesses',
+    title: 'Videos that teach',
+    body: 'I send 20 questions your customers already ask, film you answering them and edit a month of content.',
+    href: '/content-for-small-businesses',
+  },
+  {
     id: 'startups',
     audience: 'For startups',
     title: 'Product videos',
@@ -519,14 +526,13 @@ const schema = {
       <Eyebrow>Pick the one that fits, and dive in</Eyebrow>
     </div>
     <!-- Each card is one link: the heading's <a> stretches over the card. -->
-    <ul role="list" class="grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-6 lg:gap-6">
+    <ul role="list" class="grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-12 lg:gap-6">
       {
         paths.map((path, i) => (
           <li
             class:list={[
               'group relative flex flex-col gap-3 rounded-2xl border border-border bg-card p-6 shadow-sm transition-[translate,box-shadow,border-color] duration-200 ease-out hover:border-muted-foreground hover:shadow-lg has-[a:focus-visible]:border-foreground motion-safe:hover:-translate-y-1 motion-reduce:transition-none lg:p-8',
-              i < 2 ? 'lg:col-span-3' : 'lg:col-span-2',
-              i === 4 && 'sm:col-span-2 lg:col-span-2',
+              i < 2 ? 'lg:col-span-6' : 'lg:col-span-6 xl:col-span-3',
             ]}
           >
             <h3 class="text-xl font-semibold tracking-tight text-balance lg:text-2xl">

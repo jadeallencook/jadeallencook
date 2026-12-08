@@ -60,6 +60,7 @@ export const navGroups: NavGroup[] = [
       { label: 'AI Workflows for Dev Teams', href: '/ai-for-dev-teams' },
       { label: 'See a Real Example', href: '/ai-for-dev-teams/real-example', umamiEvent: 'nav-real-example' },
       // Jade 2026-12-05: "I'm not seeing these pages in the navigation bar".
+      { label: 'Content for Small Businesses', href: '/content-for-small-businesses', umamiEvent: 'nav-smallbiz-content' },
       { label: 'Product Videos for Startups', href: '/content-creation-for-startups', umamiEvent: 'nav-startup-videos' },
       { label: 'Brand Partnerships', href: '/brand-partnerships', umamiEvent: 'nav-brand-partnerships' },
       {

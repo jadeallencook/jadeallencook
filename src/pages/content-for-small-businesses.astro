@@ -1,0 +1,918 @@
+---
+// /content-for-small-businesses: the page Jade sends to small business owners
+// (local shops, cafes, florists, services like a mobile detailer) for his
+// educational content service. Siblings: /content-creation-for-startups
+// (product videos for startups) and /brand-partnerships (media kit).
+//
+// Built 2026-12-07. Sources:
+// - Jade's pitch video "Why Your Business Content Isn't Working (And How To
+//   Fix It)" (YouTube pZBSGKYQQ5Y, Aug 2026, embedded below) and its
+//   transcript in second-brain "Offers and Pricing/Content Creation Service
+//   Video Transcript.md": 20 questions a month, the shoot, B-roll library,
+//   5 hours (2 shooting, 3 editing), no-risk guarantee, "dozens of small
+//   businesses", the on-set quotes ("You are flowing.").
+// - Jade, Discord 2026-12-07: $100/hour, 5-hour minimum ($500/month), two
+//   styles, camera confidence, use his own videos as examples, a made-up
+//   flower shop as the worked example (no made-up results).
+// - Video stats: the same rounded figures as /brand-partnerships (update
+//   both together). View counts are public YouTube counts read 2026-12-06.
+// The flower shop is an example business with no name on purpose. Don't add
+// results, quotes or numbers for it.
+import { Image } from 'astro:assets';
+import randyLeeShoot from '../assets/randy-lee-shoot.jpeg';
+import shareImage from '../assets/og/content-for-small-businesses.jpg';
+import ButtonLink from '../components/button-link.astro';
+import Eyebrow from '../components/eyebrow.astro';
+import YouTubeVideo from '../components/youtube-video.astro';
+import FlowerShopMonth from '../components/small-business-content/flower-shop-month.astro';
+import { navGroups, primaryCtas } from '../components/nav-links';
+import Layout from '../layouts/default-layout.astro';
+import {
+  breadcrumbList,
+  canonicalUrl,
+  faqPage,
+  personId,
+  websiteId,
+} from '../lib/structured-data';
+
+const NUMBERS_UPDATED = 'December 2026';
+
+// "Educational content: free 30-minute chat" on Calendly, same as the
+// startups page.
+const callHref = primaryCtas.contentShoot.href;
+const callLabel = 'Book a free 30-minute call';
+
+// The site's one contact address (Contact nav group), with a subject line.
+const emailAddress = navGroups
+  .find((group) => group.label === 'Contact')!
+  .items.find((item) => item.href.startsWith('mailto:'))!
+  .href.replace('mailto:', '');
+const emailHref = `mailto:${emailAddress}?subject=${encodeURIComponent('Content for my business')}`;
+
+const pitchVideo = {
+  id: 'pZBSGKYQQ5Y',
+  title: 'Why Your Business Content Isn’t Working (And How To Fix It)',
+};
+
+// From /brand-partnerships (Shorts and Videos lists). `why` is Jade's read
+// on why each one worked, from how the media kit describes it.
+const examples = [
+  {
+    id: 't2tUVxaaAo8',
+    href: 'https://youtube.com/shorts/t2tUVxaaAo8',
+    kind: 'Short',
+    title: 'My Halloween tradition: covering my car in fake blood',
+    views: '4M+',
+    why: '22 seconds of something I actually do. No pitch, nothing to buy. Just a real moment people stopped for.',
+  },
+  {
+    id: 'd30ZygbmNHo',
+    href: 'https://youtu.be/d30ZygbmNHo',
+    kind: 'Review',
+    title: 'Reasons why you shouldn’t buy the Segway X260',
+    views: '97K',
+    why: 'Just me sharing what I think, downsides included. People still find it when they search before they buy.',
+  },
+  {
+    id: 'NhYMlbKgQzU',
+    href: 'https://youtu.be/NhYMlbKgQzU',
+    kind: 'Tutorial',
+    title: 'Advanced JavaScript',
+    views: '89K',
+    why: 'My first tutorial, from 2018, and still my most watched. It answers something people keep looking up.',
+  },
+  {
+    id: 'XMryHQDNvuw',
+    href: 'https://youtu.be/XMryHQDNvuw',
+    kind: 'How-to',
+    title: 'How to play Acey-Deucey backgammon, step by step',
+    views: '47K',
+    why: 'One question, answered one step at a time. Years later, people still find it when they look up how to play.',
+  },
+];
+
+// Client videos from Jade's public playlist (PLkj0Wb8QyEERMaB00_n_gzq7MMiY6jWMS),
+// picked for small businesses. Titles and cities are the YouTube titles,
+// checked 2026-12-07. Jade OK'd naming these clients. No view counts.
+const clientPlaylistHref =
+  'https://www.youtube.com/playlist?list=PLkj0Wb8QyEERMaB00_n_gzq7MMiY6jWMS';
+const reel = { id: 'OQhMKVCu4IM', title: 'Jade Allen Cook, 2015 film reel' };
+// The Albany video is on the agent's channel (East Bay Area Living), not
+// Jade's: it's first because it's recent and educational, the format this
+// page sells. Shown as the wide featured card.
+const featuredClientVideo = {
+  id: 'k7XxOz-wKyA',
+  name: 'You might be sleeping on Albany, California',
+  kind: 'Real estate agent, East Bay',
+  note: 'Shot for East Bay Area Living, May 2026. A guide to one East Bay city for people thinking about moving there.',
+};
+const clientVideos = [
+  { id: 'sQGB-X5FJy4', name: 'Two Friends Grooming', kind: 'Pet grooming', city: 'Detroit, MI' },
+  { id: 'LqRjZeZ72lk', name: 'Zef’s Coney Restaurant', kind: 'Restaurant', city: 'Bay City, MI' },
+  { id: 'LOwHoinLrso', name: 'GetRoFit', kind: 'Personal trainer', city: 'Bay City, MI' },
+  { id: 'XS5izycu9xU', name: 'Cobra Kai', kind: 'Tattoo artist', city: 'Saginaw, MI' },
+  { id: 'VqaFwr4JoGk', name: 'Details Comforts For The Home', kind: 'Interior design', city: 'Salt Lake City, UT' },
+  { id: 'wcqBiS-gGB8', name: 'Peacock Park Design', kind: 'Design showroom', city: 'Atlanta, GA' },
+];
+
+const doesntWork = [
+  {
+    title: 'It feels like an ad',
+    body: 'I already see enough ads. I don’t follow pages that feel like one, and your customers don’t either.',
+  },
+  {
+    title: 'Talking about this week’s sale',
+    body: 'Fine once in a while. When it’s every post, people scroll right past.',
+  },
+  {
+    title: 'Reading a script word for word',
+    body: 'People can tell. It sounds stiff, and you stop sounding like you.',
+  },
+];
+
+// Jade's process (PR #103 review, 2026-12-07): Week 0 questions, Week 1
+// shoot + B-roll, Week 2 edit and deliver. Repeats every month.
+const steps = [
+  {
+    when: 'Week 0',
+    title: 'I send you the questions',
+    body: 'I research what people in your niche already ask and send you 20 questions. That way you can think them over before the shoot. Nothing to memorize.',
+  },
+  {
+    when: 'Week 1',
+    title: 'I come shoot',
+    body: 'I bring the gear and film you answering the questions, directing and coaching as we go. I use the extra time to shoot B-roll of your space, your service and your product.',
+  },
+  {
+    when: 'Week 2',
+    title: 'I edit and deliver',
+    body: 'I edit your answers with the B-roll cut in, so it’s more than you talking to a camera. Then I deliver the finished videos, often a month of content.',
+  },
+];
+
+const compounding = [
+  {
+    title: 'You get more confident',
+    body: 'Every shoot, you get more comfortable in front of the camera.',
+  },
+  {
+    title: 'It gets smoother',
+    body: 'We both know the drill, so the whole process moves faster.',
+  },
+  {
+    title: 'The edits get richer',
+    body: 'The B-roll library grows every month, so I can pull in more of it and the edits look more complex and higher production.',
+  },
+];
+
+const styles = [
+  {
+    title: 'High production, long form',
+    body: 'Full lighting, multiple angles and a longer edit. Good for your website, YouTube, and the videos you want people to find for years.',
+  },
+  {
+    title: 'Raw and real, on a smaller setup',
+    body: 'You talking to the camera, filmed simply. Quick to make and it feels personal. Good for reels, Shorts and TikTok.',
+  },
+];
+
+// Plain-text answers (FAQPage JSON-LD uses these exact strings).
+const faqs = [
+  {
+    id: 'freeze',
+    q: 'What if I freeze up on camera?',
+    a: 'That’s normal, and it’s part of the process. I direct the whole time. We redo takes, and I’ll tell you when something could be worded differently. You don’t have to memorize anything, and it gets easier every month.',
+  },
+  {
+    id: 'how-many',
+    q: 'How many videos do I get?',
+    a: 'It depends on how many questions you answer and how comfortable you are on camera. A 2-hour shoot often turns into a month of content. On the first call I’ll tell you what to expect for your business.',
+  },
+  {
+    id: 'posting',
+    q: 'Who posts them?',
+    a: 'You do. I hand you the edited videos ready to post, with a suggested order. If you want help with posting, bring it up on the first call.',
+  },
+  {
+    id: 'equipment',
+    q: 'Do I need any equipment?',
+    a: 'No. I bring the camera, audio and lights. You just need your space, your work and about 2 hours.',
+  },
+  {
+    id: 'dont-like',
+    q: 'What if I don’t like the videos?',
+    a: 'Then you don’t pay. I send the questions, shoot, edit and show you the videos. If you don’t love the results, you owe nothing.',
+  },
+];
+
+// Same building blocks as /content-creation-for-startups and /brand-partnerships.
+const sectionClass = 'py-16 lg:py-24';
+const headingGroupClass = 'flex flex-col gap-3';
+const h2Class = 'text-balance text-3xl font-semibold tracking-tight lg:text-4xl';
+const panelClass =
+  'rounded-3xl border border-border bg-card px-6 py-10 sm:px-10 lg:px-14 lg:py-16';
+const cardClass = 'rounded-2xl border border-border bg-card p-6 shadow-sm';
+const bigButtonClass = 'h-12 px-6 text-base me-0 max-sm:mt-0';
+
+const title = 'Content for Small Businesses';
+const fullTitle = 'Video Content for Small Businesses | Jade Allen Cook';
+const description =
+  'Educational videos for your small business. I send 20 questions, film you answering them and edit a month of content. $100/hour. Don’t love it? Don’t pay.';
+const pageUrl = canonicalUrl(Astro.url.pathname);
+const schema = [
+  {
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#page`,
+    url: pageUrl,
+    name: fullTitle,
+    description,
+    inLanguage: 'en-US',
+    isPartOf: { '@id': websiteId },
+    about: { '@id': `${pageUrl}#service` },
+    breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: new URL(shareImage.src, Astro.site).href,
+    },
+  },
+  {
+    '@type': 'Service',
+    '@id': `${pageUrl}#service`,
+    name: 'Content creation for small businesses',
+    serviceType: 'Video production',
+    description,
+    url: pageUrl,
+    provider: { '@id': personId },
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: 'USD',
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: 100,
+        priceCurrency: 'USD',
+        unitCode: 'HUR',
+      },
+    },
+  },
+  breadcrumbList(pageUrl, [{ name: title, url: pageUrl }]),
+  faqPage(
+    Astro.url.pathname,
+    faqs.map((f) => ({ question: f.q, answer: f.a })),
+  ),
+];
+
+const arrowIcon = 'M5 12h14M13 6l6 6-6 6';
+---
+
+<Layout
+  title={title}
+  fullTitle={fullTitle}
+  socialTitle="Educational videos for small businesses, by Jade Allen Cook"
+  description={description}
+  image={shareImage}
+  imageAlt="Content for small businesses, Jade Allen Cook: your customers stop for the page that teaches them something. 4M+ YouTube views in 12 months, 20 questions a month, $0 if you don't love it. Jade grinning behind a Canon camera."
+  showFooterCta={false}
+  navCta={{
+    label: 'Free 30-min call',
+    href: callHref,
+    umamiEvent: 'sbcontent-cta-nav',
+  }}
+  schema={schema}
+>
+  <header
+    class="grid grid-cols-1 items-center gap-10 pb-8 lg:grid-cols-12 lg:gap-16 lg:pt-8 lg:pb-16"
+  >
+    <div class="flex flex-col gap-6 lg:col-span-7">
+      <h1
+        class="text-balance text-4xl font-extrabold tracking-tight sm:text-5xl xl:text-[4rem] xl:leading-[1.05]"
+      >
+        Your customers scroll past ads. They stop for the page that teaches
+        them something.
+      </h1>
+      <Eyebrow>Content for small businesses</Eyebrow>
+      <p class="max-w-prose text-lg sm:text-xl">
+        I’m Jade. I help small businesses make short educational videos, where
+        you answer the questions your customers already ask. I bring the
+        questions, the camera and the edit.
+      </p>
+      <p class="max-w-prose text-muted-foreground">
+        Shops, cafes, florists, detailers. If people come to you for something
+        you know a lot about, you already have the content.
+      </p>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <ButtonLink
+          href={callHref}
+          external
+          class={bigButtonClass}
+          data-umami-event="sbcontent-cta-hero"
+        >
+          {callLabel}
+        </ButtonLink>
+        <ButtonLink
+          href="#how-it-works"
+          isSecondary
+          class={bigButtonClass}
+          data-umami-event="sbcontent-cta-process"
+        >
+          See how it works
+        </ButtonLink>
+      </div>
+    </div>
+    <figure class="flex flex-col gap-3 lg:col-span-5">
+      <Image
+        src={randyLeeShoot}
+        alt="A camera on a tripod records two people laughing over coffee mugs in a small studio. Its flip screen shows the shot, and a wireless mic receiver sits on top."
+        widths={[480, 760, 1000]}
+        sizes="(min-width: 1024px) 40vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="aspect-[4/3] h-auto w-full rounded-3xl border border-border object-cover shadow-sm"
+      />
+      <figcaption class="text-sm text-muted-foreground">
+        On set at a client interview, March 2026.
+      </figcaption>
+    </figure>
+  </header>
+
+  <section
+    aria-labelledby="why"
+    class:list={[
+      sectionClass,
+      'grid grid-cols-1 gap-10 border-t border-border lg:grid-cols-12 lg:items-center lg:gap-16',
+    ]}
+  >
+    <div class="flex flex-col gap-5 lg:col-span-5">
+      <div class={headingGroupClass}>
+        <h2 id="why" class={h2Class}>Not another ad</h2>
+        <Eyebrow>Why educational content</Eyebrow>
+      </div>
+      <p class="max-w-prose text-lg">
+        Most small business content feels like an ad. Educational content
+        doesn’t. When a video teaches someone something, they stick around,
+        and they remember who taught them.
+      </p>
+      <p class="max-w-prose text-muted-foreground">
+        That’s how you build trust, become the go-to person in your space and
+        give your brand a voice. I’ve worked with dozens of small businesses,
+        tried a lot of different content, and this is what works best.
+      </p>
+    </div>
+    <figure class="flex flex-col gap-3 lg:col-span-7">
+      <div class="overflow-hidden rounded-2xl border border-border shadow-sm">
+        <YouTubeVideo id={pitchVideo.id} title={pitchVideo.title} />
+      </div>
+      <figcaption class="text-sm text-muted-foreground">
+        My 3-minute pitch, including a real shoot with a mobile detail service.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section
+    aria-labelledby="what-works"
+    class:list={[sectionClass, 'flex flex-col gap-10 border-t border-border']}
+  >
+    <div class={headingGroupClass}>
+      <h2 id="what-works" class={h2Class}>What works, from my own videos</h2>
+      <Eyebrow>View counts as of {NUMBERS_UPDATED}</Eyebrow>
+      <p class="max-w-prose text-lg">
+        I’ve been making videos for years, and my YouTube got 4M+ views in the
+        last 12 months. Some of my most popular videos are just me sharing my
+        thoughts. Here are a few, and why I think they worked. Each one opens
+        on YouTube.
+      </p>
+    </div>
+    <ul
+      role="list"
+      class="grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 xl:grid-cols-4"
+    >
+      {
+        examples.map((video) => (
+          <li class="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-[translate,box-shadow,border-color] duration-200 ease-out hover:border-muted-foreground hover:shadow-lg has-[a:focus-visible]:border-foreground has-[a:focus-visible]:shadow-lg motion-safe:hover:-translate-y-1 motion-safe:has-[a:focus-visible]:-translate-y-1 motion-reduce:transition-none">
+            <div class="overflow-hidden border-b border-border bg-black">
+              <Image
+                src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+                alt=""
+                width={480}
+                height={360}
+                loading="lazy"
+                class="aspect-video h-auto w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04] motion-safe:group-has-[a:focus-visible]:scale-[1.04] motion-reduce:transition-none"
+              />
+            </div>
+            <div class="flex flex-1 flex-col gap-2 p-5">
+              <h3 class="text-lg leading-snug font-semibold tracking-tight text-balance">
+                <a
+                  href={video.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-umami-event="sbcontent-video"
+                  data-umami-event-video={video.id}
+                  class="rounded-sm after:absolute after:inset-0 after:rounded-2xl after:content-['']"
+                >
+                  {video.title}
+                  <span class="sr-only">
+                    , {video.views} views (opens YouTube in a new tab)
+                  </span>
+                </a>
+              </h3>
+              <p class="order-[-1] text-sm font-semibold tracking-wide text-muted-foreground">
+                {video.kind}
+              </p>
+              <p class="text-muted-foreground">
+                <span class="font-semibold text-foreground">Why it worked: </span>
+                {video.why}
+              </p>
+              <div class="mt-auto flex items-center justify-between gap-3 border-t border-border pt-4">
+                <span class="font-semibold" aria-hidden="true">
+                  {video.views} views
+                </span>
+                <span
+                  aria-hidden="true"
+                  class="inline-flex shrink-0 items-center gap-1.5 font-semibold text-(--ui-accent)"
+                >
+                  Watch
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.25"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="size-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1 motion-safe:group-has-[a:focus-visible]:translate-x-1 motion-reduce:transition-none"
+                  >
+                    <path d={arrowIcon} />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-16">
+      <div class:list={[headingGroupClass, 'lg:col-span-4']}>
+        <h3 class="text-2xl font-semibold tracking-tight text-balance">
+          What doesn’t work
+        </h3>
+        <p class="max-w-prose text-muted-foreground">
+          Just my opinion, after a lot of trial and error.
+        </p>
+      </div>
+      <ul role="list" class="flex list-none flex-col gap-4 p-0 lg:col-span-8">
+        {
+          doesntWork.map((item) => (
+            <li class="border-s-4 border-border ps-5">
+              <p class="text-lg font-semibold">{item.title}</p>
+              <p class="max-w-prose text-muted-foreground">{item.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section
+    aria-labelledby="client-work"
+    class:list={[sectionClass, 'flex flex-col gap-10 border-t border-border']}
+  >
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+      <div class="flex flex-col gap-5 lg:col-span-5">
+        <div class={headingGroupClass}>
+          <h2 id="client-work" class={h2Class}>Work you can watch</h2>
+          <Eyebrow>Small businesses I’ve filmed</Eyebrow>
+        </div>
+        <p class="max-w-prose text-lg">
+          I’ve been making videos since I was 8. In 2015 I cut a reel of
+          everything I’d made up to then. It’s a minute and a half.
+        </p>
+        <p class="max-w-prose text-muted-foreground">
+          The longer story, from a VHS camera to now, is in <a
+            href="https://youtu.be/13WwoeHiGwY"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-umami-event="sbcontent-story-video">How I got started in filmmaking<span class="sr-only"> (opens YouTube in a new tab)</span></a
+          >.
+        </p>
+        <p class="max-w-prose text-muted-foreground">
+          Over the years I’ve filmed for real estate agents, pet groomers,
+          restaurants, trainers, tattoo artists and designers. A few of them
+          are below.
+        </p>
+      </div>
+      <figure class="flex flex-col gap-3 lg:col-span-7">
+        <div class="overflow-hidden rounded-2xl border border-border shadow-sm">
+          <YouTubeVideo id={reel.id} title={reel.title} />
+        </div>
+        <figcaption class="text-sm text-muted-foreground">
+          My 2015 film reel, from age 8 to 2015.
+        </figcaption>
+      </figure>
+    </div>
+    <ul
+      role="list"
+      class="grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3"
+    >
+      <li class="group relative grid grid-cols-1 overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-[translate,box-shadow,border-color] duration-200 ease-out hover:border-muted-foreground hover:shadow-lg has-[a:focus-visible]:border-foreground has-[a:focus-visible]:shadow-lg motion-safe:hover:-translate-y-1 motion-safe:has-[a:focus-visible]:-translate-y-1 motion-reduce:transition-none sm:col-span-2 lg:col-span-3 lg:grid-cols-12">
+        <div class="overflow-hidden border-b border-border bg-black lg:col-span-7 lg:border-e lg:border-b-0">
+          <Image
+            src={`https://i.ytimg.com/vi/${featuredClientVideo.id}/maxresdefault.jpg`}
+            alt=""
+            width={1280}
+            height={720}
+            widths={[480, 800]}
+            sizes="(min-width: 1024px) 55vw, 100vw"
+            loading="lazy"
+            class="aspect-video h-full w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04] motion-safe:group-has-[a:focus-visible]:scale-[1.04] motion-reduce:transition-none"
+          />
+        </div>
+        <div class="flex flex-col gap-2 p-5 sm:p-6 lg:col-span-5 lg:justify-center lg:p-8">
+          <h3 class="text-xl leading-snug font-semibold tracking-tight text-balance lg:text-2xl">
+            <a
+              href={`https://youtu.be/${featuredClientVideo.id}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-umami-event="sbcontent-client-video"
+              data-umami-event-video={featuredClientVideo.id}
+              class="rounded-sm after:absolute after:inset-0 after:rounded-2xl after:content-['']"
+            >
+              {featuredClientVideo.name}
+              <span class="sr-only"> (opens YouTube in a new tab)</span>
+            </a>
+          </h3>
+          <p class="order-[-1] text-sm font-semibold tracking-wide text-muted-foreground">
+            {featuredClientVideo.kind}
+          </p>
+          <p class="text-muted-foreground">{featuredClientVideo.note}</p>
+          <span
+            aria-hidden="true"
+            class="inline-flex items-center gap-1.5 pt-2 font-semibold text-(--ui-accent)"
+          >
+            Watch
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.25"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="size-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1 motion-safe:group-has-[a:focus-visible]:translate-x-1 motion-reduce:transition-none"
+            >
+              <path d={arrowIcon} />
+            </svg>
+          </span>
+        </div>
+      </li>
+      {
+        clientVideos.map((video) => (
+          <li class="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-[translate,box-shadow,border-color] duration-200 ease-out hover:border-muted-foreground hover:shadow-lg has-[a:focus-visible]:border-foreground has-[a:focus-visible]:shadow-lg motion-safe:hover:-translate-y-1 motion-safe:has-[a:focus-visible]:-translate-y-1 motion-reduce:transition-none">
+            <div class="overflow-hidden border-b border-border bg-black">
+              <Image
+                src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+                alt=""
+                width={480}
+                height={360}
+                loading="lazy"
+                class="aspect-video h-auto w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04] motion-safe:group-has-[a:focus-visible]:scale-[1.04] motion-reduce:transition-none"
+              />
+            </div>
+            <div class="flex flex-1 flex-col gap-1 p-5">
+              <h3 class="text-lg leading-snug font-semibold tracking-tight text-balance">
+                <a
+                  href={`https://youtu.be/${video.id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-umami-event="sbcontent-client-video"
+                  data-umami-event-video={video.id}
+                  class="rounded-sm after:absolute after:inset-0 after:rounded-2xl after:content-['']"
+                >
+                  {video.name}
+                  <span class="sr-only"> (opens YouTube in a new tab)</span>
+                </a>
+              </h3>
+              <p class="text-muted-foreground">
+                {video.kind}, {video.city}
+              </p>
+              <span
+                aria-hidden="true"
+                class="mt-auto inline-flex items-center gap-1.5 pt-3 font-semibold text-(--ui-accent)"
+              >
+                Watch
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.25"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="size-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1 motion-safe:group-has-[a:focus-visible]:translate-x-1 motion-reduce:transition-none"
+                >
+                  <path d={arrowIcon} />
+                </svg>
+              </span>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <div>
+      <ButtonLink
+        href={clientPlaylistHref}
+        external
+        isSecondary
+        class={bigButtonClass}
+        data-umami-event="sbcontent-client-playlist"
+      >
+        See more client videos
+      </ButtonLink>
+    </div>
+  </section>
+
+  <section
+    aria-labelledby="how-it-works"
+    class:list={[
+      sectionClass,
+      'flex scroll-mt-6 flex-col gap-10 border-t border-border',
+    ]}
+  >
+    <div class={headingGroupClass}>
+      <h2 id="how-it-works" class={h2Class}>How a month works</h2>
+      <Eyebrow>Two weeks, every month</Eyebrow>
+      <p class="max-w-prose text-lg">
+        Questions, shoot, edit. About two weeks from questions to finished
+        videos. You spend about 2 hours on camera, and I do the rest.
+      </p>
+    </div>
+    <ol
+      role="list"
+      class="grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-3 lg:gap-6"
+    >
+      {
+        steps.map((step, i) => (
+          <li class:list={[cardClass, 'flex flex-col gap-3 lg:p-8']}>
+            <div class="flex items-center gap-3">
+              <span
+                aria-hidden="true"
+                class="flex size-10 shrink-0 items-center justify-center rounded-full bg-(--ui-accent) font-semibold text-background"
+              >
+                {i + 1}
+              </span>
+              <span class="font-semibold text-(--ui-accent)">{step.when}</span>
+            </div>
+            <h3 class="text-xl font-semibold tracking-tight text-balance">
+              <span class="sr-only">{step.when}: </span>
+              {step.title}
+            </h3>
+            <p class="text-muted-foreground">{step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="grid grid-cols-1 gap-6 rounded-2xl border border-dashed border-border p-6 lg:grid-cols-12 lg:gap-10 lg:p-8">
+      <div class="flex flex-col gap-2 lg:col-span-4">
+        <h3 class="flex items-center gap-2 text-xl font-semibold tracking-tight">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.25"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="size-5 shrink-0 text-(--ui-accent)"
+          >
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" />
+          </svg>
+          Then it repeats every month
+        </h3>
+        <p class="text-muted-foreground">And each month builds on the last.</p>
+      </div>
+      <ul role="list" class="grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-3 lg:col-span-8">
+        {
+          compounding.map((item) => (
+            <li class="flex flex-col gap-1">
+              <span class="font-semibold">{item.title}</span>
+              <span class="text-muted-foreground">{item.body}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section
+    aria-labelledby="on-camera"
+    class:list={[
+      sectionClass,
+      'grid grid-cols-1 gap-10 border-t border-border lg:grid-cols-12 lg:gap-16',
+    ]}
+  >
+    <div class="flex flex-col gap-5 lg:col-span-7">
+      <div class={headingGroupClass}>
+        <h2 id="on-camera" class={h2Class}>Getting comfortable on camera</h2>
+        <Eyebrow>Part of the process</Eyebrow>
+      </div>
+      <p class="max-w-prose text-lg">
+        Some people are naturally confident and charismatic on camera. A lot of
+        people haven’t built that yet, and that’s normal. Plenty of folks
+        freeze up or stumble over their words the first time.
+      </p>
+      <p class="max-w-prose text-lg">
+        Building that confidence can be part of what we do together, and it grows every month. I direct
+        the whole shoot. We redo takes. If something could be worded a
+        different way, I’ll tell you. Since I’m the one editing, I know what
+        I’m looking for while we film.
+      </p>
+    </div>
+    <figure class="flex flex-col justify-center gap-4 lg:col-span-5">
+      <blockquote class="flex flex-col gap-3 border-s-4 border-(--ui-accent) ps-6">
+        <p class="text-2xl font-semibold tracking-tight sm:text-3xl">
+          “You are flowing.”
+        </p>
+        <p class="text-2xl font-semibold tracking-tight sm:text-3xl">
+          “You struck a vein, a goldmine.”
+        </p>
+      </blockquote>
+      <figcaption class="ps-7 text-muted-foreground">
+        Me, on set with a first-timer. It’s in the video above.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section
+    aria-labelledby="styles"
+    class:list={[sectionClass, 'flex flex-col gap-10 border-t border-border']}
+  >
+    <div class={headingGroupClass}>
+      <h2 id="styles" class={h2Class}>Two styles, or both</h2>
+      <Eyebrow>Pick what fits</Eyebrow>
+      <p class="max-w-prose text-lg">
+        We can do one or mix them. The first call is about what you’re looking
+        for and what fits your budget.
+      </p>
+    </div>
+    <ul role="list" class="grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2 lg:gap-6">
+      {
+        styles.map((style) => (
+          <li class:list={[cardClass, 'flex flex-col gap-3 lg:p-8']}>
+            <h3 class="text-xl font-semibold tracking-tight text-balance">
+              {style.title}
+            </h3>
+            <p class="text-muted-foreground">{style.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section
+    aria-labelledby="pricing"
+    class:list={[
+      panelClass,
+      'grid scroll-mt-6 grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16',
+    ]}
+  >
+    <div class="flex flex-col gap-5 lg:col-span-6">
+      <div class={headingGroupClass}>
+        <h2 id="pricing" class={h2Class}>What it costs</h2>
+        <Eyebrow>Simple, by the hour</Eyebrow>
+      </div>
+      <p class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span class="text-6xl font-extrabold tracking-tight text-(--ui-accent) tabular-nums sm:text-7xl">$100</span>
+        <span class="text-xl font-semibold">an hour</span>
+      </p>
+      <p class="max-w-prose text-lg">
+        5-hour minimum, so $500 a month to start. A month usually looks like 2
+        hours on set filming and 3 hours editing and brainstorming. If you need
+        more, or less on set and more in the edit, we’ll shape it around that.
+      </p>
+    </div>
+    <div class="flex flex-col gap-4 lg:col-span-6">
+      <dl class="grid grid-cols-2 gap-4">
+        <div class="flex flex-col justify-between gap-1 rounded-2xl border border-border bg-background p-5">
+          <dt class="text-sm text-muted-foreground">On set filming</dt>
+          <dd class="text-2xl font-extrabold tracking-tight whitespace-nowrap sm:text-3xl">2 hours</dd>
+        </div>
+        <div class="flex flex-col justify-between gap-1 rounded-2xl border border-border bg-background p-5">
+          <dt class="text-sm text-muted-foreground">Editing and brainstorming</dt>
+          <dd class="text-2xl font-extrabold tracking-tight whitespace-nowrap sm:text-3xl">3 hours</dd>
+        </div>
+      </dl>
+      <div class="flex flex-col gap-2 rounded-2xl border-2 border-(--ui-accent) bg-background p-6">
+        <h3 class="text-xl font-semibold tracking-tight">No-risk guarantee</h3>
+        <p class="text-muted-foreground">
+          I send the questions, shoot, edit and show you the videos. If you
+          don’t love the results, you don’t pay.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section
+    aria-labelledby="example"
+    class:list={[sectionClass, 'flex flex-col gap-10']}
+  >
+    <div class={headingGroupClass}>
+      <h2 id="example" class={h2Class}>
+        What a month looks like for a flower shop
+      </h2>
+      <Eyebrow>An example</Eyebrow>
+      <p class="max-w-prose text-lg">
+        Say a neighborhood flower shop signs up. Step through the month, then
+        see how it changes by month 3 and month 6.
+      </p>
+      <p class="text-sm text-muted-foreground">
+        Example business. Made up to show the process.
+      </p>
+    </div>
+    <FlowerShopMonth />
+  </section>
+
+  <section
+    aria-labelledby="faq"
+    class:list={[
+      sectionClass,
+      'grid grid-cols-1 gap-6 border-t border-border lg:grid-cols-12 lg:gap-16',
+    ]}
+  >
+    <div class:list={[headingGroupClass, 'lg:col-span-4']}>
+      <h2 id="faq" class={h2Class}>Questions business owners ask</h2>
+      <Eyebrow>FAQ</Eyebrow>
+    </div>
+    <div class="flex flex-col border-t border-border lg:col-span-8">
+      {
+        faqs.map((f) => (
+          <details class="group border-b border-border" data-faq-id={f.id}>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+              {f.q}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="size-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none"
+              >
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </summary>
+            <p class="max-w-prose pb-5 text-lg text-muted-foreground">{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <section
+    aria-labelledby="contact"
+    class:list={[
+      panelClass,
+      'mb-16 grid grid-cols-1 items-end gap-8 lg:mb-24 lg:grid-cols-12 lg:gap-16',
+    ]}
+  >
+    <div class="flex flex-col gap-6 lg:col-span-7">
+      <div class={headingGroupClass}>
+        <h2 id="contact" class={h2Class}>Let’s talk about your business.</h2>
+        <Eyebrow>Free 30-minute call</Eyebrow>
+      </div>
+      <p class="max-w-prose text-lg">
+        Tell me what you do and who comes through your door. I’ll share a few
+        questions I’d ask your customers and what I’d film first.
+      </p>
+      <p class="max-w-prose text-muted-foreground">
+        Rather write? Email me at <a
+          href={emailHref}
+          class="break-words"
+          data-umami-event="sbcontent-email">{emailAddress}</a
+        >.
+      </p>
+    </div>
+    <div class="flex flex-col gap-3 lg:col-span-5">
+      <ButtonLink
+        href={callHref}
+        external
+        class={`${bigButtonClass} lg:w-full`}
+        data-umami-event="sbcontent-cta-footer"
+      >
+        {callLabel}
+      </ButtonLink>
+      <p class="text-center text-sm text-muted-foreground">
+        Don’t love the videos? Don’t pay.
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { track } from '../lib/analytics';
+
+  // sbcontent-faq-open: only on open, not on close.
+  document
+    .querySelectorAll<HTMLDetailsElement>('details[data-faq-id]')
+    .forEach((details) => {
+      details.addEventListener('toggle', () => {
+        if (details.open)
+          track('sbcontent-faq-open', { question: details.dataset.faqId! });
+      });
+    });
+</script>
