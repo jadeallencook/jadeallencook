@@ -33,6 +33,8 @@ src/
   content.config.ts      → content collections (blog schema: title, seoTitle? (shorter <title> when the h1 is long; ≤42 chars), description, pubDate?, updatedDate?, image?, imageAlt?)
   lib/
     utils.ts             → cn() helper (clsx + tailwind-merge)
+    build-info.ts        → currentBuild(): 7-char commit hash + GitHub commit URL for the footer. VERCEL_GIT_COMMIT_SHA
+                           at build time, else `git rev-parse HEAD`; hidden when neither exists (Jade, 2026-12-07)
     structured-data.ts   → site-level JSON-LD (Person, WebSite), canonicalUrl(), breadcrumbList(), priceNumber(), faqPage(), profilePage()
     positioning.ts       → JOB_TITLE ("Software Engineer"), TITLE_LINE ("Software Engineer |
                            Agentic Workflows for Software Teams", the Person jobTitle), FOOTER_TITLE,

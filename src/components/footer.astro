@@ -10,6 +10,7 @@ import {
 } from './nav-links';
 import { Separator } from './ui/separator';
 import { FOOTER_TITLE } from '../lib/positioning';
+import { currentBuild } from '../lib/build-info';
 
 interface Props {
   /** Hide the CTA block on pages that have their own contact form. */
@@ -19,6 +20,7 @@ interface Props {
 }
 
 const { showCta = true, showRecruiterCta = false } = Astro.props;
+const build = currentBuild();
 
 // "About me" leads the Contact column: the /about page is where people get
 // to know Jade before reaching out.
@@ -153,5 +155,21 @@ const resourceLinks = [
 
   <p class="m-0 text-muted-foreground">
     &copy; {new Date().getFullYear()} Jade Allen Cook · Oakland, CA · {FOOTER_TITLE}
+    {
+      build.commit && build.commitUrl && (
+        <>
+          {' · '}
+          <a
+            href={build.commitUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Build ${build.commit}`}
+            class="font-mono text-xs underline underline-offset-4 hover:text-foreground focus-visible:text-foreground"
+          >
+            {build.commit}
+          </a>
+        </>
+      )
+    }
   </p>
 </footer>
