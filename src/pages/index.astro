@@ -205,7 +205,7 @@ const schema = {
 <Layout
   title={title}
   fullTitle={fullTitle}
-  socialTitle="Jade Allen Cook, Software Engineer"
+  socialTitle="Jade Allen Cook, Software Engineer & Content Creator"
   description={description}
   image={shareImage}
   imageAlt={imageAlt}
@@ -652,9 +652,12 @@ const schema = {
       scale: 1.02;
     }
   }
+  /* The header glow fades in once and rests (Jade, 2026-12-08: no endless
+     loops). It finishes in 4.5s, under WCAG 2.2.2's 5-second limit for
+     motion that starts on its own, so no pause control is needed. */
   @keyframes hm-breathe {
     from {
-      opacity: 0.35;
+      opacity: 0;
     }
     to {
       opacity: 1;
@@ -686,7 +689,7 @@ const schema = {
         color-mix(in oklab, var(--ui-accent) 10%, transparent),
         transparent 70%
       );
-      animation: hm-breathe 12s ease-in-out infinite alternate;
+      animation: hm-breathe 4.5s ease-out both;
     }
     .hm-js [data-reveal]:not(.is-in) {
       opacity: 0;
