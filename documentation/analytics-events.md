@@ -224,4 +224,7 @@ Other nav links don't send events; add `umamiEvent` to a `NavLink` in `src/compo
 - `sbcontent-client-playlist`: "See more client videos" (the client playlist on YouTube).
 - `sbcontent-email`: the email address in the closing panel (mailto, subject "Content for my business").
 - `sbcontent-cta-footer`: "Book a free 30-minute call" in the closing panel.
+- `sbcontent-example-step`: a week tab clicked in the flower shop example. `step` is `0`, `1` or `2`. Arrow-key moves don't send an event.
+- `sbcontent-example-month`: a month button in the flower shop example. `month` is `1`, `3` or `6`.
+- `sbcontent-example-repeat`: "Repeat" at the end of Week 2 (back to Week 0, next month).
 - `sbcontent-faq-open`: an FAQ item opened (not closed). `question` is the FAQ id (`freeze`, `how-many`, `posting`, `equipment`, `dont-like`).

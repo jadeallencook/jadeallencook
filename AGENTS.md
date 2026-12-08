@@ -81,8 +81,9 @@ src/
                            the page Jade sends shop owners. Hero hook, why educational (pitch video
                            embed), what works (4 of Jade's videos + what doesn't), client work (2015 reel
                            embed + a featured East Bay real estate video + 6 client videos from his playlist, named with Jade’s OK), how a month works
-                           (week 0/2/4), on camera, two styles, pricing ($100/hour, 5-hour minimum,
-                           no-risk guarantee), a made-up flower shop example (no name, no results), FAQ,
+                           (week 0 questions, week 1 shoot, week 2 edit and deliver, repeats monthly), on camera, two styles, pricing ($100/hour, 5-hour minimum,
+                           no-risk guarantee), a made-up flower shop example (interactive: week tabs + month 1/3/6, components in
+                           src/components/small-business-content/; no name, no results), FAQ,
                            free 30-minute call. Stats shared with /brand-partnerships. Umami sbcontent-*
     brand-partnerships.astro → media kit for brands (Jade, 2026-12-05): audience stats, 4 clips (link-out
                            cards, no embeds), offers, "What I won't promote", Email me. Rates on request,

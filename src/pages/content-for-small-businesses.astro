@@ -24,6 +24,7 @@ import shareImage from '../assets/og/content-for-small-businesses.jpg';
 import ButtonLink from '../components/button-link.astro';
 import Eyebrow from '../components/eyebrow.astro';
 import YouTubeVideo from '../components/youtube-video.astro';
+import FlowerShopMonth from '../components/small-business-content/flower-shop-month.astro';
 import { navGroups, primaryCtas } from '../components/nav-links';
 import Layout from '../layouts/default-layout.astro';
 import {
@@ -129,21 +130,38 @@ const doesntWork = [
   },
 ];
 
+// Jade's process (PR #103 review, 2026-12-07): Week 0 questions, Week 1
+// shoot + B-roll, Week 2 edit and deliver. Repeats every month.
 const steps = [
   {
     when: 'Week 0',
-    title: 'I send you 20 questions',
-    body: 'I research what people in your niche already ask, then send you 20 questions for the month. You get two weeks to think them over. Nothing to memorize.',
+    title: 'I send you the questions',
+    body: 'I research what people in your niche already ask and send you 20 questions. That way you can think them over before the shoot. Nothing to memorize.',
+  },
+  {
+    when: 'Week 1',
+    title: 'I come shoot',
+    body: 'I bring the gear and film you answering the questions, directing and coaching as we go. I use the extra time to shoot B-roll of your space, your service and your product.',
   },
   {
     when: 'Week 2',
-    title: 'I come shoot',
-    body: 'About 2 hours at your place. I bring the gear, direct and coach you through your answers, then film B-roll of your space, your service and your product. That footage builds into a library we keep using.',
+    title: 'I edit and deliver',
+    body: 'I edit your answers with the B-roll cut in, so it’s more than you talking to a camera. Then I deliver the finished videos, often a month of content.',
+  },
+];
+
+const compounding = [
+  {
+    title: 'You get more confident',
+    body: 'Every shoot, you get more comfortable in front of the camera.',
   },
   {
-    when: 'Week 4',
-    title: 'Your videos are ready',
-    body: 'I edit your answers with the B-roll cut in, so it’s more than you talking to a camera. Depending on the shoot, that’s often a month of content.',
+    title: 'It gets smoother',
+    body: 'We both know the drill, so the whole process moves faster.',
+  },
+  {
+    title: 'The edits get richer',
+    body: 'The B-roll library grows every month, so I can pull in more of it and the edits look more complex and higher production.',
   },
 ];
 
@@ -158,69 +176,12 @@ const styles = [
   },
 ];
 
-// The made-up example. Questions are the kind a neighborhood flower shop's
-// customers ask. No results, no quotes, no numbers.
-const flowerQuestions = [
-  'How do I make grocery store flowers last longer?',
-  'What do different flower colors mean?',
-  'What’s in season right now, and what should I pick?',
-  'What flowers should I bring on a first date?',
-  'What goes into a wedding order?',
-];
-
-const flowerShots = [
-  {
-    title: 'An arrangement at the counter',
-    body: 'Close-ups of hands trimming stems and building a bouquet from start to finish.',
-  },
-  {
-    title: 'The cooler',
-    body: 'Slow pans across the buckets. It’s the most colorful spot in the shop.',
-  },
-  {
-    title: 'Prepping a big order',
-    body: 'The work behind an event: boxes, ribbon, a full table of arrangements.',
-  },
-  {
-    title: 'The owner answering questions',
-    body: 'Sitting by the workbench, answering the 20 questions with me directing.',
-  },
-];
-
-const flowerPosts = [
-  {
-    week: 'Week 1',
-    title: 'Make grocery store flowers last longer',
-    broll: 'Cut with trimming stems at the counter',
-  },
-  {
-    week: 'Week 1',
-    title: 'What the colors mean',
-    broll: 'Cut with the cooler',
-  },
-  {
-    week: 'Week 2',
-    title: 'What to bring on a first date',
-    broll: 'Cut with a bouquet getting wrapped',
-  },
-  {
-    week: 'Week 3',
-    title: 'What’s in season this month',
-    broll: 'Cut with the cooler and the counter',
-  },
-  {
-    week: 'Week 4',
-    title: 'Behind a wedding order',
-    broll: 'Cut with the big order coming together',
-  },
-];
-
 // Plain-text answers (FAQPage JSON-LD uses these exact strings).
 const faqs = [
   {
     id: 'freeze',
     q: 'What if I freeze up on camera?',
-    a: 'That’s normal, and it’s part of the process. I direct the whole time. We redo takes, and I’ll tell you when something could be worded differently. You don’t have to memorize anything.',
+    a: 'That’s normal, and it’s part of the process. I direct the whole time. We redo takes, and I’ll tell you when something could be worded differently. You don’t have to memorize anything, and it gets easier every month.',
   },
   {
     id: 'how-many',
@@ -674,10 +635,10 @@ const arrowIcon = 'M5 12h14M13 6l6 6-6 6';
   >
     <div class={headingGroupClass}>
       <h2 id="how-it-works" class={h2Class}>How a month works</h2>
-      <Eyebrow>Questions, shoot, edit</Eyebrow>
+      <Eyebrow>Two weeks, every month</Eyebrow>
       <p class="max-w-prose text-lg">
-        Every month follows the same rhythm. You spend about 2 hours on
-        camera. I do the rest.
+        Questions, shoot, edit. About two weeks from questions to finished
+        videos. You spend about 2 hours on camera, and I do the rest.
       </p>
     </div>
     <ol
@@ -705,6 +666,36 @@ const arrowIcon = 'M5 12h14M13 6l6 6-6 6';
         ))
       }
     </ol>
+    <div class="grid grid-cols-1 gap-6 rounded-2xl border border-dashed border-border p-6 lg:grid-cols-12 lg:gap-10 lg:p-8">
+      <div class="flex flex-col gap-2 lg:col-span-4">
+        <h3 class="flex items-center gap-2 text-xl font-semibold tracking-tight">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.25"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="size-5 shrink-0 text-(--ui-accent)"
+          >
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" />
+          </svg>
+          Then it repeats every month
+        </h3>
+        <p class="text-muted-foreground">And each month builds on the last.</p>
+      </div>
+      <ul role="list" class="grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-3 lg:col-span-8">
+        {
+          compounding.map((item) => (
+            <li class="flex flex-col gap-1">
+              <span class="font-semibold">{item.title}</span>
+              <span class="text-muted-foreground">{item.body}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </section>
 
   <section
@@ -725,7 +716,7 @@ const arrowIcon = 'M5 12h14M13 6l6 6-6 6';
         freeze up or stumble over their words the first time.
       </p>
       <p class="max-w-prose text-lg">
-        Building that confidence can be part of what we do together. I direct
+        Building that confidence can be part of what we do together, and it grows every month. I direct
         the whole shoot. We redo takes. If something could be worded a
         different way, I’ll tell you. Since I’m the one editing, I know what
         I’m looking for while we film.
@@ -825,67 +816,14 @@ const arrowIcon = 'M5 12h14M13 6l6 6-6 6';
       </h2>
       <Eyebrow>An example</Eyebrow>
       <p class="max-w-prose text-lg">
-        Say a neighborhood flower shop signs up. Here’s how the month would
-        go.
+        Say a neighborhood flower shop signs up. Step through the month, then
+        see how it changes by month 3 and month 6.
       </p>
       <p class="text-sm text-muted-foreground">
         Example business. Made up to show the process.
       </p>
     </div>
-    <ol role="list" class="grid list-none grid-cols-1 gap-4 p-0 lg:grid-cols-3 lg:gap-6">
-      <li class:list={[cardClass, 'flex flex-col gap-4 lg:p-8']}>
-        <div class="flex flex-col gap-1">
-          <h3 class="text-xl font-semibold tracking-tight">5 of the 20 questions</h3>
-          <p class="order-[-1] text-sm font-semibold tracking-wide text-(--ui-accent)">Week 0</p>
-        </div>
-        <ul role="list" class="flex list-none flex-col gap-3 p-0">
-          {
-            flowerQuestions.map((question) => (
-              <li class="border-b border-border pb-3 last:border-b-0 last:pb-0">
-                {question}
-              </li>
-            ))
-          }
-        </ul>
-      </li>
-      <li class:list={[cardClass, 'flex flex-col gap-4 lg:p-8']}>
-        <div class="flex flex-col gap-1">
-          <h3 class="text-xl font-semibold tracking-tight">The shoot day</h3>
-          <p class="order-[-1] text-sm font-semibold tracking-wide text-(--ui-accent)">Week 2, about 2 hours</p>
-        </div>
-        <ul role="list" class="flex list-none flex-col gap-3 p-0">
-          {
-            flowerShots.map((shot) => (
-              <li class="flex flex-col gap-0.5 border-b border-border pb-3 last:border-b-0 last:pb-0">
-                <span class="font-semibold">{shot.title}</span>
-                <span class="text-muted-foreground">{shot.body}</span>
-              </li>
-            ))
-          }
-        </ul>
-      </li>
-      <li class:list={[cardClass, 'flex flex-col gap-4 lg:p-8']}>
-        <div class="flex flex-col gap-1">
-          <h3 class="text-xl font-semibold tracking-tight">The month of posts</h3>
-          <p class="order-[-1] text-sm font-semibold tracking-wide text-(--ui-accent)">Week 4 on</p>
-        </div>
-        <ul role="list" class="flex list-none flex-col gap-3 p-0">
-          {
-            flowerPosts.map((post) => (
-              <li class="flex flex-col gap-0.5 border-b border-border pb-3 last:border-b-0 last:pb-0">
-                <span class="text-sm text-muted-foreground">{post.week}</span>
-                <span class="font-semibold">{post.title}</span>
-                <span class="text-muted-foreground">{post.broll}</span>
-              </li>
-            ))
-          }
-        </ul>
-        <p class="mt-auto border-t border-border pt-4 text-muted-foreground">
-          The rest of the 20 answers fill out the month. The B-roll goes into
-          the library for next month.
-        </p>
-      </li>
-    </ol>
+    <FlowerShopMonth />
   </section>
 
   <section
