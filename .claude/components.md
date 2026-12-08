@@ -291,7 +291,7 @@ Props are plain strings, so SmartyPants doesn't run on them: type curly apostrop
 
 ### Focus ring (global.css, Jade 2026-12-08)
 
-One global `:focus-visible` rule (unlayered, zero specificity, beats shadcn `ring-*`/`outline-none`): 2px `--foreground` outline, 2px offset (3:1+ in light and dark), follows border-radius. On arrival it settles in via `@keyframes focus-settle` (offset 6px to 2px, color from transparent, 200ms ease-out, once). Leaving focus is instant. `prefers-reduced-motion: reduce`: no animation, ring appears instantly. `forced-colors: active`: solid CanvasText outline, no animation. Cards with stretched links ring the link box and also switch the card border via `has-[a:focus-visible]`.
+One global `:focus-visible` rule (unlayered, zero specificity, beats shadcn `ring-*`/`outline-none`): 2px `--foreground` outline, 2px offset (3:1+ in light and dark), follows border-radius. On arrival it settles in via `@keyframes focus-settle` (offset 6px to 2px, color from transparent, 200ms ease-out, once). Leaving focus is instant. `prefers-reduced-motion: reduce`: no animation and `transition: none` on focused controls (shadcn's `transition-all` would otherwise ease the outline), so the ring appears instantly. `forced-colors: active`: solid CanvasText outline, no animation. Cards with stretched links ring the link box and also switch the card border via `has-[a:focus-visible]`.
 
 ### Homepage motion (`src/pages/index.astro`, Jade 2026-12-08)
 
