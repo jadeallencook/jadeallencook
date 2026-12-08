@@ -49,6 +49,10 @@ export const aboutLink: NavLink = { label: 'About', href: '/about' };
 // footer (Jade, 2026-12-04: he couldn't find the first post).
 export const blogLink: NavLink = { label: 'Blog', href: '/blog', umamiEvent: 'nav-blog' };
 
+// /projects: a plain top-level nav link, like About and Blog (Jade, 2026-12-08).
+// It replaced the Projects dropdown (Games, Community); the page lists both.
+export const projectsLink: NavLink = { label: 'Projects', href: '/projects', umamiEvent: 'nav-projects' };
+
 export const resumeLink: NavLink = {
   label: 'Download My Resume',
   href: 'https://docs.google.com/document/d/1u_Nt4nNpvNyrSYuzycSSUmB2mbTVSvcCB64o1D4Vkxg',
@@ -73,13 +77,6 @@ export const navGroups: NavGroup[] = [
         description: 'Content, product videos and partnerships',
         umamiEvent: 'nav-video',
       },
-    ],
-  },
-  {
-    label: 'Projects',
-    items: [
-      { label: 'Games', href: '/games' },
-      { label: 'Community', href: '/community' },
     ],
   },
 ];

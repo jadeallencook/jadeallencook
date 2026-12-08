@@ -7,7 +7,7 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from './ui/navigation-menu';
-import { aboutLink, blogLink, isExternalNavLink, navGroups } from './nav-links';
+import { aboutLink, blogLink, isExternalNavLink, navGroups, projectsLink } from './nav-links';
 
 export function DesktopNavMenu() {
   return (
@@ -48,7 +48,17 @@ export function DesktopNavMenu() {
             </NavigationMenuContent>
           </NavigationMenuItem>
         ))}
-        {/* Plain links, not dropdowns: About and Blog are one page each. */}
+        {/* Plain links, not dropdowns: Projects, About and Blog are one page each. */}
+        <NavigationMenuItem>
+          <NavigationMenuLink
+            href={projectsLink.href}
+            className={navigationMenuTriggerStyle()}
+            data-umami-event={projectsLink.umamiEvent}
+            data-umami-event-place="desktop"
+          >
+            {projectsLink.label}
+          </NavigationMenuLink>
+        </NavigationMenuItem>
         <NavigationMenuItem>
           <NavigationMenuLink
             href={aboutLink.href}

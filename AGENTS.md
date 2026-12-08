@@ -54,11 +54,7 @@ src/
     global.css           → Tailwind + shadcn theme tokens, dark mode
   pages/
     index.astro          → homepage: a hub about Jade as a person (Jade, 2026-12-05). Hero (eyebrow "Hi, I'm Jade", a two-part headline "Practical ideas, made beautiful." + smaller subline "Apps, videos, and the stories behind them." (Jade, 2026-12-08; HOME_HEADLINE / HOME_SUBLINE / HOME_INTRO in lib/positioning.ts),
-                           photo; no emojis, Jade 2026-12-05), Who I am (→ /about), What I do (analytics, products, branding,
-                           accessibility, shipping, agentic workflows as ONE piece; throughline: taste and
-                           judgment from 15+ years, "from analytics down to code I write by hand"), Ways to
-                           work together (cards to every offer page), career panel ("Software engineer
-                           since 2008", Jade's wording, never 2009), projects + community ("Just for fun": Yogi FM and gdoc.js as two equal cards, not under Techletariats; data in funProjects), latest 3 blog
+                           photo; no emojis, Jade 2026-12-05), Who I am (→ /about), What I do (two cards, Software and Video, framed as the same creative work, each linking to its hub; the cards carry the #software and #video anchors the jump links use), Projects (a few games and community tools, links to /games and /community, a small "Just for fun" line for Yogi FM and gdoc.js), latest 3 blog
                            posts + YouTube, Let's talk (call/email/socials + FormSubmit form → /thanks). Facts only from other pages. Umami home-*
     time-back.astro      → small-business offer: hero, Sound familiar (lead-at-dinner animation), calculator,
                            demo, by business type, plans, how it works (home/how-it-works-steps.astro), ground
@@ -100,8 +96,14 @@ src/
                            don't move or rename them. Copy matches an audit of the app's code (no data collected,
                            on-device storage only, iOS share sheet); update the pages first if the app changes.
                            Contact is the site's only mailto. Don't link the game's GitHub repos (private).
+    projects.astro       → /projects (Jade, 2026-12-08): every project in three groups (Games, Community tools,
+                           Open source and tools: gdoc.js, Yogi FM) with ProjectCard (components/project-card.astro: live link
+                           stretched over the card + optional GitHub link). The top nav's "Projects" is a plain link here
+                           (projectsLink in nav-links.ts, replaced the Games/Community dropdown); /software's "Curious what
+                           I've built?" card and the homepage's "See all projects" link point here. Share image og/projects.html.
+                           Game repos are private: games link to live sites only. Umami nav-projects, projects-*
     community.astro      → Techletariats, Communalists, Fedbook (same cards as games)
-    software.astro, video.astro → service hubs (Jade, 2026-12-08): the Services dropdown is just Software and Video.
+    software.astro, video.astro → service hubs (Jade, 2026-12-08): the Services dropdown is just Software and Video. /software also carries the "Software engineer since 2008" panel (moved from the homepage; short version, full résumé at /software-engineering).
                            Each hub has a short intro and a "What are you looking for?" card chooser (components/hub/hub-card.astro)
                            pointing at the offer pages. One-liners come from the target pages: no new claims. Umami nav-software,
                            nav-video, hub-card-*. No visible breadcrumb pattern exists on the service pages (only JSON-LD), so no back links yet.
@@ -119,7 +121,7 @@ src/
 public/robots.txt        → allow all + Sitemap line
 og/games.html            → source for the /games link preview image
 og/community.html        → source for the /community link preview image
-og/software.html, og/video.html, og/home.html (the hub card, also the layout's fallback), og/time-back.html, og/ai-assistant-for-real-estate-agents.html, og/ai-for-dev-teams.html, og/real-example.html, og/brand-partnerships.html, og/content-creation-for-startups.html, og/content-for-small-businesses.html, og/gptbot-crawled-my-free-side-project.html, og/software-engineering.html, og/about.html → sources for src/assets/og/*.jpg (share images; /blog reuses the article's)
+og/software.html, og/video.html, og/projects.html, og/home.html (the hub card, also the layout's fallback), og/time-back.html, og/ai-assistant-for-real-estate-agents.html, og/ai-for-dev-teams.html, og/real-example.html, og/brand-partnerships.html, og/content-creation-for-startups.html, og/content-for-small-businesses.html, og/gptbot-crawled-my-free-side-project.html, og/software-engineering.html, og/about.html → sources for src/assets/og/*.jpg (share images; /blog reuses the article's)
 components.json          → shadcn CLI config
 .claude/
   components.md       → component props and usage

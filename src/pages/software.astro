@@ -5,6 +5,8 @@
 // Each card's one-liner comes from the target page. Don't add claims that
 // aren't on those pages. Share image source: og/software.html.
 import share from '../assets/og/software.jpg';
+import ButtonLink from '../components/button-link.astro';
+import Eyebrow from '../components/eyebrow.astro';
 import Header from '../components/header.astro';
 import HubCard from '../components/hub/hub-card.astro';
 import SectionSpacer from '../components/section-spacer.astro';
@@ -48,9 +50,26 @@ const cards = [
     question: 'Curious what I’ve built?',
     answer:
       'Games made from house rules, and free tools for mutual aid groups.',
-    href: '/games',
-    action: 'Play the games',
-    secondary: { label: 'See the community tools', href: '/community' },
+    href: '/projects',
+    action: 'See all projects',
+    secondary: { label: 'Play the games', href: '/games' },
+  },
+];
+
+// Short version of the homepage's old career panel (moved here 2026-12-08).
+// Worded as on /software-engineering (roles.ts), which has the full résumé.
+const career = [
+  {
+    name: 'Apple',
+    detail: 'On-device apps for flagship product releases, on the marketing communications team.',
+  },
+  {
+    name: 'Google Cloud',
+    detail: 'ML data-labeling tools, years before the public AI boom.',
+  },
+  {
+    name: 'PlayStation',
+    detail: 'Led accessibility on the website, working to WCAG 2.2.',
   },
 ];
 
@@ -99,6 +118,55 @@ const schema = [
     <ul role="list" class="grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:gap-6">
       {cards.map((card) => <HubCard hub="software" {...card} />)}
     </ul>
+  </section>
+
+  <SectionSpacer />
+
+  <section
+    aria-labelledby="career"
+    class="grid scroll-mt-6 grid-cols-1 gap-10 rounded-3xl border border-border bg-card px-6 py-10 sm:px-10 lg:grid-cols-12 lg:items-center lg:gap-16 lg:px-14 lg:py-16"
+  >
+    <div class="flex flex-col gap-4 lg:col-span-5">
+      <div class="flex flex-col gap-3">
+        <h2 id="career" class="text-balance text-3xl font-semibold tracking-tight lg:text-4xl">
+          Software engineer since 2008
+        </h2>
+        <Eyebrow>Where I’ve worked</Eyebrow>
+      </div>
+      <p class="flex items-baseline gap-3">
+        <span class="text-7xl font-extrabold tracking-tight text-(--ui-accent) tabular-nums sm:text-8xl">15+</span>
+        <span class="text-xl font-semibold">years of software engineering</span>
+      </p>
+      <p class="max-w-prose text-lg">
+        Deep frontend experience, with accessibility running through all of it.
+      </p>
+    </div>
+    <div class="flex flex-col gap-6 lg:col-span-7">
+      <ul role="list" class="flex list-none flex-col p-0">
+        {
+          career.map((role) => (
+            <li class="grid grid-cols-1 gap-1 border-b border-border py-4 first:pt-0 sm:grid-cols-[10rem_1fr] sm:gap-6">
+              <span class="text-xl font-bold tracking-tight">{role.name}</span>
+              <span class="text-muted-foreground">{role.detail}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="text-muted-foreground">
+        Plus CLEAR, Precor, the Deseret News, WaveOrtho, and an internal AI
+        assistant at a major enterprise software company.
+      </p>
+      <div>
+        <ButtonLink
+          href="/software-engineering"
+          isSecondary
+          class="h-12 px-6 text-base me-0 max-sm:mt-0"
+          data-umami-event="software-career-link"
+        >
+          See my experience and résumé
+        </ButtonLink>
+      </div>
+    </div>
   </section>
 
   <SectionSpacer />

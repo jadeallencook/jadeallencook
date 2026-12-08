@@ -57,13 +57,12 @@ All carry `step` (1 to 4).
 Page prefix: `home-`. The homepage is a hub about Jade (2026-12-05); most events are links out to other pages.
 
 - `home-cta-nav`: "Free 15-min call" in the top nav (desktop and mobile menu).
-- `home-about-link`: a link to `/about`. `place` is `hero` ("Get to know me") or `who-i-am` ("The longer story, on my About page").
-- `home-cta-work`: "Ways to work together" in the hero (jumps to `#work-with-me`).
-- `home-skill-link`: a link on a What I do card. `skill` is `analytics`, `products`, `branding`, `accessibility`, `shipping` or `agentic`.
-- `home-path-link`: a Ways to work together card. `path` is `dev-teams`, `small-business`, `software-engineering`, `smallbiz-content`, `startups` or `brands`.
-- `home-career-link`: "See my experience and résumé" (to `/software-engineering`).
-- `home-project-link`: a game or community project (its own site). `project` is `lets-shoot-dice`, `acey-deucey`, `thirty-one`, `cup-tac-toe`, `techletariats`, `communalists`, `fedbook`, `yogi-fm`, `gdoc` (gdoc.dev) or `gdoc-github` (the gdoc.js card's GitHub link).
-- `home-projects-more`: "See all games" or "See the community tools". `group` is `games` or `community`.
+- `home-hero-software`: "Software work" in the hero (to `/software`).
+- `home-hero-video`: "Video work" in the hero (to `/video`).
+- `home-about-link`: "The longer story, on my About page" in Who I am (to `/about`). `place` is `who-i-am`. (`hero` was retired 2026-12-08 with "Get to know me".)
+- `home-offer-link`: a What I do card. `offer` is `software` or `video`.
+- `home-project-link`: a project (its own site). `project` is `lets-shoot-dice`, `acey-deucey`, `techletariats`, `communalists`, or, in the small "Just for fun" line, `yogi-fm` or `gdoc` (gdoc.dev).
+- `home-projects-more`: "See all games" or "See the community tools". `group` is `games`, `community` or `all` ("See all projects", to `/projects`).
 - `home-blog-post`: a blog post card. `post` is the post's slug.
 - `home-blog-all`: "All posts" (to `/blog`).
 - `home-youtube`: the "600+ videos on YouTube" card.
@@ -71,6 +70,19 @@ Page prefix: `home-`. The homepage is a hub about Jade (2026-12-05); most events
 - `home-cta-footer`: "Book a free 15-minute call" in the closing panel.
 - `home-cta-email`: "Or send me an email" in the closing panel (mailto).
 - `home-contact-submit`: "Send" on the homepage contact form (closing panel; FormSubmit, then /thanks).
+
+## /software
+
+See also "Service hubs" for the cards.
+
+- `software-career-link`: "See my experience and résumé" in the "Software engineer since 2008" panel (to `/software-engineering`). Moved from the homepage (`home-career-link`) 2026-12-08.
+
+## /projects
+
+Page prefix: `projects-`.
+
+- `projects-link`: a project card link. `project` is the id in `src/pages/projects.astro` (`lets-shoot-dice`, `acey-deucey`, `thirty-one`, `cup-tac-toe`, `techletariats`, `communalists`, `fedbook`, `gdoc`, `yogi-fm`). `kind` is `live` (its site) or `github` ("Code on GitHub").
+- `projects-more`: "About the games" or "About the community tools" in a group heading. `group` is `games` or `community`.
 
 ## /time-back
 
@@ -170,6 +182,7 @@ All carry `chapter`, a chapter id from `src/components/about/story-timeline.astr
 
 - `nav-software`: "Software" in the Services dropdown (desktop + phone menu), the hub at /software.
 - `nav-video`: "Video" in the Services dropdown (desktop + phone menu), the hub at /video.
+- `nav-projects`: the "Projects" link (top-level next to Services, the phone menu, and the footer's Other work), the page at /projects.
 - `nav-blog`: the "Blog" link (top-level next to About, the phone menu, and the footer's Other work).
 - `nav-real-example`: "See a Real Example" (no longer in the Services dropdown, Jade 2026-12-08: it is on the /software hub) and "A real example, idea to live" in the footer.
 - `nav-smallbiz-content`: "Content for Small Businesses" (left the dropdown 2026-12-08) and "Videos for small businesses" in the footer's Other work.

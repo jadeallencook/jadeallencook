@@ -3,6 +3,7 @@ import ButtonLink from './button-link.astro';
 import {
   aboutLink,
   blogLink,
+  projectsLink,
   consultingCall,
   linkGroups,
   primaryCtas,
@@ -48,6 +49,7 @@ const otherWorkLinks: Array<{ label: string; href: string; umamiEvent?: string }
     href: '/content-creation-for-startups',
   },
   { label: 'Brand partnerships (media kit)', href: '/brand-partnerships' },
+  { label: 'All projects', href: projectsLink.href, umamiEvent: projectsLink.umamiEvent },
   { label: 'Games', href: '/games' },
   { label: 'Community tools', href: '/community' },
 ];

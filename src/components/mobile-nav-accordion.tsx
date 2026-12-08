@@ -4,7 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from './ui/accordion';
-import { aboutLink, blogLink, isExternalNavLink, navGroups } from './nav-links';
+import { aboutLink, blogLink, isExternalNavLink, navGroups, projectsLink } from './nav-links';
 
 export function MobileNavAccordion() {
   return (
@@ -43,7 +43,15 @@ export function MobileNavAccordion() {
         </AccordionItem>
       ))}
     </Accordion>
-    {/* About and Blog are one page each, so they're plain links styled like group rows. */}
+    {/* Projects, About and Blog are one page each, so they're plain links styled like group rows. */}
+    <a
+      href={projectsLink.href}
+      data-umami-event={projectsLink.umamiEvent}
+      data-umami-event-place="mobile"
+      className="flex items-center border-t border-border py-4 text-sm font-medium text-foreground hover:underline"
+    >
+      {projectsLink.label}
+    </a>
     <a
       href={aboutLink.href}
       className="flex items-center border-t border-border py-4 text-sm font-medium text-foreground hover:underline"
