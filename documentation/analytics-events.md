@@ -63,8 +63,6 @@ Page prefix: `home-`. The homepage is a hub about Jade (2026-12-05); most events
 - `home-offer-link`: a What I do card. `offer` is `software` or `video`.
 - `home-project-link`: a project (its own site). `project` is `lets-shoot-dice`, `acey-deucey`, `techletariats`, `communalists`, or, in the small "Just for fun" line, `yogi-fm` or `gdoc` (gdoc.dev).
 - `home-projects-more`: "See all games" or "See the community tools". `group` is `games`, `community` or `all` ("See all projects", to `/projects`).
-- `home-blog-post`: a blog post card. `post` is the post's slug.
-- `home-blog-all`: "All posts" (to `/blog`).
 - `home-youtube`: the "600+ videos on YouTube" card.
 - `home-social`: a social link in "Let's talk." `network` is the Follow label, lowercased (`linkedin`, `github`, ...).
 - `home-cta-footer`: "Book a free 15-minute call" in the closing panel.

@@ -12,7 +12,6 @@
 // The small-business offer that used to live here (pain points, business
 // types, how it works, Why me, FAQ + FAQPage JSON-LD, contact form) moved to
 // /time-back. Umami events (home-*): documentation/analytics-events.md.
-import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import { HOME_HEADLINE, HOME_SUBLINE, HOME_INTRO } from '../lib/positioning';
 import {
@@ -72,7 +71,6 @@ const onThisPage = [
   { label: 'Software', href: '#software' },
   { label: 'Video', href: '#video' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Blog', href: '#blog' },
   { label: 'Get in touch', href: '#get-in-touch' },
 ];
 
@@ -128,17 +126,6 @@ const projectGroups = [
     more: { label: 'See the community tools', href: '/community' },
   },
 ];
-
-// The three newest posts.
-const posts = (await getCollection('blog'))
-  .sort((a, b) => (b.data.pubDate?.getTime() ?? 0) - (a.data.pubDate?.getTime() ?? 0))
-  .slice(0, 3);
-const dateFormat = new Intl.DateTimeFormat('en-US', {
-  month: 'short',
-  day: 'numeric',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
 
 // The footer's Follow links (the Connect nav group), same order and URLs.
 const socialIcons = {
@@ -447,87 +434,6 @@ const schema = {
         >See all projects<span aria-hidden="true"> →</span></a
       >
     </p>
-  </section>
-
-  <section
-    aria-labelledby="blog"
-    class:list={[sectionClass, 'flex scroll-mt-6 flex-col gap-10 border-t border-border']}
-  >
-    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-      <div class={headingGroupClass}>
-        <h2 id="blog" class={h2Class}>Latest from the blog</h2>
-        <Eyebrow>Writing and video</Eyebrow>
-      </div>
-      <p>
-        <a href="/blog" class={textLinkClass} data-umami-event="home-blog-all"
-          >All posts<span aria-hidden="true"> →</span></a
-        >
-      </p>
-    </div>
-    <ul role="list" class="grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:gap-6 xl:grid-cols-4">
-      {
-        posts.map((post) => (
-          <li class="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-[box-shadow,border-color] hover:border-muted-foreground hover:shadow-lg has-[a:focus-visible]:border-foreground motion-reduce:transition-none">
-            {post.data.image && (
-              <Image
-                src={post.data.image}
-                alt=""
-                width={640}
-                class="aspect-[1200/630] h-auto w-full border-b border-border object-cover"
-              />
-            )}
-            <div class="flex flex-1 flex-col gap-2 p-5">
-              <h3 class="text-lg leading-snug font-semibold tracking-tight text-balance">
-                <a
-                  href={`/blog/${post.id}`}
-                  data-umami-event="home-blog-post"
-                  data-umami-event-post={post.id}
-                  class="underline underline-offset-4 after:absolute after:inset-0 after:content-['']"
-                >
-                  {post.data.title}
-                </a>
-              </h3>
-              {post.data.pubDate && (
-                <p class="order-first text-sm text-muted-foreground">
-                  <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>
-                    {dateFormat.format(post.data.pubDate)}
-                  </time>
-                </p>
-              )}
-              <p class="text-sm text-muted-foreground">{post.data.description}</p>
-            </div>
-          </li>
-        ))
-      }
-      <li class="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-[box-shadow,border-color] hover:border-muted-foreground hover:shadow-lg has-[a:focus-visible]:border-foreground motion-reduce:transition-none">
-        <Image
-          src={advancedJavaScript}
-          alt=""
-          width={640}
-          class="aspect-[1200/630] h-auto w-full border-b border-border object-cover"
-        />
-        <div class="flex flex-1 flex-col gap-2 p-5">
-          <h3 class="text-lg leading-snug font-semibold tracking-tight text-balance">
-            <a
-              href={youtube.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-umami-event="home-youtube"
-              class="underline underline-offset-4 after:absolute after:inset-0 after:content-['']"
-            >
-              600+ videos on YouTube<span class="sr-only"> (opens in a new tab)</span>
-            </a>
-          </h3>
-          <p class="order-first flex items-center gap-1.5 text-sm text-muted-foreground">
-            <YoutubeLogoIcon aria-hidden="true" className="size-4" /> Video
-          </p>
-          <p class="text-sm text-muted-foreground">
-            From JavaScript lessons to swans and skateboard chairs. My coding
-            tutorials alone have 165K+ views.
-          </p>
-        </div>
-      </li>
-    </ul>
   </section>
 
   <section
