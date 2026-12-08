@@ -42,4 +42,4 @@ export const HOME_SUBLINE = 'Apps, videos, and the stories behind them.';
 
 /** The homepage hero's intro paragraph. */
 export const HOME_INTRO =
-  'I\u2019ve been building software since 2008, with teams at Apple, Google Cloud and PlayStation. I\u2019ve always had a camera with me too. To me, writing code and making films are the same creative work: take an idea, shape it with care, and make it something people can use, watch and feel. Have a look around and find what brought you here.';
+  'I\u2019ve been building software since 2008, with teams at Apple, Google Cloud and PlayStation. When I\u2019m not at a keyboard, I\u2019m usually behind a camera. Code and film feel like the same craft to me: an idea, shaped with care, made into something people can use, watch and feel. Have a look around and find what brought you here.';
