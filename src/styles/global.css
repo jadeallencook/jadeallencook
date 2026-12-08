@@ -293,7 +293,7 @@
 /*
  * Focus sheen: while a button stays focused, a soft, faint diagonal light band sweeps
  * across it, like a skeleton-loader shimmer. First sweep 1.2s after focus, then
- * every 6.5s; each sweep is ~2.6s (the first 40% of the cycle, ease-in-out; Jade 2026-12-08: slower and subtler, wide band peaking at 8% of currentColor), the rest of the
+ * every 6.5s; each sweep is ~2.6s (the first 40% of the cycle, ease-in-out; Jade 2026-12-08: slower and subtler, very wide, flat band peaking at 5% of currentColor), the rest of the
  * cycle the band rests off-screen. It is a background-image layer, so it is
  * clipped to the border-radius for free, adds no pseudo-element (stretched-link
  * cards own ::after), cannot take clicks and never touches layout. Scoped to
@@ -325,11 +325,13 @@
        outline button or a text link). */
     background-image: linear-gradient(
       105deg,
-      transparent 28%,
-      color-mix(in srgb, currentColor 3%, transparent) 40%,
-      color-mix(in srgb, currentColor 8%, transparent) 50%,
-      color-mix(in srgb, currentColor 3%, transparent) 60%,
-      transparent 72%
+      transparent 18%,
+      color-mix(in srgb, currentColor 1.5%, transparent) 32%,
+      color-mix(in srgb, currentColor 4%, transparent) 44%,
+      color-mix(in srgb, currentColor 5%, transparent) 50%,
+      color-mix(in srgb, currentColor 4%, transparent) 56%,
+      color-mix(in srgb, currentColor 1.5%, transparent) 68%,
+      transparent 82%
     );
     background-size: 300% 100%;
     background-repeat: no-repeat;
