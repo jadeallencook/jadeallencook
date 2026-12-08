@@ -1,0 +1,66 @@
+---
+// One "What are you looking for?" card on /software and /video. The question
+// is the card's main link (stretched over the whole card, like the homepage's
+// "Ways to work together"); a second link sits above it so it stays clickable.
+// Umami: documentation/analytics-events.md ("Service hubs").
+import { ArrowRightIcon } from '@phosphor-icons/react/dist/ssr';
+
+interface Props {
+  hub: 'software' | 'video';
+  id: string;
+  question: string;
+  answer: string;
+  href: string;
+  /** Visible call to action under the answer. */
+  action: string;
+  external?: boolean;
+  secondary?: { label: string; href: string };
+}
+
+const { hub, id, question, answer, href, action, external = false, secondary } =
+  Astro.props;
+const externalProps = external
+  ? { target: '_blank', rel: 'noopener noreferrer' }
+  : {};
+---
+
+<li
+  class="group relative flex flex-col gap-3 rounded-2xl border border-border bg-card p-6 shadow-sm transition-[translate,box-shadow,border-color] duration-200 ease-out hover:border-muted-foreground hover:shadow-lg has-[a:focus-visible]:border-foreground motion-safe:hover:-translate-y-1 motion-reduce:transition-none lg:p-8"
+>
+  <h3 class="text-balance text-xl font-semibold tracking-tight lg:text-2xl">
+    <a
+      href={href}
+      {...externalProps}
+      data-umami-event="hub-card-link"
+      data-umami-event-hub={hub}
+      data-umami-event-card={id}
+      class="rounded-sm after:absolute after:inset-0 after:rounded-2xl after:content-['']"
+    >
+      {question}
+    </a>
+  </h3>
+  <p class="text-muted-foreground">{answer}</p>
+  <span
+    aria-hidden="true"
+    class="mt-auto inline-flex items-center gap-1.5 pt-2 font-semibold text-(--ui-accent)"
+  >
+    {action}
+    <ArrowRightIcon
+      className="size-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1 motion-reduce:transition-none"
+    />
+  </span>
+  {
+    secondary && (
+      <a
+        href={secondary.href}
+        data-umami-event="hub-card-secondary"
+        data-umami-event-hub={hub}
+        data-umami-event-card={id}
+        class="relative z-10 w-fit rounded-sm font-semibold text-foreground underline underline-offset-4"
+      >
+        {secondary.label}
+        <span aria-hidden="true"> →</span>
+      </a>
+    )
+  }
+</li>

@@ -30,6 +30,11 @@ export function MobileNavAccordion() {
                     data-umami-event-place={item.umamiEvent ? 'mobile' : undefined}
                   >
                     {item.label}
+                    {item.description && (
+                      <span className="block text-muted-foreground">
+                        {item.description}
+                      </span>
+                    )}
                   </a>
                 </li>
               ))}

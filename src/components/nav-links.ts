@@ -3,6 +3,8 @@ export interface NavLink {
   href: string;
   /** Umami event name for clicks (data-umami-event). See documentation/analytics-events.md. */
   umamiEvent?: string;
+  /** One line shown under the label in the Services dropdown and phone menu. */
+  description?: string;
 }
 
 export interface NavGroup {
@@ -55,17 +57,21 @@ export const resumeLink: NavLink = {
 export const navGroups: NavGroup[] = [
   {
     label: 'Services',
+    // Two hubs, not seven pages (Jade, 2026-12-08). Each hub (/software,
+    // /video) helps visitors pick the right page. The old items are linked
+    // from the hubs and the footer's Other work.
     items: [
-      { label: 'Get Hours Back: How It Works', href: '/time-back' },
-      { label: 'AI Workflows for Dev Teams', href: '/ai-for-dev-teams' },
-      { label: 'See a Real Example', href: '/ai-for-dev-teams/real-example', umamiEvent: 'nav-real-example' },
-      // Jade 2026-12-05: "I'm not seeing these pages in the navigation bar".
-      { label: 'Content for Small Businesses', href: '/content-for-small-businesses', umamiEvent: 'nav-smallbiz-content' },
-      { label: 'Product Videos for Startups', href: '/content-creation-for-startups', umamiEvent: 'nav-startup-videos' },
-      { label: 'Brand Partnerships', href: '/brand-partnerships', umamiEvent: 'nav-brand-partnerships' },
       {
-        label: 'Software Engineering',
-        href: '/software-engineering',
+        label: 'Software',
+        href: '/software',
+        description: 'Engineering, AI workflows and getting hours back',
+        umamiEvent: 'nav-software',
+      },
+      {
+        label: 'Video',
+        href: '/video',
+        description: 'Content, product videos and partnerships',
+        umamiEvent: 'nav-video',
       },
     ],
   },

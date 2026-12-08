@@ -1,0 +1,105 @@
+---
+// /software: the hub for everything under Software in the Services menu
+// (Jade, 2026-12-08: "a general page for each that someone could use to
+// navigate to the other pages based off what they're looking for").
+// Each card's one-liner comes from the target page. Don't add claims that
+// aren't on those pages. Share image source: og/software.html.
+import share from '../assets/og/software.jpg';
+import Header from '../components/header.astro';
+import HubCard from '../components/hub/hub-card.astro';
+import SectionSpacer from '../components/section-spacer.astro';
+import Layout from '../layouts/default-layout.astro';
+import { breadcrumbList, canonicalUrl, personId } from '../lib/structured-data';
+
+const title = 'Software: Engineering, AI Workflows and Hours Back';
+const description =
+  'Software is creative work to Jade Allen Cook, who has built it since 2008 for Apple, Google Cloud and PlayStation. Find the right page: engineering, AI workflows for dev teams, or hours back.';
+const imageAlt =
+  'Software. What are you looking for? Four choices: an engineer for your team, AI workflows for dev teams, hours back for your office, and what Jade has built.';
+
+const cards = [
+  {
+    id: 'engineer',
+    question: 'Need an engineer on your team?',
+    answer:
+      'My résumé, experience and skills, with proof. Frontend and accessibility are the specialty.',
+    href: '/software-engineering',
+    action: 'See my experience',
+  },
+  {
+    id: 'dev-teams',
+    question: 'Want your dev team shipping faster with AI?',
+    answer:
+      'Your team already uses AI agents. I set up the workflows around them, with people approving every merge.',
+    href: '/ai-for-dev-teams',
+    action: 'See the workflows',
+    secondary: { label: 'See a real example', href: '/ai-for-dev-teams/real-example' },
+  },
+  {
+    id: 'hours-back',
+    question: 'Run an office and want hours back?',
+    answer:
+      'An AI assistant and a few simple automations for follow-ups, scheduling and paperwork. You approve what goes out.',
+    href: '/time-back',
+    action: 'See how it works',
+  },
+  {
+    id: 'built',
+    question: 'Curious what I’ve built?',
+    answer:
+      'Games made from house rules, and free tools for mutual aid groups.',
+    href: '/games',
+    action: 'Play the games',
+    secondary: { label: 'See the community tools', href: '/community' },
+  },
+];
+
+const pageUrl = canonicalUrl(Astro.url.pathname);
+const schema = [
+  {
+    '@type': 'CollectionPage',
+    '@id': `${pageUrl}#page`,
+    url: pageUrl,
+    name: title,
+    description,
+    inLanguage: 'en-US',
+    about: { '@id': personId },
+    breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+  },
+  breadcrumbList(pageUrl, [{ name: 'Software', url: pageUrl }]),
+];
+---
+
+<Layout
+  title={title}
+  socialTitle="Software, by Jade Allen Cook"
+  description={description}
+  image={share}
+  imageAlt={imageAlt}
+  schema={schema}
+>
+  <Header
+    heading="Software is creative work."
+    eyebrow="Built since 2008, for Apple, Google Cloud, PlayStation and for fun"
+  >
+    <p class="max-w-prose text-lg">
+      I think of software the way I think of any craft. Somebody has a problem,
+      and the fun part is making something that fits it. I’ve done that for big
+      teams and for small ones, and for myself. Tell me what you’re after and
+      I’ll point you to the right page.
+    </p>
+  </Header>
+
+  <SectionSpacer />
+
+  <section aria-labelledby="looking-for" class="flex flex-col gap-8">
+    <h2 id="looking-for" class="text-balance text-3xl font-semibold tracking-tight lg:text-4xl">
+      What are you looking for?
+    </h2>
+    <ul role="list" class="grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:gap-6">
+      {cards.map((card) => <HubCard hub="software" {...card} />)}
+    </ul>
+  </section>
+
+  <SectionSpacer />
+</Layout>

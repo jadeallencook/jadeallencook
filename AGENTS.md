@@ -101,6 +101,10 @@ src/
                            on-device storage only, iOS share sheet); update the pages first if the app changes.
                            Contact is the site's only mailto. Don't link the game's GitHub repos (private).
     community.astro      → Techletariats, Communalists, Fedbook (same cards as games)
+    software.astro, video.astro → service hubs (Jade, 2026-12-08): the Services dropdown is just Software and Video.
+                           Each hub has a short intro and a "What are you looking for?" card chooser (components/hub/hub-card.astro)
+                           pointing at the offer pages. One-liners come from the target pages: no new claims. Umami nav-software,
+                           nav-video, hub-card-*. No visible breadcrumb pattern exists on the service pages (only JSON-LD), so no back links yet.
     software-engineering.astro → résumé/portfolio page for recruiters (experience explorer, skills with
                            proof, "How I check a page" demo, tutorials, recruiter call). Components and
                            role data (roles.ts) in src/components/software-engineering/
@@ -115,7 +119,7 @@ src/
 public/robots.txt        → allow all + Sitemap line
 og/games.html            → source for the /games link preview image
 og/community.html        → source for the /community link preview image
-og/home.html (the hub card, also the layout's fallback), og/time-back.html, og/ai-assistant-for-real-estate-agents.html, og/ai-for-dev-teams.html, og/real-example.html, og/brand-partnerships.html, og/content-creation-for-startups.html, og/content-for-small-businesses.html, og/gptbot-crawled-my-free-side-project.html, og/software-engineering.html, og/about.html → sources for src/assets/og/*.jpg (share images; /blog reuses the article's)
+og/software.html, og/video.html, og/home.html (the hub card, also the layout's fallback), og/time-back.html, og/ai-assistant-for-real-estate-agents.html, og/ai-for-dev-teams.html, og/real-example.html, og/brand-partnerships.html, og/content-creation-for-startups.html, og/content-for-small-businesses.html, og/gptbot-crawled-my-free-side-project.html, og/software-engineering.html, og/about.html → sources for src/assets/og/*.jpg (share images; /blog reuses the article's)
 components.json          → shadcn CLI config
 .claude/
   components.md       → component props and usage

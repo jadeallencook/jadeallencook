@@ -33,7 +33,14 @@ export function DesktopNavMenu() {
                           : undefined
                       }
                     >
-                      <span className="whitespace-nowrap">{item.label}</span>
+                      <span className="flex flex-col">
+                        <span className="whitespace-nowrap font-medium">{item.label}</span>
+                        {item.description && (
+                          <span className="whitespace-nowrap text-sm text-muted-foreground">
+                            {item.description}
+                          </span>
+                        )}
+                      </span>
                     </NavigationMenuLink>
                   </li>
                 ))}

@@ -168,11 +168,13 @@ All carry `chapter`, a chapter id from `src/components/about/story-timeline.astr
 
 `place` is `desktop` (top nav), `mobile` (phone menu) or `footer`.
 
+- `nav-software`: "Software" in the Services dropdown (desktop + phone menu), the hub at /software.
+- `nav-video`: "Video" in the Services dropdown (desktop + phone menu), the hub at /video.
 - `nav-blog`: the "Blog" link (top-level next to About, the phone menu, and the footer's Other work).
-- `nav-real-example`: "See a Real Example" in the Services dropdown (desktop + phone menu) and "A real example, idea to live" in the footer.
-- `nav-smallbiz-content`: "Content for Small Businesses" in the Services dropdown (desktop + phone menu) and "Videos for small businesses" in the footer's Other work.
-- `nav-startup-videos`: "Product Videos for Startups" in the Services dropdown (desktop + phone menu).
-- `nav-brand-partnerships`: "Brand Partnerships" in the Services dropdown (desktop + phone menu).
+- `nav-real-example`: "See a Real Example" (no longer in the Services dropdown, Jade 2026-12-08: it is on the /software hub) and "A real example, idea to live" in the footer.
+- `nav-smallbiz-content`: "Content for Small Businesses" (left the dropdown 2026-12-08) and "Videos for small businesses" in the footer's Other work.
+- `nav-startup-videos`: "Product Videos for Startups" (left the dropdown 2026-12-08; unused until re-added).
+- `nav-brand-partnerships`: "Brand Partnerships" (left the dropdown 2026-12-08; unused until re-added).
 
 Other nav links don't send events; add `umamiEvent` to a `NavLink` in `src/components/nav-links.ts` and the desktop dropdown, phone menu and footer pass it through.
 
@@ -228,3 +230,10 @@ Other nav links don't send events; add `umamiEvent` to a `NavLink` in `src/compo
 - `sbcontent-example-month`: a month button in the flower shop example. `month` is `1`, `3` or `6`.
 - `sbcontent-example-repeat`: "Repeat" at the end of Week 2 (back to Week 0, next month).
 - `sbcontent-faq-open`: an FAQ item opened (not closed). `question` is the FAQ id (`freeze`, `how-many`, `posting`, `equipment`, `dont-like`).
+
+## Service hubs: /software and /video
+
+Each card's link carries `hub` (`software` or `video`) and `card` (the card id).
+
+- `hub-card-link`: a card's main link.
+- `hub-card-secondary`: a card's second link (the real example, Community, YouTube).

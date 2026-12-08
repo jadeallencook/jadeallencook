@@ -1,0 +1,107 @@
+---
+// /video: the hub for everything under Video in the Services menu (Jade,
+// 2026-12-08). Each card's one-liner comes from the target page. Don't add
+// claims, prices or numbers that aren't on those pages. Share image source:
+// og/video.html.
+import share from '../assets/og/video.jpg';
+import Header from '../components/header.astro';
+import HubCard from '../components/hub/hub-card.astro';
+import SectionSpacer from '../components/section-spacer.astro';
+import { linkGroups } from '../components/nav-links';
+import Layout from '../layouts/default-layout.astro';
+import { breadcrumbList, canonicalUrl, personId } from '../lib/structured-data';
+
+const youtube = linkGroups
+  .find((group) => group.label === 'Connect')!
+  .items.find((link) => link.label === 'YouTube')!;
+
+const title = 'Video: Content, Product Videos and Partnerships';
+const description =
+  'Videos from an engineer who explains things plainly. Find the right page: regular content for a small business, a product video for a startup, or a creator partnership for a brand.';
+const imageAlt =
+  'Video. What are you looking for? Four choices: regular content for a small business, a product video for a startup, a creator partnership for a brand, and the YouTube channel.';
+
+const cards = [
+  {
+    id: 'small-business',
+    question: 'Small business that wants regular content?',
+    answer:
+      'I send 20 questions your customers already ask, film you answering them and edit a month of content.',
+    href: '/content-for-small-businesses',
+    action: 'See how a month works',
+  },
+  {
+    id: 'startup',
+    question: 'Startup that needs a product video?',
+    answer:
+      'Walkthroughs, honest reviews and short clips, made by an engineer who uses your product first.',
+    href: '/content-creation-for-startups',
+    action: 'See what I make',
+  },
+  {
+    id: 'brand',
+    question: 'Brand looking for a creator partnership?',
+    answer:
+      'My media kit: audience numbers, clips, and what I will and won’t promote.',
+    href: '/brand-partnerships',
+    action: 'See the media kit',
+  },
+  {
+    id: 'channel',
+    question: 'Just want to watch?',
+    answer: 'Tutorials, reviews and walkthroughs, all on my YouTube channel.',
+    href: youtube.href,
+    action: 'Visit the channel',
+    external: true,
+  },
+];
+
+const pageUrl = canonicalUrl(Astro.url.pathname);
+const schema = [
+  {
+    '@type': 'CollectionPage',
+    '@id': `${pageUrl}#page`,
+    url: pageUrl,
+    name: title,
+    description,
+    inLanguage: 'en-US',
+    about: { '@id': personId },
+    breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+  },
+  breadcrumbList(pageUrl, [{ name: 'Video', url: pageUrl }]),
+];
+---
+
+<Layout
+  title={title}
+  socialTitle="Video, by Jade Allen Cook"
+  description={description}
+  image={share}
+  imageAlt={imageAlt}
+  schema={schema}
+>
+  <Header
+    heading="Video is how I explain things."
+    eyebrow="Tutorials, reviews and walkthroughs from an engineer"
+  >
+    <p class="max-w-prose text-lg">
+      I make videos the way I build software. Start with the person watching,
+      figure out what they’re stuck on, and keep it plain. Some of it is for
+      small businesses, some for startups, some for brands. Tell me what you’re
+      after and I’ll point you to the right page.
+    </p>
+  </Header>
+
+  <SectionSpacer />
+
+  <section aria-labelledby="looking-for" class="flex flex-col gap-8">
+    <h2 id="looking-for" class="text-balance text-3xl font-semibold tracking-tight lg:text-4xl">
+      What are you looking for?
+    </h2>
+    <ul role="list" class="grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:gap-6">
+      {cards.map((card) => <HubCard hub="video" {...card} />)}
+    </ul>
+  </section>
+
+  <SectionSpacer />
+</Layout>
