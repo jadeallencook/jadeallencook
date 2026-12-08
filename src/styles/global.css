@@ -266,8 +266,9 @@
  * cycle the band rests off-screen. It is a background-image layer, so it is
  * clipped to the border-radius for free, adds no pseudo-element (stretched-link
  * cards own ::after), cannot take clicks and never touches layout. Scoped to
- * real buttons (shadcn data-slot="button" and native buttons), which have only
- * a background-color; text links and inputs just glow. Stops on blur.
+ * every focusable element (Jade 2026-12-08: "make it work on all focusable
+ * elements"), except select and checkbox/radio/range/color/file inputs, whose
+ * native rendering a background image would break. Stops on blur.
  */
 @keyframes focus-sheen {
   0% {
@@ -280,13 +281,23 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  :where(button, [data-slot="button"], input:is([type="submit"], [type="button"])):focus-visible {
+  :where(
+      a,
+      button,
+      summary,
+      textarea,
+      [tabindex]:not([tabindex="-1"]),
+      input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"])
+    ):focus-visible {
+    /* The band is tinted with the element's own text color, so it shows on
+       light and dark surfaces alike (white on the blue button, dark on a light
+       outline button or a text link). */
     background-image: linear-gradient(
       105deg,
       transparent 28%,
-      rgb(255 255 255 / 0.05) 40%,
-      rgb(255 255 255 / 0.12) 50%,
-      rgb(255 255 255 / 0.05) 60%,
+      color-mix(in srgb, currentColor 5%, transparent) 40%,
+      color-mix(in srgb, currentColor 12%, transparent) 50%,
+      color-mix(in srgb, currentColor 5%, transparent) 60%,
       transparent 72%
     );
     background-size: 300% 100%;
