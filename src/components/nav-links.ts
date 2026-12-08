@@ -5,6 +5,8 @@ export interface NavLink {
   umamiEvent?: string;
   /** Optional one-line description (unused in the top nav since 2026-12-08). */
   description?: string;
+  /** Dropdown pages under a top-nav item. The item's own href stays a real link to the hub. */
+  children?: NavLink[];
 }
 
 export interface NavGroup {
@@ -58,13 +60,33 @@ export const resumeLink: NavLink = {
   href: 'https://docs.google.com/document/d/1u_Nt4nNpvNyrSYuzycSSUmB2mbTVSvcCB64o1D4Vkxg',
 };
 
-// Software and Video are plain top-level links, no Services dropdown
-// (Jade, 2026-12-08). Each hub (/software, /video) helps visitors pick the
-// right page; the old service pages are linked from the hubs and the footer.
-export const softwareLink: NavLink = { label: 'Software', href: '/software', umamiEvent: 'nav-software' };
-export const videoLink: NavLink = { label: 'Video', href: '/video', umamiEvent: 'nav-video' };
+// Software and Video are top-level links to their hubs (/software, /video) that
+// also open a dropdown of the pages under them (Jade, 2026-12-08: "make the
+// video and software navbar buttons dropdowns... They can still click on the
+// button itself to go the main general pages"). Labels only, one per line.
+export const softwareLink: NavLink = {
+  label: 'Software',
+  href: '/software',
+  umamiEvent: 'nav-software',
+  children: [
+    { label: 'Software Engineering', href: '/software-engineering', umamiEvent: 'nav-software-engineering' },
+    { label: 'AI Workflows for Dev Teams', href: '/ai-for-dev-teams', umamiEvent: 'nav-ai-dev-teams' },
+    { label: 'See a Real Example', href: '/ai-for-dev-teams/real-example', umamiEvent: 'nav-real-example' },
+    { label: 'Get Hours Back', href: '/time-back', umamiEvent: 'nav-time-back' },
+  ],
+};
+export const videoLink: NavLink = {
+  label: 'Video',
+  href: '/video',
+  umamiEvent: 'nav-video',
+  children: [
+    { label: 'Content for Small Businesses', href: '/content-for-small-businesses', umamiEvent: 'nav-smallbiz-content' },
+    { label: 'Product Videos for Startups', href: '/content-creation-for-startups', umamiEvent: 'nav-startup-videos' },
+    { label: 'Brand Partnerships', href: '/brand-partnerships', umamiEvent: 'nav-brand-partnerships' },
+  ],
+};
 
-// The top nav, in order. Every item is one page (no dropdowns).
+// The top nav, in order. Software and Video carry `children` (dropdown); the rest are plain links.
 export const primaryNavLinks: NavLink[] = [
   softwareLink,
   videoLink,

@@ -178,14 +178,14 @@ All carry `chapter`, a chapter id from `src/components/about/story-timeline.astr
 
 `place` is `desktop` (top nav), `mobile` (phone menu) or `footer`.
 
-- `nav-software`: "Software" in the top nav (plain link, desktop + phone menu), the hub at /software.
-- `nav-video`: "Video" in the top nav (plain link, desktop + phone menu), the hub at /video.
+- `nav-software`: the "Software" label in the top nav (a link to the hub at /software, desktop + phone menu) and the dropdown's "All software" row (`place` = `desktop-dropdown`). The chevron only opens the dropdown and sends nothing.
+- `nav-video`: the "Video" label in the top nav (a link to the hub at /video, desktop + phone menu) and the dropdown's "All video" row (`place` = `desktop-dropdown`).
 - `nav-projects`: the "Projects" link (top-level next to Services, the phone menu, and the footer's Other work), the page at /projects.
 - `nav-blog`: the "Blog" link (top-level next to About, the phone menu, and the footer's Other work).
-- `nav-real-example`: "See a Real Example" (no longer in the Services dropdown, Jade 2026-12-08: it is on the /software hub) and "A real example, idea to live" in the footer.
-- `nav-smallbiz-content`: "Content for Small Businesses" (left the dropdown 2026-12-08) and "Videos for small businesses" in the footer's Other work.
-- `nav-startup-videos`: "Product Videos for Startups" (left the dropdown 2026-12-08; unused until re-added).
-- `nav-brand-partnerships`: "Brand Partnerships" (left the dropdown 2026-12-08; unused until re-added).
+- `nav-real-example`: "See a Real Example" (Software dropdown, desktop + phone menu; also on the /software hub) and "A real example, idea to live" in the footer.
+- `nav-smallbiz-content`: "Content for Small Businesses" (Video dropdown, desktop + phone menu) and "Videos for small businesses" in the footer's Other work.
+- `nav-startup-videos`: "Product Videos for Startups" (Video dropdown, desktop + phone menu).
+- `nav-brand-partnerships`: "Brand Partnerships" (Video dropdown, desktop + phone menu).
 
 Other nav links don't send events; add `umamiEvent` to a `NavLink` in `src/components/nav-links.ts` and the desktop dropdown, phone menu and footer pass it through.
 
