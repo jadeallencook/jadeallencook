@@ -36,9 +36,9 @@ src/
     build-info.ts        → currentBuild(): 7-char commit hash + GitHub commit URL for the footer. VERCEL_GIT_COMMIT_SHA
                            at build time, else `git rev-parse HEAD`; hidden when neither exists (Jade, 2026-12-07)
     structured-data.ts   → site-level JSON-LD (Person, WebSite), canonicalUrl(), breadcrumbList(), priceNumber(), faqPage(), profilePage()
-    positioning.ts       → JOB_TITLE ("Software Engineer"), TITLE_LINE ("Software Engineer |
-                           Agentic Workflows for Software Teams", the Person jobTitle), FOOTER_TITLE,
-                           HEADLINE (the LinkedIn headline, exact), KNOWS_ABOUT. Feeds the site-wide
+    positioning.ts       → JOB_TITLE ("Software Engineer"), TITLE_LINE ("Software Engineer & Content Creator", the Person
+                           jobTitle; Jade switched to this 2026-12-08), FOOTER_TITLE ("Software engineer & content creator"),
+                           HEADLINE (the LinkedIn headline, exact, unchanged), KNOWS_ABOUT. Feeds the site-wide
                            Person schema, the footer, /about and /software-engineering. Change them
                            here only. Title (Jade, 2026-12-05): Software Engineer, replacing "AI
                            Engineer" (PR #81). In sentences: "a software engineer who builds agentic

@@ -2,17 +2,19 @@
 // "Software Engineer" leads, because software engineering is his deepest
 // experience; agentic workflows for software teams is the focus, frontend and
 // accessibility stay as the specialty. This replaced "AI Engineer", from
-// 2026-12-04). Change them here: the site-wide Person schema, the footer and
+// 2026-12-04). On 2026-12-08 Jade switched the site-wide title (the Person
+// schema's jobTitle and the footer line) to software engineer & content
+// creator; HEADLINE still matches LinkedIn. Change them here: the site-wide Person schema, the footer and
 // the /about and /software-engineering pages read from this file.
 
 /** The short title, for tight spots like the /about facts list. */
 export const JOB_TITLE = 'Software Engineer';
 
 /** The full title: the Person schema's jobTitle and page headings. */
-export const TITLE_LINE = 'Software Engineer | Agentic Workflows for Software Teams';
+export const TITLE_LINE = 'Software Engineer & Content Creator';
 
 /** The footer's one line under the copyright. */
-export const FOOTER_TITLE = 'Software engineer, agentic workflows, frontend & accessibility';
+export const FOOTER_TITLE = 'Software engineer & content creator';
 
 /**
  * The one-liner, for places a single line fits (the Person schema
