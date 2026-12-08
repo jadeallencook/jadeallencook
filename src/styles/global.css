@@ -260,9 +260,9 @@
 }
 
 /*
- * Focus sheen: while a button stays focused, a faint diagonal light band sweeps
+ * Focus sheen: while a button stays focused, a soft, faint diagonal light band sweeps
  * across it, like a skeleton-loader shimmer. First sweep 1.2s after focus, then
- * every 4.5s; each sweep is 900ms (the first 20% of the cycle), the rest of the
+ * every 4.5s; each sweep is ~1.4s (the first 32% of the cycle, ease-in-out; Jade 2026-12-08: softer, wide low-contrast band peaking at 12% white), the rest of the
  * cycle the band rests off-screen. It is a background-image layer, so it is
  * clipped to the border-radius for free, adds no pseudo-element (stretched-link
  * cards own ::after), cannot take clicks and never touches layout. Scoped to
@@ -272,8 +272,9 @@
 @keyframes focus-sheen {
   0% {
     background-position: 100% 0;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
   }
-  20%,
+  32%,
   100% {
     background-position: 0 0;
   }
@@ -282,9 +283,11 @@
   :where(button, [data-slot="button"], input:is([type="submit"], [type="button"])):focus-visible {
     background-image: linear-gradient(
       105deg,
-      transparent 42%,
-      rgb(255 255 255 / 0.28) 50%,
-      transparent 58%
+      transparent 28%,
+      rgb(255 255 255 / 0.05) 40%,
+      rgb(255 255 255 / 0.12) 50%,
+      rgb(255 255 255 / 0.05) 60%,
+      transparent 72%
     );
     background-size: 300% 100%;
     background-repeat: no-repeat;
