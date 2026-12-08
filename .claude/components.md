@@ -289,6 +289,19 @@ Added for the GPTBot article (`gptbot-crawled-my-free-side-project.mdx`, 2026-12
 
 Props are plain strings, so SmartyPants doesn't run on them: type curly apostrophes (’) in `lead` props yourself.
 
+### Homepage motion (`src/pages/index.astro`, Jade 2026-12-08)
+
+"Subtle animations, meditative and zen, off if the user prefers no motion." CSS-first, no dependencies; the rules live in a `<style is:global>` block at the bottom of the page. Only soft fades with a 10px upward drift, gentle ease-out `cubic-bezier(0.22, 0.61, 0.36, 1)`. No bounce, spin, parallax or hover additions.
+
+- Hero (`data-hero`, `--i` 0..3): eyebrow, headline, intro, buttons fade up over 900ms, 110ms stagger (+100ms start). Photo (`data-hero-photo`): 1200ms fade with scale 1.02 to 1; caption fades up at 700ms.
+- Ambient: `.hm-hero-glow::before`, a faint accent radial glow behind the hero that breathes (opacity .35 to 1 of a 10% tint) over 12s, alternate. The only looping thing; never on text.
+- Scroll reveals (`data-reveal`): nav, Who I am, What I do heading and cards, Projects heading, group cards, Just for fun, See all projects, Let's talk. 1000ms fade up, `--i` x 120ms stagger. A small inline script adds `.is-in` once via IntersectionObserver (threshold .08) and unobserves; it also reveals anything already above the viewport, so anchor jumps (#projects) never leave content hidden.
+- Animations use `backwards` fill, not `both`, so existing hover translates on cards still work.
+- Reduced motion: every rule is inside `@media (prefers-reduced-motion: no-preference)`, so with `reduce` nothing is hidden, animated or looping.
+- No-JS: the hidden state is `.hm-js [data-reveal]:not(.is-in)`; `hm-js` is added to `<html>` by an inline script, so without JS nothing is hidden (hero animations are pure CSS and always end visible). No IntersectionObserver also reveals everything.
+- Print: `@media print` forces opacity 1, no animation, no glow. Crawlers see full content (opacity only, nothing `display:none`).
+- No layout shift: only `opacity`, `translate` and `scale` change.
+
 ### Story animations (`story-animation.astro` + a scene)
 
 Added 2026-12-04 (PR #58) so the "9 pm lead at dinner" story could play out next to its paragraph. Reusable for any article or site section where a short animation helps tell a story the prose already tells. Don't use one for information that isn't also in the text.

@@ -214,21 +214,28 @@ const schema = {
   navCta={navCta}
   schema={schema}
 >
+  <script is:inline>
+    document.documentElement.classList.add('hm-js');
+  </script>
   <header
-    class="grid grid-cols-1 items-center gap-10 pb-8 lg:grid-cols-12 lg:gap-16 lg:pt-8 lg:pb-16"
+    class="hm-hero-glow grid grid-cols-1 items-center gap-10 pb-8 lg:grid-cols-12 lg:gap-16 lg:pt-8 lg:pb-16"
   >
     <div class="flex flex-col gap-6 lg:col-span-7">
       <h1
+        data-hero
+        style="--i:1"
         class="text-balance text-4xl font-extrabold tracking-tight sm:text-5xl xl:text-[4rem] xl:leading-[1.08]"
       >
         {HOME_HEADLINE}
         <span class="mt-3 block text-xl font-semibold tracking-tight text-muted-foreground sm:text-3xl xl:text-4xl">{HOME_SUBLINE}</span>
       </h1>
-      <Eyebrow>Hi, I’m Jade</Eyebrow>
-      <p class="max-w-prose text-lg sm:text-xl">
+      <div data-hero style="--i:0" class="order-[-1]">
+        <Eyebrow>Hi, I’m Jade</Eyebrow>
+      </div>
+      <p data-hero style="--i:2" class="max-w-prose text-lg sm:text-xl">
         {HOME_INTRO}
       </p>
-      <div class="flex flex-col gap-3 sm:flex-row">
+      <div data-hero style="--i:3" class="flex flex-col gap-3 sm:flex-row">
         <ButtonLink
           href="/software"
           class={bigButtonClass}
@@ -246,7 +253,7 @@ const schema = {
         </ButtonLink>
       </div>
     </div>
-    <figure class="flex flex-col gap-3 lg:col-span-5">
+    <figure data-hero-photo class="flex flex-col gap-3 lg:col-span-5">
       <Image
         src={desertSelfie}
         alt="Jade in a cream cable-knit sweater, taking a selfie in the desert at dusk, with a gravel lot, a small white house and a palm tree behind him."
@@ -260,7 +267,7 @@ const schema = {
     </figure>
   </header>
 
-  <nav aria-label="On this page" class="border-y border-border py-4">
+  <nav data-reveal aria-label="On this page" class="border-y border-border py-4">
     <ul role="list" class="flex list-none flex-wrap gap-x-6 gap-y-2 p-0">
       {
         onThisPage.map((link) => (
@@ -281,7 +288,7 @@ const schema = {
     aria-labelledby="who-i-am"
     class:list={[sectionClass, 'grid scroll-mt-6 grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16']}
   >
-    <figure class="order-last flex flex-col gap-3 lg:order-first lg:col-span-5">
+    <figure data-reveal class="order-last flex flex-col gap-3 lg:order-first lg:col-span-5">
       <Image
         src={shootingCanon}
         alt="Jade smiling behind a Canon camera, taking a photo outdoors in a jacket with a fleece collar."
@@ -293,7 +300,7 @@ const schema = {
         Making videos since I was eight. Still usually behind a camera.
       </figcaption>
     </figure>
-    <div class="flex flex-col gap-6 lg:col-span-7">
+    <div data-reveal style="--i:1" class="flex flex-col gap-6 lg:col-span-7">
       <div class={headingGroupClass}>
         <h2 id="who-i-am" class={h2Class}>Who I am</h2>
         <Eyebrow>Born in Michigan, now in West Oakland</Eyebrow>
@@ -344,7 +351,7 @@ const schema = {
     aria-labelledby="what-i-do"
     class:list={[sectionClass, 'flex scroll-mt-6 flex-col gap-10 border-t border-border']}
   >
-    <div class={headingGroupClass}>
+    <div data-reveal class={headingGroupClass}>
       <h2 id="what-i-do" class={h2Class}>What I do</h2>
       <Eyebrow>Code and film, the same creative work</Eyebrow>
     </div>
@@ -352,9 +359,11 @@ const schema = {
          The card ids are the jump-link targets (#software, #video). -->
     <ul role="list" class="grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2 lg:gap-6">
       {
-        offers.map((offer) => (
+        offers.map((offer, i) => (
           <li
             id={offer.id}
+            data-reveal
+            style={`--i:${i}`}
             class="group relative flex scroll-mt-6 flex-col gap-3 rounded-2xl border border-border bg-card p-6 shadow-sm transition-[translate,box-shadow,border-color] duration-200 ease-out hover:border-muted-foreground hover:shadow-lg has-[a:focus-visible]:border-foreground motion-safe:hover:-translate-y-1 motion-reduce:transition-none lg:p-8"
           >
             <h3 class="text-balance text-2xl font-semibold tracking-tight lg:text-3xl">
@@ -387,14 +396,14 @@ const schema = {
     aria-labelledby="projects"
     class:list={[sectionClass, 'flex scroll-mt-6 flex-col gap-10']}
   >
-    <div class={headingGroupClass}>
+    <div data-reveal class={headingGroupClass}>
       <h2 id="projects" class={h2Class}>Projects and community</h2>
       <Eyebrow>What I build for fun</Eyebrow>
     </div>
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
       {
-        projectGroups.map((group) => (
-          <div class="flex flex-col gap-5 rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-8">
+        projectGroups.map((group, i) => (
+          <div data-reveal style={`--i:${i}`} class="flex flex-col gap-5 rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-8">
             <div class="flex flex-col gap-2">
               <h3 class="text-2xl font-semibold tracking-tight">{group.title}</h3>
               <p class="text-muted-foreground">{group.body}</p>
@@ -440,12 +449,12 @@ const schema = {
          of the Techletariats umbrella (Jade, 2026-12-05). Two equal cards
          under one "Just for fun" label. Each title link stretches over its
          card. Secondary links sit above that overlay (relative z-10). -->
-    <div class="flex flex-col gap-4">
+    <div data-reveal class="flex flex-col gap-4">
       <h3 id="just-for-fun" class="text-sm font-semibold tracking-wide text-muted-foreground">Just for fun</h3>
       <ul role="list" aria-labelledby="just-for-fun" class="grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-2">
         {
-          funProjects.map((project) => (
-            <li class="group relative flex flex-col gap-5 rounded-3xl border border-border bg-card p-5 shadow-sm transition-colors hover:border-muted-foreground has-[a:focus-visible]:border-foreground motion-reduce:transition-none sm:p-6">
+          funProjects.map((project, i) => (
+            <li data-reveal style={`--i:${i}`} class="group relative flex flex-col gap-5 rounded-3xl border border-border bg-card p-5 shadow-sm transition-colors hover:border-muted-foreground has-[a:focus-visible]:border-foreground motion-reduce:transition-none sm:p-6">
               <Image
                 src={project.image}
                 alt=""
@@ -482,7 +491,7 @@ const schema = {
         }
       </ul>
     </div>
-    <p>
+    <p data-reveal>
       <a href="/projects" class={textLinkClass} data-umami-event="home-projects-more" data-umami-event-group="all"
         >See all projects<span aria-hidden="true"> →</span></a
       >
@@ -490,6 +499,7 @@ const schema = {
   </section>
 
   <section
+    data-reveal
     aria-labelledby="get-in-touch"
     class:list={[panelClass, 'mb-16 grid scroll-mt-6 grid-cols-1 gap-10 lg:mb-24 lg:grid-cols-12 lg:gap-16']}
   >
@@ -602,4 +612,99 @@ const schema = {
       </div>
     </form>
   </section>
+
+  <script>
+    // Scroll reveals: add .is-in once, never remove. Hidden state only exists
+    // when this script ran (html.hm-js) and motion is allowed (see the CSS).
+    const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
+    const show = (el: Element) => el.classList.add('is-in');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(show);
+    } else {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            // Also reveal what is already above the viewport (anchor jumps).
+            if (e.isIntersecting || e.boundingClientRect.bottom < 0) {
+              show(e.target);
+              io.unobserve(e.target);
+            }
+          }
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -6% 0px' },
+      );
+      items.forEach((el) => io.observe(el));
+    }
+  </script>
 </Layout>
+
+<style is:global>
+  /* Calm, slow motion (Jade, 2026-12-08). Only under no-preference. */
+  @keyframes hm-rise {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+  }
+  @keyframes hm-photo {
+    from {
+      opacity: 0;
+      scale: 1.02;
+    }
+  }
+  @keyframes hm-breathe {
+    from {
+      opacity: 0.35;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  .hm-hero-glow {
+    position: relative;
+    isolation: isolate;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-hero] {
+      animation: hm-rise 900ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+      animation-delay: calc(var(--i, 0) * 110ms + 100ms);
+    }
+    [data-hero-photo] > img {
+      animation: hm-photo 1200ms cubic-bezier(0.22, 0.61, 0.36, 1) 250ms backwards;
+    }
+    [data-hero-photo] > figcaption {
+      animation: hm-rise 900ms cubic-bezier(0.22, 0.61, 0.36, 1) 700ms backwards;
+    }
+    .hm-hero-glow::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(
+        ellipse 60% 70% at 72% 45%,
+        color-mix(in oklab, var(--ui-accent) 10%, transparent),
+        transparent 70%
+      );
+      animation: hm-breathe 12s ease-in-out infinite alternate;
+    }
+    .hm-js [data-reveal]:not(.is-in) {
+      opacity: 0;
+    }
+    .hm-js [data-reveal].is-in {
+      animation: hm-rise 1000ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+      animation-delay: calc(var(--i, 0) * 120ms);
+    }
+  }
+  @media print {
+    [data-hero],
+    [data-hero-photo] > *,
+    [data-reveal] {
+      opacity: 1 !important;
+      animation: none !important;
+    }
+    .hm-hero-glow::before {
+      display: none;
+    }
+  }
+</style>
