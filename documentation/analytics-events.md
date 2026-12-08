@@ -178,8 +178,8 @@ All carry `chapter`, a chapter id from `src/components/about/story-timeline.astr
 
 `place` is `desktop` (top nav), `mobile` (phone menu) or `footer`.
 
-- `nav-software`: "Software" in the Services dropdown (desktop + phone menu), the hub at /software.
-- `nav-video`: "Video" in the Services dropdown (desktop + phone menu), the hub at /video.
+- `nav-software`: "Software" in the top nav (plain link, desktop + phone menu), the hub at /software.
+- `nav-video`: "Video" in the top nav (plain link, desktop + phone menu), the hub at /video.
 - `nav-projects`: the "Projects" link (top-level next to Services, the phone menu, and the footer's Other work), the page at /projects.
 - `nav-blog`: the "Blog" link (top-level next to About, the phone menu, and the footer's Other work).
 - `nav-real-example`: "See a Real Example" (no longer in the Services dropdown, Jade 2026-12-08: it is on the /software hub) and "A real example, idea to live" in the footer.

@@ -3,7 +3,7 @@ export interface NavLink {
   href: string;
   /** Umami event name for clicks (data-umami-event). See documentation/analytics-events.md. */
   umamiEvent?: string;
-  /** One line shown under the label in the Services dropdown and phone menu. */
+  /** Optional one-line description (unused in the top nav since 2026-12-08). */
   description?: string;
 }
 
@@ -58,27 +58,19 @@ export const resumeLink: NavLink = {
   href: 'https://docs.google.com/document/d/1u_Nt4nNpvNyrSYuzycSSUmB2mbTVSvcCB64o1D4Vkxg',
 };
 
-export const navGroups: NavGroup[] = [
-  {
-    label: 'Services',
-    // Two hubs, not seven pages (Jade, 2026-12-08). Each hub (/software,
-    // /video) helps visitors pick the right page. The old items are linked
-    // from the hubs and the footer's Other work.
-    items: [
-      {
-        label: 'Software',
-        href: '/software',
-        description: 'Engineering, AI workflows and getting hours back',
-        umamiEvent: 'nav-software',
-      },
-      {
-        label: 'Video',
-        href: '/video',
-        description: 'Content, product videos and partnerships',
-        umamiEvent: 'nav-video',
-      },
-    ],
-  },
+// Software and Video are plain top-level links, no Services dropdown
+// (Jade, 2026-12-08). Each hub (/software, /video) helps visitors pick the
+// right page; the old service pages are linked from the hubs and the footer.
+export const softwareLink: NavLink = { label: 'Software', href: '/software', umamiEvent: 'nav-software' };
+export const videoLink: NavLink = { label: 'Video', href: '/video', umamiEvent: 'nav-video' };
+
+// The top nav, in order. Every item is one page (no dropdowns).
+export const primaryNavLinks: NavLink[] = [
+  softwareLink,
+  videoLink,
+  projectsLink,
+  aboutLink,
+  blogLink,
 ];
 
 // Contact and Connect left the top nav (Jade, 2026-12-08). They live in the
@@ -114,7 +106,7 @@ export const connectGroup: NavGroup = {
 };
 
 // Every group, nav or not, for lookups by label.
-export const linkGroups: NavGroup[] = [...navGroups, contactGroup, connectGroup];
+export const linkGroups: NavGroup[] = [contactGroup, connectGroup];
 
 export function isExternalNavLink(href: string): boolean {
   return href.startsWith('http');

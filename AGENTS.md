@@ -103,7 +103,7 @@ src/
                            I've built?" card and the homepage's "See all projects" link point here. Share image og/projects.html.
                            Game repos are private: games link to live sites only. Umami nav-projects, projects-*
     community.astro      → Techletariats, Communalists, Fedbook (same cards as games)
-    software.astro, video.astro → service hubs (Jade, 2026-12-08): the Services dropdown is just Software and Video. /software also carries the "Software engineer since 2008" panel (moved from the homepage; short version, full résumé at /software-engineering).
+    software.astro, video.astro → service hubs (Jade, 2026-12-08): Software and Video are plain top-nav links (no Services dropdown). /software also carries the "Software engineer since 2008" panel (moved from the homepage; short version, full résumé at /software-engineering).
                            Each hub has a short intro and a "What are you looking for?" card chooser (components/hub/hub-card.astro)
                            pointing at the offer pages. One-liners come from the target pages: no new claims. Umami nav-software,
                            nav-video, hub-card-*. No visible breadcrumb pattern exists on the service pages (only JSON-LD), so no back links yet.
