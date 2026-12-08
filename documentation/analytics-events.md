@@ -13,7 +13,7 @@ Umami only records visits on `jadeallencook.com` and `www.jadeallencook.com` (th
 ## Naming
 
 - Lowercase kebab-case: `<page>-<thing>-<action>`.
-- Page prefix: `acey-` for the Acey-Deucey app pages under `/games/acey-deucey/`, `devteams-` for `/ai-for-dev-teams`, `realex-` for `/ai-for-dev-teams/real-example`, `se-` for `/software-engineering`, `about-` for `/about`, `brands-` for `/brand-partnerships`, `startup-` for `/content-creation-for-startups`, `home-` for `/`, `timeback-` for `/time-back`.
+- Page prefix: `acey-` for the Acey-Deucey app pages under `/games/acey-deucey/`, `devteams-` for `/ai-for-dev-teams`, `realex-` for `/ai-for-dev-teams/real-example`, `se-` for `/software-engineering`, `about-` for `/about`, `brands-` for `/brand-partnerships`, `startup-` for `/content-creation-for-startups`, `sbcontent-` for `/content-for-small-businesses`, `home-` for `/`, `timeback-` for `/time-back`.
 - Property keys are lowercase single words (`step`, `chapter`, `filter`, `slider`, `question`, `place`, `pr`, `state`).
 
 ## /ai-for-dev-teams
@@ -60,7 +60,7 @@ Page prefix: `home-`. The homepage is a hub about Jade (2026-12-05); most events
 - `home-about-link`: a link to `/about`. `place` is `hero` ("Get to know me") or `who-i-am` ("The longer story, on my About page").
 - `home-cta-work`: "Ways to work together" in the hero (jumps to `#work-with-me`).
 - `home-skill-link`: a link on a What I do card. `skill` is `analytics`, `products`, `branding`, `accessibility`, `shipping` or `agentic`.
-- `home-path-link`: a Ways to work together card. `path` is `dev-teams`, `small-business`, `software-engineering`, `startups` or `brands`.
+- `home-path-link`: a Ways to work together card. `path` is `dev-teams`, `small-business`, `software-engineering`, `smallbiz-content`, `startups` or `brands`.
 - `home-career-link`: "See my experience and résumé" (to `/software-engineering`).
 - `home-project-link`: a game or community project (its own site). `project` is `lets-shoot-dice`, `acey-deucey`, `thirty-one`, `cup-tac-toe`, `techletariats`, `communalists`, `fedbook`, `yogi-fm`, `gdoc` (gdoc.dev) or `gdoc-github` (the gdoc.js card's GitHub link).
 - `home-projects-more`: "See all games" or "See the community tools". `group` is `games` or `community`.
@@ -170,6 +170,7 @@ All carry `chapter`, a chapter id from `src/components/about/story-timeline.astr
 
 - `nav-blog`: the "Blog" link (top-level next to About, the phone menu, and the footer's Other work).
 - `nav-real-example`: "See a Real Example" in the Services dropdown (desktop + phone menu) and "A real example, idea to live" in the footer.
+- `nav-smallbiz-content`: "Content for Small Businesses" in the Services dropdown (desktop + phone menu) and "Videos for small businesses" in the footer's Other work.
 - `nav-startup-videos`: "Product Videos for Startups" in the Services dropdown (desktop + phone menu).
 - `nav-brand-partnerships`: "Brand Partnerships" in the Services dropdown (desktop + phone menu).
 
@@ -211,3 +212,16 @@ Other nav links don't send events; add `umamiEvent` to a `NavLink` in `src/compo
 - `startup-email`: the email address in the closing panel (mailto, subject "Startup video").
 - `startup-cta-footer`: "Book a free 30-minute chat" in the closing panel.
 - `startup-faq-open`: an FAQ item opened (not closed). `question` is the FAQ id (`cost`, `review`, `camera`, `sponsored`).
+
+## /content-for-small-businesses
+
+- `sbcontent-cta-nav`: "Free 30-min call" in the top nav (desktop and mobile menu). Opens the "Educational content: free 30-minute chat" Calendly event.
+- `sbcontent-cta-hero`: "Book a free 30-minute call" in the hero (same Calendly).
+- `sbcontent-cta-process`: "See how it works" in the hero (jumps to #how-it-works).
+- `sbcontent-video`: one of Jade's own videos in What works, opened on YouTube. `video` is the YouTube video ID.
+- `sbcontent-story-video`: the "How I got started in filmmaking" link in Work you can watch.
+- `sbcontent-client-video`: a client video card opened on YouTube. `video` is the YouTube video ID.
+- `sbcontent-client-playlist`: "See more client videos" (the client playlist on YouTube).
+- `sbcontent-email`: the email address in the closing panel (mailto, subject "Content for my business").
+- `sbcontent-cta-footer`: "Book a free 30-minute call" in the closing panel.
+- `sbcontent-faq-open`: an FAQ item opened (not closed). `question` is the FAQ id (`freeze`, `how-many`, `posting`, `equipment`, `dont-like`).
