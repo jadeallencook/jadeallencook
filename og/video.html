@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- Source for src/assets/og/video.jpg (link preview for /video, the video hub).
+     Re-render from the repo root after changing the page's questions:
+     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --allow-file-access-from-files --screenshot=og/video.png "file://$PWD/og/video.html" && sips -s format jpeg -s formatOptions 86 og/video.png --out src/assets/og/video.jpg && rm og/video.png -->
+<meta charset="utf-8" />
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #0b0f11; color: #fff; font-family: system-ui, sans-serif; position: relative; }
+  body::before { content: ''; position: absolute; right: -240px; top: -280px; width: 880px; height: 880px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 120, 190, 0.30), rgba(0, 89, 138, 0) 100%); }
+  .text { position: absolute; left: 72px; top: 68px; bottom: 60px; width: 470px; display: flex; flex-direction: column; }
+  .eyebrow { font-size: 24px; font-weight: 600; color: #8fd0f5; margin-bottom: 18px; }
+  h1 { font-size: 72px; line-height: 1.02; font-weight: 800; letter-spacing: -0.035em; }
+  .by { margin-top: auto; display: flex; align-items: center; gap: 16px; font-size: 26px; }
+  .by b { font-weight: 700; }
+  .by span { color: #b4bcc4; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: #5b6770; }
+  .list { position: absolute; right: 60px; top: 68px; width: 540px; }
+  .ask { font-size: 24px; font-weight: 600; color: #b4bcc4; margin-bottom: 16px; }
+  .opt { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 14px; padding: 22px 26px; border-radius: 20px; background: #161d21; border: 1px solid #2a3236; font-size: 27px; line-height: 1.2; font-weight: 700; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4); }
+  .opt i { font-style: normal; color: #38bdf8; font-size: 30px; }
+</style>
+<div class="text">
+  <p class="eyebrow">Tutorials, reviews and walkthroughs</p>
+  <h1>Video is how I explain things.</h1>
+  <p class="by"><b>Jade Allen Cook</b><i class="dot"></i><span>jadeallencook.com</span></p>
+</div>
+<div class="list">
+  <p class="ask">What are you looking for?</p>
+  <div class="opt"><span>Small business that wants regular content?</span><i>&rarr;</i></div><div class="opt"><span>Startup that needs a product video?</span><i>&rarr;</i></div><div class="opt"><span>Brand looking for a creator partnership?</span><i>&rarr;</i></div><div class="opt"><span>Just want to watch?</span><i>&rarr;</i></div>
+</div>

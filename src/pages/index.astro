@@ -12,21 +12,15 @@
 // The small-business offer that used to live here (pain points, business
 // types, how it works, Why me, FAQ + FAQPage JSON-LD, contact form) moved to
 // /time-back. Umami events (home-*): documentation/analytics-events.md.
-import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
+import { HOME_HEADLINE, HOME_SUBLINE, HOME_INTRO } from '../lib/positioning';
 import {
   ArrowRightIcon,
   ButterflyIcon,
-  ChartLineUpIcon,
   FacebookLogoIcon,
-  FlowArrowIcon,
   GithubLogoIcon,
   InstagramLogoIcon,
   LinkedinLogoIcon,
-  PackageIcon,
-  PaletteIcon,
-  PersonArmsSpreadIcon,
-  RocketLaunchIcon,
   ThreadsLogoIcon,
   TumblrLogoIcon,
   XLogoIcon,
@@ -35,19 +29,19 @@ import {
 import desertSelfie from '../assets/jade-allen-cook-selfie-joshua-tree-desert.png';
 import communalistsImage from '../assets/community/communalists.jpg';
 import fedbookImage from '../assets/community/fedbook.jpg';
-import techletariatsImage from '../assets/community/techletariats.jpg';
 import gdocImage from '../assets/community/gdoc.jpg';
 import yogiFmImage from '../assets/community/yogi-fm.jpg';
-import aceyDeuceyImage from '../assets/games/acey-deucey.jpg';
 import cupTacToeImage from '../assets/games/cup-tac-toe.png';
-import letsShootDiceImage from '../assets/games/lets-shoot-dice.jpg';
 import thirtyOneImage from '../assets/games/thirty-one.jpg';
+import techletariatsImage from '../assets/community/techletariats.jpg';
+import aceyDeuceyImage from '../assets/games/acey-deucey.jpg';
+import letsShootDiceImage from '../assets/games/lets-shoot-dice.jpg';
 import shootingCanon from '../assets/jade-shooting-canon-70d.jpg';
 import advancedJavaScript from '../assets/youtube-advanced-javascript.jpg';
 import shareImage from '../assets/og/home.jpg';
 import ButtonLink from '../components/button-link.astro';
 import Eyebrow from '../components/eyebrow.astro';
-import { consultingCall, consultingCallNav, navGroups } from '../components/nav-links';
+import { consultingCall, consultingCallNav, linkGroups } from '../components/nav-links';
 import { buttonVariants } from '../components/ui/button';
 import Layout from '../layouts/default-layout.astro';
 import { canonicalUrl, personId, websiteId } from '../lib/structured-data';
@@ -97,11 +91,9 @@ const funProjects = [
 
 const onThisPage = [
   { label: 'Who I am', href: '#who-i-am' },
-  { label: 'What I do', href: '#what-i-do' },
-  { label: 'Work with me', href: '#work-with-me' },
-  { label: 'Career', href: '#career' },
+  { label: 'Software', href: '#software' },
+  { label: 'Video', href: '#video' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Blog', href: '#blog' },
   { label: 'Get in touch', href: '#get-in-touch' },
 ];
 
@@ -112,113 +104,23 @@ const quickFacts = [
   { term: 'Shared', detail: '600+ videos, 130+ projects' },
 ];
 
-// What I do, in the order of the throughline: from analytics down to code,
-// with agentic workflows as one piece. `id` is the Umami `skill` property.
-const skills = [
+// What I do: two cards, one per hub (Jade, 2026-12-08). Code and film are the
+// same creative work. `id` is the anchor in the jump links and the Umami
+// `offer` property.
+const offers = [
   {
-    id: 'analytics',
-    icon: ChartLineUpIcon,
-    title: 'Analytics',
-    body: 'Every interactive I built at the Deseret News shipped with analytics events. One of them tripled the time readers spent with the article. At Diib, I made a video for every analytics insight.',
-    link: { label: 'See where', href: '/software-engineering#experience' },
+    id: 'software',
+    title: 'Software',
+    body: 'I’ve been building apps and websites since 2008. I care how they feel to use as much as how they work.',
+    href: '/software',
+    action: 'See software work',
   },
   {
-    id: 'products',
-    icon: PackageIcon,
-    title: 'Building products',
-    body: 'Four games built from house rules, each on its own site. Communalists, for mutual aid groups. News Room, where Deseret News writers build their own charts and quizzes.',
-    link: { label: 'Play the games', href: '/games' },
-  },
-  {
-    id: 'branding',
-    icon: PaletteIcon,
-    title: 'Branding and design',
-    body: 'Brand work for companies and for myself: brand guidelines at Wysong and the Deseret News, design systems in Storybook at Precor and PlayStation, and my own channel, where one Short passed 4M+ views.',
-    link: { label: 'See my skills', href: '/software-engineering#skills' },
-  },
-  {
-    id: 'accessibility',
-    icon: PersonArmsSpreadIcon,
-    title: 'Accessibility',
-    body: 'Good design is accessible design. I led accessibility on PlayStation’s website to WCAG 2.2, and before I build anything, I picture someone with a different access need than mine.',
-    link: { label: 'How I check a page', href: '/software-engineering#accessibility' },
-  },
-  {
-    id: 'shipping',
-    icon: RocketLaunchIcon,
-    title: 'Shipping features',
-    body: 'On-device apps for Apple’s flagship product releases, the End of Year Wrap-Up on PlayStation’s website, and the frontend of an AI assistant used by thousands of employees.',
-    link: { label: 'See my experience', href: '/software-engineering#experience' },
-  },
-  {
-    id: 'agentic',
-    icon: FlowArrowIcon,
-    title: 'Agentic workflows',
-    body: 'I work with an AI partner every day, and I set up the same workflows for software teams. An idea in chat becomes a draft pull request, and a person approves every merge.',
-    link: { label: 'See a real example', href: '/ai-for-dev-teams/real-example' },
-  },
-];
-
-// Ways to work together. `id` is the Umami `path` property. The first two
-// get the wide cards.
-const paths = [
-  {
-    id: 'dev-teams',
-    audience: 'For software teams',
-    title: 'AI workflows for dev teams',
-    body: 'Your team already uses AI agents. I set up the workflows around them, with people approving every merge.',
-    href: '/ai-for-dev-teams',
-  },
-  {
-    id: 'small-business',
-    audience: 'For small businesses',
-    title: 'Get hours back every week',
-    body: 'An AI assistant and a few simple automations for follow-ups, scheduling and paperwork. You approve what goes out.',
-    href: '/time-back',
-  },
-  {
-    id: 'software-engineering',
-    audience: 'For recruiters and hiring managers',
-    title: 'Software engineering',
-    body: 'My résumé, experience and skills with proof. Frontend and accessibility are the specialty.',
-    href: '/software-engineering',
-  },
-  {
-    id: 'smallbiz-content',
-    audience: 'For small businesses',
-    title: 'Videos that teach',
-    body: 'I send 20 questions your customers already ask, film you answering them and edit a month of content.',
-    href: '/content-for-small-businesses',
-  },
-  {
-    id: 'startups',
-    audience: 'For startups',
-    title: 'Product videos',
-    body: 'Walkthroughs, honest reviews and short clips, made by an engineer who uses your product first.',
-    href: '/content-creation-for-startups',
-  },
-  {
-    id: 'brands',
-    audience: 'For brands',
-    title: 'Brand partnerships',
-    body: 'My media kit: audience numbers, clips, and what I will and won’t promote.',
-    href: '/brand-partnerships',
-  },
-];
-
-// Career highlights, worded as on /software-engineering (roles.ts).
-const career = [
-  {
-    name: 'Apple',
-    detail: 'On-device apps for flagship product releases, on the marketing communications team.',
-  },
-  {
-    name: 'Google Cloud',
-    detail: 'ML data-labeling tools, years before the public AI boom.',
-  },
-  {
-    name: 'PlayStation',
-    detail: 'Led accessibility on the website, working to WCAG 2.2.',
+    id: 'video',
+    title: 'Video',
+    body: 'I’ve always had a camera with me. I film real moments and edit them into stories people want to watch.',
+    href: '/video',
+    action: 'See video work',
   },
 ];
 
@@ -251,17 +153,6 @@ const projectGroups = [
   },
 ];
 
-// The three newest posts.
-const posts = (await getCollection('blog'))
-  .sort((a, b) => (b.data.pubDate?.getTime() ?? 0) - (a.data.pubDate?.getTime() ?? 0))
-  .slice(0, 3);
-const dateFormat = new Intl.DateTimeFormat('en-US', {
-  month: 'short',
-  day: 'numeric',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
-
 // The footer's Follow links (the Connect nav group), same order and URLs.
 const socialIcons = {
   LinkedIn: LinkedinLogoIcon,
@@ -274,7 +165,7 @@ const socialIcons = {
   Facebook: FacebookLogoIcon,
   Threads: ThreadsLogoIcon,
 } as const;
-const socialLinks = navGroups
+const socialLinks = linkGroups
   .find((group) => group.label === 'Connect')!
   .items.map((link) => ({
     ...link,
@@ -282,18 +173,18 @@ const socialLinks = navGroups
     network: link.label.toLowerCase(),
   }));
 const youtube = socialLinks.find((link) => link.label === 'YouTube')!;
-const emailLink = navGroups
+const emailLink = linkGroups
   .find((group) => group.label === 'Contact')!
   .items.find((link) => link.href.startsWith('mailto:'))!;
 
 const navCta = { ...consultingCallNav, umamiEvent: 'home-cta-nav' };
 
 const title = 'Jade Allen Cook';
-const fullTitle = 'Jade Allen Cook | Software Engineer, Agentic Workflows';
+const fullTitle = 'Jade Allen Cook | Software Engineer & Content Creator';
 const description =
-  'Software engineer since 2008. I build products and ship features, with an eye for branding, accessibility and analytics. Agentic workflows are one piece.';
+  'Software engineer and content creator. I build apps and websites people come back to, and make videos that feel real. Practical ideas, made beautiful.';
 const imageAlt =
-  'Jade Allen Cook. Software Engineer, Agentic Workflows for Software Teams. A selfie of Jade in a cream sweater in the desert at dusk, beside the things he works on: building products, shipping features, branding, accessibility, analytics and agentic workflows. Software engineer since 2008.';
+  'Jade Allen Cook. Practical ideas, made beautiful. Apps, videos, and the stories behind them. A selfie of Jade in a cream sweater in the desert at dusk. Software Engineer & Content Creator.';
 const pageUrl = canonicalUrl(Astro.url.pathname);
 const schema = {
   '@type': 'WebPage',
@@ -330,33 +221,28 @@ const schema = {
       <h1
         class="text-balance text-4xl font-extrabold tracking-tight sm:text-5xl xl:text-[4rem] xl:leading-[1.08]"
       >
-        I build software that looks good, works well, and helps people get where
-        they’re going.
+        {HOME_HEADLINE}
+        <span class="mt-3 block text-xl font-semibold tracking-tight text-muted-foreground sm:text-3xl xl:text-4xl">{HOME_SUBLINE}</span>
       </h1>
       <Eyebrow>Hi, I’m Jade</Eyebrow>
       <p class="max-w-prose text-lg sm:text-xl">
-        I’ve been doing this since 2008, with teams at Apple, Google Cloud and
-        PlayStation. Years of building tell me what to build, how to build it,
-        and which tools to reach for. These days that includes AI workflows that
-        help software teams ship. Have a look around and find what brought you
-        here.
+        {HOME_INTRO}
       </p>
       <div class="flex flex-col gap-3 sm:flex-row">
         <ButtonLink
-          href="/about"
+          href="/software"
           class={bigButtonClass}
-          data-umami-event="home-about-link"
-          data-umami-event-place="hero"
+          data-umami-event="home-hero-software"
         >
-          Get to know me
+          What I build
         </ButtonLink>
         <ButtonLink
-          href="#work-with-me"
+          href="/video"
           isSecondary
           class={bigButtonClass}
-          data-umami-event="home-cta-work"
+          data-umami-event="home-hero-video"
         >
-          Ways to work together
+          What I film
         </ButtonLink>
       </div>
     </div>
@@ -456,104 +342,37 @@ const schema = {
 
   <section
     aria-labelledby="what-i-do"
-    class:list={[sectionClass, 'grid scroll-mt-6 grid-cols-1 gap-10 border-t border-border lg:grid-cols-12 lg:gap-16']}
-  >
-    <div class="flex flex-col gap-6 self-start lg:top-8 lg:col-span-5 lg:[@media(min-height:50rem)]:sticky">
-      <div class={headingGroupClass}>
-        <h2 id="what-i-do" class={h2Class}>What I do</h2>
-        <Eyebrow>From analytics down to code I write by hand</Eyebrow>
-      </div>
-      <div class="flex max-w-prose flex-col gap-4 text-lg">
-        <p>
-          I’ve been doing this a long time. Since 2008 I’ve worked on every layer
-          of a product, from reading the analytics down to writing lines of code
-          by hand. That’s where I learned what to build, how to build it and
-          which tools fit the job.
-        </p>
-        <p>
-          Taste is a big part of it too. A product should look good and be
-          practical: people get things done quickly, the site converts, the
-          product brings in revenue, and it just works. Plenty of products look
-          amazing and still leave people stuck. My background is in design
-          systems, sites that convert traffic, working closely with designers,
-          and accessibility.
-        </p>
-        <p>
-          That judgment is why AI works so well for me. An agent moves fast, but
-          it builds whatever you point it at. Knowing where to point it is the
-          part I bring.
-        </p>
-      </div>
-    </div>
-    <ul
-      role="list"
-      class="grid list-none grid-cols-1 gap-4 self-start p-0 sm:grid-cols-2 lg:col-span-7 lg:gap-5"
-    >
-      {
-        skills.map((skill) => (
-          <li class="flex flex-col gap-3 rounded-2xl border border-border bg-card p-6 shadow-sm">
-            <div class="flex items-center gap-3">
-              <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-(--ui-accent) text-background">
-                <skill.icon aria-hidden="true" className="size-6" />
-              </span>
-              <h3 class="text-xl font-semibold tracking-tight">{skill.title}</h3>
-            </div>
-            <p class="text-muted-foreground">{skill.body}</p>
-            <p class="mt-auto pt-1">
-              <a
-                href={skill.link.href}
-                class={textLinkClass}
-                data-umami-event="home-skill-link"
-                data-umami-event-skill={skill.id}
-              >
-                {skill.link.label}
-                <span class="sr-only">: {skill.title}</span>
-                <span aria-hidden="true"> →</span>
-              </a>
-            </p>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <section
-    aria-labelledby="work-with-me"
     class:list={[sectionClass, 'flex scroll-mt-6 flex-col gap-10 border-t border-border']}
   >
     <div class={headingGroupClass}>
-      <h2 id="work-with-me" class={h2Class}>Ways to work together</h2>
-      <Eyebrow>Pick the one that fits, and dive in</Eyebrow>
+      <h2 id="what-i-do" class={h2Class}>What I do</h2>
+      <Eyebrow>Code and film, the same creative work</Eyebrow>
     </div>
-    <!-- Each card is one link: the heading's <a> stretches over the card. -->
-    <ul role="list" class="grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-12 lg:gap-6">
+    <!-- Each card is one link: the heading's <a> stretches over the card.
+         The card ids are the jump-link targets (#software, #video). -->
+    <ul role="list" class="grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2 lg:gap-6">
       {
-        paths.map((path, i) => (
+        offers.map((offer) => (
           <li
-            class:list={[
-              'group relative flex flex-col gap-3 rounded-2xl border border-border bg-card p-6 shadow-sm transition-[translate,box-shadow,border-color] duration-200 ease-out hover:border-muted-foreground hover:shadow-lg has-[a:focus-visible]:border-foreground motion-safe:hover:-translate-y-1 motion-reduce:transition-none lg:p-8',
-              i < 2 ? 'lg:col-span-6' : 'lg:col-span-6 xl:col-span-3',
-            ]}
+            id={offer.id}
+            class="group relative flex scroll-mt-6 flex-col gap-3 rounded-2xl border border-border bg-card p-6 shadow-sm transition-[translate,box-shadow,border-color] duration-200 ease-out hover:border-muted-foreground hover:shadow-lg has-[a:focus-visible]:border-foreground motion-safe:hover:-translate-y-1 motion-reduce:transition-none lg:p-8"
           >
-            <h3 class="text-xl font-semibold tracking-tight text-balance lg:text-2xl">
+            <h3 class="text-balance text-2xl font-semibold tracking-tight lg:text-3xl">
               <a
-                href={path.href}
-                data-umami-event="home-path-link"
-                data-umami-event-path={path.id}
+                href={offer.href}
+                data-umami-event="home-offer-link"
+                data-umami-event-offer={offer.id}
                 class="rounded-sm after:absolute after:inset-0 after:rounded-2xl after:content-['']"
               >
-                {path.title}
+                {offer.title}
               </a>
             </h3>
-            <p class="order-first text-sm font-semibold tracking-wide text-muted-foreground">
-              {path.audience}
-            </p>
-            <p class="text-muted-foreground">{path.body}</p>
+            <p class="max-w-prose text-lg text-muted-foreground">{offer.body}</p>
             <span
               aria-hidden="true"
               class="mt-auto inline-flex items-center gap-1.5 pt-2 font-semibold text-(--ui-accent)"
             >
-              Take a look
+              {offer.action}
               <ArrowRightIcon
                 className="size-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1 motion-reduce:transition-none"
               />
@@ -565,57 +384,12 @@ const schema = {
   </section>
 
   <section
-    aria-labelledby="career"
-    class:list={[panelClass, 'grid scroll-mt-6 grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16']}
-  >
-    <div class="flex flex-col gap-4 lg:col-span-5">
-      <div class={headingGroupClass}>
-        <h2 id="career" class={h2Class}>Software engineer since 2008</h2>
-        <Eyebrow>Where I’ve worked</Eyebrow>
-      </div>
-      <p class="flex items-baseline gap-3">
-        <span class="text-7xl font-extrabold tracking-tight text-(--ui-accent) tabular-nums sm:text-8xl">15+</span>
-        <span class="text-xl font-semibold">years of software engineering</span>
-      </p>
-      <p class="max-w-prose text-lg">
-        Deep frontend experience, with accessibility running through all of it.
-      </p>
-    </div>
-    <div class="flex flex-col gap-6 lg:col-span-7">
-      <ul role="list" class="flex list-none flex-col p-0">
-        {
-          career.map((role) => (
-            <li class="grid grid-cols-1 gap-1 border-b border-border py-4 first:pt-0 sm:grid-cols-[10rem_1fr] sm:gap-6">
-              <span class="text-xl font-bold tracking-tight">{role.name}</span>
-              <span class="text-muted-foreground">{role.detail}</span>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="text-muted-foreground">
-        Plus CLEAR, Precor, the Deseret News, WaveOrtho, and an internal AI
-        assistant at a major enterprise software company.
-      </p>
-      <div>
-        <ButtonLink
-          href="/software-engineering"
-          isSecondary
-          class={bigButtonClass}
-          data-umami-event="home-career-link"
-        >
-          See my experience and résumé
-        </ButtonLink>
-      </div>
-    </div>
-  </section>
-
-  <section
     aria-labelledby="projects"
     class:list={[sectionClass, 'flex scroll-mt-6 flex-col gap-10']}
   >
     <div class={headingGroupClass}>
       <h2 id="projects" class={h2Class}>Projects and community</h2>
-      <Eyebrow>What I build when nobody’s asking</Eyebrow>
+      <Eyebrow>What I build for fun</Eyebrow>
     </div>
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
       {
@@ -708,87 +482,11 @@ const schema = {
         }
       </ul>
     </div>
-  </section>
-
-  <section
-    aria-labelledby="blog"
-    class:list={[sectionClass, 'flex scroll-mt-6 flex-col gap-10 border-t border-border']}
-  >
-    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-      <div class={headingGroupClass}>
-        <h2 id="blog" class={h2Class}>Latest from the blog</h2>
-        <Eyebrow>Writing and video</Eyebrow>
-      </div>
-      <p>
-        <a href="/blog" class={textLinkClass} data-umami-event="home-blog-all"
-          >All posts<span aria-hidden="true"> →</span></a
-        >
-      </p>
-    </div>
-    <ul role="list" class="grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:gap-6 xl:grid-cols-4">
-      {
-        posts.map((post) => (
-          <li class="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-[box-shadow,border-color] hover:border-muted-foreground hover:shadow-lg has-[a:focus-visible]:border-foreground motion-reduce:transition-none">
-            {post.data.image && (
-              <Image
-                src={post.data.image}
-                alt=""
-                width={640}
-                class="aspect-[1200/630] h-auto w-full border-b border-border object-cover"
-              />
-            )}
-            <div class="flex flex-1 flex-col gap-2 p-5">
-              <h3 class="text-lg leading-snug font-semibold tracking-tight text-balance">
-                <a
-                  href={`/blog/${post.id}`}
-                  data-umami-event="home-blog-post"
-                  data-umami-event-post={post.id}
-                  class="underline underline-offset-4 after:absolute after:inset-0 after:content-['']"
-                >
-                  {post.data.title}
-                </a>
-              </h3>
-              {post.data.pubDate && (
-                <p class="order-first text-sm text-muted-foreground">
-                  <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>
-                    {dateFormat.format(post.data.pubDate)}
-                  </time>
-                </p>
-              )}
-              <p class="text-sm text-muted-foreground">{post.data.description}</p>
-            </div>
-          </li>
-        ))
-      }
-      <li class="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-[box-shadow,border-color] hover:border-muted-foreground hover:shadow-lg has-[a:focus-visible]:border-foreground motion-reduce:transition-none">
-        <Image
-          src={advancedJavaScript}
-          alt=""
-          width={640}
-          class="aspect-[1200/630] h-auto w-full border-b border-border object-cover"
-        />
-        <div class="flex flex-1 flex-col gap-2 p-5">
-          <h3 class="text-lg leading-snug font-semibold tracking-tight text-balance">
-            <a
-              href={youtube.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-umami-event="home-youtube"
-              class="underline underline-offset-4 after:absolute after:inset-0 after:content-['']"
-            >
-              600+ videos on YouTube<span class="sr-only"> (opens in a new tab)</span>
-            </a>
-          </h3>
-          <p class="order-first flex items-center gap-1.5 text-sm text-muted-foreground">
-            <YoutubeLogoIcon aria-hidden="true" className="size-4" /> Video
-          </p>
-          <p class="text-sm text-muted-foreground">
-            From JavaScript lessons to swans and skateboard chairs. My coding
-            tutorials alone have 165K+ views.
-          </p>
-        </div>
-      </li>
-    </ul>
+    <p>
+      <a href="/projects" class={textLinkClass} data-umami-event="home-projects-more" data-umami-event-group="all"
+        >See all projects<span aria-hidden="true"> →</span></a
+      >
+    </p>
   </section>
 
   <section

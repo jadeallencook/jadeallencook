@@ -39,7 +39,7 @@ import { outsidePhotos, photoImage } from '../components/about/outside-photos';
 import StoryTimeline from '../components/about/story-timeline.astro';
 import ButtonLink from '../components/button-link.astro';
 import Eyebrow from '../components/eyebrow.astro';
-import { consultingCall, navGroups } from '../components/nav-links';
+import { consultingCall, linkGroups } from '../components/nav-links';
 import Layout from '../layouts/default-layout.astro';
 import { JOB_TITLE } from '../lib/positioning';
 import { canonicalUrl, profilePage } from '../lib/structured-data';
@@ -162,7 +162,7 @@ const socialDetails: Record<keyof typeof socialIcons, string> = {
   Facebook: 'Life updates, now and then.',
   Threads: 'Little finds, like that Berkeley book box.',
 };
-const socialLinks = navGroups
+const socialLinks = linkGroups
   .find((group) => group.label === 'Connect')!
   .items.map((link) => {
     const label = link.label as keyof typeof socialIcons;
@@ -173,7 +173,7 @@ const socialLinks = navGroups
       event: `about-social-${link.label.toLowerCase()}`,
     };
   });
-const emailLink = navGroups
+const emailLink = linkGroups
   .find((group) => group.label === 'Contact')!
   .items.find((link) => link.href.startsWith('mailto:'))!;
 

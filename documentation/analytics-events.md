@@ -57,20 +57,30 @@ All carry `step` (1 to 4).
 Page prefix: `home-`. The homepage is a hub about Jade (2026-12-05); most events are links out to other pages.
 
 - `home-cta-nav`: "Free 15-min call" in the top nav (desktop and mobile menu).
-- `home-about-link`: a link to `/about`. `place` is `hero` ("Get to know me") or `who-i-am` ("The longer story, on my About page").
-- `home-cta-work`: "Ways to work together" in the hero (jumps to `#work-with-me`).
-- `home-skill-link`: a link on a What I do card. `skill` is `analytics`, `products`, `branding`, `accessibility`, `shipping` or `agentic`.
-- `home-path-link`: a Ways to work together card. `path` is `dev-teams`, `small-business`, `software-engineering`, `smallbiz-content`, `startups` or `brands`.
-- `home-career-link`: "See my experience and résumé" (to `/software-engineering`).
-- `home-project-link`: a game or community project (its own site). `project` is `lets-shoot-dice`, `acey-deucey`, `thirty-one`, `cup-tac-toe`, `techletariats`, `communalists`, `fedbook`, `yogi-fm`, `gdoc` (gdoc.dev) or `gdoc-github` (the gdoc.js card's GitHub link).
-- `home-projects-more`: "See all games" or "See the community tools". `group` is `games` or `community`.
-- `home-blog-post`: a blog post card. `post` is the post's slug.
-- `home-blog-all`: "All posts" (to `/blog`).
+- `home-hero-software`: "What I build" in the hero (to `/software`).
+- `home-hero-video`: "What I film" in the hero (to `/video`).
+- `home-about-link`: "The longer story, on my About page" in Who I am (to `/about`). `place` is `who-i-am`. (`hero` was retired 2026-12-08 with "Get to know me".)
+- `home-offer-link`: a What I do card. `offer` is `software` or `video`.
+- `home-project-link`: a project (its own site). `project` is `lets-shoot-dice`, `acey-deucey`, `techletariats`, `communalists`, or, in the small "Just for fun" line, `yogi-fm` or `gdoc` (gdoc.dev).
+- `home-projects-more`: "See all games" or "See the community tools". `group` is `games`, `community` or `all` ("See all projects", to `/projects`).
 - `home-youtube`: the "600+ videos on YouTube" card.
 - `home-social`: a social link in "Let's talk." `network` is the Follow label, lowercased (`linkedin`, `github`, ...).
 - `home-cta-footer`: "Book a free 15-minute call" in the closing panel.
 - `home-cta-email`: "Or send me an email" in the closing panel (mailto).
 - `home-contact-submit`: "Send" on the homepage contact form (closing panel; FormSubmit, then /thanks).
+
+## /software
+
+See also "Service hubs" for the cards.
+
+- `software-career-link`: "See my experience and résumé" in the "Software engineer since 2008" panel (to `/software-engineering`). Moved from the homepage (`home-career-link`) 2026-12-08.
+
+## /projects
+
+Page prefix: `projects-`.
+
+- `projects-link`: a project card link. `project` is the id in `src/pages/projects.astro` (`lets-shoot-dice`, `acey-deucey`, `thirty-one`, `cup-tac-toe`, `techletariats`, `communalists`, `fedbook`, `gdoc`, `yogi-fm`). `kind` is `live` (its site) or `github` ("Code on GitHub").
+- `projects-more`: "About the games" or "About the community tools" in a group heading. `group` is `games` or `community`.
 
 ## /time-back
 
@@ -168,11 +178,14 @@ All carry `chapter`, a chapter id from `src/components/about/story-timeline.astr
 
 `place` is `desktop` (top nav), `mobile` (phone menu) or `footer`.
 
+- `nav-software`: the "All software →" row in the Software dropdown (desktop, `place` = `desktop-dropdown`) and phone menu (`mobile`), to the hub at /software. The Software button itself only opens the dropdown and sends nothing.
+- `nav-video`: the "All video →" row in the Video dropdown (desktop, `place` = `desktop-dropdown`) and phone menu (`mobile`), to the hub at /video. The Video button itself only opens the dropdown.
+- `nav-projects`: the "Projects" link (top-level, the phone menu, and the footer's Other work), the page at /projects.
 - `nav-blog`: the "Blog" link (top-level next to About, the phone menu, and the footer's Other work).
-- `nav-real-example`: "See a Real Example" in the Services dropdown (desktop + phone menu) and "A real example, idea to live" in the footer.
-- `nav-smallbiz-content`: "Content for Small Businesses" in the Services dropdown (desktop + phone menu) and "Videos for small businesses" in the footer's Other work.
-- `nav-startup-videos`: "Product Videos for Startups" in the Services dropdown (desktop + phone menu).
-- `nav-brand-partnerships`: "Brand Partnerships" in the Services dropdown (desktop + phone menu).
+- `nav-real-example`: "See a Real Example" (Software dropdown, desktop + phone menu; also on the /software hub).
+- `nav-smallbiz-content`: "Content for Small Businesses" (Video dropdown, desktop + phone menu).
+- `nav-startup-videos`: "Product Videos for Startups" (Video dropdown, desktop + phone menu).
+- `nav-brand-partnerships`: "Brand Partnerships" (Video dropdown, desktop + phone menu).
 
 Other nav links don't send events; add `umamiEvent` to a `NavLink` in `src/components/nav-links.ts` and the desktop dropdown, phone menu and footer pass it through.
 
@@ -228,3 +241,10 @@ Other nav links don't send events; add `umamiEvent` to a `NavLink` in `src/compo
 - `sbcontent-example-month`: a month button in the flower shop example. `month` is `1`, `3` or `6`.
 - `sbcontent-example-repeat`: "Repeat" at the end of Week 2 (back to Week 0, next month).
 - `sbcontent-faq-open`: an FAQ item opened (not closed). `question` is the FAQ id (`freeze`, `how-many`, `posting`, `equipment`, `dont-like`).
+
+## Service hubs: /software and /video
+
+Each card's link carries `hub` (`software` or `video`) and `card` (the card id).
+
+- `hub-card-link`: a card's main link.
+- `hub-card-secondary`: a card's second link (the real example, Community, YouTube).

@@ -18,7 +18,7 @@ import randyLeeShoot from '../assets/randy-lee-shoot.jpeg';
 import shareImage from '../assets/og/content-creation-for-startups.jpg';
 import ButtonLink from '../components/button-link.astro';
 import Eyebrow from '../components/eyebrow.astro';
-import { navGroups, primaryCtas } from '../components/nav-links';
+import { linkGroups, primaryCtas } from '../components/nav-links';
 import Layout from '../layouts/default-layout.astro';
 import {
   breadcrumbList,
@@ -34,7 +34,7 @@ const chatHref = primaryCtas.contentShoot.href;
 const chatLabel = 'Book a free 30-minute chat';
 
 // The site's one contact address (Contact nav group), with a subject line.
-const emailAddress = navGroups
+const emailAddress = linkGroups
   .find((group) => group.label === 'Contact')!
   .items.find((item) => item.href.startsWith('mailto:'))!
   .href.replace('mailto:', '');

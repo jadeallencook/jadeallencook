@@ -7,59 +7,61 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from './ui/navigation-menu';
-import { aboutLink, blogLink, isExternalNavLink, navGroups } from './nav-links';
+import { primaryNavLinks } from './nav-links';
 
+// Software and Video: the whole button is the dropdown trigger; the first row,
+// "All software ->" / "All video ->", goes to the hub. Jade (2026-12-08) found a
+// split link + chevron confusing. Projects, About and Blog stay plain links.
 export function DesktopNavMenu() {
   return (
     <NavigationMenu>
       <NavigationMenuList>
-        {navGroups.map((group) => (
-          <NavigationMenuItem key={group.label}>
-            <NavigationMenuTrigger>{group.label}</NavigationMenuTrigger>
-            <NavigationMenuContent>
-              {/* One item per line, each on a single line (Jade, 2026-12-04). */}
-              <ul className="flex w-max min-w-56 flex-col gap-1">
-                {group.items.map((item) => (
-                  <li key={item.href}>
+        {primaryNavLinks.map((link) =>
+          link.children ? (
+            <NavigationMenuItem key={link.href}>
+              <NavigationMenuTrigger>{link.label}</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <ul className="flex w-max min-w-56 flex-col gap-1">
+                  <li>
                     <NavigationMenuLink
-                      href={item.href}
+                      href={link.href}
                       closeOnClick
-                      data-umami-event={item.umamiEvent}
-                      data-umami-event-place={item.umamiEvent ? 'desktop' : undefined}
-                      target={isExternalNavLink(item.href) ? '_blank' : undefined}
-                      rel={
-                        isExternalNavLink(item.href)
-                          ? 'noopener noreferrer'
-                          : undefined
-                      }
+                      data-umami-event={link.umamiEvent}
+                      data-umami-event-place="desktop-dropdown"
                     >
-                      <span className="whitespace-nowrap">{item.label}</span>
+                      <span className="whitespace-nowrap font-medium">
+                        All {link.label.toLowerCase()} <span aria-hidden="true">→</span>
+                      </span>
                     </NavigationMenuLink>
                   </li>
-                ))}
-              </ul>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-        ))}
-        {/* Plain links, not dropdowns: About and Blog are one page each. */}
-        <NavigationMenuItem>
-          <NavigationMenuLink
-            href={aboutLink.href}
-            className={navigationMenuTriggerStyle()}
-          >
-            {aboutLink.label}
-          </NavigationMenuLink>
-        </NavigationMenuItem>
-        <NavigationMenuItem>
-          <NavigationMenuLink
-            href={blogLink.href}
-            className={navigationMenuTriggerStyle()}
-            data-umami-event={blogLink.umamiEvent}
-            data-umami-event-place="desktop"
-          >
-            {blogLink.label}
-          </NavigationMenuLink>
-        </NavigationMenuItem>
+                  {link.children.map((item) => (
+                    <li key={item.href}>
+                      <NavigationMenuLink
+                        href={item.href}
+                        closeOnClick
+                        data-umami-event={item.umamiEvent}
+                        data-umami-event-place="desktop"
+                      >
+                        <span className="whitespace-nowrap font-medium">{item.label}</span>
+                      </NavigationMenuLink>
+                    </li>
+                  ))}
+                </ul>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+          ) : (
+            <NavigationMenuItem key={link.href}>
+              <NavigationMenuLink
+                href={link.href}
+                className={navigationMenuTriggerStyle()}
+                data-umami-event={link.umamiEvent}
+                data-umami-event-place={link.umamiEvent ? 'desktop' : undefined}
+              >
+                {link.label}
+              </NavigationMenuLink>
+            </NavigationMenuItem>
+          ),
+        )}
       </NavigationMenuList>
     </NavigationMenu>
   );

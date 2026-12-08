@@ -1,0 +1,225 @@
+---
+// /projects: everything Jade has built, in one place (Jade, 2026-12-08). The
+// top nav's "Projects" link and the homepage's "See all projects" point here.
+// One-liners come from /games, /community, the homepage and each project's
+// own site and repo. Don't add claims that aren't there (no stats beyond
+// gdoc.js's "400+ stars" from gdoc.dev/history). The game repos are private,
+// so games only link to their live sites. Share image source: og/projects.html.
+import aceyDeucey from '../assets/games/acey-deucey.jpg';
+import communalists from '../assets/community/communalists.jpg';
+import cupTacToe from '../assets/games/cup-tac-toe.png';
+import fedbook from '../assets/community/fedbook.jpg';
+import gdoc from '../assets/community/gdoc.jpg';
+import letsShootDice from '../assets/games/lets-shoot-dice.jpg';
+import techletariats from '../assets/community/techletariats.jpg';
+import thirtyOne from '../assets/games/thirty-one.jpg';
+import yogiFm from '../assets/community/yogi-fm.jpg';
+import share from '../assets/og/projects.jpg';
+import Header from '../components/header.astro';
+import ProjectCard from '../components/project-card.astro';
+import SectionSpacer from '../components/section-spacer.astro';
+import Layout from '../layouts/default-layout.astro';
+import { breadcrumbList, canonicalUrl, personId } from '../lib/structured-data';
+
+const title = 'Projects: Games, Community Tools and Open Source';
+const description =
+  'Everything Jade Allen Cook has built on his own time: four games, free tools for mutual aid and accountability, and open-source projects like gdoc.js and Yogi FM.';
+const imageAlt =
+  'Projects by Jade Allen Cook. Games, community tools, and open source and tools, nine projects in all.';
+
+const groups = [
+  {
+    id: 'games',
+    heading: 'Games',
+    intro: 'Free dice, card and board games to play on your phone. Most started as somebody’s house rules.',
+    more: { label: 'About the games', href: '/games' },
+    action: 'Play',
+    cols: 'xl:grid-cols-4',
+    projects: [
+      {
+        id: 'lets-shoot-dice',
+        name: "Let's Shoot Dice",
+        href: 'https://www.letsshootdice.com/',
+        image: letsShootDice,
+        tag: 'Dice game',
+        type: 'VideoGame',
+        body: "Street dice on an Oakland sidewalk. Start with Lil Dad for a dollar and work your way up to Yona's $100 table.",
+      },
+      {
+        id: 'acey-deucey',
+        name: 'Acey-Deucey',
+        href: 'https://www.aceydeuceybackgammon.com/',
+        image: aceyDeucey,
+        tag: 'Board game',
+        type: 'VideoGame',
+        body: "Backgammon where every piece starts off the board. Pull up a chair in Minnow Mike's garage and play for a buck.",
+      },
+      {
+        id: 'thirty-one',
+        name: 'Thirty-One',
+        href: 'https://www.thirtyonecardgame.com/',
+        image: thirtyOne,
+        tag: 'Card game',
+        type: 'VideoGame',
+        body: 'Draw, knock, and chase 31 in one suit. Rosie plays it safe, Duke comes right at you, and Jinx is probably bluffing.',
+      },
+      {
+        id: 'cup-tac-toe',
+        name: 'Cup-Tac-Toe',
+        href: 'https://www.cuptactoe.com/',
+        image: cupTacToe,
+        tag: 'Strategy game',
+        type: 'VideoGame',
+        body: 'Tic-tac-toe where bigger cups cover smaller ones. Send a friend a link to play live, or take on the computer.',
+      },
+    ],
+  },
+  {
+    id: 'community',
+    heading: 'Community tools',
+    intro: 'Free, open-source tools for mutual aid and accountability, built with friends.',
+    more: { label: 'About the community tools', href: '/community' },
+    action: 'Visit',
+    cols: 'xl:grid-cols-3',
+    projects: [
+      {
+        id: 'techletariats',
+        name: 'Techletariats',
+        href: 'https://techletariats.com/',
+        github: 'https://github.com/techletariats/techletariats',
+        image: techletariats,
+        tag: 'A collective',
+        type: 'Organization',
+        body: 'A collective of technologists, creators, and neighbors. We teach tech skills, help mutual aid groups for free, and take on paid work to keep it all going.',
+      },
+      {
+        id: 'communalists',
+        name: 'Communalists',
+        href: 'https://communalists.com/',
+        github: 'https://github.com/techletariats/communalists',
+        image: communalists,
+        tag: 'Mutual aid',
+        type: 'WebApplication',
+        body: 'Tools for mutual aid networks to organize, share, and take care of each other: requests, a lending library, and calendars, in four languages.',
+      },
+      {
+        id: 'fedbook',
+        name: 'Fedbook',
+        href: 'https://www.fedbook.org/',
+        github: 'https://github.com/techletariats/fedbook',
+        image: fedbook,
+        tag: 'Accountability',
+        type: 'WebSite',
+        body: 'An accountability index of police and other government employees. Every profile links to the news, video, and records it comes from.',
+      },
+    ],
+  },
+  {
+    id: 'open-source',
+    heading: 'Open source and tools',
+    intro: 'Side projects I keep coming back to.',
+    action: 'Visit',
+    cols: 'xl:grid-cols-3',
+    projects: [
+      {
+        id: 'gdoc',
+        name: 'gdoc.js',
+        href: 'https://www.gdoc.dev',
+        github: 'https://github.com/jadeallencook/gdoc-js',
+        image: gdoc,
+        tag: 'Google Sheets as a CMS',
+        type: 'SoftwareSourceCode',
+        body: 'I built gDoc.js in 2016 so a Google Sheet could run a website’s content. It picked up 400+ stars on GitHub, and now it’s back as v2.',
+      },
+      {
+        id: 'yogi-fm',
+        name: 'Yogi FM',
+        href: 'https://yogifm.com/',
+        github: 'https://github.com/jadeallencook/yogi-fm',
+        image: yogiFm,
+        tag: 'Lectures and music',
+        type: 'WebSite',
+        body: 'A side project I’ve kept going since 2018. Press play on lectures from Alan Watts, Ram Dass, Krishnamurti and more, over background music you pick: jazz, lofi, sitar, ambient.',
+      },
+    ],
+  },
+];
+
+const pageUrl = canonicalUrl(Astro.url.pathname);
+const all = groups.flatMap((group) => group.projects);
+const schema = [
+  {
+    '@type': 'CollectionPage',
+    '@id': `${pageUrl}#page`,
+    url: pageUrl,
+    name: title,
+    description,
+    inLanguage: 'en-US',
+    about: { '@id': personId },
+    breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: all.map(({ name, href, type }, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: { '@type': type, name, url: href, author: { '@id': personId } },
+      })),
+    },
+  },
+  breadcrumbList(pageUrl, [{ name: 'Projects', url: pageUrl }]),
+];
+---
+
+<Layout
+  title={title}
+  socialTitle="Projects, by Jade Allen Cook"
+  description={description}
+  image={share}
+  imageAlt={imageAlt}
+  schema={schema}
+>
+  <Header
+    heading="Things I’ve built."
+    eyebrow="Games, tools for neighbors, and side projects"
+  >
+    <p class="max-w-prose text-lg">
+      This is what I build for fun. Most of it started with a
+      friend, a problem, or a page of house rules. Have a look around.
+    </p>
+  </Header>
+
+  {
+    groups.map((group) => (
+      <SectionSpacer />
+      <section aria-labelledby={`projects-${group.id}`} class="flex flex-col gap-8">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div class="flex flex-col gap-2">
+            <h2 id={`projects-${group.id}`} class="text-balance text-3xl font-semibold tracking-tight lg:text-4xl">
+              {group.heading}
+            </h2>
+            <p class="max-w-prose text-lg text-muted-foreground">{group.intro}</p>
+          </div>
+          {group.more && (
+            <p>
+              <a
+                href={group.more.href}
+                data-umami-event="projects-more"
+                data-umami-event-group={group.id}
+                class="font-semibold text-foreground underline underline-offset-4"
+              >
+                {group.more.label}<span aria-hidden="true"> →</span>
+              </a>
+            </p>
+          )}
+        </div>
+        <ul role="list" class:list={['grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:gap-6', group.cols]}>
+          {group.projects.map((project) => (
+            <ProjectCard {...project} action={group.action}>{project.body}</ProjectCard>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+
+  <SectionSpacer />
+</Layout>

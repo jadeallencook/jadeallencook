@@ -3,8 +3,9 @@ import ButtonLink from './button-link.astro';
 import {
   aboutLink,
   blogLink,
+  projectsLink,
   consultingCall,
-  navGroups,
+  linkGroups,
   primaryCtas,
   resumeLink,
 } from './nav-links';
@@ -26,28 +27,17 @@ const build = currentBuild();
 // to know Jade before reaching out.
 const contactLinks = [
   { label: 'About me', href: aboutLink.href },
-  ...navGroups.find((group) => group.label === 'Contact')!.items,
+  ...linkGroups.find((group) => group.label === 'Contact')!.items,
 ];
-const socialLinks = navGroups.find((group) => group.label === 'Connect')!.items;
+const socialLinks = linkGroups.find((group) => group.label === 'Connect')!.items;
 
-// Every offer and project page, so each is one click from anywhere.
+// Kept short (Jade, 2026-12-08: "too many links"). The nav dropdowns reach
+// every service page; the footer lists only the hubs.
 const otherWorkLinks: Array<{ label: string; href: string; umamiEvent?: string }> = [
-  { label: 'Get hours back (small businesses)', href: '/time-back' },
-  { label: 'AI workflows for software teams', href: '/ai-for-dev-teams' },
-  { label: 'A real example, idea to live', href: '/ai-for-dev-teams/real-example', umamiEvent: 'nav-real-example' },
+  { label: 'Software', href: '/software' },
+  { label: 'Video', href: '/video' },
+  { label: 'Projects', href: projectsLink.href, umamiEvent: projectsLink.umamiEvent },
   { label: blogLink.label, href: blogLink.href, umamiEvent: blogLink.umamiEvent },
-  {
-    label: 'Software engineering (portfolio + resume)',
-    href: '/software-engineering',
-  },
-  { label: 'Videos for small businesses', href: '/content-for-small-businesses', umamiEvent: 'nav-smallbiz-content' },
-  {
-    label: 'Product videos for startups',
-    href: '/content-creation-for-startups',
-  },
-  { label: 'Brand partnerships (media kit)', href: '/brand-partnerships' },
-  { label: 'Games', href: '/games' },
-  { label: 'Community tools', href: '/community' },
 ];
 
 const resourceLinks = [

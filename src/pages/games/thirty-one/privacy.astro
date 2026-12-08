@@ -10,7 +10,7 @@
 // fatal JS crash, the error message (expo-updates FileDownloader.swift).
 // If the app changes, update this page (and the effective date) first.
 import share from '../../../assets/games/share.jpg';
-import { navGroups } from '../../../components/nav-links';
+import { linkGroups } from '../../../components/nav-links';
 import Layout from '../../../layouts/default-layout.astro';
 import { breadcrumbList, canonicalUrl, personId, websiteId } from '../../../lib/structured-data';
 
@@ -21,7 +21,7 @@ const title = 'Thirty-One Privacy Policy';
 const description =
   'The Thirty-One iPhone app collects no personal data. No accounts, ads, analytics or tracking. Your games stay on your phone. The only thing it sends is a check for game updates.';
 
-const email = navGroups
+const email = linkGroups
   .find((group) => group.label === 'Contact')!
   .items.find((item) => item.href.startsWith('mailto:'))!;
 const emailAddress = email.href.replace('mailto:', '');
