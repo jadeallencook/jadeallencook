@@ -2,7 +2,7 @@
 // /games/acey-deucey/support: support page for the Acey-Deucey Backgammon
 // iPhone app. App Store Connect points at this exact URL
 // (https://www.jadeallencook.com/games/acey-deucey/support), so don't move it.
-// Facts match the app's code (apps/mobile, 2026-12-04); privacy details live
+// Facts match the app's code (apps/mobile v1.1.0, the points edition); privacy details live
 // on ./privacy.astro. Don't link the game's GitHub repos (they're private).
 import { Image } from 'astro:assets';
 import share from '../../../assets/games/share.jpg';
@@ -40,10 +40,10 @@ const pageUrl = canonicalUrl(Astro.url.pathname);
 const gamesUrl = canonicalUrl('/games');
 
 const tables = [
-  { name: 'Minnow Mike', stake: '$1', place: 'in his garage', avatar: minnowMike },
-  { name: 'Jade', stake: '$10', place: 'in Joshua Tree', avatar: jadeCook },
-  { name: 'Jay Money', stake: '$20', place: 'at his house', avatar: jayMoney },
-  { name: 'Minnow Pro', stake: '$100', place: 'at the casino', avatar: minnowPro },
+  { name: 'Minnow Mike', stake: '1 point a game', place: 'in his garage. Always open.', avatar: minnowMike },
+  { name: 'Jade', stake: '10 points a game', place: 'in Joshua Tree. Opens at 10 points.', avatar: jadeCook },
+  { name: 'Jay Money', stake: '20 points a game', place: 'at his house. Opens at 20 points.', avatar: jayMoney },
+  { name: 'Minnow Pro', stake: '100 points a game', place: 'in the big leagues. Opens at 100 points.', avatar: minnowPro },
 ];
 
 // Rendered below and fed to the FAQPage JSON-LD, so the two always match.
@@ -51,28 +51,38 @@ const tables = [
 const faqs: Array<{ id: string; q: string; a: string; link?: { text: string; href: string } }> = [
   {
     id: 'real-money',
-    q: 'Is it real money?',
-    a: "No. Every dollar in the game is pretend. There's no real-money gambling, no in-app purchases and no prizes, and the app is free.",
+    q: 'Is there any money in it?',
+    a: "No. The app plays for points, not dollars. There's no money, real or pretend, no wagering, no prizes, no purchases, no ads and no accounts. The app is free and made for all ages.",
+  },
+  {
+    id: 'points',
+    q: 'How do points and tables work?',
+    a: "You start with 20 points and can't go below 0. Your best total is your level, and it opens tables: Minnow Mike is always open, Jade opens at 10, Jay at 20 and Minnow Pro at 100. Once a table opens, it never locks again. A game is worth 1, 10, 20 or 100 points at the four tables, and the doubling cube makes it worth more.",
   },
   {
     id: 'progress',
     q: "Where's my progress saved?",
-    a: "On your phone, in the app's own storage. Your balance, record, games in progress and settings never leave it. Deleting the app deletes them.",
+    a: "On your phone, in the app's own storage. Your points, record, games in progress and settings never leave it. Deleting the app deletes them.",
   },
   {
     id: 'reset',
-    q: "I'm broke. How do I start over?",
-    a: "Tap “Start over with $20” at the bottom of the home screen. That resets your money, record and games. Or pull up a chair at Minnow Mike's $1 table. It's always open, since he runs a tab.",
+    q: 'I ran out of points. How do I start over?',
+    a: "You can't go below 0, so you're never stuck. Minnow Mike's table is always open, and every win earns points back. To reset your points, record and games, tap “Start over” at the bottom of the home screen.",
   },
   {
     id: 'internet',
     q: 'Does it need the internet?',
-    a: "No. It plays fully offline, so it works in airplane mode too. When you're online, it quietly checks for game updates in the background.",
+    a: 'No. It plays fully offline, so it works in airplane mode too. The app never connects to the internet.',
+  },
+  {
+    id: 'website',
+    q: 'Is the website the same?',
+    a: "Yes, it plays the same way. The web version at aceydeuceybackgammon.com plays for points too, with the same opponents and tables. Your progress doesn't move between them: the app keeps its games on your phone, and the website keeps its own in your browser.",
   },
   {
     id: 'data',
     q: 'Do you collect my data?',
-    a: 'No personal data. Your games stay on your phone. The only thing the app sends is a check for game updates, with no personal info in it. The privacy policy has the details.',
+    a: 'No. The app collects no data at all. Your games stay on your phone. The privacy policy has the details.',
     link: { text: 'The privacy policy has the details.', href: privacyHref },
   },
 ];
@@ -142,7 +152,7 @@ const buttonClass = 'h-12 px-6 text-base me-0 max-sm:mt-0';
       </p>
     </div>
     <p class="text-lg sm:text-xl">
-      Stuck on a rule, out of pretend money, or found a bug? Most answers are
+      Stuck on a rule, wondering how points work, or found a bug? Most answers are
       below, and you can always email me.
     </p>
     <div class="flex flex-col gap-3 sm:flex-row">
@@ -168,8 +178,8 @@ const buttonClass = 'h-12 px-6 text-base me-0 max-sm:mt-0';
       <p>
         Acey-deucey is the classic US Navy take on backgammon. Every piece
         starts off the board, and you bring them in as you roll. In the app you
-        play four computer opponents, each at their own table with their own
-        pretend stakes:
+        play four computer opponents, each at their own table. Win points to
+        unlock the next one:
       </p>
       <ul role="list" class="grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2">
         {
@@ -186,7 +196,7 @@ const buttonClass = 'h-12 px-6 text-base me-0 max-sm:mt-0';
               <div class="flex min-w-0 flex-col">
                 <span class="font-semibold">{table.name}</span>
                 <span class="text-base text-muted-foreground">
-                  {table.stake} {table.place}
+                  {table.stake}, {table.place}
                 </span>
               </div>
             </li>
@@ -194,7 +204,7 @@ const buttonClass = 'h-12 px-6 text-base me-0 max-sm:mt-0';
         }
       </ul>
       <p>
-        There's a doubling cube, a “How to play” tutorial to learn the rules,
+        There's a doubling cube that makes the game worth more points, a “How to play” tutorial to learn the rules,
         and sound and haptics you can turn on or off. It plays fully offline.
       </p>
     </section>

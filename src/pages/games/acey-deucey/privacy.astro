@@ -2,24 +2,24 @@
 // /games/acey-deucey/privacy: privacy policy for the Acey-Deucey Backgammon
 // iPhone app. App Store Connect points at this exact URL
 // (https://www.jadeallencook.com/games/acey-deucey/privacy), so don't move it.
-// Every claim matches an audit of the app's code (apps/mobile, 2026-12-04):
+// Every claim matches the app's code (apps/mobile v1.1.0, the points edition;
+// first audited 2026-12-04):
 // no accounts, analytics SDKs, ads, Firebase, tracking IDs or online play;
-// only on-device storage, the iOS share sheet, and the expo-updates launch
-// check to u.expo.dev. That check sends the platform, runtime version,
-// channel, update IDs, a random install ID (EAS-Client-ID) and, after a
-// fatal JS crash, the error message (expo-updates FileDownloader.swift).
+// only on-device storage and the iOS share sheet. Build 5 has no update
+// check (the expo-updates launch check to u.expo.dev is gone), so the app
+// makes no network requests.
 // If the app changes, update this page (and the effective date) first.
 import share from '../../../assets/games/share.jpg';
 import { linkGroups } from '../../../components/nav-links';
 import Layout from '../../../layouts/default-layout.astro';
 import { breadcrumbList, canonicalUrl, personId, websiteId } from '../../../lib/structured-data';
 
-const EFFECTIVE = 'December 4, 2026';
-const EFFECTIVE_ISO = '2026-12-04';
+const EFFECTIVE = 'December 8, 2026';
+const EFFECTIVE_ISO = '2026-12-08';
 
 const title = 'Acey-Deucey Backgammon Privacy Policy';
 const description =
-  'The Acey-Deucey Backgammon iPhone app collects no personal data. No accounts, ads, analytics SDKs or tracking. Your games stay on your phone. The only thing it sends is a check for game updates.';
+  'The Acey-Deucey Backgammon iPhone app collects no personal data. No accounts, ads, analytics SDKs or tracking. Your games stay on your phone. It makes no network requests.';
 
 const email = linkGroups
   .find((group) => group.label === 'Contact')!
@@ -56,11 +56,12 @@ const notInTheApp = [
   'Analytics or ad SDKs, Firebase included',
   'Tracking or advertising IDs',
   'Online or multiplayer play',
-  'Any network request other than the update check below',
+  'Any network request at all',
+  'Money of any kind, real or pretend, or in-app purchases',
 ];
 
 const onYourPhone = [
-  'Your pretend-money balance and win/loss record',
+  'Your points, your best total (which sets the tables you have unlocked) and your win/loss record',
   'Any game in progress at each table',
   'Your sound and haptics settings',
 ];
@@ -108,8 +109,8 @@ const textLinkClass = 'text-foreground underline underline-offset-4';
     </div>
     <p class="text-lg sm:text-xl">
       The short version: no accounts, no ads, no analytics, no tracking.
-      Everything the app remembers stays on your phone. The only thing it
-      sends is a quick check for game updates, with no personal info in it.
+      Everything the app remembers stays on your phone, and the app never
+      sends anything anywhere.
     </p>
     <p class="text-muted-foreground">
       Effective <time datetime={EFFECTIVE_ISO}>{EFFECTIVE}</time>
@@ -122,48 +123,13 @@ const textLinkClass = 'text-foreground underline underline-offset-4';
       <p>
         No personal information. Acey-Deucey Backgammon doesn't ask for,
         store or send your name, email, contacts, location or anything about
-        your games. It plays fully offline, so it works the same in airplane
-        mode as anywhere else. The one exception is the update check, below.
+        your games. It plays fully offline and never connects to the internet, so
+        it works the same in airplane mode as anywhere else.
       </p>
       <p>Here's what's not in the app:</p>
       <ul role="list" class={listClass}>
         {notInTheApp.map((item) => <li>{item}</li>)}
       </ul>
-    </section>
-
-    <section aria-labelledby="updates" class={sectionClass}>
-      <h2 id="updates" class={h2Class}>Checking for game updates</h2>
-      <p>
-        When you open the app and you're online, it asks Expo, the service I
-        use to send out bug fixes, whether there's a newer version of the
-        game's code. If there is, it downloads in the background and kicks in
-        the next time you open the app. The app never waits on this check.
-        With no connection, it's skipped.
-      </p>
-      <p>The check sends:</p>
-      <ul role="list" class={listClass}>
-        <li>Your platform (iOS) and the app's version</li>
-        <li>The IDs of the game updates already on your phone</li>
-        <li>
-          A random ID the app makes when it's installed. It isn't tied to you,
-          your Apple ID or any advertising ID, and it's gone if you delete
-          the app.
-        </li>
-        <li>
-          If the app crashed last time, the error message, so a bad update
-          can be spotted and rolled back
-        </li>
-      </ul>
-      <p>
-        It doesn't send anything about you or your games: no name, email,
-        Apple ID, contacts, location, scores, record or settings. Like any
-        internet request, it also reaches Expo from your IP address. Expo uses
-        this to deliver updates and to show me totals like how many installs
-        got an update and how many crashed. I don't use it to identify or
-        track anyone. Expo handles it under <a
-          href="https://expo.dev/privacy">Expo's privacy policy</a
-        >.
-      </p>
     </section>
 
     <section aria-labelledby="on-your-phone" class={sectionClass}>
@@ -177,8 +143,8 @@ const textLinkClass = 'text-foreground underline underline-offset-4';
       </ul>
       <p>
         None of it leaves your phone. Delete the app and it's gone. To reset
-        your money, record and games without deleting anything, tap “Start
-        over with $20” in the app.
+        your points, record and games without deleting anything, tap “Start
+        over” in the app.
       </p>
     </section>
 
@@ -192,11 +158,12 @@ const textLinkClass = 'text-foreground underline underline-offset-4';
       </p>
     </section>
 
-    <section aria-labelledby="pretend-money" class={sectionClass}>
-      <h2 id="pretend-money" class={h2Class}>Pretend money only</h2>
+    <section aria-labelledby="points-only" class={sectionClass}>
+      <h2 id="points-only" class={h2Class}>Points only</h2>
       <p>
-        Every dollar in the game is pretend. There's no real-money gambling,
-        no in-app purchases and no prizes. The app is free.
+        The app plays for points, not dollars. There's no money in it, real or
+        pretend. No wagering, no prizes, no purchases and no ads. The app is
+        free.
       </p>
     </section>
 
@@ -215,8 +182,9 @@ const textLinkClass = 'text-foreground underline underline-offset-4';
     <section aria-labelledby="kids" class={sectionClass}>
       <h2 id="kids" class={h2Class}>Kids</h2>
       <p>
-        The app doesn't collect personal information from anyone, kids
-        included. The update check works the same way for everyone.
+        The app doesn't collect any information from anyone, kids included.
+        It has no accounts, ads or purchases, makes no network requests, and
+        it's rated 4+.
       </p>
     </section>
 
@@ -224,8 +192,9 @@ const textLinkClass = 'text-foreground underline underline-offset-4';
       <h2 id="website" class={h2Class}>The website version</h2>
       <p>
         This policy covers the iPhone app. The web version at
-        aceydeuceybackgammon.com is separate. It counts visits anonymously
-        with Umami, which uses no cookies.
+        aceydeuceybackgammon.com plays the same way, for points, and keeps its
+        games in your browser. It counts visits and a few game moments, like a
+        game starting, anonymously with Umami, which uses no cookies.
       </p>
     </section>
 

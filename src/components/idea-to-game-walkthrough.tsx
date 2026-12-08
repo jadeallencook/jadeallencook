@@ -240,10 +240,10 @@ const steps: Step[] = [
       <figure className="m-0 flex flex-col items-center gap-4">
         <PhoneShot
           src={img.live}
-          alt="Acey-Deucey's home screen today: Pick your opponent, with cards for Minnow Mike ($1), Jade Cook ($10), Jay Money ($20) and Minnow Pro ($100)."
+          alt="Acey-Deucey's home screen on December 4, 2026, when it still played for dollars: Pick your opponent, with cards for Minnow Mike ($1), Jade Cook ($10), Jay Money ($20) and Minnow Pro ($100)."
         />
         <figcaption className="text-center text-sm text-muted-foreground">
-          The home screen today
+          The home screen on December 4. It plays for points now.
         </figcaption>
         <a
           href="https://www.aceydeuceybackgammon.com/"
