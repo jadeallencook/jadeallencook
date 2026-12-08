@@ -57,8 +57,8 @@ All carry `step` (1 to 4).
 Page prefix: `home-`. The homepage is a hub about Jade (2026-12-05); most events are links out to other pages.
 
 - `home-cta-nav`: "Free 15-min call" in the top nav (desktop and mobile menu).
-- `home-hero-software`: "Software work" in the hero (to `/software`).
-- `home-hero-video`: "Video work" in the hero (to `/video`).
+- `home-hero-software`: "What I build" in the hero (to `/software`).
+- `home-hero-video`: "What I film" in the hero (to `/video`).
 - `home-about-link`: "The longer story, on my About page" in Who I am (to `/about`). `place` is `who-i-am`. (`hero` was retired 2026-12-08 with "Get to know me".)
 - `home-offer-link`: a What I do card. `offer` is `software` or `video`.
 - `home-project-link`: a project (its own site). `project` is `lets-shoot-dice`, `acey-deucey`, `techletariats`, `communalists`, or, in the small "Just for fun" line, `yogi-fm` or `gdoc` (gdoc.dev).
