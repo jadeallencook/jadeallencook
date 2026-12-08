@@ -6,7 +6,7 @@
 // on ./privacy.astro. Don't link the game's GitHub repo (it's private).
 import share from '../../../assets/games/share.jpg';
 import ButtonLink from '../../../components/button-link.astro';
-import { navGroups } from '../../../components/nav-links';
+import { linkGroups } from '../../../components/nav-links';
 import Layout from '../../../layouts/default-layout.astro';
 import {
   breadcrumbList,
@@ -20,7 +20,7 @@ const title = "Let's Shoot Dice Support";
 const description =
   "Help with Let's Shoot Dice for iPhone: how to play, the opponents and tables, saves, starting over, VoiceOver, and how to email Jade if something goes wrong.";
 
-const email = navGroups
+const email = linkGroups
   .find((group) => group.label === 'Contact')!
   .items.find((item) => item.href.startsWith('mailto:'))!;
 const emailAddress = email.href.replace('mailto:', '');

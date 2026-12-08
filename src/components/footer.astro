@@ -4,7 +4,7 @@ import {
   aboutLink,
   blogLink,
   consultingCall,
-  navGroups,
+  linkGroups,
   primaryCtas,
   resumeLink,
 } from './nav-links';
@@ -26,9 +26,9 @@ const build = currentBuild();
 // to know Jade before reaching out.
 const contactLinks = [
   { label: 'About me', href: aboutLink.href },
-  ...navGroups.find((group) => group.label === 'Contact')!.items,
+  ...linkGroups.find((group) => group.label === 'Contact')!.items,
 ];
-const socialLinks = navGroups.find((group) => group.label === 'Connect')!.items;
+const socialLinks = linkGroups.find((group) => group.label === 'Connect')!.items;
 
 // Every offer and project page, so each is one click from anywhere.
 const otherWorkLinks: Array<{ label: string; href: string; umamiEvent?: string }> = [

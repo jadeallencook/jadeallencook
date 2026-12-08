@@ -8,7 +8,7 @@
 // check). Only on-device storage (AsyncStorage) and Apple's own crash-report sharing.
 // If the app changes, update this page (and the effective date) first.
 import share from '../../../assets/games/share.jpg';
-import { navGroups } from '../../../components/nav-links';
+import { linkGroups } from '../../../components/nav-links';
 import Layout from '../../../layouts/default-layout.astro';
 import { breadcrumbList, canonicalUrl, personId, websiteId } from '../../../lib/structured-data';
 
@@ -19,7 +19,7 @@ const title = "Let's Shoot Dice Privacy Policy";
 const description =
   "The Let's Shoot Dice iPhone app collects no personal data. No accounts, ads, analytics or tracking, and it never goes online. Your money and settings stay on your phone.";
 
-const email = navGroups
+const email = linkGroups
   .find((group) => group.label === 'Contact')!
   .items.find((item) => item.href.startsWith('mailto:'))!;
 const emailAddress = email.href.replace('mailto:', '');

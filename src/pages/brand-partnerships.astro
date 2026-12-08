@@ -17,7 +17,7 @@ import hillsSelfie from '../assets/about/hills-selfie.jpg';
 import shareImage from '../assets/og/brand-partnerships.jpg';
 import ButtonLink from '../components/button-link.astro';
 import Eyebrow from '../components/eyebrow.astro';
-import { navGroups } from '../components/nav-links';
+import { linkGroups } from '../components/nav-links';
 import Layout from '../layouts/default-layout.astro';
 import {
   breadcrumbList,
@@ -29,7 +29,7 @@ import {
 const NUMBERS_UPDATED = 'Updated December 2026';
 
 // The site's one contact address (Contact nav group), with a subject line.
-const emailAddress = navGroups
+const emailAddress = linkGroups
   .find((group) => group.label === 'Contact')!
   .items.find((item) => item.href.startsWith('mailto:'))!
   .href.replace('mailto:', '');

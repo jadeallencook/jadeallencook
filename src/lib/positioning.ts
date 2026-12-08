@@ -31,3 +31,15 @@ export const KNOWS_ABOUT = [
   'Frontend development',
   'Web accessibility',
 ];
+
+/**
+ * The homepage hero (Jade, 2026-12-08). The headline and the subline together
+ * read "Practical ideas, made beautiful. Apps, videos, and the stories behind
+ * them." The subline is styled smaller; keep the words exact.
+ */
+export const HOME_HEADLINE = 'Practical ideas, made beautiful.';
+export const HOME_SUBLINE = 'Apps, videos, and the stories behind them.';
+
+/** The homepage hero's intro paragraph. */
+export const HOME_INTRO =
+  'I\u2019ve been building software since 2008, with teams at Apple, Google Cloud and PlayStation. I\u2019ve also always had a camera with me, and one of my videos has passed 4 million views. Both come from the same place: I like making things people actually use and enjoy. These days that means AI workflows for software teams and videos for small businesses. Have a look around and find what brought you here.';

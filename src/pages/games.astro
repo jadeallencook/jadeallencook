@@ -25,11 +25,11 @@ import Eyebrow from '../components/eyebrow.astro';
 import GameCard from '../components/game-card.astro';
 import GamesCommitChart from '../components/games-commit-chart.astro';
 import { IdeaToGameWalkthrough } from '../components/idea-to-game-walkthrough';
-import { consultingCall, navGroups } from '../components/nav-links';
+import { consultingCall, linkGroups } from '../components/nav-links';
 import Layout from '../layouts/default-layout.astro';
 import { canonicalUrl, personId } from '../lib/structured-data';
 
-const email = navGroups
+const email = linkGroups
   .find((group) => group.label === 'Contact')!
   .items.find((item) => item.href.startsWith('mailto:'))!;
 

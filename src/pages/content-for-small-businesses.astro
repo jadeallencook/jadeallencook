@@ -25,7 +25,7 @@ import ButtonLink from '../components/button-link.astro';
 import Eyebrow from '../components/eyebrow.astro';
 import YouTubeVideo from '../components/youtube-video.astro';
 import FlowerShopMonth from '../components/small-business-content/flower-shop-month.astro';
-import { navGroups, primaryCtas } from '../components/nav-links';
+import { linkGroups, primaryCtas } from '../components/nav-links';
 import Layout from '../layouts/default-layout.astro';
 import {
   breadcrumbList,
@@ -43,7 +43,7 @@ const callHref = primaryCtas.contentShoot.href;
 const callLabel = 'Book a free 30-minute call';
 
 // The site's one contact address (Contact nav group), with a subject line.
-const emailAddress = navGroups
+const emailAddress = linkGroups
   .find((group) => group.label === 'Contact')!
   .items.find((item) => item.href.startsWith('mailto:'))!
   .href.replace('mailto:', '');

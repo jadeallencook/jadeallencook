@@ -11,7 +11,7 @@ import jayMoney from '../../../assets/games/acey-deucey-story/jay-money-avatar.j
 import minnowMike from '../../../assets/games/acey-deucey-story/minnow-mike-avatar.jpg';
 import minnowPro from '../../../assets/games/acey-deucey-story/minnow-pro-avatar.jpg';
 import ButtonLink from '../../../components/button-link.astro';
-import { navGroups } from '../../../components/nav-links';
+import { linkGroups } from '../../../components/nav-links';
 import Layout from '../../../layouts/default-layout.astro';
 import {
   breadcrumbList,
@@ -25,7 +25,7 @@ const title = 'Acey-Deucey Backgammon Support';
 const description =
   'Help with Acey-Deucey Backgammon for iPhone: how the game works, answers to common questions, and how to email Jade if something goes wrong.';
 
-const email = navGroups
+const email = linkGroups
   .find((group) => group.label === 'Contact')!
   .items.find((item) => item.href.startsWith('mailto:'))!;
 const emailAddress = email.href.replace('mailto:', '');

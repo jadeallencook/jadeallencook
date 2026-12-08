@@ -4,7 +4,7 @@
 //
 // Only use facts already shown on the site: names, links and prices come
 // from the same data the pages render, so the markup can't drift from them.
-import { navGroups } from '../components/nav-links';
+import { linkGroups } from '../components/nav-links';
 import { HEADLINE, KNOWS_ABOUT, TITLE_LINE } from './positioning';
 
 export const SITE_URL = 'https://jadeallencook.com';
@@ -43,7 +43,7 @@ export function breadcrumbList(
 }
 
 // The footer's "Follow" links (the Connect nav group).
-const socialLinks = navGroups.find((group) => group.label === 'Connect')!.items;
+const socialLinks = linkGroups.find((group) => group.label === 'Connect')!.items;
 
 export const person: SchemaNode = {
   '@type': 'Person',

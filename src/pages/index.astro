@@ -14,6 +14,7 @@
 // /time-back. Umami events (home-*): documentation/analytics-events.md.
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
+import { HOME_HEADLINE, HOME_SUBLINE, HOME_INTRO } from '../lib/positioning';
 import {
   ArrowRightIcon,
   ButterflyIcon,
@@ -47,7 +48,7 @@ import advancedJavaScript from '../assets/youtube-advanced-javascript.jpg';
 import shareImage from '../assets/og/home.jpg';
 import ButtonLink from '../components/button-link.astro';
 import Eyebrow from '../components/eyebrow.astro';
-import { consultingCall, consultingCallNav, navGroups } from '../components/nav-links';
+import { consultingCall, consultingCallNav, linkGroups } from '../components/nav-links';
 import { buttonVariants } from '../components/ui/button';
 import Layout from '../layouts/default-layout.astro';
 import { canonicalUrl, personId, websiteId } from '../lib/structured-data';
@@ -274,7 +275,7 @@ const socialIcons = {
   Facebook: FacebookLogoIcon,
   Threads: ThreadsLogoIcon,
 } as const;
-const socialLinks = navGroups
+const socialLinks = linkGroups
   .find((group) => group.label === 'Connect')!
   .items.map((link) => ({
     ...link,
@@ -282,7 +283,7 @@ const socialLinks = navGroups
     network: link.label.toLowerCase(),
   }));
 const youtube = socialLinks.find((link) => link.label === 'YouTube')!;
-const emailLink = navGroups
+const emailLink = linkGroups
   .find((group) => group.label === 'Contact')!
   .items.find((link) => link.href.startsWith('mailto:'))!;
 
@@ -330,16 +331,12 @@ const schema = {
       <h1
         class="text-balance text-4xl font-extrabold tracking-tight sm:text-5xl xl:text-[4rem] xl:leading-[1.08]"
       >
-        I build software that looks good, works well, and helps people get where
-        they’re going.
+        {HOME_HEADLINE}
+        <span class="mt-3 block text-xl font-semibold tracking-tight text-muted-foreground sm:text-3xl xl:text-4xl">{HOME_SUBLINE}</span>
       </h1>
       <Eyebrow>Hi, I’m Jade</Eyebrow>
       <p class="max-w-prose text-lg sm:text-xl">
-        I’ve been doing this since 2008, with teams at Apple, Google Cloud and
-        PlayStation. Years of building tell me what to build, how to build it,
-        and which tools to reach for. These days that includes AI workflows that
-        help software teams ship. Have a look around and find what brought you
-        here.
+        {HOME_INTRO}
       </p>
       <div class="flex flex-col gap-3 sm:flex-row">
         <ButtonLink

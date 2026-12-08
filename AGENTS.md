@@ -53,7 +53,7 @@ src/
   styles/
     global.css           → Tailwind + shadcn theme tokens, dark mode
   pages/
-    index.astro          → homepage: a hub about Jade as a person (Jade, 2026-12-05). Hero (eyebrow "Hi, I'm Jade", a one-sentence story headline,
+    index.astro          → homepage: a hub about Jade as a person (Jade, 2026-12-05). Hero (eyebrow "Hi, I'm Jade", a two-part headline "Practical ideas, made beautiful." + smaller subline "Apps, videos, and the stories behind them." (Jade, 2026-12-08; HOME_HEADLINE / HOME_SUBLINE / HOME_INTRO in lib/positioning.ts),
                            photo; no emojis, Jade 2026-12-05), Who I am (→ /about), What I do (analytics, products, branding,
                            accessibility, shipping, agentic workflows as ONE piece; throughline: taste and
                            judgment from 15+ years, "from analytics down to code I write by hand"), Ways to

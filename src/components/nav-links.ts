@@ -76,34 +76,42 @@ export const navGroups: NavGroup[] = [
       { label: 'Community', href: '/community' },
     ],
   },
-  {
-    label: 'Contact',
-    items: [
-      { label: '(510) 255-5233', href: 'tel:+1-510-255-5233' },
-      {
-        label: 'jadeallencook@protonmail.com',
-        href: 'mailto:jadeallencook@protonmail.com',
-      },
-    ],
-  },
-  {
-    label: 'Connect',
-    items: [
-      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/jadeallencook/' },
-      { label: 'GitHub', href: 'https://github.com/jadeallencook' },
-      { label: 'YouTube', href: 'https://www.youtube.com/jadeallencook' },
-      {
-        label: 'Bluesky',
-        href: 'https://bsky.app/profile/jadeallencook.bsky.social',
-      },
-      { label: 'Instagram', href: 'https://www.instagram.com/jadeallencook/' },
-      { label: 'Twitter', href: 'https://x.com/jadeallencook' },
-      { label: 'Tumblr', href: 'https://jadeallencook.tumblr.com' },
-      { label: 'Facebook', href: 'https://www.facebook.com/jadeallencook' },
-      { label: 'Threads', href: 'https://www.threads.com/@jadeallencook' },
-    ],
-  },
 ];
+
+// Contact and Connect left the top nav (Jade, 2026-12-08). They live in the
+// footer (Contact and Follow columns) and the nav keeps the call button.
+// Pages and the Person schema still read email and socials from here.
+export const contactGroup: NavGroup = {
+  label: 'Contact',
+  items: [
+    { label: '(510) 255-5233', href: 'tel:+1-510-255-5233' },
+    {
+      label: 'jadeallencook@protonmail.com',
+      href: 'mailto:jadeallencook@protonmail.com',
+    },
+  ],
+};
+
+export const connectGroup: NavGroup = {
+  label: 'Connect',
+  items: [
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/jadeallencook/' },
+    { label: 'GitHub', href: 'https://github.com/jadeallencook' },
+    { label: 'YouTube', href: 'https://www.youtube.com/jadeallencook' },
+    {
+      label: 'Bluesky',
+      href: 'https://bsky.app/profile/jadeallencook.bsky.social',
+    },
+    { label: 'Instagram', href: 'https://www.instagram.com/jadeallencook/' },
+    { label: 'Twitter', href: 'https://x.com/jadeallencook' },
+    { label: 'Tumblr', href: 'https://jadeallencook.tumblr.com' },
+    { label: 'Facebook', href: 'https://www.facebook.com/jadeallencook' },
+    { label: 'Threads', href: 'https://www.threads.com/@jadeallencook' },
+  ],
+};
+
+// Every group, nav or not, for lookups by label.
+export const linkGroups: NavGroup[] = [...navGroups, contactGroup, connectGroup];
 
 export function isExternalNavLink(href: string): boolean {
   return href.startsWith('http');
