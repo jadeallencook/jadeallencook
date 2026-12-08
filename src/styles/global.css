@@ -243,7 +243,38 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-    animation: focus-settle 200ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    animation:
+      focus-settle 200ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      focus-glow 8s ease-in-out 200ms infinite;
+  }
+}
+
+/*
+ * Glow pulse (Jade, 2026-12-08: "a slow subtle rotating pulse"). While focused
+ * the blue bloom drifts slowly around the element (its offset traces a small
+ * circle) and gently swells and fades, over 8s. The halo and the solid outline
+ * never move. Motion-safe only; static under reduced motion.
+ */
+@keyframes focus-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 0 4px color-mix(in oklab, var(--foreground) 12%, transparent),
+      3px 0 16px 5px color-mix(in oklab, var(--ui-accent) 38%, transparent);
+  }
+  25% {
+    box-shadow:
+      0 0 0 4px color-mix(in oklab, var(--foreground) 12%, transparent),
+      0 3px 20px 6px color-mix(in oklab, var(--ui-accent) 46%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 0 0 4px color-mix(in oklab, var(--foreground) 12%, transparent),
+      -3px 0 16px 5px color-mix(in oklab, var(--ui-accent) 32%, transparent);
+  }
+  75% {
+    box-shadow:
+      0 0 0 4px color-mix(in oklab, var(--foreground) 12%, transparent),
+      0 -3px 20px 6px color-mix(in oklab, var(--ui-accent) 46%, transparent);
   }
 }
 
@@ -262,7 +293,7 @@
 /*
  * Focus sheen: while a button stays focused, a soft, faint diagonal light band sweeps
  * across it, like a skeleton-loader shimmer. First sweep 1.2s after focus, then
- * every 4.5s; each sweep is ~1.4s (the first 32% of the cycle, ease-in-out; Jade 2026-12-08: softer, wide low-contrast band peaking at 12% white), the rest of the
+ * every 6.5s; each sweep is ~2.6s (the first 40% of the cycle, ease-in-out; Jade 2026-12-08: slower and subtler, wide band peaking at 8% of currentColor), the rest of the
  * cycle the band rests off-screen. It is a background-image layer, so it is
  * clipped to the border-radius for free, adds no pseudo-element (stretched-link
  * cards own ::after), cannot take clicks and never touches layout. Scoped to
@@ -275,7 +306,7 @@
     background-position: 100% 0;
     animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
   }
-  32%,
+  40%,
   100% {
     background-position: 0 0;
   }
@@ -295,9 +326,9 @@
     background-image: linear-gradient(
       105deg,
       transparent 28%,
-      color-mix(in srgb, currentColor 5%, transparent) 40%,
-      color-mix(in srgb, currentColor 12%, transparent) 50%,
-      color-mix(in srgb, currentColor 5%, transparent) 60%,
+      color-mix(in srgb, currentColor 3%, transparent) 40%,
+      color-mix(in srgb, currentColor 8%, transparent) 50%,
+      color-mix(in srgb, currentColor 3%, transparent) 60%,
       transparent 72%
     );
     background-size: 300% 100%;
@@ -305,7 +336,8 @@
     background-position: 100% 0;
     animation:
       focus-settle 200ms cubic-bezier(0.22, 0.61, 0.36, 1),
-      focus-sheen 4500ms linear 1200ms infinite backwards;
+      focus-sheen 6500ms linear 1200ms infinite backwards,
+      focus-glow 8s ease-in-out 200ms infinite;
   }
 }
 @media (prefers-reduced-motion: reduce) {
