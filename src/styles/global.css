@@ -228,6 +228,31 @@
   outline-offset: 2px;
 }
 
+/*
+ * Focus arrival (Jade, 2026-12-08): the ring settles in from a wider offset,
+ * 6px to 2px, while fading in, over 200ms ease-out. Once, no loop, no bounce.
+ * An animation (not a transition) so it needs no base state on every element;
+ * leaving focus is instant. Reduced motion: the ring just appears. Forced
+ * colors keep a real outline (CanvasText) and skip the color fade.
+ */
+@keyframes focus-settle {
+  from {
+    outline-color: transparent;
+    outline-offset: 6px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    animation: focus-settle 200ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+}
+@media (forced-colors: active) {
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline-color: CanvasText;
+    animation: none;
+  }
+}
+
 /* <main tabindex="-1"> is only the skip link's target, not a control. */
 :where(main[tabindex="-1"]):focus-visible {
   outline: none;

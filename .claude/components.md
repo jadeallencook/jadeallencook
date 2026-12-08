@@ -289,6 +289,10 @@ Added for the GPTBot article (`gptbot-crawled-my-free-side-project.mdx`, 2026-12
 
 Props are plain strings, so SmartyPants doesn't run on them: type curly apostrophes (’) in `lead` props yourself.
 
+### Focus ring (global.css, Jade 2026-12-08)
+
+One global `:focus-visible` rule (unlayered, zero specificity, beats shadcn `ring-*`/`outline-none`): 2px `--foreground` outline, 2px offset (3:1+ in light and dark), follows border-radius. On arrival it settles in via `@keyframes focus-settle` (offset 6px to 2px, color from transparent, 200ms ease-out, once). Leaving focus is instant. `prefers-reduced-motion: reduce`: no animation, ring appears instantly. `forced-colors: active`: solid CanvasText outline, no animation. Cards with stretched links ring the link box and also switch the card border via `has-[a:focus-visible]`.
+
 ### Homepage motion (`src/pages/index.astro`, Jade 2026-12-08)
 
 "Subtle animations, meditative and zen, off if the user prefers no motion." CSS-first, no dependencies; the rules live in a `<style is:global>` block at the bottom of the page. Only soft fades with a 10px upward drift, gentle ease-out `cubic-bezier(0.22, 0.61, 0.36, 1)`. No bounce, spin, parallax or hover additions.
