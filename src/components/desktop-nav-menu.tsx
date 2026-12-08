@@ -1,4 +1,3 @@
-import { useRef, useState } from 'react';
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -10,57 +9,23 @@ import {
 } from './ui/navigation-menu';
 import { primaryNavLinks } from './nav-links';
 
-// Software and Video: the label is a real link to the hub, followed by a small
-// chevron trigger (aria-label "<label> pages") that opens the dropdown. Hover on
-// either half opens it (the root's value is controlled so the link can open it
-// too). Projects, About and Blog stay plain links (Jade, 2026-12-08).
+// Software and Video: the whole button is the dropdown trigger; the first row,
+// "All software ->" / "All video ->", goes to the hub. Jade (2026-12-08) found a
+// split link + chevron confusing. Projects, About and Blog stay plain links.
 export function DesktopNavMenu() {
-  const [value, setValue] = useState<string | null>(null);
-  const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
-
-  const open = (v: string) => {
-    clearTimeout(closeTimer.current);
-    setValue(v);
-  };
-  const closeSoon = (v: string) => {
-    clearTimeout(closeTimer.current);
-    closeTimer.current = setTimeout(() => setValue((cur) => (cur === v ? null : cur)), 150);
-  };
-
   return (
-    <NavigationMenu value={value} onValueChange={(v) => setValue(v as string | null)}>
+    <NavigationMenu>
       <NavigationMenuList>
         {primaryNavLinks.map((link) =>
           link.children ? (
-            <NavigationMenuItem key={link.href} value={link.label}>
-              <div
-                className="flex items-center"
-                onMouseEnter={() => open(link.label)}
-                onMouseLeave={() => closeSoon(link.label)}
-              >
-                <NavigationMenuLink
-                  href={link.href}
-                  className={navigationMenuTriggerStyle({ className: 'rounded-r-none pr-1.5' })}
-                  data-umami-event={link.umamiEvent}
-                  data-umami-event-place="desktop"
-                >
-                  {link.label}
-                </NavigationMenuLink>
-                <NavigationMenuTrigger
-                  aria-label={`${link.label} pages`}
-                  className="h-9 rounded-l-none px-2.5 [&_svg]:ml-0"
-                />
-              </div>
-              <NavigationMenuContent
-                onMouseEnter={() => open(link.label)}
-                onMouseLeave={() => closeSoon(link.label)}
-              >
+            <NavigationMenuItem key={link.href}>
+              <NavigationMenuTrigger>{link.label}</NavigationMenuTrigger>
+              <NavigationMenuContent>
                 <ul className="flex w-max min-w-56 flex-col gap-1">
                   <li>
                     <NavigationMenuLink
                       href={link.href}
                       closeOnClick
-                      className="text-muted-foreground"
                       data-umami-event={link.umamiEvent}
                       data-umami-event-place="desktop-dropdown"
                     >

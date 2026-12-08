@@ -178,8 +178,8 @@ All carry `chapter`, a chapter id from `src/components/about/story-timeline.astr
 
 `place` is `desktop` (top nav), `mobile` (phone menu) or `footer`.
 
-- `nav-software`: the "Software" label in the top nav (a link to the hub at /software, desktop + phone menu) and the dropdown's "All software" row (`place` = `desktop-dropdown`). The chevron only opens the dropdown and sends nothing.
-- `nav-video`: the "Video" label in the top nav (a link to the hub at /video, desktop + phone menu) and the dropdown's "All video" row (`place` = `desktop-dropdown`).
+- `nav-software`: the "All software →" row in the Software dropdown (desktop, `place` = `desktop-dropdown`) and phone menu (`mobile`), to the hub at /software. The Software button itself only opens the dropdown and sends nothing.
+- `nav-video`: the "All video →" row in the Video dropdown (desktop, `place` = `desktop-dropdown`) and phone menu (`mobile`), to the hub at /video. The Video button itself only opens the dropdown.
 - `nav-projects`: the "Projects" link (top-level next to Services, the phone menu, and the footer's Other work), the page at /projects.
 - `nav-blog`: the "Blog" link (top-level next to About, the phone menu, and the footer's Other work).
 - `nav-real-example`: "See a Real Example" (Software dropdown, desktop + phone menu; also on the /software hub) and "A real example, idea to live" in the footer.
