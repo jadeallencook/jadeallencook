@@ -180,10 +180,10 @@ All carry `chapter`, a chapter id from `src/components/about/story-timeline.astr
 
 - `nav-software`: the "All software →" row in the Software dropdown (desktop, `place` = `desktop-dropdown`) and phone menu (`mobile`), to the hub at /software. The Software button itself only opens the dropdown and sends nothing.
 - `nav-video`: the "All video →" row in the Video dropdown (desktop, `place` = `desktop-dropdown`) and phone menu (`mobile`), to the hub at /video. The Video button itself only opens the dropdown.
-- `nav-projects`: the "Projects" link (top-level next to Services, the phone menu, and the footer's Other work), the page at /projects.
+- `nav-projects`: the "Projects" link (top-level, the phone menu, and the footer's Other work), the page at /projects.
 - `nav-blog`: the "Blog" link (top-level next to About, the phone menu, and the footer's Other work).
-- `nav-real-example`: "See a Real Example" (Software dropdown, desktop + phone menu; also on the /software hub) and "A real example, idea to live" in the footer.
-- `nav-smallbiz-content`: "Content for Small Businesses" (Video dropdown, desktop + phone menu) and "Videos for small businesses" in the footer's Other work.
+- `nav-real-example`: "See a Real Example" (Software dropdown, desktop + phone menu; also on the /software hub).
+- `nav-smallbiz-content`: "Content for Small Businesses" (Video dropdown, desktop + phone menu).
 - `nav-startup-videos`: "Product Videos for Startups" (Video dropdown, desktop + phone menu).
 - `nav-brand-partnerships`: "Brand Partnerships" (Video dropdown, desktop + phone menu).
 
