@@ -5,9 +5,10 @@
 // Every claim matches the app's code (apps/mobile v1.1.0, the points edition;
 // first audited 2026-12-04):
 // no accounts, analytics SDKs, ads, Firebase, tracking IDs or online play;
-// only on-device storage and the iOS share sheet. Build 5 has no update
-// check (the expo-updates launch check to u.expo.dev is gone), so the app
-// makes no network requests.
+// only on-device storage, the iOS share sheet, and the expo-updates launch
+// check to u.expo.dev (build 6 onward). That check sends the platform,
+// runtime version, channel, update IDs, a random install ID (EAS-Client-ID)
+// and, after a fatal JS crash, the error message.
 // If the app changes, update this page (and the effective date) first.
 import share from '../../../assets/games/share.jpg';
 import { linkGroups } from '../../../components/nav-links';
@@ -19,7 +20,7 @@ const EFFECTIVE_ISO = '2026-12-08';
 
 const title = 'Acey-Deucey Backgammon Privacy Policy';
 const description =
-  'The Acey-Deucey Backgammon iPhone app collects no personal data. No accounts, ads, analytics SDKs or tracking. Your games stay on your phone. It makes no network requests.';
+  'The Acey-Deucey Backgammon iPhone app collects no personal data. No accounts, ads, analytics SDKs or tracking. Your games stay on your phone. The only thing it sends is a check for game updates.';
 
 const email = linkGroups
   .find((group) => group.label === 'Contact')!
@@ -56,7 +57,7 @@ const notInTheApp = [
   'Analytics or ad SDKs, Firebase included',
   'Tracking or advertising IDs',
   'Online or multiplayer play',
-  'Any network request at all',
+  'Any network request other than the update check below',
   'Money of any kind, real or pretend, or in-app purchases',
 ];
 
@@ -109,8 +110,8 @@ const textLinkClass = 'text-foreground underline underline-offset-4';
     </div>
     <p class="text-lg sm:text-xl">
       The short version: no accounts, no ads, no analytics, no tracking.
-      Everything the app remembers stays on your phone, and the app never
-      sends anything anywhere.
+      Everything the app remembers stays on your phone. The only thing it
+      sends is a quick check for game updates, with no personal info in it.
     </p>
     <p class="text-muted-foreground">
       Effective <time datetime={EFFECTIVE_ISO}>{EFFECTIVE}</time>
@@ -123,13 +124,50 @@ const textLinkClass = 'text-foreground underline underline-offset-4';
       <p>
         No personal information. Acey-Deucey Backgammon doesn't ask for,
         store or send your name, email, contacts, location or anything about
-        your games. It plays fully offline and never connects to the internet, so
-        it works the same in airplane mode as anywhere else.
+        your games. The game itself plays fully offline, so it works the same in
+        airplane mode as anywhere else. The one exception is the update check,
+        below.
       </p>
       <p>Here's what's not in the app:</p>
       <ul role="list" class={listClass}>
         {notInTheApp.map((item) => <li>{item}</li>)}
       </ul>
+    </section>
+
+
+    <section aria-labelledby="updates" class={sectionClass}>
+      <h2 id="updates" class={h2Class}>Checking for game updates</h2>
+      <p>
+        When you open the app and you're online, it asks Expo, the service I
+        use to send out bug fixes, whether there's a newer version of the
+        game's code. If there is, it downloads in the background and kicks in
+        the next time you open the app. The app never waits on this check.
+        With no connection, it's skipped.
+      </p>
+      <p>The check sends:</p>
+      <ul role="list" class={listClass}>
+        <li>Your platform (iOS) and the app's version</li>
+        <li>The IDs of the game updates already on your phone</li>
+        <li>
+          A random ID the app makes when it's installed. It isn't tied to you,
+          your Apple ID or any advertising ID, and it's gone if you delete
+          the app.
+        </li>
+        <li>
+          If the app crashed last time, the error message, so a bad update
+          can be spotted and rolled back
+        </li>
+      </ul>
+      <p>
+        It doesn't send anything about you or your games: no name, email,
+        Apple ID, contacts, location, scores, record or settings. Like any
+        internet request, it also reaches Expo from your IP address. Expo uses
+        this to deliver updates and to show me totals like how many installs
+        got an update and how many crashed. I don't use it to identify or
+        track anyone. Expo handles it under <a
+          href="https://expo.dev/privacy">Expo's privacy policy</a
+        >.
+      </p>
     </section>
 
     <section aria-labelledby="on-your-phone" class={sectionClass}>
@@ -182,9 +220,9 @@ const textLinkClass = 'text-foreground underline underline-offset-4';
     <section aria-labelledby="kids" class={sectionClass}>
       <h2 id="kids" class={h2Class}>Kids</h2>
       <p>
-        The app doesn't collect any information from anyone, kids included.
-        It has no accounts, ads or purchases, makes no network requests, and
-        it's rated 4+.
+        The app doesn't collect personal information from anyone, kids included.
+        It has no accounts, ads or purchases, and it's rated 4+. The update
+        check works the same way for everyone.
       </p>
     </section>
 
