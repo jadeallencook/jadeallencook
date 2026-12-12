@@ -2,7 +2,7 @@
 // /games/thirty-one/privacy: privacy policy for the Thirty-One
 // iPhone and iPad app. App Store Connect points at this exact URL
 // (https://www.jadeallencook.com/games/thirty-one/privacy), so don't move it.
-// Every claim matches the app's code (apps/mobile, 2026-12-05) and documentation/app-store-plan.md:
+// Every claim matches the app's code (apps/mobile 1.0.1, 2026-12-12) and documentation/app-store-plan.md:
 // no accounts, analytics SDKs, ads, Firebase, tracking IDs or online play;
 // only on-device storage, the iOS share sheet, and the expo-updates launch
 // check to u.expo.dev. That check sends the platform, runtime version,
@@ -14,8 +14,8 @@ import { linkGroups } from '../../../components/nav-links';
 import Layout from '../../../layouts/default-layout.astro';
 import { breadcrumbList, canonicalUrl, personId, websiteId } from '../../../lib/structured-data';
 
-const EFFECTIVE = 'December 5, 2026';
-const EFFECTIVE_ISO = '2026-12-05';
+const EFFECTIVE = 'December 12, 2026';
+const EFFECTIVE_ISO = '2026-12-12';
 
 const title = 'Thirty-One Privacy Policy';
 const description =
@@ -63,6 +63,7 @@ const onYourPhone = [
   'Your sound, haptics and computer speed settings',
   'Your table theme',
   'The game in progress, so you can pick up where you left off',
+  'Your wins, losses and win streak, and whether you have finished the guided first game (version 1.0.1 and later)',
 ];
 
 const h2Class = 'text-balance text-2xl font-semibold tracking-tight';
@@ -178,7 +179,8 @@ const textLinkClass = 'text-foreground underline underline-offset-4';
       <p>
         None of it leaves your phone. Delete the app and it's gone. To clear
         a game in progress without deleting anything, choose “New game” from
-        Options in the app.
+        Options in the app. To clear your wins and losses, choose “Reset
+        record” there.
       </p>
     </section>
 
