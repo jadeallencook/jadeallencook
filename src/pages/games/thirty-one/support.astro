@@ -35,9 +35,9 @@ const pageUrl = canonicalUrl(Astro.url.pathname);
 const gamesUrl = canonicalUrl('/games');
 
 const opponents = [
-  { name: 'Rosie', style: 'Cautious', note: 'plays it safe' },
-  { name: 'Duke', style: 'Aggressive', note: 'goes all in' },
-  { name: 'Jinx', style: 'Bluffer', note: 'bluffs, and may knock early' },
+  { style: 'Cautious', note: 'Plays it safe' },
+  { style: 'Aggressive', note: 'Goes all in' },
+  { style: 'Bluffer', note: 'Bluffs, and may knock early' },
 ];
 
 // Rendered below and fed to the FAQPage JSON-LD, so the two always match.
@@ -51,17 +51,17 @@ const faqs: Array<{ id: string; q: string; a: string; link?: { text: string; hre
   {
     id: 'opponents',
     q: 'Who am I playing against?',
-    a: 'Three computer players, each with their own style: careful Rosie, all-in Duke and Jinx, who bluffs. There is no online play. In Options you can set the computer speed to Relaxed, Normal or Fast.',
+    a: 'Three computer players, each with their own style: one plays it safe, one goes all in and one bluffs. There is no online play. In Options you can set the computer speed to Relaxed, Normal or Fast.',
   },
   {
     id: 'saves',
     q: "Where's my game saved?",
-    a: "On your device, in the app's own storage. Your settings, table theme and the game in progress never leave it. Close the app and it picks up right where you left off. Deleting the app deletes them.",
+    a: "On your device, in the app's own storage. Your settings, table theme, the game in progress and, from version 1.0.1, your wins and losses never leave it. Close the app and it picks up right where you left off. Deleting the app deletes them.",
   },
   {
     id: 'reset',
     q: 'How do I start over?',
-    a: 'Tap the Options button during a game and choose “New game”. That clears the game in progress and deals a fresh one. Your settings and table theme stay as they are.',
+    a: 'Tap the Options button during a game and choose “New game”. That clears the game in progress and deals a fresh one. Your settings, table theme and win record stay as they are. To clear the record, use “Reset record” in Options (version 1.0.1 and later).',
   },
   {
     id: 'voiceover',
@@ -178,9 +178,9 @@ const buttonClass = 'h-12 px-6 text-base me-0 max-sm:mt-0';
         {
           opponents.map((opponent) => (
             <li class="flex flex-col rounded-2xl border border-border bg-card p-4 shadow-sm">
-              <span class="font-semibold">{opponent.name}</span>
+              <span class="font-semibold">{opponent.style}</span>
               <span class="text-base text-muted-foreground">
-                {opponent.style}: {opponent.note}
+                {opponent.note}
               </span>
             </li>
           ))
