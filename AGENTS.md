@@ -46,6 +46,8 @@ src/
                            that..."), no "agentic". Story order: software engineer building agentic workflows → 15+ years of software
                            engineering → deep frontend → accessibility as the through-line
                            ("Good design is accessible design", Jade's own line).
+    app-store.ts         → App Store URL per released game; drives "Download for iPhone" on /games and /projects.
+                           Add a game only once it's live on the App Store
     analytics.ts         → track(): guarded umami.track for events a data-umami-event attribute can't express.
                            Every Umami custom event is listed in documentation/analytics-events.md.
     time-back-math.ts    → /time-back calculator math

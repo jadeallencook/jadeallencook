@@ -44,6 +44,7 @@ const navCta = { label: 'Free 15-min call', href: consultingCall.href };
 
 const games = [
   {
+    id: 'lets-shoot-dice',
     name: "Let's Shoot Dice",
     url: 'https://www.letsshootdice.com/',
     image: letsShootDice,
@@ -52,6 +53,7 @@ const games = [
       "Street dice on an Oakland sidewalk. Start with Lil Dad for a dollar and work your way up to Yona's $100 table.",
   },
   {
+    id: 'acey-deucey',
     name: 'Acey-Deucey',
     url: 'https://www.aceydeuceybackgammon.com/',
     image: aceyDeucey,
@@ -60,6 +62,7 @@ const games = [
       "Backgammon where every piece starts off the board. Pull up a chair in Minnow Mike's garage and play for points.",
   },
   {
+    id: 'thirty-one',
     name: 'Thirty-One',
     url: 'https://www.thirtyonecardgame.com/',
     image: thirtyOne,
@@ -68,6 +71,7 @@ const games = [
       'Draw, knock, and chase 31 in one suit. One opponent plays it safe, one comes right at you, and one is probably bluffing.',
   },
   {
+    id: 'cup-tac-toe',
     name: 'Cup-Tac-Toe',
     url: 'https://www.cuptactoe.com/',
     image: cupTacToe,
@@ -176,7 +180,7 @@ const structuredData = {
       >
         Pick your next game
       </h1>
-      <Eyebrow>Free to play on your phone, no app to download</Eyebrow>
+      <Eyebrow>Free to play on your phone, no download needed</Eyebrow>
     </div>
     <p class="max-w-md text-lg lg:text-end">
       Ideas I turned into games you can play right now. Yours could be next. <a
@@ -195,6 +199,7 @@ const structuredData = {
     {
       games.map((game) => (
         <GameCard
+          id={game.id}
           name={game.name}
           href={game.url}
           image={game.image}
