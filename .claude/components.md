@@ -120,12 +120,16 @@ No slot.
 
 ---
 
+### `app-store-link.astro` (`AppStoreLink`)
+"Download for iPhone" on a game's card (`GameCard` on `/games`, `ProjectCard` on `/projects`). Props: `id`, `name`, `place`. Renders nothing unless the game is in `src/lib/app-store.ts`. Add a game there only after Apple releases it.
+
 ### `game-card.astro` (`GameCard`)
 Card for one game on `/games`, and one project on `/community`. Renders an `<li>`, so use it inside a `<ul>`.
 
 | Prop | Type | Description |
 |---|---|---|
-| `name` | `string` | Game or project name, used for the h2 (which holds the card's one link) |
+| `id` | `string?` | Game id. Adds the App Store link (`app-store-link.astro`) once the game is in `src/lib/app-store.ts` |
+| `name` | `string` | Game or project name, used for the h2 (which holds the card's main link) |
 | `action` | `string?` | Verb on the decorative "Play →" affordance, default `Play`. `/community` uses `Visit` |
 | `href` | `string` | The game's own domain. Its hostname is shown at the bottom of the card |
 | `image` | `ImageMetadata` | 1200x630 share art, copied from the game's repo into `src/assets/games/` (or the project's into `src/assets/community/`) |

@@ -1,0 +1,33 @@
+---
+// "Download for iPhone" on a game's card. Renders nothing until the game is in
+// src/lib/app-store.ts. z-10 keeps it clickable above the card's stretched link.
+// Umami `app-store-link`: documentation/analytics-events.md.
+import { appStoreUrls } from '../lib/app-store';
+
+interface Props {
+  /** Game id, e.g. "thirty-one". */
+  id: string;
+  name: string;
+  /** Where the link is, for analytics: "games" or "projects". */
+  place: string;
+  class?: string;
+}
+
+const { id, name, place, class: className } = Astro.props;
+const href = appStoreUrls[id];
+---
+
+{
+  href && (
+    <a
+      href={href}
+      data-umami-event="app-store-link"
+      data-umami-event-game={id}
+      data-umami-event-place={place}
+      class:list={['relative z-10 w-fit rounded-sm py-1 font-semibold text-foreground underline underline-offset-4', className]}
+    >
+      Download for iPhone<span class="sr-only">: {name} on the App Store</span>
+      <span aria-hidden="true"> →</span>
+    </a>
+  )
+}

@@ -75,6 +75,10 @@ See also "Service hubs" for the cards.
 
 - `software-career-link`: "See my experience and résumé" in the "Software engineer since 2008" panel (to `/software-engineering`). Moved from the homepage (`home-career-link`) 2026-12-08.
 
+## App Store links
+
+- `app-store-link`: "Download for iPhone" on a game's card. `game` is the game id (`thirty-one`), `place` is `games` (/games) or `projects` (/projects).
+
 ## /projects
 
 Page prefix: `projects-`.
