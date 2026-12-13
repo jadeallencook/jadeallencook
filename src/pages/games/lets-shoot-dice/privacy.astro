@@ -6,18 +6,20 @@
 // 2026-12-06): no accounts, analytics SDKs, ads, Firebase, tracking IDs, online play
 // or in-app purchases, and no network requests at all (no expo-updates, so no update
 // check). Only on-device storage (AsyncStorage) and Apple's own crash-report sharing.
+// Play in person (2026-12-12): optional player names are saved on the phone only (AsyncStorage,
+// key dice:multi) with the game in progress, never sent anywhere.
 // If the app changes, update this page (and the effective date) first.
 import share from '../../../assets/games/share.jpg';
 import { linkGroups } from '../../../components/nav-links';
 import Layout from '../../../layouts/default-layout.astro';
 import { breadcrumbList, canonicalUrl, personId, websiteId } from '../../../lib/structured-data';
 
-const EFFECTIVE = 'December 6, 2026';
-const EFFECTIVE_ISO = '2026-12-06';
+const EFFECTIVE = 'December 12, 2026';
+const EFFECTIVE_ISO = '2026-12-12';
 
 const title = "Let's Shoot Dice Privacy Policy";
 const description =
-  "The Let's Shoot Dice iPhone app collects no personal data. No accounts, ads, analytics or tracking, and it never goes online. Your money and settings stay on your phone.";
+  "The Let's Shoot Dice iPhone app collects no personal data. No accounts, ads, analytics or tracking, and it never goes online. Your marbles and settings stay on your phone.";
 
 const email = linkGroups
   .find((group) => group.label === 'Contact')!
@@ -53,15 +55,16 @@ const notInTheApp = [
   'Ads',
   'Analytics or ad SDKs, Firebase included',
   'Tracking or advertising IDs',
-  'Online or multiplayer play',
+  'Online play',
   'In-app purchases',
   'Any network request at all',
 ];
 
 const onYourPhone = [
-  'Your settings: sound effects, haptics, and side bets on or off',
-  'Your money and your all-time record',
-  "Each table's game in progress, so a fade with money on the ground waits for you",
+  'Your settings: sound effects, haptics, and side calls on or off',
+  'Your marbles and your all-time record',
+  'A Play in person game in progress, with the optional player names you typed',
+  "Each table's game in progress, so a fade with marbles on the line waits for you",
 ];
 
 const h2Class = 'text-balance text-2xl font-semibold tracking-tight';
@@ -141,11 +144,11 @@ const textLinkClass = 'text-foreground underline underline-offset-4';
       </ul>
       <p>
         None of it leaves your phone. Delete the app and it's gone. To start
-        over without deleting anything, choose “Start over with $20” at the
+        over without deleting anything, choose “Start over with 20” at the
         bottom of the home screen (it shows once you've played) or in the
-        table menu. It asks first, then puts you back at $20 with a clean
-        record and fresh tables. Your settings stay. All the money in the app
-        is pretend.
+        table menu. It asks first, then puts you back at 20 marbles with a clean
+        record and fresh tables. Your settings stay. The game is played for
+        marbles only. There is no money in it, real or pretend.
       </p>
     </section>
 
@@ -165,8 +168,7 @@ const textLinkClass = 'text-foreground underline underline-offset-4';
       <h2 id="kids" class={h2Class}>Kids</h2>
       <p>
         The app doesn't collect personal information from anyone, kids
-        included. It's a street dice game played for pretend money, rated for
-        adults in the App Store, and not made for kids.
+        included. It's a street dice game played for marbles, and it's not made for kids.
       </p>
     </section>
 
