@@ -18,7 +18,7 @@ import {
 
 const title = "Let's Shoot Dice Support";
 const description =
-  "Help with Let's Shoot Dice for iPhone: how to play, the opponents and tables, saves, starting over, VoiceOver, and how to email Jade if something goes wrong.";
+  "Help with Let's Shoot Dice for iPhone: how to play, the opponents and tables, marbles, Play in person, saves, starting over, VoiceOver, and how to email Jade if something goes wrong.";
 
 const email = linkGroups
   .find((group) => group.label === 'Contact')!
@@ -35,11 +35,11 @@ const pageUrl = canonicalUrl(Astro.url.pathname);
 const gamesUrl = canonicalUrl('/games');
 
 const opponents = [
-  { name: 'Lil Dad', style: '$1', note: 'an Oakland sidewalk, and he runs a tab' },
-  { name: 'Jade', style: '$5', note: 'a park walkway by the lake' },
-  { name: 'Onio', style: '$10', note: 'a skatepark' },
-  { name: 'Cheese', style: '$20', note: 'a pool table' },
-  { name: 'Yona', style: '$100', note: 'her kitchen counter' },
+  { name: 'Lil Dad', style: '1 marble a fade', note: 'an Oakland sidewalk' },
+  { name: 'Jade', style: '5 marbles a fade', note: 'a park walkway by the lake' },
+  { name: 'Onio', style: '10 marbles a fade', note: 'a skatepark' },
+  { name: 'Cheese', style: '20 marbles a fade', note: 'a pool table' },
+  { name: 'Yona', style: '100 marbles a fade', note: 'her kitchen counter' },
 ];
 
 // Rendered below and fed to the FAQPage JSON-LD, so the two always match.
@@ -48,32 +48,42 @@ const faqs: Array<{ id: string; q: string; a: string; link?: { text: string; hre
   {
     id: 'how-to-play',
     q: 'How do I play?',
-    a: "These are street dice house rules, not casino craps. Each of you rolls one die, and the high die gets the dice. The shooter puts up the table's bet and the other player fades it, which means covers it. On the come-out roll, a 7 or 11 wins, and a 2, 3 or 12 is craps and loses. Anything else is the point. On a point the shooter keeps rolling: the point wins, and a 7 loses. The winner takes the pot and gets the dice. Tap the dice to roll. Tap “How to play” on the home screen for the full rules.",
+    a: "These are street dice house rules, not casino craps. Each of you rolls one die, and the high die gets the dice. One player shoots and the other fades, which means plays against the shooter. Every fade is worth the table's marbles, and the dice decide who gets them. On the come-out roll, a 7 or 11 wins, and a 2, 3 or 12 is craps and loses. Anything else is the point. On a point the shooter keeps rolling: the point wins, and a 7 loses. The winner takes the marbles and gets the dice. Tap the dice to roll. Tap “How to play” on the home screen for the full rules.",
   },
   {
     id: 'opponents',
     q: 'Who am I playing against?',
-    a: "Five opponents, each at their own table with their own bet: Lil Dad at $1, Jade at $5, Onio at $10, Cheese at $20 and Yona at $100. You can only sit at a table if your money covers its bet, except Lil Dad's. He runs a tab, so his table is always open and you can owe him. There is no online play.",
+    a: "Five opponents, each at their own table. A fade is worth 1 marble with Lil Dad, 5 with Jade, 10 with Onio, 20 with Cheese and 100 with Yona. Each one has their own dice, and you roll white. You need enough marbles to cover a table's fade to play there. There is no online play.",
   },
   {
     id: 'money',
-    q: 'Is the money real?',
-    a: 'No. All the money is pretend. There is no real-money gambling, no prizes and nothing to buy. Out of money? Start over with $20.',
+    q: 'Is any money involved?',
+    a: 'No. The game is played for marbles. There is no money, real or pretend, no prizes and nothing to buy. You start with 20 marbles.',
+  },
+  {
+    id: 'out-of-marbles',
+    q: 'What if I run out of marbles?',
+    a: 'You have two choices. Visit Lil Dad, who spots you 5 marbles, or start over with 20, which resets your record and every game.',
+  },
+  {
+    id: 'in-person',
+    q: 'What is Play in person?',
+    a: 'Two people share one phone and play each other. You each start with 20 marbles, or an amount you choose, and the player fading picks the amount for each fade. The last one with marbles wins. Nothing is sent anywhere, and it does not change your own marbles or record. Names are optional.',
   },
   {
     id: 'saves',
     q: "Where's my game saved?",
-    a: "On your phone, in the app's own storage. Your settings, your money and all-time record, and each table's game in progress never leave it. Close the app and it picks up right where you left off, so a fade with money on the ground waits for you. Deleting the app deletes them.",
+    a: "On your phone, in the app's own storage. Your settings, your marbles and all-time record, and each table's game in progress never leave it. So does a Play in person game, with its optional player names. Close the app and it picks up right where you left off, so a fade with marbles on the line waits for you. Deleting the app deletes them.",
   },
   {
     id: 'reset',
     q: 'How do I start over?',
-    a: 'Tap “Start over with $20” at the bottom of the home screen (it shows once you have played) or in the table menu, the button at the top right of a table. It asks first, then puts you back at $20 with a clean record and fresh tables. Your settings stay as they are.',
+    a: 'Tap “Start over with 20” at the bottom of the home screen (it shows once you have played) or in the table menu, the button at the top right of a table. It asks first, then puts you back at 20 marbles with a clean record and fresh tables. Your settings stay as they are.',
   },
   {
     id: 'settings',
-    q: 'Can I turn off side bets, sound or haptics?',
-    a: 'Yes. Side bets, sound effects and haptics can each be turned on or off in the table menu. Side bets are optional point bets, hardways and one-roll bets at fair odds against the opponent. Sound respects the silent switch.',
+    q: 'Can I turn on side calls, or turn off sound or haptics?',
+    a: 'Yes. Side calls, sound effects and haptics can each be turned on or off in the table menu. Side calls are optional and off by default. They are point calls, hardways and one-roll calls at fair odds against the opponent. Sound respects the silent switch.',
   },
   {
     id: 'voiceover',
@@ -93,7 +103,7 @@ const faqs: Array<{ id: string; q: string; a: string; link?: { text: string; hre
   {
     id: 'data',
     q: 'Do you collect my data?',
-    a: 'No. No personal data, no accounts, no ads and no analytics, and the app never sends anything anywhere. Your money and settings stay on your phone. The privacy policy has the details.',
+    a: 'No. No personal data, no accounts, no ads and no analytics, and the app never sends anything anywhere. Your marbles and settings stay on your phone. The privacy policy has the details.',
     link: { text: 'The privacy policy has the details.', href: privacyHref },
   },
 ];
@@ -187,8 +197,9 @@ const buttonClass = 'h-12 px-6 text-base me-0 max-sm:mt-0';
     <section aria-labelledby="the-game" class={sectionClass}>
       <h2 id="the-game" class={h2Class}>The game</h2>
       <p>
-        Let's Shoot Dice is street dice for pretend money. In the app you work
-        your way up five tables, each with its own opponent and its own bet:
+        Let's Shoot Dice is street dice played for marbles. You start with 20. In
+        the app you work your way up five tables, each with its own opponent
+        and its own dice. You roll white. A fade is worth:
       </p>
       <ul role="list" class="grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2">
         {
@@ -203,8 +214,11 @@ const buttonClass = 'h-12 px-6 text-base me-0 max-sm:mt-0';
         }
       </ul>
       <p>
-        There's a “How to play” guide on the home screen, optional side bets,
-        and sound and haptics you can turn on or off. It plays fully offline.
+        You need enough marbles to cover a table's fade to play there. Run out,
+        and you can visit Lil Dad, who spots you 5, or start over with 20.
+        There's also Play in person, where two people share one phone. There's
+        a “How to play” guide on the home screen, optional side calls, and
+        sound and haptics you can turn on or off. It plays fully offline.
       </p>
     </section>
 
