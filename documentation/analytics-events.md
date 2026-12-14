@@ -13,7 +13,7 @@ Umami only records visits on `jadeallencook.com` and `www.jadeallencook.com` (th
 ## Naming
 
 - Lowercase kebab-case: `<page>-<thing>-<action>`.
-- Page prefix: `acey-` for the Acey-Deucey app pages under `/games/acey-deucey/`, `devteams-` for `/ai-for-dev-teams`, `realex-` for `/ai-for-dev-teams/real-example`, `se-` for `/software-engineering`, `about-` for `/about`, `brands-` for `/brand-partnerships`, `startup-` for `/content-creation-for-startups`, `sbcontent-` for `/content-for-small-businesses`, `home-` for `/`, `timeback-` for `/time-back`.
+- Page prefix: `acey-` for the Acey-Deucey app pages under `/games/acey-deucey/`, `devteams-` for `/ai-for-dev-teams`, `realex-` for `/ai-for-dev-teams/real-example`, `se-` for `/software-engineering`, `about-` for `/about`, `brands-` for `/brand-partnerships`, `startup-` for `/content-creation-for-startups`, `sbcontent-` for `/content-for-small-businesses`, `home-` for `/`, `timeback-` for `/time-back`, `blog-<post>-` for blog posts.
 - Property keys are lowercase single words (`step`, `chapter`, `filter`, `slider`, `question`, `place`, `pr`, `state`).
 
 ## /ai-for-dev-teams
@@ -197,6 +197,13 @@ Other nav links don't send events; add `umamiEvent` to a `NavLink` in `src/compo
 
 - `blog-menufix-replay`: "Replay the whole afternoon, step by step →" (to `/ai-for-dev-teams/real-example`).
 - `blog-menufix-cta`: "Book a free 20-minute call" at the end (`devTeamsCall`).
+
+## Blog: /blog/ai-assistant-for-accounting-firms
+
+- `blog-accounting-week`: a week tab in the "documents still missing" tracker. `week` is `1` to `3`.
+- `blog-accounting-month`: a month tab in the tax-season calendar. `month` is `december` to `april`.
+
+Both fire on click, not on arrow keys.
 
 ## Acey-Deucey app pages: /games/acey-deucey/privacy and /games/acey-deucey/support
 

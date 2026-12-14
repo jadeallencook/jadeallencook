@@ -1,0 +1,121 @@
+---
+// Story scene for "The flood starts in February": Monday, 8:00 am, an inbox
+// fills one message at a time while the coffee stays full. Use inside
+// StoryAnimation (role="img", label, play-once, replay, reduced motion). The
+// markup is the final frame. About 4.7s. Subjects come from the article; no
+// senders are named and no client data is shown.
+const mail = [
+  { time: '6:12 am', text: 'Did you get my W-2?' },
+  { time: '6:48 am', text: 'What else do you need?' },
+  { time: '7:05 am', text: 'Sent my 1099 (I think?)' },
+  { time: '7:31 am', text: 'Quick question about my home office' },
+  { time: '7:54 am', text: 'Can we move my appointment?' },
+];
+const hidden = 2;
+const total = mail.length + hidden;
+---
+
+<div class="flex justify-center bg-muted px-4 py-6 sm:py-8">
+  <div class="w-full max-w-[28rem] overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+    <div class="desk flex items-end justify-between gap-2 px-5 pt-5 text-white">
+      <div class="flex flex-col pb-4">
+        <span class="text-sm font-medium">Monday</span>
+        <span class="text-4xl leading-tight font-semibold tracking-tight whitespace-nowrap sm:text-5xl">8:00 <span class="text-2xl">am</span></span>
+      </div>
+      <!-- The coffee: full the whole time. -->
+      <svg class="size-20 shrink-0 sm:size-24" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <g class="steam" stroke="#e2e8f0" stroke-width="3">
+          <path d="M34 26c-4-5 4-8 0-14"></path>
+          <path d="M48 26c-4-5 4-8 0-14"></path>
+        </g>
+        <path d="M66 46h6a11 11 0 0 1 0 22h-7" stroke="#ffffff" stroke-width="5"></path>
+        <path d="M14 38h54v30a20 20 0 0 1-20 20H34a20 20 0 0 1-20-20z" fill="#ffffff"></path>
+        <ellipse cx="41" cy="38" rx="27" ry="7" fill="#ffffff"></ellipse>
+        <ellipse cx="41" cy="38" rx="22.5" ry="4.75" fill="#7c3f1d"></ellipse>
+      </svg>
+    </div>
+
+    <div class="flex items-center gap-2 border-b border-border px-5 py-3 font-semibold">
+      Inbox
+      <span class="badge inline-flex h-6 min-w-6 items-start justify-center overflow-hidden rounded-full bg-[#b91c1c] px-2 text-sm leading-6 font-bold text-white">
+        <span class="digits flex flex-col [&>span]:h-6">
+          {mail.map((_, i) => <span>{i + 1}</span>)}<span>{total}</span>
+        </span>
+      </span>
+    </div>
+
+    {
+      mail.map((m, i) => (
+        <div class="mail flex items-start gap-3 border-b border-border px-5 py-2.5" style={`--i:${i}`}>
+          <span class="mt-2 size-2 shrink-0 rounded-full bg-(--ui-accent)" />
+          <span class="min-w-0 flex-1 leading-snug font-semibold">{m.text}</span>
+          <span class="shrink-0 text-sm leading-6 whitespace-nowrap text-muted-foreground">{m.time}</span>
+        </div>
+      ))
+    }
+    <div class="mail px-5 py-2.5 text-muted-foreground" style={`--i:${mail.length}`}>
+      and {hidden} more
+    </div>
+    <div class="total border-t border-border bg-background px-5 py-3 text-center font-semibold">
+      {total} unread before coffee
+    </div>
+  </div>
+</div>
+
+<style>
+  /* A coordinated sequence Tailwind can't express. Everything outside the
+     media query is the final frame (no JS, reduced motion). White text on
+     the sky is at least 4.5:1 at its lightest stop. */
+  .desk {
+    background: linear-gradient(180deg, #1e3a5f 0%, #075985 60%, #9a3412 100%);
+  }
+  .digits {
+    transform: translateY(-83.333%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-story='ready']) :is(.mail, .badge, .total) {
+      opacity: 0;
+    }
+    :global([data-story='ready']) .digits {
+      transform: none;
+    }
+    :global([data-story='playing']) .mail {
+      animation: mail-in 400ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      animation-delay: calc(300ms + var(--i) * 700ms);
+    }
+    :global([data-story='playing']) .badge {
+      animation: badge-in 300ms ease-out 300ms both;
+    }
+    :global([data-story='playing']) .digits {
+      animation: count 4.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+    :global([data-story='playing']) .total {
+      animation: mail-in 400ms cubic-bezier(0.2, 0.8, 0.2, 1) 4.2s both;
+    }
+    :global([data-story='playing']) .steam {
+      animation: steam 4.6s ease-in-out both;
+    }
+  }
+
+  @keyframes mail-in {
+    from { opacity: 0; transform: translateY(0.75rem); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes badge-in {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes count {
+    0%, 22% { transform: none; }
+    26%, 37% { transform: translateY(-16.667%); }
+    41%, 52% { transform: translateY(-33.333%); }
+    56%, 67% { transform: translateY(-50%); }
+    71%, 82% { transform: translateY(-66.667%); }
+    86%, 100% { transform: translateY(-83.333%); }
+  }
+  @keyframes steam {
+    0%, 100% { transform: none; }
+    50% { transform: translateY(-4px); }
+  }
+</style>

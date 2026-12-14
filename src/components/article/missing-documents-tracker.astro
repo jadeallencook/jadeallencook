@@ -1,0 +1,250 @@
+---
+// Interactive "documents still missing" tracker (accounting article). Eight
+// made-up clients as rows of a real <table>, their documents as chips, and
+// three week tabs. Every number on it (missing, clients, reminders) is
+// counted from `clients` below, so the totals can't drift from the grid; the
+// build fails if they stop matching the article's 19, 11 and 4.
+//
+// Without JS: the week 1 grid and the "19 → 11 → 4" line, no tabs.
+// Reduced motion: chips swap with no flip.
+// Umami: blog-accounting-week (documentation/analytics-events.md).
+interface Doc {
+  name: string;
+  /** Week the document arrived. Leave out if it's still missing in week 3. */
+  arrived?: 1 | 2 | 3;
+}
+const clients: { name: string; docs: Doc[] }[] = [
+  {
+    name: 'The Garcias',
+    docs: [
+      { name: 'W-2 (his)', arrived: 2 },
+      { name: 'W-2 (hers)', arrived: 3 },
+      { name: '1098', arrived: 3 },
+      { name: 'Childcare receipts', arrived: 3 },
+    ],
+  },
+  {
+    name: 'The Walkers',
+    docs: [{ name: 'W-2', arrived: 1 }, { name: '1099-INT', arrived: 2 }, { name: '1098' }, { name: '1099-DIV' }],
+  },
+  {
+    name: 'Reed Plumbing',
+    docs: [{ name: 'Expense records', arrived: 3 }, { name: 'Bank statements' }, { name: '1099-NEC' }],
+  },
+  {
+    name: 'Aisha',
+    docs: [
+      { name: 'W-2', arrived: 1 },
+      { name: '1099-NEC', arrived: 3 },
+      { name: 'Expense records', arrived: 3 },
+    ],
+  },
+  { name: 'Ben', docs: [{ name: 'W-2', arrived: 2 }, { name: '1099-B', arrived: 3 }] },
+  {
+    name: 'Priya',
+    docs: [{ name: 'W-2', arrived: 1 }, { name: '1099-INT', arrived: 2 }, { name: '1098', arrived: 2 }],
+  },
+  { name: 'Tom', docs: [{ name: 'W-2', arrived: 2 }, { name: '1099-DIV', arrived: 2 }] },
+  { name: 'Grace', docs: [{ name: 'W-2', arrived: 1 }, { name: '1099-R', arrived: 2 }] },
+];
+
+const isMissing = (doc: Doc, week: number) => !doc.arrived || doc.arrived > week;
+const missingFor = (docs: Doc[], week: number) => docs.filter((d) => isMissing(d, week)).length;
+
+// One reminder a week to each client with something missing, added up.
+let reminders = 0;
+const weeks = [1, 2, 3].map((n) => {
+  const counts = clients.map((c) => missingFor(c.docs, n));
+  const waiting = counts.filter(Boolean).length;
+  reminders += waiting;
+  return { n, missing: counts.reduce((a, b) => a + b, 0), waiting, reminders };
+});
+if (weeks.map((w) => w.missing).join() !== '19,11,4' || weeks[1].waiting !== 5) {
+  throw new Error('missing-documents-tracker: the grid no longer matches the article (19, 11, 4).');
+}
+const statusText = (n: number) => (n === 0 ? 'All in' : `${n} missing`);
+---
+
+<div data-doc-tracker data-weeks={JSON.stringify(weeks)} class="group/dt flex flex-col">
+  <script is:inline>
+    document.currentScript.parentElement.setAttribute('data-enhanced', '');
+  </script>
+
+  <div class="flex flex-col gap-4 border-b border-border p-4 sm:p-5">
+    <p class="m-0 text-lg font-semibold">
+      Documents still missing<span class="group-data-enhanced/dt:hidden">, week 1</span>
+    </p>
+    <div role="tablist" aria-label="Choose a week" class="hidden grid-cols-3 gap-2 group-data-enhanced/dt:grid">
+      {
+        weeks.map((w, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`dt-tab-${w.n}`}
+            aria-controls="dt-panel"
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? '0' : '-1'}
+            data-umami-event="blog-accounting-week"
+            data-umami-event-week={String(w.n)}
+            class="min-h-11 rounded-lg border border-muted-foreground bg-background px-2 font-semibold transition-colors hover:bg-muted aria-selected:border-(--ui-accent) aria-selected:bg-(--ui-accent) aria-selected:text-background motion-reduce:transition-none"
+          >
+            Week {w.n}
+          </button>
+        ))
+      }
+    </div>
+    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+      <p class="m-0">
+        Still missing:{' '}
+        {
+          weeks.map((w, i) => (
+            <Fragment>
+              {i > 0 && <><span aria-hidden="true" class="text-muted-foreground">→</span><span class="sr-only">then</span>{' '}</>}
+              <span
+                data-total={String(w.n)}
+                data-current={i === 0 ? '' : undefined}
+                class="font-semibold whitespace-nowrap tabular-nums underline-offset-4 data-current:text-lg data-current:font-bold group-data-enhanced/dt:data-current:underline"
+              >{w.missing}{i === 0 && ' documents'}</span>{' '}
+            </Fragment>
+          ))
+        }
+      </p>
+      <p class="m-0 text-muted-foreground">
+        Reminders sent:{' '}
+        <span data-reminders class="font-semibold text-foreground tabular-nums">{weeks[0].reminders}</span>
+      </p>
+    </div>
+    <p data-live aria-live="polite" aria-atomic="true" class="sr-only m-0"></p>
+  </div>
+
+  <div id="dt-panel" data-panel class="rounded-b-2xl outline-offset-[-2px]!">
+    <table class="w-full border-collapse text-start">
+      <caption class="sr-only">Each client’s documents, missing or received</caption>
+      <thead class="sr-only">
+        <tr>
+          <th scope="col">Client</th>
+          <th scope="col">Documents</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          clients.map((client) => (
+            <tr class="border-b border-border last:border-b-0">
+              <th scope="row" class="w-28 py-3 ps-4 pe-2 text-start align-top leading-snug font-semibold sm:w-40 sm:ps-5">
+                {client.name}
+                <span data-status class="block text-sm font-normal text-muted-foreground">
+                  {statusText(missingFor(client.docs, 1))}
+                </span>
+              </th>
+              <td class="py-3 pe-4 align-top sm:pe-5">
+                <ul role="list" class="m-0 flex list-none flex-wrap gap-1.5 p-0">
+                  {client.docs.map((doc) => {
+                    const missing = isMissing(doc, 1);
+                    return (
+                      <li
+                        data-arrived={String(doc.arrived ?? 9)}
+                        data-state={missing ? 'missing' : 'received'}
+                        class="dt-chip group/chip m-0 inline-flex items-center gap-1.5 rounded-md border border-dashed border-muted-foreground bg-background px-2 py-1 text-sm leading-snug data-[state=received]:border-solid data-[state=received]:border-(--ui-accent) data-[state=received]:bg-(--ui-accent) data-[state=received]:text-background"
+                      >
+                        <span aria-hidden="true" class="size-3 shrink-0 rounded-full border-2 border-amber-600 group-data-[state=received]/chip:hidden dark:border-amber-400" />
+                        <svg aria-hidden="true" class="hidden size-3.5 shrink-0 group-data-[state=received]/chip:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                        {doc.name}
+                        <span data-state-text class="sr-only">{missing ? ', missing' : ', received'}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <p aria-hidden="true" class="m-0 flex flex-wrap gap-x-5 gap-y-1 border-t border-border px-4 py-3 text-sm text-muted-foreground sm:px-5">
+    <span class="inline-flex items-center gap-1.5">
+      <span class="size-3 rounded-full border-2 border-amber-600 dark:border-amber-400"></span> Missing
+    </span>
+    <span class="inline-flex items-center gap-1.5">
+      <svg class="size-3.5 text-(--ui-accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg> Received
+    </span>
+  </p>
+</div>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .dt-chip[data-flip] {
+      animation: dt-flip 360ms ease-out;
+    }
+  }
+  @keyframes dt-flip {
+    from {
+      transform: perspective(20rem) rotateX(90deg);
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-doc-tracker]').forEach((root) => {
+    const weeks: { n: number; missing: number; waiting: number; reminders: number }[] = JSON.parse(
+      root.dataset.weeks!
+    );
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panel = root.querySelector<HTMLElement>('[data-panel]')!;
+    const rows = [...root.querySelectorAll<HTMLTableRowElement>('tbody tr')];
+    const totals = [...root.querySelectorAll<HTMLElement>('[data-total]')];
+    const reminders = root.querySelector<HTMLElement>('[data-reminders]')!;
+    const live = root.querySelector<HTMLElement>('[data-live]')!;
+    const last = tabs.length - 1;
+    let index = 0;
+
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tabs[0].id);
+    panel.tabIndex = 0;
+
+    function select(i: number) {
+      if (i === index) return;
+      index = i;
+      const week = weeks[i];
+      tabs.forEach((tab, t) => {
+        tab.setAttribute('aria-selected', String(t === i));
+        tab.tabIndex = t === i ? 0 : -1;
+      });
+      panel.setAttribute('aria-labelledby', tabs[i].id);
+      rows.forEach((row) => {
+        let missing = 0;
+        row.querySelectorAll<HTMLElement>('[data-arrived]').forEach((chip) => {
+          const state = Number(chip.dataset.arrived) > week.n ? 'missing' : 'received';
+          if (state === 'missing') missing += 1;
+          chip.removeAttribute('data-flip');
+          if (chip.dataset.state === state) return;
+          chip.dataset.state = state;
+          chip.querySelector('[data-state-text]')!.textContent = `, ${state}`;
+          void chip.offsetWidth; // restart the flip
+          chip.setAttribute('data-flip', '');
+        });
+        row.querySelector('[data-status]')!.textContent = missing ? `${missing} missing` : 'All in';
+      });
+      totals.forEach((el, t) => el.toggleAttribute('data-current', t === i));
+      reminders.textContent = String(week.reminders);
+      live.textContent = `Week ${week.n}: ${week.missing} documents still missing across ${week.waiting} clients. ${week.reminders} reminders sent.`;
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', (event) => {
+        const keys: Record<string, number> = {
+          ArrowRight: index === last ? 0 : index + 1,
+          ArrowLeft: index === 0 ? last : index - 1,
+          Home: 0,
+          End: last,
+        };
+        if (!(event.key in keys)) return;
+        event.preventDefault();
+        select(keys[event.key]);
+        tabs[index].focus();
+      });
+    });
+  });
+</script>

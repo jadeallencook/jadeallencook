@@ -1,5 +1,5 @@
 ---
-// Before/after bar chart for the real estate article's own example numbers.
+// Before/after bar chart for the articles' own example numbers.
 // Plain HTML/CSS. Every value is visible text, so the bars themselves are
 // aria-hidden and screen readers get the same numbers as the labels.
 interface Row {
@@ -15,15 +15,17 @@ interface Group {
 interface Props {
   groups: Group[];
   caption: string;
+  /** Heading above the bars. */
+  title?: string;
   max?: number;
 }
-const { groups, caption } = Astro.props;
+const { groups, caption, title = 'Minutes per week, before and after' } = Astro.props;
 const max = Astro.props.max ?? Math.max(...groups.flatMap((g) => g.rows.map((r) => r.minutes)));
 ---
 
 <figure class="m-0 flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 text-base shadow-sm sm:p-6">
   <figcaption class="flex flex-col gap-1">
-    <span class="font-semibold">Minutes per week, before and after</span>
+    <span class="font-semibold">{title}</span>
     <span class="text-sm text-muted-foreground">{caption}</span>
   </figcaption>
   <div class="flex flex-col gap-6">
