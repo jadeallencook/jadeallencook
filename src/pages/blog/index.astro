@@ -3,7 +3,7 @@
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/default-layout.astro';
 // The newest post's share image, until the blog has its own.
-import shareImage from '../../assets/og/ai-assistant-for-real-estate-agents.jpg';
+import shareImage from '../../assets/og/ai-assistant-for-accounting-firms.jpg';
 import { consultingCall } from '../../components/nav-links';
 
 const posts = (await getCollection('blog')).sort(
@@ -16,7 +16,7 @@ const navCta = { label: 'Free 15-min call', href: consultingCall.href };
   title="Blog"
   description="Plain-language articles on AI assistants and simple automations for small businesses, with real examples of the busywork they take off your plate."
   image={shareImage}
-  imageAlt="What an AI Assistant Looks Like for a Real Estate Agent, by Jade Allen Cook. A text from the assistant says a new lead draft is ready, above a Monday list of who to call this week, each with a draft ready."
+  imageAlt="What an AI Assistant Looks Like for a Small Accounting Firm, by Jade Allen Cook. A text from the assistant says a reply draft is ready for Maria, above a Monday list of who’s still missing documents, each with a draft ready."
   showFooterCta={false}
   showRecruiterCta={false}
   navCta={navCta}

@@ -1,0 +1,283 @@
+---
+title: What an AI Assistant Looks Like for a Small Accounting Firm
+pubDate: 2026-12-14
+description: 'What an AI assistant looks like for a small accounting or bookkeeping firm in tax season. It chases documents and drafts replies. You approve each one.'
+image: ../../assets/og/ai-assistant-for-accounting-firms.jpg
+imageAlt: What an AI Assistant Looks Like for a Small Accounting Firm, by Jade Allen Cook. A text from the assistant says a reply draft is ready for Maria, above a Monday list of who’s still missing documents, each with a draft ready.
+---
+
+import ArticleToc from '../../components/article/article-toc.astro';
+import Callout from '../../components/article/callout.astro';
+import PartCards from '../../components/article/part-cards.astro';
+import PartCard from '../../components/article/part-card.astro';
+import Timeline from '../../components/article/timeline.astro';
+import TimelineItem from '../../components/article/timeline-item.astro';
+import MockFigure from '../../components/article/mock-figure.astro';
+import EmailDraftMock from '../../components/article/email-draft-mock.astro';
+import TextAlertMock from '../../components/article/text-alert-mock.astro';
+import ChecklistMock from '../../components/article/checklist-mock.astro';
+import IntakeSummaryMock from '../../components/article/intake-summary-mock.astro';
+import FakeLink from '../../components/article/fake-link.astro';
+import NotList from '../../components/article/not-list.astro';
+import NotItem from '../../components/article/not-item.astro';
+import TimeSavedChart from '../../components/article/time-saved-chart.astro';
+import NumberedSteps from '../../components/article/numbered-steps.astro';
+import NumberedStep from '../../components/article/numbered-step.astro';
+import StoryAnimation from '../../components/article/story-animation.astro';
+import MondayInboxScene from '../../components/article/monday-inbox-scene.astro';
+import WhoToCallMock from '../../components/article/who-to-call-mock.astro';
+import MoveCards from '../../components/article/move-cards.astro';
+import MoveCard from '../../components/article/move-card.astro';
+import MiniMock from '../../components/article/mini-mock.astro';
+import MissingDocumentsTracker from '../../components/article/missing-documents-tracker.astro';
+import TaxSeasonCalendar from '../../components/article/tax-season-calendar.astro';
+
+A plain-language walkthrough of tax season with an assistant and a few simple automations. It chases documents and drafts replies, and you approve everything before it goes out.
+
+<ArticleToc headings={props.headings} />
+
+## The flood starts in February
+
+If you run a small tax or bookkeeping practice, you know this part of the year.
+
+W-2s and 1099s land in people's mailboxes at the end of January. Then the emails start. "Did you get my W-2?" "What else do you need from me?" "I sent it last week, didn't I?"
+
+Half your clients send everything at once. The other half send one form at a time, by email, text and the occasional photo of a crumpled envelope. Someone has to keep track of who sent what, who's still missing what, and who needs a nudge.
+
+That someone is usually you, at 10 pm, with a spreadsheet open.
+
+None of it is the work you trained for. But until the documents are in, the actual work can't start.
+
+<StoryAnimation
+  label="An inbox at 8:00 am on Monday fills one message at a time: did you get my W-2, what else do you need, sent my 1099 I think, a quick question about a home office, can we move my appointment, and 2 more. The coffee next to it is still full. 7 unread before coffee."
+  caption="a Monday morning in February."
+>
+  <MondayInboxScene />
+</StoryAnimation>
+
+## What the setup actually is
+
+There are two parts, and neither one is magic.
+
+<PartCards>
+  <PartCard n={1} lead="An assistant that knows your firm.">I load it with your services, your document checklists, your answers to common questions, your policies, your deadlines and examples of how you write. Then it drafts in your voice.</PartCard>
+  <PartCard n={2} lead="A few simple automations.">These connect the tools you already use, like your email, calendar, tracking sheet and client portal (where your portal allows it). When something happens, such as a document arriving, the right draft shows up where you'll see it.</PartCard>
+</PartCards>
+
+Two rules matter most:
+
+<Callout>
+
+- **It drafts, you decide.** Nothing goes to a client until you read it and click send.
+- **It organizes, your CPA advises.** The assistant never gives tax advice. When a client asks a tax question, the draft says you'll cover it, and flags it for you.
+
+</Callout>
+
+## A walkthrough: one client, start to finish
+
+This is an example to show the idea. The client and the messages are made up.
+
+<Timeline>
+<TimelineItem>
+
+### <span>Early January:</span> a checklist just for Maria
+
+Maria is a returning client. Last year she had a W-2, a 1099-INT from her bank and a 1098 for her mortgage. This year she mentioned in December that she started freelancing.
+
+The assistant builds her organizer checklist from last year's list plus that note: the same three forms, plus 1099-NEC forms from freelance clients and a record of business expenses. You glance at it and add one item.
+
+<MockFigure caption="a checklist built from last year’s list and this year’s notes.">
+  <ChecklistMock
+    title="Maria’s 2026 documents"
+    items={[
+      { name: 'W-2', note: 'From her job' },
+      { name: '1099-INT', note: 'From her bank' },
+      { name: '1098', note: 'For her mortgage' },
+      { name: '1099-NEC', note: 'From freelance clients', isNew: true },
+      { name: 'Business expenses', note: 'Her own record', isNew: true },
+    ]}
+  />
+</MockFigure>
+
+</TimelineItem>
+<TimelineItem>
+
+### <span>Late January:</span> the reminder writes itself
+
+A short, friendly reminder is waiting in your drafts. It lists exactly what Maria needs to send and links to your secure portal, not email. You read it and send it.
+
+<MockFigure caption="a reminder drafted for your OK.">
+  <EmailDraftMock to="Maria" subject="Documents for this year’s return">
+    <p class="m-0">Hi Maria, here’s what we need for this year’s return:</p>
+    <ul role="list" class="m-0 list-disc space-y-1 ps-5">
+      <li class="m-0">W-2</li>
+      <li class="m-0">1099-INT</li>
+      <li class="m-0">1098</li>
+      <li class="m-0">1099-NEC forms from freelance clients</li>
+      <li class="m-0">A record of business expenses</li>
+    </ul>
+    <p class="m-0"><span class="inline-block rounded-md border border-(--ui-accent) px-3 py-1.5 font-medium">Upload to your secure portal</span></p>
+  </EmailDraftMock>
+</MockFigure>
+
+</TimelineItem>
+<TimelineItem>
+
+### <span>February:</span> "Did you get my W-2?"
+
+Maria writes in to ask. The assistant checks your tracking sheet and drafts a reply: "Yes, your W-2 arrived on February 3. We're still waiting on your 1099-NEC forms and your expense records."
+
+It only says which forms arrived. It doesn't repeat any numbers from them. You read it and tap send. That took one minute, not ten.
+
+<MockFigure caption="the answer comes from your tracking sheet.">
+  <TextAlertMock>Reply draft ready: Maria</TextAlertMock>
+  <div class="border-t border-border">
+    <EmailDraftMock to="Maria" subject="Re: Did you get my W-2?">
+      <p class="m-0">Yes, your W-2 arrived on February 3. We’re still waiting on your 1099-NEC forms and your expense records.</p>
+    </EmailDraftMock>
+  </div>
+</MockFigure>
+
+</TimelineItem>
+<TimelineItem>
+
+### <span>March:</span> everything's in, and an intake summary is ready
+
+When the last item is checked off, the assistant writes a short intake summary for whoever prepares the return. It covers what changed from last year (new freelance income), what she asked about (her home office) and anything still open.
+
+The home office question is flagged for you. The assistant doesn't answer it.
+
+<MockFigure caption="the summary points to the question, and you answer it.">
+  <IntakeSummaryMock
+    title="Intake summary: Maria"
+    rows={[
+      { label: 'Changed from last year', text: 'New freelance income' },
+      { label: 'She asked about', text: 'Her home office', flag: 'For the CPA' },
+      { label: 'Still missing', text: 'Nothing. Every document is in.' },
+    ]}
+  />
+</MockFigure>
+
+</TimelineItem>
+<TimelineItem last>
+
+### <span>Any time:</span> engagement-letter follow-ups
+
+If a client hasn't signed this year's engagement letter, a polite nudge is drafted after a few days, with the e-signature link. You decide when it goes.
+
+</TimelineItem>
+</Timeline>
+
+## It doesn't just wait for emails
+
+Everything so far starts with a client writing in. But during tax season, the biggest risk is the client who goes quiet. The assistant works through your own tracking sheet so nobody slips. Same rule: it drafts, you decide.
+
+These examples are made up, like Maria.
+
+<MockFigure caption="your Monday list, with a reminder ready for each client.">
+  <WhoToCallMock
+    title="Who’s still missing documents"
+    countLabel="clients"
+    headIcon="doc"
+    people={[
+      { name: 'The Chens', reason: 'Missing 1098 and both W-2s, last reminder 3 weeks ago', icon: 'clock' },
+      { name: 'Ortiz Landscaping', reason: 'Missing December bank statement', icon: 'doc' },
+      { name: 'Maria', reason: 'Missing 1099-NEC forms', icon: 'doc' },
+      { name: 'James', reason: 'Engagement letter not signed yet', icon: 'pen' },
+    ]}
+  />
+</MockFigure>
+
+<MoveCards>
+  <MoveCard icon="quiet" title="Clients who went quiet" description="Once a week, everyone who hasn’t sent anything in a while, each with a short nudge ready.">
+    <MiniMock label="nudge draft">
+      <p>Hi Mr. and Mrs. Chen, just checking in. We still need your 1098 and both W-2s. You can upload them <FakeLink>here</FakeLink>.</p>
+    </MiniMock>
+  </MoveCard>
+  <MoveCard icon="list" title="Last year’s checklist" description="A heads-up when a form you got last year hasn’t shown up this year.">
+    <MiniMock label="heads-up draft">
+      <p>Last year we had a 1099-DIV from your brokerage. Will you have one this year?</p>
+    </MiniMock>
+  </MoveCard>
+  <MoveCard icon="pen" title="Engagement letters" description="A gentle follow-up when one sits unsigned.">
+    <MiniMock label="follow-up draft">
+      <p>Hi James, here’s this year’s engagement letter to sign before we get started.</p>
+    </MiniMock>
+  </MoveCard>
+  <MoveCard icon="calendar" title="The deadline countdown" description="A list of returns at risk of needing an extension, a few weeks before April 15.">
+    <MiniMock label="text alert" draft={false}>
+      <p>6 clients still missing documents. 6 reminders drafted.</p>
+    </MiniMock>
+  </MoveCard>
+</MoveCards>
+
+<MockFigure caption="the same eight clients over three weeks of reminders you approved.">
+  <MissingDocumentsTracker />
+</MockFigure>
+
+It only works from records you already keep: your tracking sheet, last year's checklists and your engagement letters. Nothing goes out until you send it.
+
+## Keeping client data safe
+
+Tax firms already have rules here. The IRS's [Publication 4557, Safeguarding Taxpayer Data](https://www.irs.gov/pub/irs-pdf/p4557.pdf), lays out how tax pros should protect client information. Under the [FTC Safeguards Rule](https://www.ftc.gov/business-guidance/resources/ftc-safeguards-rule-what-your-business-needs-know), tax preparation firms need a written information security plan.
+
+The setup is built to fit inside the plan you already have:
+
+<NotList>
+  <NotItem icon="check" lead="Your accounts, your data.">Every tool is in your firm's name, on business plans that don't train on your content. Nothing lives on my accounts.</NotItem>
+  <NotItem icon="check" lead="No sensitive numbers in the AI.">Social Security numbers, bank details and the tax documents themselves stay in your portal and tax software. The assistant works from your checklist and your emails.</NotItem>
+  <NotItem icon="check" lead="Documents go through your secure portal.">Reminders point clients to your portal, not to email.</NotItem>
+  <NotItem icon="check" lead="Easy to switch off.">You get a one-page list of what runs where and how to pause each automation.</NotItem>
+</NotList>
+
+This isn't legal advice. Your own security plan and advisers have the final word.
+
+## What it doesn't do
+
+<NotList>
+  <NotItem lead="It doesn’t send anything on its own.">Every client message is a draft you approve.</NotItem>
+  <NotItem lead="It doesn’t give tax advice.">It drafts and organizes. You decide.</NotItem>
+  <NotItem lead="It doesn’t prepare returns.">It gets the documents in so you can.</NotItem>
+  <NotItem lead="It doesn’t replace you.">It handles the chasing. You handle the clients.</NotItem>
+</NotList>
+
+## How much time could this save?
+
+It depends on your practice, so here's a rough example, not a promise or a client result.
+
+Say you have 150 returns, and each one takes three reminder emails and two "did you get it?" replies. At about 5 minutes each, that's over 60 hours a season. Reviewing drafts instead might take 1 minute each, or about 12 hours.
+
+Your numbers will be different. That's why the first thing we do together is find out where your hours go. You can also [run your own numbers](/time-back#calculator).
+
+<TimeSavedChart
+  title="Hours per tax season on document chasing, before and after"
+  caption="Example: the numbers from this article."
+  groups={[
+    {
+      title: '450 reminders and 300 replies, for 150 returns',
+      rows: [
+        { label: 'Writing each, about 5 min', minutes: 3750, value: 'about 62 hours' },
+        { label: 'Reviewing each draft, about 1 min', minutes: 750, value: 'about 12 hours', after: true },
+      ],
+    },
+  ]}
+/>
+
+## What setting it up looks like
+
+<TaxSeasonCalendar />
+
+<NumberedSteps>
+  <NumberedStep n={1} lead="A free 15-minute call.">We talk about where your season goes. If this won't save you time, I'll tell you.</NumberedStep>
+  <NumberedStep n={2} lead="About two weeks of setup, for a flat fee.">I learn your process, load the assistant and build the automations for your biggest time-sinks. It takes about 3 to 4 hours of your time in total. Setups start at $1,950.</NumberedStep>
+  <NumberedStep n={3} lead="Short training videos.">Two to five minutes each, with captions, using your own examples.</NumberedStep>
+  <NumberedStep n={4} lead="Monthly support.">I keep things running when your tools change and make improvements as you go.</NumberedStep>
+</NumberedSteps>
+
+You pay for tools like Claude and Zapier directly, usually about $60 to $150 a month for a small office. See the [plans and prices](/time-back#plans).
+
+My own business runs on the same kind of assistant I set up for clients, and I use it every day.
+
+## Want your February back?
+
+If any of this sounds like your tax season, let's talk before it starts. [Book a free 15-minute call](https://calendly.com/jadeallencook/free-15-minute-call-get-time-back) and tell me where your hours go. I'll tell you what I'd set up first, or whether it's worth doing at all.

@@ -1,0 +1,166 @@
+---
+// Interactive tax-season calendar (accounting article): December to April as
+// WAI-ARIA tabs on a timeline (horizontal from sm up, vertical on phones).
+// A "You are here" marker shows the visitor's current month, so the script
+// adds it (a build-time one would go stale). May to November: no marker.
+//
+// Inactive months are hidden with CSS only (no `hidden` attribute), so with
+// CSS off, or without JS, every month reads as a heading and a list.
+// Not animated. Umami: blog-accounting-month.
+const months = [
+  // `month` is the JS month number (0 = January).
+  { name: 'December', month: 11, items: ['Setup (the two weeks)', 'Checklists built from last year'] },
+  { name: 'January', month: 0, items: ['First reminders', 'Engagement letters out'] },
+  { name: 'February', month: 1, items: ['“Did you get my W-2?” replies', 'Monday missing lists'] },
+  { name: 'March', month: 2, items: ['Intake summaries', 'Quiet-client nudges'] },
+  { name: 'April', month: 3, items: ['Deadline countdown', 'Extension list for your review'] },
+];
+const caption = 'Set up in December, and it works the whole season.';
+---
+
+<figure class="m-0 flex flex-col gap-2 text-base">
+  <div
+    data-season-calendar
+    class="tc grid grid-cols-1 gap-4 rounded-2xl border border-border bg-card p-3 shadow-sm sm:gap-5 sm:p-6"
+  >
+    <script is:inline>
+      document.currentScript.parentElement.setAttribute('data-enhanced', '');
+    </script>
+    <div role="tablist" aria-label="Tax season, month by month" class="tc-tabs relative flex-col sm:grid-cols-5">
+      <span
+        aria-hidden="true"
+        class="absolute inset-y-6 start-[1.1875rem] w-0.5 bg-border sm:inset-x-[10%] sm:inset-y-auto sm:top-[1.1875rem] sm:h-0.5 sm:w-auto"
+      ></span>
+      {
+        months.map((m, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tc-tab-${i}`}
+            aria-controls={`tc-panel-${i}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? '0' : '-1'}
+            data-month={String(m.month)}
+            data-umami-event="blog-accounting-month"
+            data-umami-event-month={m.name.toLowerCase()}
+            class="group relative flex min-h-11 items-center gap-2 rounded-lg px-2.5 py-2 text-start hover:bg-muted/60 sm:flex-col sm:gap-1.5 sm:px-1 sm:pt-2.5 sm:text-center"
+          >
+            <span
+              aria-hidden="true"
+              class="size-5 shrink-0 rounded-full border-2 border-muted-foreground bg-card group-aria-selected:border-(--ui-accent) group-aria-selected:bg-(--ui-accent)"
+            />
+            <span class="flex flex-col leading-tight">
+              <span class="underline-offset-4 group-aria-selected:font-bold group-aria-selected:underline">{m.name}</span>
+            </span>
+          </button>
+        ))
+      }
+    </div>
+    <div class="flex flex-col gap-6">
+      {
+        months.map((m, i) => (
+          <div
+            id={`tc-panel-${i}`}
+            data-panel
+            data-active={i === 0 ? '' : undefined}
+            class="tc-panel h-full rounded-xl border border-border bg-background p-3 sm:p-5"
+          >
+            <h3 class="m-0! text-lg! leading-snug! font-semibold">{m.name}</h3>
+            <ul role="list" class="mt-2! mb-0 flex list-none flex-col gap-2 p-0">
+              {m.items.map((item) => (
+                <li class="m-0 flex gap-2 p-0 leading-snug">
+                  <svg aria-hidden="true" class="mt-0.5 size-4 shrink-0 text-(--ui-accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                  <span class="min-w-0">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  <figcaption class="text-sm text-muted-foreground">{caption}</figcaption>
+</figure>
+
+<style>
+  .tc-tabs {
+    display: none;
+  }
+  .tc[data-enhanced] {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .tc[data-enhanced] .tc-tabs {
+    display: flex;
+  }
+  .tc[data-enhanced] .tc-panel:not([data-active]) {
+    display: none;
+  }
+  @media (min-width: 40rem) {
+    .tc[data-enhanced] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .tc[data-enhanced] .tc-tabs {
+      display: grid;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-season-calendar]').forEach((root) => {
+    const list = root.querySelector<HTMLElement>('[role="tablist"]')!;
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+    const last = tabs.length - 1;
+    let index = 0;
+
+    panels.forEach((panel, i) => {
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tabs[i].id);
+      panel.tabIndex = 0;
+    });
+
+    function select(i: number) {
+      index = i;
+      tabs.forEach((tab, t) => {
+        tab.setAttribute('aria-selected', String(t === i));
+        tab.tabIndex = t === i ? 0 : -1;
+        panels[t].toggleAttribute('data-active', t === i);
+      });
+    }
+
+    // Vertical on phones, horizontal from sm up. Both arrow pairs work.
+    const wide = matchMedia('(min-width: 40rem)');
+    const orient = () => list.setAttribute('aria-orientation', wide.matches ? 'horizontal' : 'vertical');
+    orient();
+    wide.addEventListener('change', orient);
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', (event) => {
+        const next = index === last ? 0 : index + 1;
+        const prev = index === 0 ? last : index - 1;
+        const keys: Record<string, number> = {
+          ArrowRight: next,
+          ArrowDown: next,
+          ArrowLeft: prev,
+          ArrowUp: prev,
+          Home: 0,
+          End: last,
+        };
+        if (!(event.key in keys)) return;
+        event.preventDefault();
+        select(keys[event.key]);
+        tabs[index].focus();
+      });
+    });
+
+    const today = tabs.findIndex((tab) => Number(tab.dataset.month) === new Date().getMonth());
+    if (today !== -1) {
+      const marker = document.createElement('span');
+      marker.className = 'text-sm text-muted-foreground';
+      marker.textContent = 'You are here';
+      tabs[today].lastElementChild!.append(' ', marker);
+      select(today);
+    }
+  });
+</script>

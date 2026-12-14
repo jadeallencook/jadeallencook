@@ -1,0 +1,36 @@
+---
+// Document checklist mock for the accounting article. Wrap in MockFigure.
+// `isNew` adds a visible "New this year" pill.
+interface Props {
+  title: string;
+  items: { name: string; note: string; isNew?: boolean }[];
+}
+const { title, items } = Astro.props;
+---
+
+<div class="flex flex-col">
+  <p class="m-0 flex items-center gap-2 border-b border-border px-4 py-3 font-semibold">
+    <svg aria-hidden="true" class="size-4 shrink-0 text-muted-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 1.5 1.5L7 5M3 13l1.5 1.5L7 12M11 6h10M11 13h10M11 20h10M4 20h1"></path></svg>
+    {title}
+  </p>
+  <ul role="list" class="m-0 flex list-none flex-col p-0">
+    {
+      items.map((item) => (
+        <li class="m-0 flex items-start gap-3 border-b border-border px-4 py-3 last:border-b-0">
+          <span aria-hidden="true" class="mt-0.5 size-5 shrink-0 rounded-[0.3rem] border-2 border-muted-foreground" />
+          <span class="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-1">
+            <span class="flex min-w-0 flex-col leading-snug">
+              <span class="font-semibold">{item.name}</span>
+              <span class="text-muted-foreground">{item.note}</span>
+            </span>
+            {item.isNew && (
+              <span class="shrink-0 rounded-full border border-(--ui-accent) bg-background px-2.5 py-0.5 text-sm font-medium">
+                New this year
+              </span>
+            )}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</div>
